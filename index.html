@@ -155,14 +155,14 @@
 
         <!-- Konten Utama -->
         <main class="flex-1 min-w-0 flex flex-col space-y-3 overflow-x-clip">
-            <div id="sticky-tab-wrapper" class="fixed left-0 right-0 lg:sticky lg:left-auto lg:right-auto top-[62px] z-20 px-2.5 sm:px-4 lg:px-0 pt-2 pb-2.5 bg-darkbg/95 backdrop-blur border-b border-darkborder/40 lg:border-b-0 select-none touch-none">
-                <nav class="max-w-6xl mx-auto grid grid-cols-3 gap-1 bg-darkcard/95 backdrop-blur p-1 rounded-xl border border-darkborder text-[10px] font-semibold shadow-md shadow-black/40">
-                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn py-1.5 px-1.5 rounded-lg bg-brand-600 text-white transition">Dasbor</button>
-                    <button onclick="switchTab('transactions')" id="tab-transactions" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white transition">Transaksi</button>
-                    <button onclick="switchTab('cfmonthly')" id="tab-cfmonthly" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white transition">Tagihan</button>
+            <div id="sticky-tab-wrapper" class="fixed left-0 right-0 lg:sticky lg:left-auto lg:right-auto top-[58px] z-20 px-2.5 sm:px-4 lg:px-0 py-2.5 bg-darkbg/95 backdrop-blur border-b border-darkborder/40 lg:border-b-0 select-none touch-none">
+                <nav class="max-w-6xl mx-auto grid grid-cols-3 gap-1 items-center bg-darkcard/95 backdrop-blur p-1 rounded-xl border border-darkborder text-[10px] font-semibold shadow-md shadow-black/40">
+                    <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn py-1.5 px-1.5 rounded-lg bg-brand-600 text-white flex items-center justify-center leading-none transition">Dasbor</button>
+                    <button onclick="switchTab('transactions')" id="tab-transactions" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white flex items-center justify-center leading-none transition">Transaksi</button>
+                    <button onclick="switchTab('cfmonthly')" id="tab-cfmonthly" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white flex items-center justify-center leading-none transition">Tagihan</button>
                 </nav>
             </div>
-            <div id="sticky-tab-spacer" class="h-[46px] lg:hidden shrink-0"></div>
+            <div id="sticky-tab-spacer" class="h-[48px] lg:hidden shrink-0"></div>
 
             <!-- KONTAINER HALAMAN UTAMA (SWIPE AKTIF DI SEMUA HALAMAN) -->
             <div id="swipe-views-container" class="flex-1 flex flex-col space-y-3 min-h-[65vh]">
