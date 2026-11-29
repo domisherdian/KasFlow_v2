@@ -2188,13 +2188,13 @@ function readCategories(ss) {
             const wrapper = document.getElementById('sticky-tab-wrapper');
             const spacer = document.getElementById('sticky-tab-spacer');
             if (!header || !wrapper) return;
-            const h = Math.round(header.getBoundingClientRect().height);
-            if (h > 0) {
+                const h = Math.round(header.getBoundingClientRect().height);
+                    if (h > 0) {
                 wrapper.style.top = h + 'px';
-            }
-            if (spacer) {
+             }
+            if (spacer && window.innerWidth < 1024) {
                 const wh = Math.round(wrapper.getBoundingClientRect().height);
-                if (wh > 0) spacer.style.height = wh + 'px';
+                if (wh > 0) spacer.style.height = Math.max(28, wh - 6) + 'px';
             }
         }
         window.addEventListener('resize', syncStickyTabOffset);
