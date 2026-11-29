@@ -161,19 +161,14 @@
                     <button onclick="switchTab('transactions')" id="tab-transactions" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white flex items-center justify-center leading-none transition">Transaksi</button>
                     <button onclick="switchTab('cfmonthly')" id="tab-cfmonthly" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white flex items-center justify-center leading-none transition">Tagihan</button>
                 </nav>
-                <div class="flex items-center justify-between px-1.5 text-[10px] text-slate-400/90">
-                    <span class="flex items-center gap-1">
-                        <i class="fa-solid fa-arrows-left-right text-emerald-400 text-[9px]"></i>
-                        <span>Geser layar mana saja untuk pindah halaman</span>
-                    </span>
-                    <div id="swipe-page-dots" class="flex items-center gap-2.5" aria-label="Indikator Halaman">
-                        <button type="button" onclick="switchTab('dashboard')" data-dot="dashboard" class="w-4 h-1.5 rounded-full bg-emerald-400 transition-all duration-200" title="Dasbor"></button>
-                        <button type="button" onclick="switchTab('cfmonthly')" data-dot="cfmonthly" class="w-1.5 h-1.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-200" title="Tagihan"></button>
-                        <button type="button" onclick="switchTab('transactions')" data-dot="transactions" class="w-1.5 h-1.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-200" title="Transaksi"></button>
-                    </div>
+            </div>
+            <div id="sticky-tab-spacer" class="lg:hidden shrink-0 flex items-center justify-center py-1">
+                <div id="swipe-page-dots" class="flex items-center gap-1.5" aria-label="Indikator Halaman">
+                    <button type="button" onclick="switchTab('dashboard')" data-dot="dashboard" class="w-4 h-1.5 rounded-full bg-emerald-400 transition-all duration-200" title="Dasbor"></button>
+                    <button type="button" onclick="switchTab('transactions')" data-dot="transactions" class="w-1.5 h-1.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-200" title="Transaksi"></button>
+                    <button type="button" onclick="switchTab('cfmonthly')" data-dot="cfmonthly" class="w-1.5 h-1.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-200" title="Tagihan"></button>
                 </div>
             </div>
-            <div id="sticky-tab-spacer" class="h-[48px] lg:hidden shrink-0"></div>
 
             <!-- KONTAINER HALAMAN UTAMA (SWIPE AKTIF DI SEMUA HALAMAN) -->
             <div id="swipe-views-container" class="flex-1 flex flex-col space-y-3 min-h-[65vh]">
@@ -1195,17 +1190,21 @@
             document.querySelectorAll('.side-btn').forEach(btn => { btn.classList.remove('bg-brand-600/20', 'text-emerald-400', 'font-semibold'); btn.classList.add('text-slate-400'); });
             const sideBtn = document.getElementById('side-' + tabName);
             if (sideBtn) { sideBtn.classList.add('bg-brand-600/20', 'text-emerald-400', 'font-semibold'); sideBtn.classList.remove('text-slate-400'); }
-            document.querySelectorAll('#swipe-page-dots button').forEach(dot => {
-                const isActive = dot.getAttribute('data-dot') === tabName;
-                dot.className = isActive
-                    ? 'w-4 h-1.5 rounded-full bg-emerald-400 transition-all duration-200'
-                    : 'w-1.5 h-1.5 rounded-full bg-slate-600 hover:bg-slate-400 transition-all duration-200';
-            });
+            
             if (!skipHistory) {
                 pushNavHistory(tabName);
             }
         }
-
+        function updatePageDots(activeTab) {
+            const dots = document.querySelectorAll('#swipe-page-dots [data-dot]');
+                dots.forEach(dot => {
+            const isActive = dot.getAttribute('data-dot') === activeTab;
+                dot.classList.toggle('w-4', isActive);
+                dot.classList.toggle('bg-emerald-400', isActive);
+                dot.classList.toggle('w-1.5', !isActive);
+                dot.classList.toggle('bg-slate-600', !isActive);
+            });
+        }
         function openTransactionsWithFilter(typeFilter) {
             const selectEl = document.getElementById('filter-tx-type');
             if (selectEl) selectEl.value = typeFilter;
