@@ -155,15 +155,13 @@
 
         <!-- Konten Utama -->
         <main class="flex-1 min-w-0 flex flex-col space-y-3 overflow-x-clip">
-            <div id="sticky-tab-wrapper" class="sticky top-[62px] z-20 -mx-2.5 sm:-mx-4 px-2.5 sm:px-4 pt-1.5 pb-2 bg-darkbg/95 backdrop-blur border-b border-darkborder/60">
-                <nav class="grid grid-cols-4 gap-1 bg-darkcard p-1 rounded-xl border border-darkborder text-[10px] font-semibold shadow-sm">
+            <div id="sticky-tab-wrapper" class="sticky top-[62px] z-20 pt-1 pb-2.5 bg-gradient-to-b from-darkbg via-darkbg/95 to-darkbg/0">
+                <nav class="grid grid-cols-3 gap-1 bg-darkcard/95 backdrop-blur p-1 rounded-xl border border-darkborder text-[10px] font-semibold shadow-md shadow-black/40">
                     <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn py-1.5 px-1.5 rounded-lg bg-brand-600 text-white transition">Dasbor</button>
-                    <button onclick="switchTab('cfmonthly')" id="tab-cfmonthly" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white transition">Tagihan</button>
-                    <button onclick="switchTab('debts')" id="tab-debts" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white transition">Hutang</button>
                     <button onclick="switchTab('transactions')" id="tab-transactions" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white transition">Transaksi</button>
+                    <button onclick="switchTab('cfmonthly')" id="tab-cfmonthly" class="tab-btn py-1.5 px-1.5 rounded-lg text-slate-400 hover:text-white transition">Tagihan</button>
                 </nav>
             </div>
-
             <!-- KONTAINER HALAMAN UTAMA (SWIPE AKTIF DI SEMUA HALAMAN) -->
             <div id="swipe-views-container" class="flex-1 flex flex-col space-y-3 min-h-[65vh]">
             <!-- VIEW 1: DASBOR UTAMA -->
