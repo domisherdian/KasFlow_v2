@@ -408,7 +408,7 @@
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-1.5">
                             <i class="fa-solid fa-bell text-amber-400 text-xs"></i>
-                            <h2 class="text-xs font-bold text-white">Tagihan Mendatang (30 Hari)</h2>
+                            <h2 id="dash-upcoming-title" class="text-xs font-bold text-white">Tagihan Mendatang</h2>
                         </div>
                         <button onclick="openNotifDrawer()" class="text-[10px] font-semibold text-emerald-400 hover:underline">Lihat Semua</button>
                     </div>
@@ -523,6 +523,19 @@
 
             <!-- VIEW 5: PENGATURAN & GOOGLE SHEETS -->
             <div id="view-settings" class="hidden space-y-3">
+                <div class="page-section-card space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Pengaturan Batas Notifikasi Tagihan</h3>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Munculkan notifikasi & pengingat H-berapa hari sebelum jatuh tempo (default 7 hari).</p>
+                        </div>
+                        <span id="notif-lead-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">H-7 Hari</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" id="setting-notif-days" min="1" max="365" value="7" placeholder="Jumlah hari (misal: 7)" class="w-32 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <button type="button" onclick="saveNotifLeadDays()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Simpan Batas Hari</button>
+                    </div>
+                </div>
                 <div class="page-section-card space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
@@ -888,6 +901,7 @@
 
         const defaultData = {
             updatedAt: new Date().toISOString(),
+            notifLeadDays: 7,
             sheetUrl: '',
             autoSync: true,
             categories: [...DEFAULT_CATEGORIES],
@@ -924,6 +938,8 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed.autoSync === undefined) parsed.autoSync = true;
+                    if (parsed.notifLeadDays === undefined || parsed.notifLeadDays === null || parsed.notifLeadDays === '') parsed.notifLeadDays = 7;
+                    parsed.notifLeadDays = Math.max(1, Math.min(365, Number(parsed.notifLeadDays) || 7));
                     if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) parsed.categories = [...DEFAULT_CATEGORIES];
                     if (!Array.isArray(parsed.wallets) || parsed.wallets.length === 0) parsed.wallets = [{ id: 'w1', name: 'Saldo Rekening / Tunai', balance: 0 }];
                     parsed.wallets = parsed.wallets.map((w, idx) => ({ id: String(w.id || ('w_' + (idx + 1))), name: String(w.name || 'Dompet'), balance: Number(w.balance) || 0 }));
@@ -1886,6 +1902,16 @@
             saveState(); showToast('Catatan hutang dihapus & saldo diselaraskan');
         }
 
+        function saveNotifLeadDays() {
+            const inp = document.getElementById('setting-notif-days');
+            const raw = inp ? parseInt(inp.value, 10) : 7;
+            const days = (!isNaN(raw) && raw >= 1 && raw <= 365) ? raw : 7;
+            appState.notifLeadDays = days;
+            if (inp) inp.value = String(days);
+            saveState();
+            showToast(`Notifikasi tagihan diatur ke H-${days} hari sebelum jatuh tempo`);
+        }
+
         function saveSheetUrl() {
             clearTimeout(_autoSyncTimer);
             appState.sheetUrl = document.getElementById('setting-sheet-url').value.trim();
@@ -1916,6 +1942,7 @@
             appState.updatedAt = stampedAt;
             return {
                 updatedAt: stampedAt,
+                notifLeadDays: appState.notifLeadDays || 7,
                 wallets: appState.wallets,
                 transactions: appState.transactions,
                 debts: appState.debts,
@@ -2413,13 +2440,21 @@ function readCategories(ss) {
             const autoSyncCb = document.getElementById('setting-auto-sync');
             if (autoSyncCb) autoSyncCb.checked = appState.autoSync !== false;
 
+            const notifLeadDays = Math.max(1, Math.min(365, Number(appState.notifLeadDays) || 7));
+            const notifInp = document.getElementById('setting-notif-days');
+            if (notifInp && document.activeElement !== notifInp) notifInp.value = String(notifLeadDays);
+            const notifLeadBadge = document.getElementById('notif-lead-badge');
+            if (notifLeadBadge) notifLeadBadge.textContent = `H-${notifLeadDays} Hari`;
+            const drawerSub = document.querySelector('#notif-drawer p');
+            if (drawerSub) drawerSub.textContent = `Tagihan jatuh tempo dalam ${notifLeadDays} hari ke depan (termasuk yang lewat tempo)`;
+
             const upcomingDebts = appState.debts
                 .filter(d => !d.paid && (d.category === 'running' || d.category === 'short'))
                 .map(d => {
                     const cleanDate = normalizeIsoDate(d.dueDate);
                     return { ...d, dueDate: cleanDate, daysLeft: getDaysUntil(cleanDate) };
                 })
-                .filter(d => !d.dueDate || d.daysLeft <= 30)
+                .filter(d => Boolean(d.dueDate) && d.daysLeft <= notifLeadDays)
                 .sort((a, b) => a.daysLeft - b.daysLeft);
 
             const badge = document.getElementById('notif-badge');
@@ -2492,11 +2527,11 @@ function readCategories(ss) {
 
             document.getElementById('dashboard-upcoming-list').innerHTML = upcomingDebts.length
                 ? upcomingDebts.slice(0, 4).map((d, i) => renderUpcomingItem(d, i, true)).join('')
-                : `<p class="text-[11px] text-slate-400 py-2 text-center">Tidak ada tagihan jatuh tempo dalam 30 hari ke depan.</p>`;
+                : `<p class="text-[11px] text-slate-400 py-2 text-center">Tidak ada tagihan dalam batas hari notifikasi saat ini.</p>`;
 
             document.getElementById('notif-full-list').innerHTML = upcomingDebts.length
                 ? upcomingDebts.map((d, i) => renderUpcomingItem(d, i)).join('')
-                : `<p class="text-xs text-slate-400 py-4 text-center">Semua tagihan 30 hari ke depan sudah aman.</p>`;
+                : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada tagihan yang masuk batas hari notifikasi saat ini.</p>`;
 
             const renderTxRow = (t, idx = 0) => {
                 const isInc = t.type === 'income';
@@ -2526,6 +2561,7 @@ function readCategories(ss) {
                 `;
             };
 
+            const dashUpTitle = document.getElementById('dash-upcoming-title'); if (dashUpTitle) dashUpTitle.textContent = `Tagihan Mendatang (H-${notifLeadDays} Hari)`;
             document.getElementById('dashboard-tx-list').innerHTML = periodTx.length
                 ? periodTx.slice(0, 5).map((t, i) => renderTxRow(t, i)).join('')
                 : `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada transaksi pada ${escapeHtml(periodLabel)}.</p>`;
