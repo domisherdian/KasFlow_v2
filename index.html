@@ -2448,20 +2448,25 @@ function readCategories(ss) {
             const drawerSub = document.querySelector('#notif-drawer p');
             if (drawerSub) drawerSub.textContent = `Tagihan jatuh tempo dalam ${notifLeadDays} hari ke depan (termasuk yang lewat tempo)`;
 
-            const upcomingDebts = appState.debts
+            const allActiveDatedDebts = appState.debts
                 .filter(d => !d.paid && (d.category === 'running' || d.category === 'short'))
                 .map(d => {
                     const cleanDate = normalizeIsoDate(d.dueDate);
                     return { ...d, dueDate: cleanDate, daysLeft: getDaysUntil(cleanDate) };
                 })
-                .filter(d => Boolean(d.dueDate) && d.daysLeft <= notifLeadDays)
                 .sort((a, b) => a.daysLeft - b.daysLeft);
+
+            const dashboardUpcomingDebts = allActiveDatedDebts
+                .filter(d => !d.dueDate || d.daysLeft <= 30);
+
+            const notifUpcomingDebts = allActiveDatedDebts
+                .filter(d => Boolean(d.dueDate) && d.daysLeft <= notifLeadDays);
 
             const badge = document.getElementById('notif-badge');
             const bottomBadge = document.getElementById('bottom-notif-badge');
-            if (upcomingDebts.length > 0) {
-                badge.textContent = upcomingDebts.length; badge.classList.remove('hidden');
-                if (bottomBadge) { bottomBadge.textContent = upcomingDebts.length; bottomBadge.classList.remove('hidden'); }
+            if (notifUpcomingDebts.length > 0) {
+                badge.textContent = notifUpcomingDebts.length; badge.classList.remove('hidden');
+                if (bottomBadge) { bottomBadge.textContent = notifUpcomingDebts.length; bottomBadge.classList.remove('hidden'); }
             } else {
                 badge.classList.add('hidden');
                 if (bottomBadge) bottomBadge.classList.add('hidden');
@@ -2525,13 +2530,13 @@ function readCategories(ss) {
                 `;
             };
 
-            document.getElementById('dashboard-upcoming-list').innerHTML = upcomingDebts.length
-                ? upcomingDebts.slice(0, 4).map((d, i) => renderUpcomingItem(d, i, true)).join('')
-                : `<p class="text-[11px] text-slate-400 py-2 text-center">Tidak ada tagihan dalam batas hari notifikasi saat ini.</p>`;
+            document.getElementById('dashboard-upcoming-list').innerHTML = dashboardUpcomingDebts.length
+                ? dashboardUpcomingDebts.slice(0, 4).map((d, i) => renderUpcomingItem(d, i, true)).join('')
+                : `<p class="text-[11px] text-slate-400 py-2 text-center">Tidak ada tagihan jatuh tempo dalam 30 hari ke depan.</p>`;
 
-            document.getElementById('notif-full-list').innerHTML = upcomingDebts.length
-                ? upcomingDebts.map((d, i) => renderUpcomingItem(d, i)).join('')
-                : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada tagihan yang masuk batas hari notifikasi saat ini.</p>`;
+            document.getElementById('notif-full-list').innerHTML = notifUpcomingDebts.length
+                ? notifUpcomingDebts.map((d, i) => renderUpcomingItem(d, i)).join('')
+                : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada tagihan dalam ${notifLeadDays} hari ke depan.</p>`;
 
             const renderTxRow = (t, idx = 0) => {
                 const isInc = t.type === 'income';
@@ -2561,7 +2566,7 @@ function readCategories(ss) {
                 `;
             };
 
-            const dashUpTitle = document.getElementById('dash-upcoming-title'); if (dashUpTitle) dashUpTitle.textContent = `Tagihan Mendatang (H-${notifLeadDays} Hari)`;
+            const dashUpTitle = document.getElementById('dash-upcoming-title'); if (dashUpTitle) dashUpTitle.textContent = 'Tagihan Mendatang (30 Hari)';
             document.getElementById('dashboard-tx-list').innerHTML = periodTx.length
                 ? periodTx.slice(0, 5).map((t, i) => renderTxRow(t, i)).join('')
                 : `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada transaksi pada ${escapeHtml(periodLabel)}.</p>`;
