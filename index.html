@@ -66,7 +66,6 @@
         .animate-list-item { opacity: 0; animation: listItemEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         .animate-fab-pulse { animation: pulseGlow 2.6s infinite; }
         .animate-toast { animation: toastSlideDown 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-        /* Kartu ringkasan: tidak ada gerak/transform/kilau saat disentuh atau di-scroll */
         .stat-card-interactive {
             position: relative; overflow: hidden;
             transform: none !important; translate: none !important;
@@ -75,7 +74,6 @@
         .stat-card-interactive:active { background-color: rgba(24, 34, 52, 0.85); }
         #dashboard-stat-cards { touch-action: pan-y; }
 
-        /* Area kartu yang menempel (pinned) di bawah header saat konten di-scroll */
         :root { --hdr-h: 56px; }
         html, body { overscroll-behavior-y: none; }
         .pin-top {
@@ -118,7 +116,6 @@
             justify-content: space-between;
         }
 
-        /* Pull to refresh indicator */
         #ptr-indicator {
             position: fixed;
             top: var(--hdr-h);
@@ -133,7 +130,6 @@
             opacity: 1;
         }
 
-        /* Grid simetris: item ganjil terakhir melebar penuh agar tidak timpang */
         @media (min-width: 640px) {
             .sym-grid-2 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
         }
@@ -145,7 +141,6 @@
             will-change: transform, opacity;
         }
 
-        /* Variabel Warna Kustom (Dapat diubah dari Pengaturan via kode warna) */
         :root {
             --kf-bg: #080d1a;
             --kf-card: #121a2f;
@@ -183,14 +178,12 @@
             border-width: 1px;
         }
 
-        /* Garis tepi kartu diperhalus (lebih tipis/lembut) */
         .page-section-card, .page-summary-card, .stat-card-interactive {
             border-width: 1px !important;
         }
 
         ::-webkit-scrollbar-track { background: var(--kf-bg) !important; }
 
-        /* Warna Utama (Primary) */
         .bg-brand-600 { background-color: var(--kf-primary-dark) !important; }
         .hover\:bg-brand-500:hover, .bg-brand-500 { background-color: var(--kf-primary) !important; }
         .bg-brand-600\/20 { background-color: rgba(var(--kf-primary-rgb), 0.2) !important; }
@@ -221,7 +214,6 @@
             50% { box-shadow: 0 0 0 8px rgba(var(--kf-primary-rgb), 0); }
         }
 
-        /* Warna Aksen (Accent / Peringatan) */
         .text-amber-400, .hover\:text-amber-400:hover { color: var(--kf-accent) !important; }
         .text-amber-300, .hover\:text-amber-300:hover { color: color-mix(in srgb, var(--kf-accent) 78%, #ffffff) !important; }
         .bg-amber-600 { background-color: color-mix(in srgb, var(--kf-accent) 85%, #000000) !important; }
@@ -231,7 +223,6 @@
         .border-amber-500\/30 { border-color: rgba(var(--kf-accent-rgb), 0.3) !important; }
         .hover\:border-amber-400\/50:hover { border-color: rgba(var(--kf-accent-rgb), 0.5) !important; }
 
-        /* Warna Bahaya / Pengeluaran (Danger) */
         .text-rose-400, .hover\:text-rose-400:hover { color: var(--kf-danger) !important; }
         .text-rose-300 { color: color-mix(in srgb, var(--kf-danger) 78%, #ffffff) !important; }
         .bg-rose-500 { background-color: var(--kf-danger) !important; }
@@ -241,10 +232,8 @@
         .border-rose-500\/30 { border-color: rgba(var(--kf-danger-rgb), 0.3) !important; }
         .hover\:border-rose-500\/50:hover { border-color: rgba(var(--kf-danger-rgb), 0.5) !important; }
 
-        /* Warna Teks Utama */
         .text-white { color: var(--kf-text) !important; }
 
-        /* Kedalaman & kontras tema gelap modern (senada dengan slate navy kartu) */
         body {
             background-color: var(--kf-bg) !important;
             background-image: none !important;
@@ -253,7 +242,6 @@
             box-shadow: 0 8px 24px -12px rgba(2, 6, 23, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
         }
 
-        /* Animasi & warna lonceng emas, bulatan merah, angka putih */
         @keyframes bellRing {
             0%, 100% { transform: rotate(0deg); }
             12% { transform: rotate(16deg); }
@@ -613,12 +601,12 @@
                 <div class="page-section-card !border-sky-500/25 space-y-3">
                     <div>
                         <h3 class="text-sm font-bold text-white">Integrasi Google Sheets (Auto-Sync)</h3>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Tempel URL Web App Google Apps Script Anda. Setiap perubahan data akan langsung tersinkron otomatis ke spreadsheet Anda.</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Tempel URL Web App Google Apps Script Anda. Perubahan data akan otomatis di-upload ke spreadsheet, sedangkan tarik data dilakukan manual.</p>
                     </div>
                     <div class="flex items-center justify-between bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2">
                         <div>
-                            <p class="text-xs font-semibold text-white">Sinkronisasi Otomatis Real-Time</p>
-                            <p class="text-[10px] text-slate-400">Otomatis kirim & tarik data Google Sheets tanpa tekan tombol Sync</p>
+                            <p class="text-xs font-semibold text-white">Upload Otomatis Real-Time</p>
+                            <p class="text-[10px] text-slate-400">Otomatis kirim perubahan ke Google Sheets; tarik data hanya manual lewat tombol</p>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer">
                             <input type="checkbox" id="setting-auto-sync" onchange="toggleAutoSyncSetting()" class="sr-only peer" checked>
@@ -853,10 +841,8 @@
                 <button type="button" onclick="closeWalletModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <!-- Daftar Saldo Masing-Masing Dompet -->
             <div id="wallet-modal-list" class="space-y-2"></div>
 
-            <!-- Form Transfer Antar Saldo -->
             <form id="form-wallet-transfer" onsubmit="submitWalletTransfer(event)" class="pt-2.5 border-t border-darkborder space-y-2.5">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-white flex items-center gap-1.5">
@@ -918,7 +904,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- DRAWER NOTIFIKASI TAGIHAN 30 HARI -->
     <div id="notif-drawer" onclick="if(event.target === this) closeNotifDrawer()" class="fixed inset-0 z-50 bg-black/70 hidden justify-end backdrop-blur-xs transition-opacity duration-200">
@@ -1236,10 +1221,6 @@
             return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
         }
 
-        /* ===== Navigasi & tombol kembali =====
-           Riwayat browser dijaga selalu 2 entri: [guard, top]. Setiap tombol kembali
-           ditangkap lewat popstate, ditangani di dalam aplikasi (tutup overlay -> halaman
-           sebelumnya -> dashboard -> keluar), lalu entri "top" dipasang lagi. */
         let tabStack = ['dashboard'];
         let _navExiting = false;
 
@@ -1273,7 +1254,6 @@
             return isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
         }
 
-        // Menutup satu overlay paling atas. Mengembalikan true bila ada yang ditutup.
         function closeTopOverlay() {
             if (isVisibleOverlay('wallet-modal')) { closeWalletModal(); return true; }
             if (isVisibleOverlay('pay-debt-modal')) { closePayDebtModal(); return true; }
@@ -1292,7 +1272,6 @@
                 if (viaPop) {
                     _navExiting = true;
                     window.history.back();
-                    // Bila halaman tetap terbuka (tidak ada riwayat sebelumnya), pasang lagi perangkapnya.
                     setTimeout(() => {
                         _navExiting = false;
                         if (!(window.history.state && window.history.state.kasflow === 'top')) armNavTrap();
@@ -1306,7 +1285,6 @@
             let rearm = true;
 
             if (closeTopOverlay()) {
-                // overlay (modal / notifikasi / menu) tertutup
             } else if (currentActiveTab === 'transactions' || currentActiveTab === 'cfmonthly') {
                 switchTab('dashboard');
             } else if (tabStack.length > 1) {
@@ -1329,7 +1307,6 @@
 
         function setupMobileBackHandler() {
             try {
-                // Saat halaman dimuat ulang, entri "top" sudah ada: jangan ditambah lagi.
                 if (!(window.history.state && window.history.state.kasflow === 'top')) {
                     window.history.replaceState({ kasflow: 'guard' }, '', '#' + currentActiveTab);
                     window.history.pushState({ kasflow: 'top' }, '', '#' + currentActiveTab);
@@ -1338,7 +1315,7 @@
 
             window.addEventListener('popstate', (e) => {
                 if (_navExiting) return;
-                if (e.state && e.state.kasflow === 'top') return; // navigasi maju: abaikan
+                if (e.state && e.state.kasflow === 'top') return;
                 handleHardwareBackNavigation(true);
             });
 
@@ -2009,9 +1986,9 @@
             appState.sheetUrl = document.getElementById('setting-sheet-url').value.trim();
             saveState(true);
             if (appState.sheetUrl) {
-                setHeaderSyncIndicator('ok', 'Auto-Sync Google Sheets Aktif');
+                setHeaderSyncIndicator('ok', 'Auto-Upload Google Sheets Aktif');
                 if (appState.autoSync !== false) scheduleAutoPushToSheet();
-                showToast('URL disimpan & Auto-Sync aktif');
+                showToast('URL disimpan & upload otomatis aktif');
             } else {
                 setHeaderSyncIndicator('ok', 'Tagihan Bulanan & Hutang Tersinkron');
                 showToast('URL Google Sheets dihapus');
@@ -2022,7 +1999,7 @@
             const cb = document.getElementById('setting-auto-sync');
             appState.autoSync = cb ? Boolean(cb.checked) : true;
             saveState(true);
-            showToast(appState.autoSync ? 'Sinkronisasi otomatis diaktifkan' : 'Sinkronisasi otomatis dijeda');
+            showToast(appState.autoSync ? 'Upload otomatis diaktifkan' : 'Upload otomatis dijeda');
             if (appState.autoSync && appState.sheetUrl) scheduleAutoPushToSheet();
         }
 
@@ -2081,13 +2058,13 @@
             if (!url || appState.autoSync === false) return;
             clearTimeout(_autoSyncTimer);
             _autoSyncTimer = setTimeout(async () => {
-                setHeaderSyncIndicator('syncing', 'Menyinkronkan ke Google Sheets...');
+                setHeaderSyncIndicator('syncing', 'Mengupload ke Google Sheets...');
                 const ok = await pushToSheet(false);
                 if (ok) {
                     const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    setHeaderSyncIndicator('ok', `Auto-Sync Tersimpan (${nowStr})`);
+                    setHeaderSyncIndicator('ok', `Auto-Upload Tersimpan (${nowStr})`);
                 } else {
-                    setHeaderSyncIndicator('error', 'Auto-Sync Gagal / Timeout');
+                    setHeaderSyncIndicator('error', 'Auto-Upload Gagal / Timeout');
                 }
             }, 900);
         }
@@ -2112,7 +2089,7 @@
                 text.textContent = customLabel || 'Gagal Sinkronisasi';
             } else {
                 dot.classList.add('bg-emerald-400', 'animate-pulse');
-                text.textContent = customLabel || (appState.sheetUrl ? 'Auto-Sync Google Sheets Aktif' : 'Tagihan Bulanan & Hutang Tersinkron');
+                text.textContent = customLabel || (appState.sheetUrl ? 'Auto-Upload Aktif • Tarik Manual' : 'Tagihan Bulanan & Hutang Tersinkron');
             }
         }
 
@@ -2360,7 +2337,7 @@ function readCategories(ss) {
                 if (data.updatedAt) appState.updatedAt = String(data.updatedAt);
                 saveState(true);
                 const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                setHeaderSyncIndicator('ok', `Auto-Sync Aktif (${nowStr})`);
+                setHeaderSyncIndicator('ok', `Data Ditarik (${nowStr}) • Upload Otomatis`);
                 if (!silent) showToast('Data berhasil ditarik dari Google Sheets!');
                 return true;
             } catch (err) {
@@ -2376,15 +2353,15 @@ function readCategories(ss) {
             renderAll();
             const url = (appState.sheetUrl || '').trim();
             if (url) {
-                setHeaderSyncIndicator('syncing', 'Menyinkronkan ke Google Sheets...');
+                setHeaderSyncIndicator('syncing', 'Mengupload ke Google Sheets...');
                 const ok = await pushToSheet(true);
                 if (ok) {
                     const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    setHeaderSyncIndicator('ok', `Tersinkron pukul ${nowStr}`);
-                    showToast('Data berhasil disinkronkan ke Google Sheets');
+                    setHeaderSyncIndicator('ok', `Terupload pukul ${nowStr}`);
+                    showToast('Data berhasil diupload ke Google Sheets');
                 } else {
-                    setHeaderSyncIndicator('error', 'Gagal kirim ke Sheet');
-                    showToast('Gagal kirim ke Sheet, cek URL & koneksi Anda');
+                    setHeaderSyncIndicator('error', 'Gagal upload ke Sheet');
+                    showToast('Gagal upload ke Sheet, cek URL & koneksi Anda');
                 }
             } else {
                 setHeaderSyncIndicator('ok', 'Tagihan Bulanan & Hutang Tersinkron');
@@ -2926,7 +2903,6 @@ function readCategories(ss) {
                 { hex: '#fb923c', grad: 'linear-gradient(90deg, #f97316, #fb7185)' }
             ];
 
-            // Build SVG Donut Chart
             const size = 112;
             const cx = size / 2;
             const cy = size / 2;
@@ -3186,11 +3162,7 @@ function readCategories(ss) {
                 text.textContent = 'Merefresh...';
 
                 try {
-                    if (appState.sheetUrl && appState.autoSync !== false) {
-                        await pullFromSheet(true);
-                    } else {
-                        renderAll();
-                    }
+                    renderAll();
                 } catch (e) {}
 
                 setTimeout(() => {
@@ -3288,9 +3260,6 @@ function readCategories(ss) {
             setTimeout(() => {
                 if ('serviceWorker' in navigator) {
                     navigator.serviceWorker.register('./sw.js').catch(() => {});
-                }
-                if (appState.sheetUrl && appState.autoSync !== false) {
-                    pullFromSheet(true);
                 }
             }, 120);
         }
