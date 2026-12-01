@@ -330,7 +330,7 @@
         <main class="flex-1 min-w-0 flex flex-col">
             <div id="views-container" class="flex-1 flex flex-col">
             <!-- VIEW 1: DASBOR UTAMA -->
-            <div id="view-dashboard" class="space-y-3 animate-view-enter">
+            <div id="view-dashboard" class="space-y-2 animate-view-enter">
                 <div class="pin-top space-y-2">
                 <div id="dashboard-period-bar" class="bg-darkcard border border-darkborder rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 select-none">
                     <button type="button" onclick="stepDashboardPeriod(-1)" class="w-7 h-7 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center text-xs transition shrink-0" title="Bulan Sebelumnya" aria-label="Bulan Sebelumnya">
@@ -395,8 +395,8 @@
                 </div>
 
                 <!-- Transaksi Terbaru -->
-                <div class="page-section-card">
-                    <div class="flex items-center justify-between mb-2">
+                <div class="page-section-card !p-2.5">
+                    <div class="flex items-center justify-between mb-1">
                         <h2 class="text-xs font-bold text-white">Transaksi Terbaru</h2>
                         <button onclick="openTransactionsWithFilter('all')" class="text-[10px] font-semibold text-emerald-400 hover:underline">Semua Transaksi</button>
                     </div>
@@ -404,8 +404,8 @@
                 </div>
 
                 <!-- Pengingat Tagihan 30 Hari ke Depan -->
-                <div class="page-section-card">
-                    <div class="flex items-center justify-between mb-2">
+                <div class="page-section-card !p-2.5">
+                    <div class="flex items-center justify-between mb-1">
                         <div class="flex items-center gap-1.5">
                             <i class="fa-solid fa-bell text-amber-400 text-xs"></i>
                             <h2 id="dash-upcoming-title" class="text-xs font-bold text-white">Tagihan Mendatang</h2>
@@ -2533,11 +2533,11 @@ function renderAll() {
                 const metaLine = `Tempo: ${formatDateId(d.dueDate)}${tenorText}`;
                 const titleColorClass = isDashboard ? 'text-white' : 'text-rose-400';
                 return `
-                    <div style="animation-delay: ${Math.min(idx * 45, 300)}ms" class="animate-list-item py-2.5 flex items-center justify-between gap-2.5 border-b border-darkborder last:border-b-0">
-                        <div class="min-w-0 flex-1 flex flex-col gap-1">
-                            <p class="text-xs font-semibold ${titleColorClass} truncate">${labelName}</p>
-                            <span class="text-[10px] text-slate-400 truncate">${metaLine}</span>
-                            <div class="flex items-center gap-1.5 min-w-0 mt-0.5">
+                    <div style="animation-delay: ${Math.min(idx * 45, 300)}ms" class="animate-list-item py-1.5 flex items-center justify-between gap-2 border-b border-darkborder last:border-b-0">
+                        <div class="min-w-0 flex-1 flex flex-col gap-0.5">
+                            <p class="text-xs font-semibold ${titleColorClass} truncate leading-tight">${labelName}</p>
+                            <span class="text-[10px] text-slate-400 truncate leading-tight">${metaLine}</span>
+                            <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="text-[9px] px-1.5 py-0.5 rounded font-semibold border ${badgeColor} whitespace-nowrap shrink-0">${escapeHtml(tempoBadgeText)}</span>
                                 <span class="text-[9px] px-1.5 py-0.5 rounded font-semibold whitespace-nowrap shrink-0 ${catBadgeClass}">${catText}</span>
                             </div>
@@ -2564,7 +2564,7 @@ function renderAll() {
                 const isInc = t.type === 'income';
                 const walletName = (appState.wallets.find(w => w.id === t.walletId) || {}).name || 'Dompet';
                 return `
-                    <div style="animation-delay: ${Math.min(idx * 40, 280)}ms" class="animate-list-item py-2 flex items-center justify-between gap-2">
+                    <div style="animation-delay: ${Math.min(idx * 40, 280)}ms" class="animate-list-item py-1.5 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <div class="w-7 h-7 rounded-lg ${isInc ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'} flex items-center justify-center text-xs shrink-0">
                                 <i class="fa-solid ${isInc ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
