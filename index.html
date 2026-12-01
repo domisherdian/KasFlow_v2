@@ -887,6 +887,7 @@
         }
 
         const defaultData = {
+            updatedAt: new Date().toISOString(),
             sheetUrl: '',
             autoSync: true,
             categories: [...DEFAULT_CATEGORIES],
@@ -948,6 +949,11 @@
         }
 
         function saveState(skipAutoSync = false) {
+            if (!skipAutoSync) {
+                appState.updatedAt = new Date().toISOString();
+            } else if (!appState.updatedAt) {
+                appState.updatedAt = new Date().toISOString();
+            }
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) { console.error(e); }
             renderAll();
             setupDebtAndEmptyAreaSwipe();
@@ -1349,11 +1355,19 @@
             if (appState.wallets.length <= 1) { showToast('Minimal harus tersisa 1 dompet utama'); return; }
             const target = appState.wallets.find(w => w.id === walletId);
             if (!target) return;
-            appState.wallets = appState.wallets.filter(w => w.id !== walletId);
-            const fallbackId = appState.wallets[0].id;
-            appState.transactions.forEach(t => { if (t.walletId === walletId) t.walletId = fallbackId; });
+            const remainingWallets = appState.wallets.filter(w => w.id !== walletId);
+            const fallbackWallet = remainingWallets[0];
+            const carriedBalance = Number(target.balance) || 0;
+            if (carriedBalance !== 0 && fallbackWallet) {
+                fallbackWallet.balance = (Number(fallbackWallet.balance) || 0) + carriedBalance;
+            }
+            appState.wallets = remainingWallets;
+            appState.transactions.forEach(t => { if (t.walletId === walletId) t.walletId = fallbackWallet.id; });
+            appState.debts.forEach(d => { if (d.paidFromWalletId === walletId) d.paidFromWalletId = fallbackWallet.id; });
             saveState();
-            showToast(`Dompet "${target.name}" dihapus`);
+            showToast(carriedBalance !== 0
+                ? `Dompet "${target.name}" dihapus & saldo ${formatRp(carriedBalance)} dialihkan ke "${fallbackWallet.name}"`
+                : `Dompet "${target.name}" dihapus`);
         }
 
         function addCustomCategory(e) {
@@ -1394,9 +1408,17 @@
             const removed = appState.categories[index];
             appState.categories.splice(index, 1);
             const fallbackCat = appState.categories[0];
-            appState.transactions.forEach(t => { if (t.category === removed) t.category = fallbackCat; });
+            let affectedCount = 0;
+            appState.transactions.forEach(t => {
+                if (t.category === removed) {
+                    t.category = fallbackCat;
+                    affectedCount += 1;
+                }
+            });
             saveState();
-            showToast(`Kategori "${removed}" dihapus`);
+            showToast(affectedCount > 0
+                ? `Kategori "${removed}" dihapus (${affectedCount} transaksi dipindah ke "${fallbackCat}")`
+                : `Kategori "${removed}" dihapus`);
         }
 
         function renderCategorySelectOptions(selectedVal) {
@@ -1723,14 +1745,25 @@
             if (editId) {
                 const oldTx = appState.transactions.find(t => t.id === editId);
                 if (oldTx) {
+                    const effectiveType = oldTx.isDebtPayment ? 'expense' : type;
                     if (oldTx.paid) {
                         const oldWallet = appState.wallets.find(w => w.id === oldTx.walletId);
                         if (oldWallet) oldWallet.balance += (oldTx.type === 'income' ? -oldTx.amount : oldTx.amount);
                     }
-                    Object.assign(oldTx, { type, paid, title, amount, category, date, walletId });
+                    Object.assign(oldTx, { type: effectiveType, paid, title, amount, category, date, walletId });
                     if (paid) {
                         const newWallet = appState.wallets.find(w => w.id === walletId);
-                        if (newWallet) newWallet.balance += (type === 'income' ? amount : -amount);
+                        if (newWallet) newWallet.balance += (effectiveType === 'income' ? amount : -amount);
+                    }
+                    if (oldTx.isDebtPayment) {
+                        const linkedDebt = appState.debts.find(d => (oldTx.linkedDebtId && d.id === oldTx.linkedDebtId) || d.linkedTxId === oldTx.id);
+                        if (linkedDebt) {
+                            linkedDebt.amount = amount;
+                            linkedDebt.paid = paid;
+                            linkedDebt.paidFromWalletId = walletId;
+                            linkedDebt.paidAmount = paid ? amount : 0;
+                            linkedDebt.linkedTxId = paid ? oldTx.id : '';
+                        }
                     }
                 }
                 closeInputModal(); saveState(); showToast('Transaksi berhasil diperbarui'); return;
@@ -1751,6 +1784,15 @@
             if (tx.paid) {
                 const wallet = appState.wallets.find(w => w.id === tx.walletId);
                 if (wallet) wallet.balance += (tx.type === 'income' ? -tx.amount : tx.amount);
+            }
+            if (tx.isDebtPayment) {
+                const linkedDebt = appState.debts.find(d => (tx.linkedDebtId && d.id === tx.linkedDebtId) || d.linkedTxId === tx.id);
+                if (linkedDebt) {
+                    linkedDebt.paid = false;
+                    linkedDebt.linkedTxId = '';
+                    linkedDebt.paidFromWalletId = '';
+                    linkedDebt.paidAmount = 0;
+                }
             }
             appState.transactions.splice(idx, 1);
             saveState(); showToast('Transaksi dihapus');
@@ -1870,7 +1912,10 @@
         let _syncResetTimer = null;
 
         function buildSheetPayload() {
+            const stampedAt = appState.updatedAt || new Date().toISOString();
+            appState.updatedAt = stampedAt;
             return {
+                updatedAt: stampedAt,
                 wallets: appState.wallets,
                 transactions: appState.transactions,
                 debts: appState.debts,
@@ -1892,14 +1937,19 @@
             const url = (appState.sheetUrl || '').trim();
             if (!url) return false;
             try {
+                const payload = buildSheetPayload();
                 const res = await fetchWithTimeout(url, {
                     method: 'POST',
                     mode: 'no-cors',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(buildSheetPayload())
+                    body: JSON.stringify(payload)
                 }, 12000);
-                if (res && res.type === 'opaque') return true;
+                if (res && res.type === 'opaque') {
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+                    return true;
+                }
                 if (res && !res.ok) throw new Error('HTTP ' + res.status);
+                try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
                 return true;
             } catch (err) {
                 if (isManual) console.warn('Push sheet error:', err);
@@ -1953,9 +2003,11 @@
   lock.tryLock(5000);
   try {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const meta = readSyncMeta(ss);
     return ContentService.createTextOutput(JSON.stringify({
       status: 'ok',
-      updatedAt: new Date().toISOString(),
+      updatedAt: meta.updatedAt || '',
+      syncedAt: new Date().toISOString(),
       wallets: readWallets(ss),
       transactions: readTransactions(ss),
       debts: readDebts(ss),
@@ -1973,8 +2025,25 @@ function doPost(e) {
     const ss = SpreadsheetApp.getActiveSpreadsheet();
     const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
     const data = JSON.parse(rawBody);
+    if (!data || typeof data !== 'object') {
+      return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'Payload tidak valid' })).setMimeType(ContentService.MimeType.JSON);
+    }
 
-    if (Array.isArray(data.wallets)) {
+    const incomingUpdatedAt = data.updatedAt ? String(data.updatedAt) : new Date().toISOString();
+    const currentMeta = readSyncMeta(ss);
+    const incomingTime = Date.parse(incomingUpdatedAt) || 0;
+    const currentTime = Date.parse(currentMeta.updatedAt || '') || 0;
+    const forcePush = Boolean(data.force);
+
+    if (!forcePush && currentTime > 0 && incomingTime > 0 && incomingTime < currentTime) {
+      return ContentService.createTextOutput(JSON.stringify({
+        status: 'skipped_stale',
+        message: 'Data di Sheet lebih baru dari data yang dikirim',
+        updatedAt: currentMeta.updatedAt
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    if (Array.isArray(data.wallets) && data.wallets.length > 0) {
       writeSheet(ss, 'Dompet', ['ID', 'Nama Dompet', 'Saldo'],
         data.wallets.map(w => [String(w.id || ''), String(w.name || 'Dompet'), Number(w.balance) || 0])
       );
@@ -2002,16 +2071,35 @@ function doPost(e) {
       );
     }
 
-    if (Array.isArray(data.categories)) {
-      writeSheet(ss, 'Kategori', ['Nama Kategori'], data.categories.map(c => [String(c || '')]).filter(r => r[0]));
+    if (Array.isArray(data.categories) && data.categories.length > 0) {
+      const cleanCats = data.categories.map(c => [String(c || '').trim()]).filter(r => r[0]);
+      if (cleanCats.length > 0) {
+        writeSheet(ss, 'Kategori', ['Nama Kategori'], cleanCats);
+      }
     }
 
-    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', syncedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
+    writeSyncMeta(ss, incomingUpdatedAt);
+    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', updatedAt: incomingUpdatedAt, syncedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);
   } finally {
     try { lock.releaseLock(); } catch (e) {}
   }
+}
+
+function readSyncMeta(ss) {
+  const s = ss.getSheetByName('_SyncMeta');
+  if (!s || s.getLastRow() < 2) return { updatedAt: '' };
+  const val = String(s.getRange(2, 1).getValue() || '').trim();
+  return { updatedAt: val };
+}
+
+function writeSyncMeta(ss, updatedAtIso) {
+  let s = ss.getSheetByName('_SyncMeta');
+  if (!s) s = ss.insertSheet('_SyncMeta');
+  s.clearContents();
+  s.getRange(1, 1, 1, 2).setValues([['UpdatedAt', 'LastSyncedAt']]);
+  s.getRange(2, 1, 1, 2).setValues([[updatedAtIso, new Date().toISOString()]]);
 }
 
 function writeSheet(ss, name, headers, rows) {
@@ -2029,13 +2117,13 @@ function formatSheetDate(val) {
     return Utilities.formatDate(val, tz, 'yyyy-MM-dd');
   }
   const str = String(val).trim();
-  const iso = str.match(/^(\d{4}-\d{2}-\d{2})/);
+  const iso = str.match(/^(\\d{4}-\\d{2}-\\d{2})/);
   if (iso) return iso[1];
   const months = {
     jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
     jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
   };
-  const eng = str.match(/(?:[A-Za-z]{3,9}\s+)?([A-Za-z]{3})[a-z]*\s+(\d{1,2})(?:,?\s*(\d{4}))?/i);
+  const eng = str.match(/(?:[A-Za-z]{3,9}\\s+)?([A-Za-z]{3})[a-z]*\\s+(\\d{1,2})(?:,?\\s*(\\d{4}))?/i);
   if (eng && months[eng[1].toLowerCase().slice(0, 3)]) {
     const mm = months[eng[1].toLowerCase().slice(0, 3)];
     const dd = eng[2].padStart(2, '0');
@@ -2086,8 +2174,17 @@ function readCategories(ss) {
 }`;
             const ta = document.createElement('textarea');
             ta.value = code;
-            document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-            showToast('Kode Apps Script terbaru (2 arah) disalin');
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(() => {});
+            }
+            document.body.removeChild(ta);
+            showToast('Kode Apps Script terbaru (v2 + _SyncMeta) disalin');
         }
 
         async function pullFromSheet(silent = false) {
@@ -2102,6 +2199,15 @@ function readCategories(ss) {
                 const rawText = await res.text();
                 let data = {};
                 try { data = JSON.parse(rawText); } catch (e) { throw new Error('Respons bukan JSON valid'); }
+
+                const remoteTime = Date.parse(data.updatedAt || '') || 0;
+                const localTime = Date.parse(appState.updatedAt || '') || 0;
+                if (silent && localTime > 0 && remoteTime > 0 && localTime > remoteTime) {
+                    const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+                    setHeaderSyncIndicator('ok', `Data Lokal Lebih Baru (${nowStr})`);
+                    scheduleAutoPushToSheet();
+                    return true;
+                }
 
                 if (Array.isArray(data.wallets) && data.wallets.length > 0) {
                     appState.wallets = data.wallets.map((w, idx) => ({
@@ -2132,6 +2238,7 @@ function readCategories(ss) {
                     }));
                 }
                 if (Array.isArray(data.categories) && data.categories.length > 0) appState.categories = data.categories;
+                if (data.updatedAt) appState.updatedAt = String(data.updatedAt);
                 saveState(true);
                 const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                 setHeaderSyncIndicator('ok', `Auto-Sync Aktif (${nowStr})`);
@@ -2528,7 +2635,7 @@ function readCategories(ss) {
             _swipeListenersBound = true;
 
             let startX = 0, startY = 0, startTime = 0, currentDx = 0;
-            let isSwiping = false, isHorizontalLock = null, mode = null; // 'debt' or 'blank'
+            let isSwiping = false, isHorizontalLock = null, mode = null;
 
             function getActiveDebtArea() {
                 return document.getElementById('debt-swipe-area');
@@ -2594,8 +2701,8 @@ function readCategories(ss) {
                 const dy = e.touches[0].clientY - startY;
 
                 if (isHorizontalLock === null) {
-                    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-                    isHorizontalLock = Math.abs(dx) > Math.abs(dy) * 0.9;
+                    if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+                    isHorizontalLock = Math.abs(dx) > Math.abs(dy) * 1.35;
                 }
                 if (!isHorizontalLock) {
                     isSwiping = false;
@@ -2623,8 +2730,8 @@ function readCategories(ss) {
 
                 const elapsed = Math.max(Date.now() - startTime, 1);
                 const velocity = Math.abs(currentDx) / elapsed;
-                const minDist = Math.min(46, window.innerWidth * 0.13);
-                const isFlick = velocity > 0.35 && Math.abs(currentDx) >= 24;
+                const minDist = Math.min(54, window.innerWidth * 0.15);
+                const isFlick = velocity > 0.45 && Math.abs(currentDx) >= 32;
                 const debtArea = getActiveDebtArea();
 
                 if (Math.abs(currentDx) >= minDist || isFlick) {
@@ -2681,8 +2788,8 @@ function readCategories(ss) {
             let holdTimer = null;
             let readyToRefresh = false;
             let isRefreshing = false;
-            const THRESHOLD_PX = 85;
-            const HOLD_MS = 1000; // tahan ~1 detik saat ditarik penuh untuk memicu refresh
+            const THRESHOLD_PX = 90;
+            const HOLD_MS = 1000;
 
             function resetPtr() {
                 pulling = false;
@@ -2710,12 +2817,16 @@ function readCategories(ss) {
                 try {
                     if (appState.sheetUrl && appState.autoSync !== false) {
                         await pullFromSheet(true);
+                    } else {
+                        renderAll();
                     }
                 } catch (e) {}
 
                 setTimeout(() => {
-                    window.location.reload();
-                }, 350);
+                    isRefreshing = false;
+                    resetPtr();
+                    showToast('Tampilan diperbarui');
+                }, 260);
             }
 
             document.addEventListener('touchstart', (e) => {
@@ -2743,7 +2854,7 @@ function readCategories(ss) {
                 const dy = e.touches[0].clientY - startY;
                 const dx = e.touches[0].clientX - startX;
 
-                if (dy <= 0 || Math.abs(dx) > dy * 0.85) {
+                if (dy <= 0 || Math.abs(dx) > dy * 0.7) {
                     if (dy < -10) resetPtr();
                     return;
                 }
