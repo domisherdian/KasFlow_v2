@@ -527,7 +527,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <h3 class="text-sm font-bold text-white">Pengaturan Batas Notifikasi Tagihan</h3>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Munculkan notifikasi & pengingat H-berapa hari sebelum jatuh tempo (default 7 hari).</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Munculkan notifikasi & pengingat H-berapa hari sebelum jatuh tempo (default 7 hari). Catatan: badge angka di ikon layar utama HP (seperti WhatsApp/Facebook) dikontrol oleh launcher/OS HP (dan hanya muncul untuk PWA yang diinstal/didukung browser, serta tidak semua launcher Android menampilkan angka di shortcut web/PWA).</p>
                         </div>
                         <span id="notif-lead-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">H-7 Hari</span>
                     </div>
@@ -2372,7 +2372,28 @@ function readCategories(ss) {
             return iso.startsWith(getDashboardPeriodKey() + '-');
         }
 
-        function renderAll() {
+                function syncHomeScreenBadge(count) {
+            const safeCount = Math.max(0, Number(count) || 0);
+            try {
+                if (navigator && typeof navigator.setAppBadge === 'function') {
+                    if (safeCount > 0) {
+                        navigator.setAppBadge(safeCount).catch(() => {});
+                    } else if (typeof navigator.clearAppBadge === 'function') {
+                        navigator.clearAppBadge().catch(() => {});
+                    }
+                }
+            } catch (e) {}
+            try {
+                if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
+                    navigator.serviceWorker.controller.postMessage({
+                        type: safeCount > 0 ? 'SET_APP_BADGE' : 'CLEAR_APP_BADGE',
+                        count: safeCount
+                    });
+                }
+            } catch (e) {}
+        }
+
+function renderAll() {
             const totalBalance = appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
             animateNumber('stat-balance', totalBalance);
             document.getElementById('stat-wallet-sub').innerHTML = `<span>${appState.wallets.length} akun aktif</span><i class="fa-solid fa-chevron-right text-[8px] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>`;
@@ -2471,6 +2492,7 @@ function readCategories(ss) {
                 badge.classList.add('hidden');
                 if (bottomBadge) bottomBadge.classList.add('hidden');
             }
+            syncHomeScreenBadge(notifUpcomingDebts.length);
 
             const renderUpcomingItem = (d, idx = 0, isDashboard = false) => {
                 const labelName = escapeHtml(d.displayName || d.name || d.title || 'Item Tanpa Nama');
@@ -2662,36 +2684,94 @@ function readCategories(ss) {
             const badge = document.getElementById('cat-matrix-badge');
             if (badge) badge.textContent = rows.length + ' kategori';
 
+            if (!rows.length) {
+                body.innerHTML = `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada pengeluaran lunas.</p>`;
+                return;
+            }
+
             const totalExpense = rows.reduce((s, r) => s + r.expense, 0);
-            const maxExpense = rows.length ? rows[0].expense : 0;
-            const barColors = [
-                'from-rose-500 to-amber-400',
-                'from-amber-500 to-yellow-400',
-                'from-sky-500 to-cyan-400',
-                'from-emerald-500 to-teal-400',
-                'from-purple-500 to-pink-400',
-                'from-orange-500 to-rose-400'
+            const maxExpense = rows[0].expense;
+            const palette = [
+                { hex: '#fb7185', grad: 'linear-gradient(90deg, #f43f5e, #fbbf24)' },
+                { hex: '#fbbf24', grad: 'linear-gradient(90deg, #f59e0b, #fde047)' },
+                { hex: '#38bdf8', grad: 'linear-gradient(90deg, #0ea5e9, #22d3ee)' },
+                { hex: '#34d399', grad: 'linear-gradient(90deg, #10b981, #2dd4bf)' },
+                { hex: '#c084fc', grad: 'linear-gradient(90deg, #a855f7, #f472b6)' },
+                { hex: '#fb923c', grad: 'linear-gradient(90deg, #f97316, #fb7185)' }
             ];
 
-            body.innerHTML = rows.length ? rows.map((r, idx) => {
+            // Build SVG Donut Chart
+            const size = 112;
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = 40;
+            const strokeWidth = 14;
+            const circumference = 2 * Math.PI * radius;
+            let cumulativePct = 0;
+
+            const donutSegments = rows.map((r, idx) => {
+                const pct = totalExpense > 0 ? (r.expense / totalExpense) : 0;
+                const segLen = Math.max(0, pct * circumference);
+                const gap = rows.length > 1 ? Math.min(2.5, segLen * 0.25) : 0;
+                const dashArray = `${Math.max(1, segLen - gap).toFixed(2)} ${(circumference - Math.max(1, segLen - gap)).toFixed(2)}`;
+                const dashOffset = (-cumulativePct * circumference).toFixed(2);
+                cumulativePct += pct;
+                const color = palette[idx % palette.length].hex;
+                return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="${color}" stroke-width="${strokeWidth}" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" stroke-linecap="butt"></circle>`;
+            }).join('');
+
+            const donutBlock = `
+                <div class="py-3 flex items-center gap-3.5">
+                    <div class="relative shrink-0" style="width:${size}px;height:${size}px;">
+                        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
+                            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${strokeWidth}"></circle>
+                            ${donutSegments}
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2 pointer-events-none">
+                            <span class="text-[9px] text-slate-400 leading-tight">Total</span>
+                            <span class="text-[11px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalExpense)}</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 min-w-0 space-y-1.5">
+                        ${rows.map((r, idx) => {
+                            const sharePct = totalExpense > 0 ? Math.round((r.expense / totalExpense) * 100) : 0;
+                            const color = palette[idx % palette.length].hex;
+                            return `
+                                <div class="flex items-center justify-between gap-2 text-[11px]">
+                                    <div class="flex items-center gap-1.5 min-w-0">
+                                        <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${color};"></span>
+                                        <span class="text-slate-200 truncate">${escapeHtml(r.name)}</span>
+                                    </div>
+                                    <span class="font-bold text-white tabular-nums shrink-0">${sharePct}%</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            const barsBlock = rows.map((r, idx) => {
                 const sharePct = totalExpense > 0 ? Math.round((r.expense / totalExpense) * 100) : 0;
-                const widthPct = maxExpense > 0 ? Math.max(6, Math.round((r.expense / maxExpense) * 100)) : 0;
-                const grad = barColors[idx % barColors.length];
+                const widthPct = maxExpense > 0 ? Math.max(8, Math.round((r.expense / maxExpense) * 100)) : 0;
+                const p = palette[idx % palette.length];
                 return `
                     <div class="py-2.5 space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color:${p.hex};"></span>
                                 <span class="text-xs font-medium text-white truncate">${escapeHtml(r.name)}</span>
-                                <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded bg-darkinput text-slate-300 tabular-nums shrink-0">${sharePct}%</span>
+                                <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-darkinput text-slate-300 tabular-nums shrink-0">${sharePct}%</span>
                             </div>
                             <span class="text-xs font-bold text-rose-400 tabular-nums shrink-0">${formatRp(r.expense)}</span>
                         </div>
-                        <div class="w-full h-2 rounded-full bg-darkinput overflow-hidden">
-                            <div class="h-full rounded-full bg-gradient-to-r ${grad} transition-all duration-500" style="width: ${widthPct}%"></div>
+                        <div style="width:100%;height:8px;border-radius:9999px;background-color:rgba(148,163,184,0.16);overflow:hidden;">
+                            <div style="width:${widthPct}%;height:100%;border-radius:9999px;background:${p.grad};transition:width 0.45s ease;"></div>
                         </div>
                     </div>
                 `;
-            }).join('') : `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada pengeluaran lunas.</p>`;
+            }).join('');
+
+            body.innerHTML = donutBlock + barsBlock;
         }
 
         let _swipeListenersBound = false;
