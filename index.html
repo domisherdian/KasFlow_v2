@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#090d16">
+    <meta name="theme-color" content="#080d1a">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -80,8 +80,26 @@
         html, body { overscroll-behavior-y: none; }
         .pin-top {
             position: sticky; top: var(--hdr-h); z-index: 20;
-            background-color: #090d16;
-            padding: 8px 0 6px; margin-top: -8px;
+            background-color: var(--kf-bg);
+            border-radius: 0 0 1rem 1rem;
+            padding: 8px 0.35rem 8px;
+            margin: -8px -0.35rem 0;
+        }
+        @media (min-width: 640px) {
+            .pin-top {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+                margin-left: -0.5rem;
+                margin-right: -0.5rem;
+            }
+        }
+        @media (min-width: 1024px) {
+            .pin-top {
+                padding-left: 0;
+                padding-right: 0;
+                margin-left: 0;
+                margin-right: 0;
+            }
         }
         .page-section-card {
             background-color: #111827;
@@ -129,9 +147,9 @@
 
         /* Variabel Warna Kustom (Dapat diubah dari Pengaturan via kode warna) */
         :root {
-            --kf-bg: #070b14;
+            --kf-bg: #080d1a;
             --kf-card: #121a2f;
-            --kf-border: #243252;
+            --kf-border: #22304f;
             --kf-input: #192440;
             --kf-primary: #34d399;
             --kf-primary-dark: #10b981;
@@ -158,7 +176,7 @@
         .hover\:bg-darkinput\/80:hover { background-color: color-mix(in srgb, var(--kf-input) 80%, transparent) !important; }
         .border-darkborder { border-color: var(--kf-border) !important; }
         .divide-darkborder > :not([hidden]) ~ :not([hidden]) { border-color: var(--kf-border) !important; }
-        .pin-top { background-color: var(--kf-bg) !important; }
+        .pin-top { background-color: var(--kf-bg) !important; border-radius: 0 0 1rem 1rem !important; }
         .page-section-card, .page-summary-card {
             background-color: var(--kf-card) !important;
             border-color: var(--kf-border) !important;
@@ -219,11 +237,10 @@
         /* Warna Teks Utama */
         .text-white { color: var(--kf-text) !important; }
 
-        /* Kedalaman & kontras tema gelap modern */
+        /* Kedalaman & kontras tema gelap modern (senada dengan slate navy kartu) */
         body {
-            background-image:
-                radial-gradient(circle at 15% -5%, rgba(var(--kf-primary-rgb), 0.13), transparent 42%),
-                radial-gradient(circle at 88% 4%, rgba(var(--kf-accent-rgb), 0.08), transparent 38%);
+            background-color: var(--kf-bg) !important;
+            background-image: none !important;
         }
         header, aside, .page-section-card, .page-summary-card, #input-modal > div, #pay-debt-modal > div, #notif-drawer > div {
             box-shadow: 0 8px 24px -12px rgba(2, 6, 23, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
