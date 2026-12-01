@@ -174,12 +174,12 @@
         .bg-darkinput\/40 { background-color: color-mix(in srgb, var(--kf-input) 40%, transparent) !important; }
         .hover\:bg-darkinput:hover { background-color: var(--kf-input) !important; }
         .hover\:bg-darkinput\/80:hover { background-color: color-mix(in srgb, var(--kf-input) 80%, transparent) !important; }
-        .border-darkborder { border-color: var(--kf-border) !important; }
+        .border-darkborder { border-color: var(--kf-border); }
         .divide-darkborder > :not([hidden]) ~ :not([hidden]) { border-color: var(--kf-border) !important; }
         .pin-top { background-color: var(--kf-bg) !important; border-radius: 0 0 1rem 1rem !important; }
         .page-section-card, .page-summary-card {
             background-color: var(--kf-card) !important;
-            border-color: var(--kf-border) !important;
+            border-color: var(--kf-border);
         }
         ::-webkit-scrollbar-track { background: var(--kf-bg) !important; }
 
@@ -349,7 +349,7 @@
             <!-- VIEW 1: DASBOR UTAMA -->
             <div id="view-dashboard" class="space-y-2 animate-view-enter">
                 <div class="pin-top space-y-2">
-                <div id="dashboard-period-bar" class="bg-darkcard border border-darkborder rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 select-none">
+                <div id="dashboard-period-bar" class="bg-darkcard border border-indigo-500/40 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 select-none">
                     <button type="button" onclick="stepDashboardPeriod(-1)" class="w-7 h-7 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center text-xs transition shrink-0" title="Bulan Sebelumnya" aria-label="Bulan Sebelumnya">
                         <i class="fa-solid fa-chevron-left text-[10px]"></i>
                     </button>
@@ -364,7 +364,7 @@
                     </button>
                 </div>
                 <div id="dashboard-stat-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 items-stretch">
-                    <div onclick="openTransactionsWithFilter('all')" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-darkborder hover:border-emerald-500/50 group">
+                    <div onclick="openTransactionsWithFilter('all')" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-emerald-500/45 hover:border-emerald-400 group">
                         <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
                             <span class="truncate">Saldo Saat Ini</span>
                             <i class="fa-solid fa-wallet text-emerald-400 shrink-0"></i>
@@ -375,7 +375,7 @@
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60 shrink-0"></i>
                         </p>
                     </div>
-                    <div onclick="openTransactionsWithFilter('expense')" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-darkborder hover:border-rose-500/50 group">
+                    <div onclick="openTransactionsWithFilter('expense')" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-rose-500/45 hover:border-rose-400 group">
                         <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
                             <span class="truncate">Pengeluaran</span>
                             <i class="fa-solid fa-arrow-trend-down text-rose-400 shrink-0"></i>
@@ -386,7 +386,7 @@
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60 shrink-0"></i>
                         </p>
                     </div>
-                    <div onclick="openTransactionsWithFilter('income')" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-darkborder hover:border-sky-400/50 group">
+                    <div onclick="openTransactionsWithFilter('income')" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-sky-500/45 hover:border-sky-400 group">
                         <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
                             <span class="truncate">Pemasukan</span>
                             <i class="fa-solid fa-arrow-trend-up text-sky-400 shrink-0"></i>
@@ -397,7 +397,7 @@
                             <i class="fa-solid fa-chevron-right text-[8px] opacity-60 shrink-0"></i>
                         </p>
                     </div>
-                    <div onclick="switchTab('debts'); filterDebtSubTab('short');" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-darkborder hover:border-amber-400/50 group">
+                    <div onclick="switchTab('debts'); filterDebtSubTab('short');" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-amber-500/45 hover:border-amber-400 group">
                         <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
                             <span class="truncate">Hutang Jangka Pendek</span>
                             <i class="fa-solid fa-hourglass-half text-amber-400 shrink-0"></i>
@@ -412,7 +412,7 @@
                 </div>
 
                 <!-- Transaksi Terbaru -->
-                <div class="page-section-card !p-2.5">
+                <div class="page-section-card !border-teal-500/40 !p-2.5">
                     <div class="flex items-center justify-between mb-1">
                         <h2 class="text-xs font-bold text-white">Transaksi Terbaru</h2>
                         <button onclick="openTransactionsWithFilter('all')" class="text-[10px] font-semibold text-emerald-400 hover:underline">Semua Transaksi</button>
@@ -421,7 +421,7 @@
                 </div>
 
                 <!-- Pengingat Tagihan 30 Hari ke Depan -->
-                <div class="page-section-card !p-2.5">
+                <div class="page-section-card !border-amber-500/40 !p-2.5">
                     <div class="flex items-center justify-between mb-1">
                         <div class="flex items-center gap-1.5">
                             <i class="fa-solid fa-bell text-amber-400 text-xs"></i>
@@ -433,7 +433,7 @@
                 </div>
 
                 <!-- Matriks Kategori -->
-                <div class="page-section-card">
+                <div class="page-section-card !border-purple-500/40">
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-1.5">
                             <i class="fa-solid fa-chart-simple text-rose-400 text-xs"></i>
@@ -447,25 +447,25 @@
 
             <!-- VIEW 2: TAGIHAN BULANAN -->
             <div id="view-cfmonthly" class="hidden space-y-3">
-                <div class="pin-top">
-                    <div class="page-summary-card border-sky-500/30">
-                        <div class="flex items-center justify-between gap-2 mb-2">
+                <div class="pin-top space-y-2">
+                    <div class="page-summary-card !border-sky-500/45 !min-h-0 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 px-2.5">
                             <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-wide">Total Tagihan Bulanan</span>
-                            <h3 id="cf-total-header" class="text-base font-bold text-white tabular-nums">Rp 0</h3>
+                            <h3 id="cf-total-header" class="text-sm font-bold text-white tabular-nums text-right">Rp 0</h3>
                         </div>
-                        <div class="grid grid-cols-2 gap-2.5 items-stretch">
-                            <button type="button" onclick="switchTab('debts'); filterDebtSubTab('running');" class="h-full min-h-[52px] flex flex-col justify-between text-left rounded-lg bg-darkinput/70 border border-darkborder px-3 py-2 hover:border-sky-500/50 transition">
-                                <span class="text-[10px] text-slate-400">Hutang Berjalan</span>
-                                <span id="cf-running-sub" class="text-xs font-bold text-white tabular-nums">Rp 0</span>
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <button type="button" onclick="switchTab('debts'); filterDebtSubTab('running');" class="bg-darkinput/80 border border-sky-500/30 hover:border-sky-500/60 rounded-lg px-2.5 py-1.5 flex flex-col items-start justify-center gap-0.5 text-left transition min-w-0">
+                                <span class="text-[10px] font-medium text-slate-400 leading-tight">Hutang Berjalan</span>
+                                <span id="cf-running-sub" class="text-xs font-bold text-white tabular-nums leading-tight">Rp 0</span>
                             </button>
-                            <button type="button" onclick="switchTab('debts'); filterDebtSubTab('short');" class="h-full min-h-[52px] flex flex-col justify-between text-left rounded-lg bg-darkinput/70 border border-darkborder px-3 py-2 hover:border-amber-500/50 transition">
-                                <span class="text-[10px] text-slate-400">Jangka Pendek</span>
-                                <span id="cf-short-sub" class="text-xs font-bold text-amber-400 tabular-nums">Rp 0</span>
+                            <button type="button" onclick="switchTab('debts'); filterDebtSubTab('short');" class="bg-darkinput/80 border border-amber-500/30 hover:border-amber-500/60 rounded-lg px-2.5 py-1.5 flex flex-col items-start justify-center gap-0.5 text-left transition min-w-0">
+                                <span class="text-[10px] font-medium text-slate-400 leading-tight">Jangka Pendek</span>
+                                <span id="cf-short-sub" class="text-xs font-bold text-amber-400 tabular-nums leading-tight">Rp 0</span>
                             </button>
                         </div>
                     </div>
                 </div>
-                <div class="page-section-card">
+                <div class="page-section-card !border-cyan-500/40">
                     <div class="flex items-center justify-between mb-2">
                         <h3 class="text-xs font-bold text-white">Rincian Tagihan Bulanan</h3>
                         <button onclick="openInputModal('debt', 'running')" class="text-[10px] font-semibold text-emerald-400">+ Tambah Cicilan</button>
@@ -481,14 +481,14 @@
             <!-- VIEW 3: HUTANG / PIUTANG -->
             <div id="view-debts" class="hidden space-y-3">
                 <div class="pin-top">
-                    <div class="grid grid-cols-3 gap-1.5 bg-darkcard p-1.5 rounded-xl border border-darkborder text-[10px] font-semibold">
+                    <div class="grid grid-cols-3 gap-1.5 bg-darkcard p-1.5 rounded-xl border border-indigo-500/40 text-[10px] font-semibold">
                         <button onclick="filterDebtSubTab('running')" id="dtab-running" class="dtab-btn py-2 px-1.5 rounded-lg bg-sky-600 text-white transition text-center">Hutang Berjalan</button>
                         <button onclick="filterDebtSubTab('short')" id="dtab-short" class="dtab-btn py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">Jangka Pendek</button>
                         <button onclick="filterDebtSubTab('deferred')" id="dtab-deferred" class="dtab-btn py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">Pinjol / Nanti</button>
                     </div>
                 </div>
                 <div id="debt-swipe-area" class="space-y-3">
-                <div id="panel-debt-running" class="page-section-card">
+                <div id="panel-debt-running" class="page-section-card !border-sky-500/45">
                     <div class="flex items-center justify-between mb-2">
                         <div>
                             <h3 class="text-xs font-bold text-sky-400">1. Hutang Berjalan (Masuk Tagihan Bulanan)</h3>
@@ -498,7 +498,7 @@
                     </div>
                     <div id="list-debt-running" class="divide-y divide-darkborder"></div>
                 </div>
-                <div id="panel-debt-short" class="hidden page-section-card">
+                <div id="panel-debt-short" class="hidden page-section-card !border-amber-500/45">
                     <div class="flex items-center justify-between mb-2">
                         <div>
                             <h3 class="text-xs font-bold text-amber-400">2. Hutang Jangka Pendek (Masuk Tagihan Bulanan)</h3>
@@ -508,7 +508,7 @@
                     </div>
                     <div id="list-debt-short" class="divide-y divide-darkborder"></div>
                 </div>
-                <div id="panel-debt-deferred" class="hidden page-section-card border-rose-500/30">
+                <div id="panel-debt-deferred" class="hidden page-section-card !border-rose-500/45">
                     <div class="flex items-center justify-between mb-2">
                         <div>
                             <h3 class="text-xs font-bold text-rose-400">3. Hutang Tertunda / Pinjol (Terpisah dari Tagihan)</h3>
@@ -523,8 +523,20 @@
 
             <!-- VIEW 4: TRANSAKSI LENGKAP -->
             <div id="view-transactions" class="hidden space-y-3">
-                <div class="pin-top">
-                    <div class="page-section-card grid grid-cols-2 gap-2.5 items-center">
+                <div class="pin-top space-y-2">
+                    <div class="grid grid-cols-2 gap-2.5 items-stretch">
+                        <div class="page-summary-card !border-sky-500/45">
+                            <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-wide">Saldo Awal</span>
+                            <p id="tx-opening-balance" class="text-sm sm:text-base font-bold text-white my-0.5 truncate tabular-nums">Rp 0</p>
+                            <span id="tx-opening-sub" class="text-[10px] text-slate-400 truncate">Sebelum mutasi filter</span>
+                        </div>
+                        <div class="page-summary-card !border-emerald-500/45">
+                            <span class="text-[10px] font-semibold text-emerald-400 uppercase tracking-wide">Saldo Akhir</span>
+                            <p id="tx-closing-balance" class="text-sm sm:text-base font-bold text-emerald-400 my-0.5 truncate tabular-nums">Rp 0</p>
+                            <span id="tx-closing-sub" class="text-[10px] text-slate-400 truncate">Saldo dompet saat ini</span>
+                        </div>
+                    </div>
+                    <div class="page-section-card !border-violet-500/40 grid grid-cols-2 gap-2.5 items-center">
                         <select id="filter-tx-type" onchange="renderAll()" class="w-full h-9 bg-darkinput border border-darkborder rounded-lg px-3 text-xs text-white outline-none focus:border-emerald-500">
                             <option value="all">Semua Tipe</option>
                             <option value="expense">Pengeluaran Saja</option>
@@ -533,14 +545,18 @@
                         <button onclick="openInputModal('tx')" class="w-full h-9 px-3 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold transition flex items-center justify-center gap-1.5">+ Catat Transaksi</button>
                     </div>
                 </div>
-                <div class="page-section-card">
+                <div class="page-section-card !border-teal-500/40">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-xs font-bold text-white">Transaksi Lengkap</h2>
+                        <span id="tx-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-darkinput text-slate-300 border border-darkborder tabular-nums">0 transaksi</span>
+                    </div>
                     <div id="full-tx-list" class="divide-y divide-darkborder"></div>
                 </div>
             </div>
 
             <!-- VIEW 5: PENGATURAN & GOOGLE SHEETS -->
             <div id="view-settings" class="hidden space-y-3">
-                <div class="page-section-card space-y-2.5">
+                <div class="page-section-card !border-amber-500/40 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div>
                             <h3 class="text-sm font-bold text-white">Pengaturan Batas Notifikasi Tagihan</h3>
@@ -553,7 +569,7 @@
                         <button type="button" onclick="saveNotifLeadDays()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Simpan Batas Hari</button>
                     </div>
                 </div>
-                <div class="page-section-card space-y-3">
+                <div class="page-section-card !border-emerald-500/40 space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
                             <h3 class="text-sm font-bold text-white">Pengaturan Saldo Dompet</h3>
@@ -572,7 +588,7 @@
                     </div>
                 </div>
 
-                <div class="page-section-card space-y-3">
+                <div class="page-section-card !border-purple-500/40 space-y-3">
                     <div class="flex items-center justify-between">
                         <div>
                             <h3 class="text-sm font-bold text-white">Kelola Kategori Transaksi</h3>
@@ -587,7 +603,7 @@
                     <div id="settings-category-list" class="divide-y divide-darkborder border border-darkborder rounded-xl bg-darkinput/40 px-2.5"></div>
                 </div>
 
-                <div class="page-section-card space-y-3">
+                <div class="page-section-card !border-sky-500/40 space-y-3">
                     <div>
                         <h3 class="text-sm font-bold text-white">Integrasi Google Sheets (Auto-Sync)</h3>
                         <p class="text-[11px] text-slate-400 mt-0.5">Tempel URL Web App Google Apps Script Anda. Setiap perubahan data akan langsung tersinkron otomatis ke spreadsheet Anda.</p>
@@ -2612,6 +2628,21 @@ function renderAll() {
 
             const filterType = document.getElementById('filter-tx-type').value;
             const filteredTx = appState.transactions.filter(t => filterType === 'all' ? true : t.type === filterType);
+            const filteredNetDelta = filteredTx.reduce((sum, t) => {
+                if (!t.paid) return sum;
+                return sum + (t.type === 'income' ? (Number(t.amount) || 0) : -(Number(t.amount) || 0));
+            }, 0);
+            const openingBalance = totalBalance - filteredNetDelta;
+            const openEl = document.getElementById('tx-opening-balance');
+            const closeEl = document.getElementById('tx-closing-balance');
+            const openSubEl = document.getElementById('tx-opening-sub');
+            const closeSubEl = document.getElementById('tx-closing-sub');
+            const txBadgeEl = document.getElementById('tx-count-badge');
+            if (openEl) openEl.textContent = formatRp(openingBalance);
+            if (closeEl) closeEl.textContent = formatRp(totalBalance);
+            if (openSubEl) openSubEl.textContent = filterType === 'all' ? 'Sebelum semua transaksi lunas' : 'Sebelum mutasi tipe terpilih';
+            if (closeSubEl) closeSubEl.textContent = `${appState.wallets.length} dompet aktif`;
+            if (txBadgeEl) txBadgeEl.textContent = `${filteredTx.length} transaksi`;
             document.getElementById('full-tx-list').innerHTML = filteredTx.length
                 ? filteredTx.map((t, i) => renderTxRow(t, i)).join('')
                 : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada transaksi untuk filter ini.</p>`;
