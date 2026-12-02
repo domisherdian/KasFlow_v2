@@ -394,7 +394,7 @@
                     </div>
                     <div onclick="switchTab('debts'); filterDebtSubTab('short');" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[84px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl p-3 border border-amber-500/25 hover:border-amber-400 group">
                         <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
-                            <span class="truncate">Hutang Jangka Pendek</span>
+                            <span class="truncate">Tagihan Jangka Pendek</span>
                             <i class="fa-solid fa-hourglass-half text-amber-400 shrink-0"></i>
                         </div>
                         <p id="stat-short-debt" class="text-sm sm:text-base font-bold text-amber-300 my-0.5 truncate tabular-nums">Rp 0</p>
@@ -450,7 +450,7 @@
                         </div>
                         <div class="grid grid-cols-2 gap-3.5">
                             <button type="button" onclick="switchTab('debts'); filterDebtSubTab('running');" class="bg-darkinput/80 border border-sky-500/30 hover:border-sky-500/60 rounded-lg px-2.5 py-1.5 flex flex-col items-start justify-center gap-0.5 text-left transition min-w-0">
-                                <span class="text-[10px] font-medium text-slate-400 leading-tight">Hutang Berjalan</span>
+                                <span class="text-[10px] font-medium text-slate-400 leading-tight">Tagihan Berjalan</span>
                                 <span id="cf-running-sub" class="text-xs font-bold text-white tabular-nums leading-tight">Rp 0</span>
                             </button>
                             <button type="button" onclick="switchTab('debts'); filterDebtSubTab('short');" class="bg-darkinput/80 border border-amber-500/30 hover:border-amber-500/60 rounded-lg px-2.5 py-1.5 flex flex-col items-start justify-center gap-0.5 text-left transition min-w-0">
@@ -467,7 +467,7 @@
                     </div>
                     <p class="text-[10px] text-slate-400 mb-2 pb-2 border-b border-darkborder">
                         <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
-                        Halaman ini khusus menghitung <strong>Hutang Berjalan</strong> dan <strong>Hutang Jangka Pendek</strong>. Hutang Pinjol/Tertunda dipisahkan agar tagihan bulanan tetap realistis.
+                        Halaman ini khusus menghitung <strong>Tagihan Berjalan</strong> dan <strong>Tagihan Jangka Pendek</strong>. Hutang Pinjol/Tertunda dipisahkan agar tagihan bulanan tetap realistis.
                     </p>
                     <div id="list-cf-full" class="divide-y divide-darkborder"></div>
                 </div>
@@ -477,60 +477,39 @@
             <div id="view-debts" class="hidden space-y-3">
                 <div class="pin-top">
                     <div class="grid grid-cols-3 gap-1.5 bg-darkcard p-1.5 rounded-xl border border-indigo-500/25 text-[10px] font-semibold">
-                        <button onclick="filterDebtSubTab('running')" id="dtab-running" class="dtab-btn py-2 px-1.5 rounded-lg bg-sky-600 text-white transition text-center">Hutang Berjalan</button>
+                        <button onclick="filterDebtSubTab('running')" id="dtab-running" class="dtab-btn py-2 px-1.5 rounded-lg bg-sky-600 text-white transition text-center">Tagihan Berjalan</button>
                         <button onclick="filterDebtSubTab('short')" id="dtab-short" class="dtab-btn py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">Jangka Pendek</button>
                         <button onclick="filterDebtSubTab('deferred')" id="dtab-deferred" class="dtab-btn py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">Pinjol / Nanti</button>
                     </div>
                 </div>
                 <div id="debt-swipe-area" class="space-y-3">
-                <div id="panel-debt-running" class="page-section-card !border-sky-500/25 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <h3 class="text-xs font-bold text-sky-400">1. Hutang Berjalan (Masuk Tagihan Bulanan)</h3>
+                <div id="panel-debt-running" class="page-section-card !border-sky-500/25">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <h3 class="text-xs font-bold text-sky-400">1. Tagihan Berjalan (Masuk Tagihan Bulanan)</h3>
                             <p class="text-[10px] text-slate-400">Cicilan rutin bulanan (Paylater, Koperasi, KKB, dll)</p>
                         </div>
-                        <button onclick="openInputModal('debt', 'running')" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[10px] font-semibold shrink-0">+ Tambah</button>
-                    </div>
-                    <div class="bg-darkinput/80 border border-sky-500/25 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <span class="text-[10px] font-semibold text-sky-300 uppercase tracking-wide block">Total Belum Lunas</span>
-                            <span id="debt-running-meta" class="text-[10px] text-slate-400 truncate block">0 aktif • Total semua: Rp 0</span>
-                        </div>
-                        <span id="debt-running-total" class="text-sm font-bold text-white tabular-nums shrink-0">Rp 0</span>
+                        <button onclick="openInputModal('debt', 'running')" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[10px] font-semibold">+ Tambah</button>
                     </div>
                     <div id="list-debt-running" class="divide-y divide-darkborder"></div>
                 </div>
-                <div id="panel-debt-short" class="hidden page-section-card !border-amber-500/25 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <h3 class="text-xs font-bold text-amber-400">2. Hutang Jangka Pendek (Masuk Tagihan Bulanan)</h3>
+                <div id="panel-debt-short" class="hidden page-section-card !border-amber-500/25">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <h3 class="text-xs font-bold text-amber-400">2. Tagihan Jangka Pendek (Masuk Tagihan Bulanan)</h3>
                             <p class="text-[10px] text-slate-400">Pinjaman tempo singkat dengan tanggal kembali pasti</p>
                         </div>
-                        <button onclick="openInputModal('debt', 'short')" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-semibold shrink-0">+ Tambah</button>
-                    </div>
-                    <div class="bg-darkinput/80 border border-amber-500/25 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <span class="text-[10px] font-semibold text-amber-300 uppercase tracking-wide block">Total Belum Lunas</span>
-                            <span id="debt-short-meta" class="text-[10px] text-slate-400 truncate block">0 aktif • Total semua: Rp 0</span>
-                        </div>
-                        <span id="debt-short-total" class="text-sm font-bold text-amber-300 tabular-nums shrink-0">Rp 0</span>
+                        <button onclick="openInputModal('debt', 'short')" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-semibold">+ Tambah</button>
                     </div>
                     <div id="list-debt-short" class="divide-y divide-darkborder"></div>
                 </div>
-                <div id="panel-debt-deferred" class="hidden page-section-card !border-rose-500/25 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="min-w-0">
+                <div id="panel-debt-deferred" class="hidden page-section-card !border-rose-500/25">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
                             <h3 class="text-xs font-bold text-rose-400">3. Hutang Tertunda / Pinjol (Terpisah dari Tagihan)</h3>
                             <p class="text-[10px] text-slate-400">Daftar pinjol yang belum ditentukan tanggal bayarnya</p>
                         </div>
-                        <button onclick="openInputModal('debt', 'deferred')" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-semibold shrink-0">+ Tambah Pinjol</button>
-                    </div>
-                    <div class="bg-darkinput/80 border border-rose-500/25 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-                        <div class="min-w-0">
-                            <span class="text-[10px] font-semibold text-rose-300 uppercase tracking-wide block">Total Belum Lunas</span>
-                            <span id="debt-deferred-meta" class="text-[10px] text-slate-400 truncate block">0 aktif • Total semua: Rp 0</span>
-                        </div>
-                        <span id="debt-deferred-total" class="text-sm font-bold text-rose-300 tabular-nums shrink-0">Rp 0</span>
+                        <button onclick="openInputModal('debt', 'deferred')" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-semibold">+ Tambah Pinjol</button>
                     </div>
                     <div id="list-debt-deferred" class="divide-y divide-darkborder"></div>
                 </div>
@@ -809,8 +788,8 @@
                 <div>
                     <label class="block text-[10px] font-semibold text-slate-300 mb-1">Tipe Hutang</label>
                     <select id="debt-category-type" onchange="toggleDebtFields()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                        <option value="running">1. Hutang Berjalan (Cicilan Rutin -> Masuk Tagihan Bulanan)</option>
-                        <option value="short">2. Hutang Jangka Pendek (Tempo Singkat -> Masuk Tagihan Bulanan)</option>
+                        <option value="running">1. Tagihan Berjalan (Cicilan Rutin -> Masuk Tagihan Bulanan)</option>
+                        <option value="short">2. Tagihan Jangka Pendek (Tempo Singkat -> Masuk Tagihan Bulanan)</option>
                         <option value="deferred">3. Hutang Tertunda / Pinjol (Belum Tau Kapan Dibayar)</option>
                     </select>
                 </div>
@@ -1090,8 +1069,8 @@
         }
 
         function getDebtCategoryLabel(category) {
-            if (category === 'running') return 'Hutang Berjalan';
-            if (category === 'short') return 'Hutang Jangka Pendek';
+            if (category === 'running') return 'Tagihan Berjalan';
+            if (category === 'short') return 'Tagihan Jangka Pendek';
             return 'Hutang Tertunda / Pinjol';
         }
 
@@ -2755,13 +2734,6 @@ function readCategories(ss) {
 
             ['running', 'short', 'deferred'].forEach(cat => {
                 const items = appState.debts.filter(d => d.category === cat);
-                const unpaidItems = items.filter(d => !d.paid);
-                const unpaidSum = unpaidItems.reduce((s, d) => s + (Number(d.amount) || 0), 0);
-                const allSum = items.reduce((s, d) => s + (Number(d.amount) || 0), 0);
-                const totalEl = document.getElementById('debt-' + cat + '-total');
-                const metaEl = document.getElementById('debt-' + cat + '-meta');
-                if (totalEl) totalEl.textContent = formatRp(unpaidSum);
-                if (metaEl) metaEl.textContent = `${unpaidItems.length} belum lunas dari ${items.length} item • Total semua: ${formatRp(allSum)}`;
                 document.getElementById('list-debt-' + cat).innerHTML = items.length
                     ? items.map((d, i) => renderDebtRow(d, false, i)).join('')
                     : `<p class="text-xs text-slate-400 py-4 text-center">Belum ada catatan pada kategori ini.</p>`;
