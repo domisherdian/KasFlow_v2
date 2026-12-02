@@ -5470,10 +5470,25 @@ function readJsonRows(ss, name) {
             const prompt = `Cari harga pasar terbaru (harga penutupan/terkini di bursa) dalam Rupiah (IDR) untuk daftar aset berikut:\n${listDesc}\n\nAturan:\n1. Untuk saham Indonesia (BEI/IDX, misal ENRG, BBCA, BBRI, TLKM), gunakan harga per 1 lembar saham dalam IDR (bukan per lot).\n2. Untuk emas Antam/Pegadaian, gunakan harga per 1 gram dalam IDR.\n3. Untuk saham AS atau aset USD, konversi ke IDR per 1 unit.\n4. Balas HANYA JSON valid berbentuk object {"<id>": <angka_integer_idr>, ...} tanpa teks tambahan atau markdown.\n5. Jika harga benar-benar tidak diketahui, isi 0.`;
 
             const attempts = [
-                { model: 'gemini-2.5-flash', useSearch: true },
-                { model: 'gemini-2.0-flash', useSearch: true },
-                { model: 'gemini-2.5-flash', useSearch: false }
+                { model: 'gemini-3.8-flash', useSearch: true },
+                { model: 'gemini-3.6-flash', useSearch: true },
+                { model: 'gemini-3.5-flash-lite', useSearch: true },
+                { model: 'gemini-3.8-flash', useSearch: false },
+                { model: 'gemini-3.5-flash-lite', useSearch: false }
             ];
+            try {
+                const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 6000);
+                if (listRes.ok) {
+                    const listJson = await listRes.json();
+                    const dynModels = (listJson.models || [])
+                        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                        .map(m => String(m.name || '').replace(/^models\//, ''))
+                        .filter(n => /gemini-.*flash/i.test(n) && !/tts|live|image|audio|2\.0|2\.5/i.test(n));
+                    dynModels.slice(0, 2).forEach(m => {
+                        if (!attempts.some(a => a.model === m && a.useSearch)) attempts.unshift({ model: m, useSearch: true });
+                    });
+                }
+            } catch (e) {}
             let lastErrMsg = '';
 
             for (const att of attempts) {
