@@ -2989,7 +2989,17 @@
     try {
       const sym = String(e.parameter.symbol).trim();
       const yfUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1d';
-      const resp = UrlFetchApp.fetch(yfUrl, { muteHttpExceptions: true });
+      const resp = UrlFetchApp.fetch(yfUrl, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
+      if (resp.getResponseCode() === 200) {
+        return ContentService.createTextOutput(resp.getContentText()).setMimeType(ContentService.MimeType.JSON);
+      }
+      const clean = sym.replace(/\.JK$/i, '');
+      const gfUrl = 'https://www.google.com/finance/quote/' + encodeURIComponent(clean) + ':IDX';
+      const gfResp = UrlFetchApp.fetch(gfUrl, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
+      const m = gfResp.getContentText().match(/data-last-price="([0-9.,]+)"/);
+      if (m) {
+        return ContentService.createTextOutput(JSON.stringify({ googleFinancePrice: Number(m[1].replace(/,/g, '')) })).setMimeType(ContentService.MimeType.JSON);
+      }
       return ContentService.createTextOutput(resp.getContentText()).setMimeType(ContentService.MimeType.JSON);
     } catch (err) {
       return ContentService.createTextOutput(JSON.stringify({ error: err.toString() })).setMimeType(ContentService.MimeType.JSON);
@@ -5383,20 +5393,28 @@ function readJsonRows(ss, name) {
             const yfSym = resolveYahooStockSymbol(asset);
             if (!yfSym) return 0;
             const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=1d`;
+            const yfUrl2 = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=1d`;
             const candidates = [];
             const sheetUrl = (appState.sheetUrl || '').trim();
             if (sheetUrl) {
                 const sep = sheetUrl.includes('?') ? '&' : '?';
-                candidates.push(`${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(yfSym)}`);
+                candidates.push({ url: `${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(yfSym)}`, wrapped: false });
             }
-            candidates.push(`https://corsproxy.io/?${encodeURIComponent(yfUrl)}`);
-            candidates.push(`https://api.allorigins.win/raw?url=${encodeURIComponent(yfUrl)}`);
+            candidates.push({ url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false });
+            candidates.push({ url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl2)}`, wrapped: true });
+            candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false });
 
-            for (const url of candidates) {
+            for (const item of candidates) {
                 try {
-                    const res = await fetchWithTimeout(url, { cache: 'no-store' }, 7500);
+                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 7000);
                     if (!res.ok) continue;
-                    const data = await res.json();
+                    let data = await res.json();
+                    if (item.wrapped && data && typeof data.contents === 'string') {
+                        data = JSON.parse(data.contents);
+                    }
+                    if (data && Number(data.googleFinancePrice) > 0) {
+                        return Math.round(Number(data.googleFinancePrice));
+                    }
                     const meta = data && data.chart && data.chart.result && data.chart.result[0] && data.chart.result[0].meta;
                     if (!meta) continue;
                     const rawPrice = Number(meta.regularMarketPrice || meta.chartPreviousClose || 0);
@@ -5405,6 +5423,33 @@ function readJsonRows(ss, name) {
                     if (curr === 'idr') return Math.round(rawPrice);
                     if (idrRates && idrRates[curr] > 0) return Math.round(rawPrice / Number(idrRates[curr]));
                 } catch (e) {}
+            }
+
+            if (yfSym.endsWith('.JK')) {
+                const clean = yfSym.replace(/\.JK$/i, '');
+                const gfUrl = `https://www.google.com/finance/quote/${encodeURIComponent(clean)}:IDX`;
+                const gfProxies = [
+                    { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(gfUrl)}`, wrapped: false },
+                    { url: `https://api.allorigins.win/get?url=${encodeURIComponent(gfUrl)}`, wrapped: true }
+                ];
+                for (const item of gfProxies) {
+                    try {
+                        const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 7000);
+                        if (!res.ok) continue;
+                        let htmlText = '';
+                        if (item.wrapped) {
+                            const j = await res.json();
+                            htmlText = (j && j.contents) ? j.contents : '';
+                        } else {
+                            htmlText = await res.text();
+                        }
+                        const m = htmlText.match(/data-last-price="([0-9.,]+)"/);
+                        if (m) {
+                            const p = Math.round(Number(m[1].replace(/,/g, '')) || 0);
+                            if (p > 0) return p;
+                        }
+                    } catch (e) {}
+                }
             }
             return 0;
         }
@@ -5475,6 +5520,10 @@ function readJsonRows(ss, name) {
                         const num = parseAiPriceNumber(parsed[k]);
                         if (num > 0) out[k] = num;
                     });
+                    if (items.length === 1 && !out[items[0].id]) {
+                        const firstVal = Object.values(out)[0];
+                        if (firstVal > 0) out[items[0].id] = firstVal;
+                    }
                     if (Object.keys(out).length > 0) return out;
                     lastErrMsg = 'AI mengembalikan harga 0';
                 } catch (e) {
@@ -5613,7 +5662,9 @@ function readJsonRows(ss, name) {
                     foundPrice = await fetchPublicStockPriceIdr({ name, symbol, assetType }, idrRates);
                 }
 
+                let aiAttempted = false;
                 if (foundPrice === 0 && appState.geminiApiKey) {
+                    aiAttempted = true;
                     const aiRes = await fetchPricesViaGeminiAI([{ id: 'single', name, symbol, assetType }]);
                     foundPrice = aiRes.single || 0;
                 }
@@ -5622,10 +5673,8 @@ function readJsonRows(ss, name) {
                     document.getElementById('inv-current-price').value = foundPrice;
                     updateInvModalPreview();
                     showToast(`Harga ditemukan: ${formatRp(foundPrice)}`);
-                } else if ((assetType === 'Saham' || assetType === 'Reksa Dana' || assetType === 'Obligasi / SBN') && !appState.geminiApiKey) {
+                } else if (!aiAttempted && (assetType === 'Saham' || assetType === 'Reksa Dana' || assetType === 'Obligasi / SBN')) {
                     showToast('Harga tidak ditemukan; coba isi Gemini API Key di Pengaturan atau isi manual');
-                } else {
-                    showToast('Harga tidak ditemukan otomatis, silakan isi manual');
                 }
             } catch (e) {
                 showToast('Gagal cek harga otomatis');
