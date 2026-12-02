@@ -3172,7 +3172,7 @@ function readJsonRows(ss, name) {
                         date: normalizeIsoDate(t.date) || String(t.date || '')
                     }));
                 }
-                if (Array.isArray(data.debts) && data.debts.length > 0) {
+                if (Array.isArray(data.debts)) {
                     appState.debts = data.debts.map((d, idx) => ({
                         ...d,
                         id: String(d.id || ('d_' + (idx + 1))),
@@ -3184,9 +3184,9 @@ function readJsonRows(ss, name) {
                     }));
                 }
                 if (Array.isArray(data.categories) && data.categories.length > 0) appState.categories = data.categories;
-                if (Array.isArray(data.savings) && data.savings.length > 0) appState.savings = data.savings;
-                if (Array.isArray(data.recurring) && data.recurring.length > 0) appState.recurring = data.recurring;
-                if (Array.isArray(data.investments) && data.investments.length > 0) appState.investments = data.investments;
+                if (Array.isArray(data.savings)) appState.savings = data.savings;
+                if (Array.isArray(data.recurring)) appState.recurring = data.recurring;
+                if (Array.isArray(data.investments)) appState.investments = data.investments;
                 if (data.updatedAt) appState.updatedAt = String(data.updatedAt);
                 appState.lastSheetSyncAt = new Date().toISOString();
                 saveState(true);
@@ -5126,6 +5126,24 @@ function readJsonRows(ss, name) {
             return { goldPerGramIdr, idrRates };
         }
 
+        function parseAiPriceNumber(val) {
+            if (typeof val === 'number') return Number.isFinite(val) && val > 0 ? Math.round(val) : 0;
+            const raw = String(val || '').replace(/rp\.?/gi, '').replace(/[^0-9.,]/g, '').trim();
+            if (!raw) return 0;
+            if (/^\d{1,3}(\.\d{3})+$/.test(raw)) {
+                return Math.round(Number(raw.replace(/\./g, '')) || 0);
+            }
+            if (/^\d{1,3}(,\d{3})+$/.test(raw)) {
+                return Math.round(Number(raw.replace(/,/g, '')) || 0);
+            }
+            if (raw.includes(',') && raw.includes('.')) {
+                const lastSep = Math.max(raw.lastIndexOf(','), raw.lastIndexOf('.'));
+                const intPart = raw.slice(0, lastSep).replace(/[.,]/g, '');
+                return Math.round(Number(intPart) || 0);
+            }
+            return Math.round(Number(raw.replace(',', '.')) || 0);
+        }
+
         async function fetchPricesViaGeminiAI(items) {
             const key = (appState.geminiApiKey || '').trim();
             if (!key || !items.length) return {};
@@ -5149,7 +5167,7 @@ function readJsonRows(ss, name) {
                 const parsed = JSON.parse(match[0]);
                 const out = {};
                 Object.keys(parsed || {}).forEach(k => {
-                    const num = Math.round(Number(parsed[k]) || 0);
+                    const num = parseAiPriceNumber(parsed[k]);
                     if (num > 0) out[k] = num;
                 });
                 return out;
