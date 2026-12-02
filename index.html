@@ -475,11 +475,20 @@
 
             <!-- VIEW 3: HUTANG / PIUTANG -->
             <div id="view-debts" class="hidden space-y-3">
-                <div class="pin-top">
+                <div class="pin-top space-y-2">
                     <div class="grid grid-cols-3 gap-1.5 bg-darkcard p-1.5 rounded-xl border border-indigo-500/25 text-[10px] font-semibold">
-                        <button onclick="filterDebtSubTab('running')" id="dtab-running" class="dtab-btn py-2 px-1.5 rounded-lg bg-sky-600 text-white transition text-center">Tagihan Berjalan</button>
-                        <button onclick="filterDebtSubTab('short')" id="dtab-short" class="dtab-btn py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">Jangka Pendek</button>
-                        <button onclick="filterDebtSubTab('deferred')" id="dtab-deferred" class="dtab-btn py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center">Pinjol / Nanti</button>
+                        <button onclick="filterDebtSubTab('running')" id="dtab-running" class="dtab-btn py-2 px-1.5 rounded-lg bg-sky-600 text-white transition text-center flex flex-col items-center gap-0.5">
+                            <span>Tagihan Berjalan</span>
+                            <span id="dtab-running-mini" class="text-[9px] font-bold opacity-90 tabular-nums">Rp 0</span>
+                        </button>
+                        <button onclick="filterDebtSubTab('short')" id="dtab-short" class="dtab-btn py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center flex flex-col items-center gap-0.5">
+                            <span>Jangka Pendek</span>
+                            <span id="dtab-short-mini" class="text-[9px] font-bold opacity-90 tabular-nums">Rp 0</span>
+                        </button>
+                        <button onclick="filterDebtSubTab('deferred')" id="dtab-deferred" class="dtab-btn py-2 px-1.5 rounded-lg text-slate-400 hover:text-white transition text-center flex flex-col items-center gap-0.5">
+                            <span>Pinjol / Nanti</span>
+                            <span id="dtab-deferred-mini" class="text-[9px] font-bold opacity-90 tabular-nums">Rp 0</span>
+                        </button>
                     </div>
                 </div>
                 <div id="debt-swipe-area" class="space-y-3">
@@ -2772,8 +2781,10 @@ function readCategories(ss) {
                 const totalVal = meta.items.reduce((s, d) => s + (Number(d.amount) || 0), 0);
                 const totalEl = document.getElementById('debt-' + cat + '-total');
                 const countEl = document.getElementById('debt-' + cat + '-count');
+                const miniEl = document.getElementById('dtab-' + cat + '-mini');
                 if (totalEl) totalEl.textContent = formatRp(totalVal);
                 if (countEl) countEl.textContent = `${meta.items.length} ${meta.label}`;
+                if (miniEl) miniEl.textContent = formatRpShort(totalVal);
             });
 
             ['running', 'short', 'deferred'].forEach(cat => {
