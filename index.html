@@ -33,9 +33,9 @@
         }
     </script>
     <style>
-        /* Popup nama halaman saat swipe */
-        #swipe-popup { position: fixed; left: 50%; bottom: 84px; transform: translate(-50%, 8px); z-index: 45; opacity: 0; pointer-events: none; transition: opacity .18s ease, transform .18s ease; }
-        #swipe-popup.show { opacity: 1; transform: translate(-50%, 0); }
+        /* Indikator aktif bilah navigasi bawah */
+        .bnav-btn.is-active i { transform: scale(1.18); filter: drop-shadow(0 0 6px currentColor); }
+        .bnav-btn.is-active span { font-weight: 700; }
         /* Ikon inline (tanpa CDN Font Awesome) */
         .fa-piggy-bank{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zM16 11h.01'/%3E%3C/svg%3E")}
         .fa-repeat{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 01-4 4H3'/%3E%3C/svg%3E")}
@@ -718,22 +718,22 @@
 
     <!-- Bilah Navigasi Bawah Mobile -->
     <div class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-darkcard/95 backdrop-blur border-t border-darkborder px-1 py-1.5 grid grid-cols-5 items-center">
-        <button onclick="switchTab('dashboard')" class="flex flex-col items-center justify-center text-[10px] text-slate-300 hover:text-emerald-400 active:scale-90 transition py-1">
-            <i class="fa-solid fa-house text-sm mb-0.5"></i><span>Dashboard</span>
+        <button id="bnav-dashboard" onclick="switchTab('dashboard')" class="bnav-btn flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-emerald-400 active:scale-90 transition py-1 rounded-xl">
+            <i class="fa-solid fa-house text-sm mb-0.5 transition-transform"></i><span>Dashboard</span>
         </button>
-        <button onclick="openTransactionsWithFilter('all')" class="flex flex-col items-center justify-center text-[10px] text-slate-300 hover:text-sky-400 active:scale-90 transition py-1">
-            <i class="fa-solid fa-receipt text-sm mb-0.5"></i><span>Transaksi</span>
+        <button id="bnav-transactions" onclick="openTransactionsWithFilter('all')" class="bnav-btn flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-sky-400 active:scale-90 transition py-1 rounded-xl">
+            <i class="fa-solid fa-receipt text-sm mb-0.5 transition-transform"></i><span>Transaksi</span>
         </button>
         <div class="flex items-center justify-center">
             <button onclick="openInputModal('tx')" class="animate-fab-pulse w-11 h-11 -mt-5 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-emerald-600/30 flex items-center justify-center text-lg active:scale-90 transition" aria-label="Tambah Data">
                 <i class="fa-solid fa-plus leading-none"></i>
             </button>
         </div>
-        <button onclick="switchTab('cfmonthly')" class="flex flex-col items-center justify-center text-[10px] text-slate-300 hover:text-amber-400 active:scale-90 transition py-1">
-            <i class="fa-solid fa-calendar-check text-sm mb-0.5"></i><span>Tagihan</span>
+        <button id="bnav-cfmonthly" onclick="switchTab('cfmonthly')" class="bnav-btn flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-amber-400 active:scale-90 transition py-1 rounded-xl">
+            <i class="fa-solid fa-calendar-check text-sm mb-0.5 transition-transform"></i><span>Tagihan</span>
         </button>
-        <button onclick="openNotifDrawer()" class="relative flex flex-col items-center justify-center text-[10px] text-slate-300 hover:text-rose-400 active:scale-90 transition py-1">
-            <i class="fa-solid fa-bell text-sm mb-0.5"></i><span>Notif</span>
+        <button id="bnav-notif" onclick="openNotifDrawer()" class="bnav-btn relative flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-rose-400 active:scale-90 transition py-1 rounded-xl">
+            <i class="fa-solid fa-bell text-sm mb-0.5 transition-transform"></i><span>Notif</span>
             <span id="bottom-notif-badge" class="hidden absolute top-0 right-1/4 w-3.5 h-3.5 rounded-full bg-rose-500 text-white text-[8px] font-bold flex items-center justify-center">0</span>
         </button>
     </div>
@@ -1091,6 +1091,21 @@
         </form>
     </div>
 
+    <!-- MODAL KONFIRMASI HAPUS -->
+    <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-darkborder">
+                <h3 id="confirm-action-title" class="text-sm font-bold text-white">Konfirmasi Hapus</h3>
+                <button type="button" onclick="closeConfirmModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <p id="confirm-action-msg" class="text-xs text-slate-300 leading-relaxed"></p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="closeConfirmModal()" class="py-2 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white text-xs font-semibold transition">Batal</button>
+                <button type="button" onclick="executeConfirmModal()" class="py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold shadow transition">Hapus</button>
+            </div>
+        </div>
+    </div>
+
     <!-- DRAWER NOTIFIKASI TAGIHAN 30 HARI -->
     <div id="notif-drawer" onclick="if(event.target === this) closeNotifDrawer()" class="fixed inset-0 z-50 bg-black/70 hidden justify-end backdrop-blur-xs transition-opacity duration-200">
         <div class="animate-drawer-right bg-darkcard w-72 lg:w-64 h-full border-l border-darkborder p-3.5 overflow-y-auto space-y-3 shadow-2xl">
@@ -1105,7 +1120,6 @@
         </div>
     </div>
 
-    <div id="swipe-popup"></div>
     <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 hidden px-3.5 py-2 rounded-full bg-slate-800 border border-emerald-500/40 text-white text-xs font-medium shadow-xl"></div>
 
     <script>
@@ -1249,6 +1263,7 @@
             }
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) { console.error(e); }
             renderAll();
+            updateBottomNavActive(currentActiveTab);
             setupDebtAndEmptyAreaSwipe();
             if (!skipAutoSync && appState.sheetUrl && appState.autoSync !== false) scheduleAutoPushToSheet();
         }
@@ -1562,19 +1577,25 @@
             }
         }
 
-        let _swipePopupTimer = null;
-        function showSwipePopup(tab) {
-            const meta = { dashboard: ['fa-house', 'Dashboard'], transactions: ['fa-receipt', 'Transaksi'], cfmonthly: ['fa-calendar-check', 'Tagihan'] };
-            const order = ['dashboard', 'transactions', 'cfmonthly'];
-            const el = document.getElementById('swipe-popup');
-            if (!el || !meta[tab]) return;
-            const dots = order.map(t => `<span style="width:${t === tab ? 14 : 5}px;height:5px;border-radius:5px;background:${t === tab ? '#fff' : 'rgba(255,255,255,.3)'};transition:width .2s"></span>`).join('');
-            el.innerHTML = `<div class="flex flex-col items-center gap-1.5 px-4 py-2 rounded-2xl bg-slate-800/95 border border-slate-600/60 text-white shadow-xl backdrop-blur">
-                <div class="flex items-center gap-2 text-xs font-semibold"><i class="fa-solid ${meta[tab][0]}"></i><span>${meta[tab][1]}</span></div>
-                <div class="flex items-center gap-1">${dots}</div></div>`;
-            el.classList.add('show');
-            clearTimeout(_swipePopupTimer);
-            _swipePopupTimer = setTimeout(() => el.classList.remove('show'), 900);
+        function updateBottomNavActive(tabName) {
+            const activeMap = {
+                dashboard: { id: 'bnav-dashboard', classes: ['is-active', 'text-emerald-400', 'font-bold', 'bg-emerald-500/10'] },
+                transactions: { id: 'bnav-transactions', classes: ['is-active', 'text-sky-400', 'font-bold', 'bg-sky-500/10'] },
+                cfmonthly: { id: 'bnav-cfmonthly', classes: ['is-active', 'text-amber-400', 'font-bold', 'bg-amber-500/10'] },
+                debts: { id: 'bnav-cfmonthly', classes: ['is-active', 'text-amber-400', 'font-bold', 'bg-amber-500/10'] }
+            };
+            document.querySelectorAll('.bnav-btn').forEach(btn => {
+                btn.classList.remove('is-active', 'text-emerald-400', 'text-sky-400', 'text-amber-400', 'font-bold', 'bg-emerald-500/10', 'bg-sky-500/10', 'bg-amber-500/10');
+                btn.classList.add('text-slate-400');
+            });
+            const cfg = activeMap[tabName];
+            if (cfg) {
+                const target = document.getElementById(cfg.id);
+                if (target) {
+                    target.classList.remove('text-slate-400');
+                    target.classList.add(...cfg.classes);
+                }
+            }
         }
 
         function switchTab(tabName, skipStack = false) {
@@ -1595,6 +1616,7 @@
             const sideBtn = document.getElementById('side-' + tabName);
             if (sideBtn) { sideBtn.classList.add('bg-brand-600/20', 'text-emerald-400', 'font-semibold'); sideBtn.classList.remove('text-slate-400'); }
 
+            updateBottomNavActive(tabName);
             if (!skipStack) updateTabStack(tabName);
             syncNavHash();
             window.scrollTo(0, 0);
@@ -2042,13 +2064,58 @@
             });
         }
 
+        function preprocessReceiptImage(imageSource) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => {
+                    try {
+                        const maxDim = 1400;
+                        let w = img.naturalWidth || img.width || 800;
+                        let h = img.naturalHeight || img.height || 800;
+                        if (w > maxDim || h > maxDim) {
+                            const scale = maxDim / Math.max(w, h);
+                            w = Math.round(w * scale);
+                            h = Math.round(h * scale);
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        const imgData = ctx.getImageData(0, 0, w, h);
+                        const d = imgData.data;
+                        let minL = 255, maxL = 0;
+                        for (let i = 0; i < d.length; i += 4) {
+                            const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                            if (lum < minL) minL = lum;
+                            if (lum > maxL) maxL = lum;
+                        }
+                        const range = Math.max(20, maxL - minL);
+                        for (let i = 0; i < d.length; i += 4) {
+                            const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                            let norm = ((lum - minL) / range) * 255;
+                            norm = norm < 115 ? norm * 0.55 : Math.min(255, norm * 1.12);
+                            d[i] = d[i + 1] = d[i + 2] = norm;
+                        }
+                        ctx.putImageData(imgData, 0, 0);
+                        resolve(canvas.toDataURL('image/jpeg', 0.92));
+                    } catch (e) {
+                        resolve(imageSource);
+                    }
+                };
+                img.onerror = () => resolve(imageSource);
+                img.src = imageSource;
+            });
+        }
+
         async function runOcrOnImage(imageSource) {
             const statusEl = document.getElementById('ocr-status-text');
             statusEl.classList.remove('hidden');
-            statusEl.textContent = 'Membaca teks & angka pada struk...';
+            statusEl.textContent = 'Mempertajam gambar & membaca struk...';
             try {
                 await ensureTesseractLoaded();
-                const result = await Tesseract.recognize(imageSource, 'eng');
+                const processedSrc = await preprocessReceiptImage(imageSource);
+                const result = await Tesseract.recognize(processedSrc, 'eng');
                 fillFormFromReceiptText(result.data.text || '');
                 stopCameraScanner();
             } catch (err) {
@@ -2058,29 +2125,91 @@
         }
 
         function fillFormFromReceiptText(rawText) {
-            const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length > 2);
-            let merchantName = 'Belanja Struk';
-            for (const line of lines) {
-                if (!/^\d+[\d\s.,:/-]*$/.test(line) && line.length >= 3) {
-                    merchantName = line.replace(/[^a-zA-Z0-9\s.&-]/g, '').trim().slice(0, 35);
-                    if (merchantName.length >= 3) break;
+            const lines = rawText.split('\n').map(l => l.trim()).filter(l => l.length > 1);
+            const fullUpper = rawText.toUpperCase();
+
+            const knownMerchants = [
+                [/INDOMARET|INDOMARCO/, 'Indomaret'],
+                [/ALFAMART|SUMBER ALFARIA/, 'Alfamart'],
+                [/ALFAMIDI/, 'Alfamidi'],
+                [/SUPERINDO/, 'Superindo'],
+                [/HYPERMART/, 'Hypermart'],
+                [/TRANSMART/, 'Transmart'],
+                [/LAWSON/, 'Lawson'],
+                [/FAMILYMART/, 'FamilyMart'],
+                [/CIRCLE\s*K/, 'Circle K'],
+                [/STARBUCKS/, 'Starbucks'],
+                [/MCDONALD/, 'McDonald\'s'],
+                [/\bKFC\b/, 'KFC'],
+                [/MIXUE/, 'Mixue'],
+                [/PERTAMINA/, 'Pertamina'],
+                [/SHELL/, 'Shell'],
+                [/GRAMEDIA/, 'Gramedia'],
+                [/MINISO/, 'Miniso'],
+                [/APOTEK/, 'Apotek']
+            ];
+            let merchantName = '';
+            for (const [regex, label] of knownMerchants) {
+                if (regex.test(fullUpper)) { merchantName = label; break; }
+            }
+            if (!merchantName) {
+                for (const line of lines) {
+                    if (/^(PT\.?|CV\.?|NPWP|JL\.?|KEC\.?|KOTA|TELP|WA|SMS|NO\.?|TGL)/i.test(line)) continue;
+                    if (/\d{5,}/.test(line)) continue;
+                    if (!/^\d+[\d\s.,:/-]*$/.test(line) && line.length >= 3) {
+                        const cleaned = line.replace(/[^a-zA-Z0-9\s.&-]/g, '').trim().slice(0, 35);
+                        if (cleaned.length >= 3 && /[a-zA-Z]{3,}/.test(cleaned)) {
+                            merchantName = cleaned;
+                            break;
+                        }
+                    }
                 }
             }
-            let detectedTotal = 0;
-            for (const line of lines) {
-                if (/(total|jumlah|grand\s*total|tunai|bayar|subtotal)/i.test(line)) {
-                    const nums = extractNumbersFromLine(line);
-                    if (nums.length > 0) detectedTotal = Math.max(detectedTotal, ...nums);
+            if (!merchantName) merchantName = 'Belanja Struk';
+
+            const ignoreLineRe = /(telp|hp|wa|sms|npwp|kode|pos|kasir|struk|tiir|jl\.|kec\.|kota|dpp|ppn|kontak|@|http|www|hemat|diskon|potongan|voucher|poin|member|kartu|card|ref|trace|appr|batch)/i;
+            const p1Re = /(total\s*belanja|grand\s*total|total\s*bayar|total\s*tagihan|jumlah\s*bayar|harus\s*dibayar|net\s*total)/i;
+            const p2Re = /(\btotal\b|jumlah|tunai|\bcash\b|qris|debit|bayar)/i;
+            const p3Re = /(subtotal|harga\s*jual)/i;
+
+            const pickBestFromLines = (regex, excludeRe) => {
+                let best = 0;
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i];
+                    if (ignoreLineRe.test(line)) continue;
+                    if (excludeRe && excludeRe.test(line)) continue;
+                    if (regex.test(line)) {
+                        let nums = extractNumbersFromLine(line, true);
+                        if (nums.length === 0 && i + 1 < lines.length && !ignoreLineRe.test(lines[i + 1])) {
+                            nums = extractNumbersFromLine(lines[i + 1], true);
+                        }
+                        if (nums.length > 0) {
+                            best = Math.max(best, ...nums);
+                        }
+                    }
                 }
-            }
+                return best;
+            };
+
+            let detectedTotal = pickBestFromLines(p1Re);
+            if (detectedTotal === 0) detectedTotal = pickBestFromLines(p2Re, /(sub\s*total|total\s*item|total\s*qty|hemat|diskon|kembali)/i);
+            if (detectedTotal === 0) detectedTotal = pickBestFromLines(p3Re);
+
             if (detectedTotal === 0) {
-                const allNums = [];
-                lines.forEach(l => allNums.push(...extractNumbersFromLine(l)));
-                const reasonableNums = allNums.filter(n => n >= 500 && n <= 100000000);
-                if (reasonableNums.length > 0) detectedTotal = Math.max(...reasonableNums);
+                const formattedPrices = [];
+                lines.forEach(l => {
+                    if (ignoreLineRe.test(l) || /\d{2}[./-]\d{2}[./-]\d{2,4}/.test(l)) return;
+                    formattedPrices.push(...extractNumbersFromLine(l, true, true));
+                });
+                const reasonable = formattedPrices.filter(n => n >= 500 && n <= 20000000);
+                if (reasonable.length > 0) detectedTotal = Math.max(...reasonable);
             }
+
             document.getElementById('tx-type').value = 'expense';
-            document.getElementById('tx-title').value = merchantName || 'Belanja Struk';
+            document.getElementById('tx-title').value = merchantName;
+            if (/Indomaret|Alfamart|Alfamidi|Superindo|Hypermart|Transmart|Lawson|FamilyMart/i.test(merchantName) && appState.categories.includes('Belanja Harian')) {
+                document.getElementById('tx-category').value = 'Belanja Harian';
+            }
             if (detectedTotal > 0) {
                 document.getElementById('tx-amount').value = detectedTotal;
                 showToast(`Struk terbaca: ${merchantName} (${formatRp(detectedTotal)})`);
@@ -2089,10 +2218,24 @@
             }
         }
 
-        function extractNumbersFromLine(line) {
-            const matches = line.match(/\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|\d{4,}/g);
+        function extractNumbersFromLine(line, filterPhoneAndId = false, formattedOnly = false) {
+            const sanitized = String(line || '')
+                .replace(/\b08\d{7,}\b/g, ' ')
+                .replace(/\d{2}[./-]\d{2}[./-]\d{2,4}/g, ' ')
+                .replace(/\d{1,2}:\d{2}/g, ' ')
+                .replace(/(\d)[.,]\s+(\d{3})\b/g, '$1,$2');
+            const pattern = formattedOnly
+                ? /\b\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?\b/g
+                : /\b\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?\b|\b\d{3,7}\b/g;
+            const matches = sanitized.match(pattern);
             if (!matches) return [];
-            return matches.map(m => parseInt(m.replace(/[.,]\d{2}$/, '').replace(/[.,]/g, ''), 10) || 0).filter(n => n > 0);
+            return matches
+                .map(m => {
+                    if (filterPhoneAndId && /^0\d{3,}/.test(m)) return 0;
+                    const clean = m.replace(/[.,]\d{2}$/, '').replace(/[.,]/g, '');
+                    return parseInt(clean, 10) || 0;
+                })
+                .filter(n => n >= 100 && n <= 50000000);
         }
 
         function saveTransaction(e) {
@@ -2994,7 +3137,7 @@ function readJsonRows(ss, name) {
 
             const dashUpTitle = document.getElementById('dash-upcoming-title'); if (dashUpTitle) dashUpTitle.textContent = 'Tagihan Mendatang (30 Hari)';
             document.getElementById('dashboard-tx-list').innerHTML = periodTx.length
-                ? periodTx.slice(0, 5).map((t, i) => renderTxRow(t, i)).join('')
+                ? periodTx.slice(0, 3).map((t, i) => renderTxRow(t, i)).join('')
                 : `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada transaksi pada ${escapeHtml(periodLabel)}.</p>`;
 
             const filterType = document.getElementById('filter-tx-type').value;
@@ -3504,7 +3647,7 @@ function readJsonRows(ss, name) {
                             }
                             setTimeout(() => {
                                 resetDebtAnim(false);
-                                if (atEdge) { switchTab(nextTab); showSwipePopup(nextTab); }
+                                if (atEdge) { switchTab(nextTab); }
                                 else filterDebtSubTab(debtOrder[goingLeft ? idx + 1 : idx - 1]);
                             }, 145);
                         }
@@ -3518,7 +3661,7 @@ function readJsonRows(ss, name) {
                                 el.style.transform = `translate3d(${goingLeft ? -60 : 60}px, 0, 0)`;
                                 el.style.opacity = '0';
                             }
-                            setTimeout(() => { switchTab(nextTab); showSwipePopup(nextTab); }, 110);
+                            setTimeout(() => { switchTab(nextTab); }, 110);
                         }
                     }
                 } else if (mode === 'debt') {
@@ -3784,6 +3927,23 @@ function readJsonRows(ss, name) {
             showToast(mode === 'deposit' ? `Setor ${formatRp(amount)} • saldo ${wallet.name} dipotong` : `Tarik ${formatRp(amount)} • dikembalikan ke ${wallet.name}`);
         }
 
+        let _pendingConfirmAction = null;
+        function openConfirmModal(title, msg, onConfirm) {
+            _pendingConfirmAction = onConfirm;
+            document.getElementById('confirm-action-title').textContent = title || 'Konfirmasi';
+            document.getElementById('confirm-action-msg').textContent = msg || '';
+            openMoveModalShell('confirm-action-modal');
+        }
+        function closeConfirmModal() {
+            _pendingConfirmAction = null;
+            closeModalShell('confirm-action-modal');
+        }
+        function executeConfirmModal() {
+            const fn = _pendingConfirmAction;
+            closeConfirmModal();
+            if (typeof fn === 'function') fn();
+        }
+
         function deleteSavingsGoal(id) {
             const idx = (appState.savings || []).findIndex(x => x.id === id);
             if (idx === -1) return;
@@ -3792,11 +3952,16 @@ function readJsonRows(ss, name) {
             const msg = saved > 0
                 ? `Hapus tabungan "${g.name}"? Dana ${formatRp(saved)} akan dikembalikan ke saldo dompet.`
                 : `Hapus tabungan "${g.name}"?`;
-            if (!confirm(msg)) return;
-            if (saved > 0) adjustWalletBalance(ensureWalletExists(g.lastWalletId || appState.wallets[0].id), saved);
-            appState.savings.splice(idx, 1);
-            saveState();
-            showToast(saved > 0 ? 'Tabungan dihapus & dana dikembalikan ke dompet' : 'Tabungan dihapus');
+            openConfirmModal('Hapus Tabungan', msg, () => {
+                const i = (appState.savings || []).findIndex(x => x.id === id);
+                if (i === -1) return;
+                const item = appState.savings[i];
+                const sv = Number(item.saved) || 0;
+                if (sv > 0) adjustWalletBalance(ensureWalletExists(item.lastWalletId || appState.wallets[0].id), sv);
+                appState.savings.splice(i, 1);
+                saveState();
+                showToast(sv > 0 ? 'Tabungan dihapus & dana dikembalikan ke dompet' : 'Tabungan dihapus');
+            });
         }
 
         // ===================== TRANSAKSI BERULANG =====================
@@ -3941,9 +4106,13 @@ function readJsonRows(ss, name) {
         function deleteRecurring(id) {
             const idx = (appState.recurring || []).findIndex(x => x.id === id);
             if (idx === -1) return;
-            if (!confirm('Hapus aturan "' + appState.recurring[idx].title + '"? Transaksi yang sudah tercatat tidak ikut terhapus.')) return;
-            appState.recurring.splice(idx, 1);
-            saveState(); showToast('Aturan dihapus');
+            const title = appState.recurring[idx].title;
+            openConfirmModal('Hapus Aturan Berulang', 'Hapus aturan "' + title + '"? Transaksi yang sudah tercatat tidak ikut terhapus.', () => {
+                const i = (appState.recurring || []).findIndex(x => x.id === id);
+                if (i === -1) return;
+                appState.recurring.splice(i, 1);
+                saveState(); showToast('Aturan dihapus');
+            });
         }
 
         function bootKasFlowFast() {
