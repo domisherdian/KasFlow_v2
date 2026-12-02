@@ -1133,9 +1133,14 @@
                 ? appState.transactions.findIndex(t => t.id === debt.linkedTxId)
                 : appState.transactions.findIndex(t => t.isDebtPayment && t.linkedDebtId === debt.id);
             const linkedTx = existingTxIndex !== -1 ? appState.transactions[existingTxIndex] : null;
+            // Hanya kembalikan saldo jika hutang ini benar-benar pernah dilunasi (ada transaksi pelunasan / status lunas)
+            if (!debt.paid && !linkedTx) {
+                debt.paid = false; debt.linkedTxId = ''; debt.paidFromWalletId = ''; debt.paidAmount = 0;
+                return;
+            }
             const refundWalletId = ensureWalletExists(debt.paidFromWalletId || (linkedTx ? linkedTx.walletId : appState.wallets[0].id));
             const refundAmount = Math.max(0, Number(debt.paidAmount) || (linkedTx ? Number(linkedTx.amount) : 0) || Number(debt.amount) || 0);
-            if (debt.paid || linkedTx || refundAmount > 0) adjustWalletBalance(refundWalletId, refundAmount);
+            if (refundAmount > 0) adjustWalletBalance(refundWalletId, refundAmount);
             if (existingTxIndex !== -1) appState.transactions.splice(existingTxIndex, 1);
             debt.paid = false; debt.linkedTxId = ''; debt.paidFromWalletId = ''; debt.paidAmount = 0;
         }
