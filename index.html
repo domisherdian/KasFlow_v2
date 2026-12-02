@@ -370,6 +370,9 @@
                         <button onclick="switchTab('savings'); closeSidebarMobile();" id="side-savings" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
                             <i class="fa-solid fa-piggy-bank w-3.5 text-center"></i><span>Tabungan</span>
                         </button>
+                        <button onclick="switchTab('investments'); closeSidebarMobile();" id="side-investments" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
+                            <i class="fa-solid fa-arrow-trend-up w-3.5 text-center"></i><span>Investasi & Aset</span>
+                        </button>
                         <button onclick="switchTab('recurring'); closeSidebarMobile();" id="side-recurring" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
                             <i class="fa-solid fa-repeat w-3.5 text-center"></i><span>Transaksi Berulang</span>
                         </button>
@@ -484,6 +487,31 @@
                         <span id="cat-matrix-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">0 kategori</span>
                     </div>
                     <div id="cat-matrix-body" class="divide-y divide-darkborder"></div>
+                </div>
+
+                <!-- Ringkasan Investasi & Aset -->
+                <div onclick="switchTab('investments')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('investments');}" class="page-section-card !border-emerald-500/25 hover:border-emerald-400/60 cursor-pointer transition space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrow-trend-up text-emerald-400 text-xs"></i>
+                            <h2 class="text-xs font-bold text-white">Investasi & Aset</h2>
+                        </div>
+                        <span class="text-[10px] font-semibold text-emerald-400 flex items-center gap-1">Kelola Portofolio <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2.5 py-1.5 min-w-0">
+                            <p class="text-[9px] text-slate-400 truncate">Nilai Aset</p>
+                            <p id="dash-inv-value" class="text-xs font-bold text-white tabular-nums truncate">Rp 0</p>
+                        </div>
+                        <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2.5 py-1.5 min-w-0">
+                            <p class="text-[9px] text-slate-400 truncate">Untung / Rugi</p>
+                            <p id="dash-inv-pnl" class="text-xs font-bold text-emerald-400 tabular-nums truncate">Rp 0 (0%)</p>
+                        </div>
+                        <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2.5 py-1.5 min-w-0">
+                            <p class="text-[9px] text-slate-400 truncate">Kekayaan Bersih</p>
+                            <p id="dash-net-worth" class="text-xs font-bold text-sky-300 tabular-nums truncate">Rp 0</p>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -632,6 +660,67 @@
                     </div>
                 </div>
                 <div id="recurring-list" class="space-y-2"></div>
+            </div>
+
+            <!-- VIEW: INVESTASI & ASET -->
+            <div id="view-investments" class="hidden space-y-3">
+                <div class="pin-top space-y-2">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 items-stretch">
+                        <div class="page-summary-card !border-emerald-500/25 !min-h-[76px]">
+                            <span class="text-[10px] font-semibold text-emerald-400 uppercase tracking-wide">Nilai Portofolio</span>
+                            <p id="inv-total-value" class="text-sm sm:text-base font-bold text-white my-0.5 truncate tabular-nums">Rp 0</p>
+                            <span id="inv-count-sub" class="text-[10px] text-slate-400 truncate">0 aset aktif</span>
+                        </div>
+                        <div class="page-summary-card !border-sky-500/25 !min-h-[76px]">
+                            <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-wide">Total Modal</span>
+                            <p id="inv-total-cost" class="text-sm sm:text-base font-bold text-white my-0.5 truncate tabular-nums">Rp 0</p>
+                            <span id="inv-realized-sub" class="text-[10px] text-slate-400 truncate">Realisasi: Rp 0</span>
+                        </div>
+                        <div class="page-summary-card !border-amber-500/25 !min-h-[76px]">
+                            <span class="text-[10px] font-semibold text-amber-400 uppercase tracking-wide">Untung / Rugi</span>
+                            <p id="inv-total-pnl" class="text-sm sm:text-base font-bold text-emerald-400 my-0.5 truncate tabular-nums">Rp 0</p>
+                            <span id="inv-pnl-pct" class="text-[10px] text-slate-400 truncate">0% dari modal</span>
+                        </div>
+                        <div class="page-summary-card !border-purple-500/25 !min-h-[76px]">
+                            <span class="text-[10px] font-semibold text-purple-300 uppercase tracking-wide">Kekayaan Bersih</span>
+                            <p id="inv-net-worth" class="text-sm sm:text-base font-bold text-purple-300 my-0.5 truncate tabular-nums">Rp 0</p>
+                            <span class="text-[10px] text-slate-400 truncate">Dompet + Tabungan + Aset - Hutang</span>
+                        </div>
+                    </div>
+                    <div class="page-section-card !border-teal-500/25 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto] gap-2 items-center">
+                        <input type="text" id="inv-search" oninput="renderInvestments()" placeholder="Cari nama aset, kode, atau platform..." class="w-full h-9 bg-darkinput border border-darkborder rounded-lg px-3 text-xs text-white outline-none focus:border-emerald-500">
+                        <select id="inv-filter-type" onchange="renderInvestments()" class="h-9 bg-darkinput border border-darkborder rounded-lg px-3 text-xs text-white outline-none focus:border-emerald-500">
+                            <option value="all">Semua Jenis Aset</option>
+                            <option value="Saham">Saham</option>
+                            <option value="Reksa Dana">Reksa Dana</option>
+                            <option value="Emas">Emas</option>
+                            <option value="Obligasi / SBN">Obligasi / SBN</option>
+                            <option value="Kripto">Kripto</option>
+                            <option value="Deposito">Deposito</option>
+                            <option value="Properti">Properti</option>
+                            <option value="Kendaraan">Kendaraan</option>
+                            <option value="Aset Lainnya">Aset Lainnya</option>
+                        </select>
+                        <button onclick="openInvestmentModal()" class="h-9 px-3.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-plus"></i><span>Tambah Aset</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Alokasi Portofolio -->
+                <div class="page-section-card !border-purple-500/25">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-chart-pie text-emerald-400 text-xs"></i>
+                            <h3 class="text-xs font-bold text-white">Alokasi Portofolio & Aset</h3>
+                        </div>
+                        <span id="inv-alloc-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">0 kategori</span>
+                    </div>
+                    <div id="inv-allocation-body"></div>
+                </div>
+
+                <!-- Daftar Aset & Investasi -->
+                <div id="inv-list" class="space-y-2.5"></div>
             </div>
 
             <div id="view-settings" class="hidden space-y-3">
@@ -1091,6 +1180,157 @@
         </form>
     </div>
 
+    <!-- MODAL TAMBAH / EDIT INVESTASI & ASET -->
+    <div id="inv-modal" onclick="if(event.target === this) closeInvestmentModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+        <form onsubmit="saveInvestment(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-2.5 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-2 border-b border-darkborder">
+                <div>
+                    <h3 id="inv-modal-title" class="text-sm font-bold text-white">Tambah Investasi / Aset</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Catat detail aset, harga beli, dan nilai pasar saat ini</p>
+                </div>
+                <button type="button" onclick="closeInvestmentModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="inv-id" value="">
+            <div class="grid grid-cols-3 gap-2">
+                <div class="col-span-2">
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nama Aset / Investasi</label>
+                    <input type="text" id="inv-name" required placeholder="Contoh: Emas Antam, BBCA, Rumah" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Kode / Ticker</label>
+                    <input type="text" id="inv-symbol" placeholder="BBCA / XAU" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white uppercase focus:border-emerald-500 outline-none">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Jenis Aset</label>
+                    <select id="inv-type" onchange="syncInvUnitPlaceholder()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <option value="Saham">Saham</option>
+                        <option value="Reksa Dana">Reksa Dana</option>
+                        <option value="Emas">Emas</option>
+                        <option value="Obligasi / SBN">Obligasi / SBN</option>
+                        <option value="Kripto">Kripto</option>
+                        <option value="Deposito">Deposito</option>
+                        <option value="Properti">Properti</option>
+                        <option value="Kendaraan">Kendaraan</option>
+                        <option value="Aset Lainnya">Aset Lainnya</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Platform / Lokasi Simpan</label>
+                    <input type="text" id="inv-platform" placeholder="Bibit, Stockbit, Brankas" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Jumlah Unit</label>
+                    <input type="number" step="any" min="0.000001" id="inv-unit" required placeholder="10" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Satuan Unit</label>
+                    <input type="text" id="inv-unit-label" required placeholder="lembar / gram / unit" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Harga Beli / Unit (Rp)</label>
+                    <input type="number" step="any" min="0" id="inv-buy-price" required placeholder="100000" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Harga Saat Ini / Unit (Rp)</label>
+                    <input type="number" step="any" min="0" id="inv-current-price" required placeholder="115000" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                </div>
+            </div>
+            <div class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Estimasi Nilai Sekarang:</span>
+                <span id="inv-modal-preview" class="font-bold text-emerald-400 tabular-nums">Rp 0</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Tanggal Beli</label>
+                    <input type="date" id="inv-buy-date" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white">
+                </div>
+                <div>
+                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Catatan (Opsional)</label>
+                    <input type="text" id="inv-notes" placeholder="Dividen, SHM, jatuh tempo" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                </div>
+            </div>
+            <div id="inv-wallet-deduct-box" class="bg-darkinput/70 border border-emerald-500/25 rounded-xl p-2.5 space-y-2">
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-200">
+                    <input type="checkbox" id="inv-deduct-wallet" onchange="toggleInvWalletSelect()" class="rounded border-darkborder bg-darkbg text-emerald-500">
+                    <span>Potong saldo dompet & catat transaksi pembelian</span>
+                </label>
+                <div id="inv-wallet-select-wrap" class="hidden">
+                    <select id="inv-wallet-id" class="w-full px-3 py-2 text-xs rounded-xl bg-darkbg border border-darkborder text-white"></select>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="closeInvestmentModal()" class="py-2 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white text-xs font-semibold transition">Batal</button>
+                <button type="submit" id="inv-modal-submit" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">Simpan Aset</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- MODAL AKSI ASET (BELI LAGI / JUAL / UPDATE HARGA / DIVIDEN) -->
+    <div id="inv-action-modal" onclick="if(event.target === this) closeInvActionModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+        <form onsubmit="submitInvAction(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-2 border-b border-darkborder">
+                <div>
+                    <h3 id="inv-act-title" class="text-sm font-bold text-white">Aksi Aset</h3>
+                    <p id="inv-act-sub" class="text-[10px] text-slate-400 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeInvActionModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="inv-act-id" value="">
+            <input type="hidden" id="inv-act-mode" value="buy">
+            <div class="bg-darkinput/80 border border-darkborder rounded-xl p-2.5 flex items-center justify-between gap-2">
+                <span id="inv-act-name" class="text-xs font-semibold text-white truncate">-</span>
+                <span id="inv-act-holding" class="text-[11px] font-bold text-emerald-400 shrink-0 tabular-nums">0 unit</span>
+            </div>
+            <div id="inv-act-unit-wrap">
+                <label id="inv-act-unit-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Jumlah Unit</label>
+                <input type="number" step="any" min="0.000001" id="inv-act-unit" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+            </div>
+            <div id="inv-act-price-wrap">
+                <label id="inv-act-price-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Harga / Nominal (Rp)</label>
+                <input type="number" step="any" min="0" id="inv-act-price" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+            </div>
+            <div id="inv-act-preview" class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 text-[11px] text-slate-300 flex items-center justify-between">
+                <span>Total:</span>
+                <span id="inv-act-total" class="font-bold text-white tabular-nums">Rp 0</span>
+            </div>
+            <div id="inv-act-wallet-box" class="space-y-2">
+                <label class="flex items-center gap-2 cursor-pointer text-xs text-slate-200">
+                    <input type="checkbox" id="inv-act-sync-wallet" checked onchange="document.getElementById('inv-act-wallet').classList.toggle('hidden', !this.checked)" class="rounded border-darkborder bg-darkbg text-emerald-500">
+                    <span id="inv-act-wallet-check-label">Hubungkan dengan saldo dompet</span>
+                </label>
+                <select id="inv-act-wallet" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white"></select>
+            </div>
+            <div>
+                <label class="block text-[10px] font-semibold text-slate-300 mb-1">Catatan (Opsional)</label>
+                <input type="text" id="inv-act-note" placeholder="Keterangan singkat..." class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="closeInvActionModal()" class="py-2 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white text-xs font-semibold transition">Batal</button>
+                <button type="submit" id="inv-act-submit" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">Simpan</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- MODAL RIWAYAT ASET -->
+    <div id="inv-history-modal" onclick="if(event.target === this) closeInvHistoryModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[85vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-2 border-b border-darkborder">
+                <div>
+                    <h3 id="inv-hist-title" class="text-sm font-bold text-white">Riwayat Aset</h3>
+                    <p id="inv-hist-sub" class="text-[10px] text-slate-400 mt-0.5">-</p>
+                </div>
+                <button type="button" onclick="closeInvHistoryModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="inv-hist-list" class="divide-y divide-darkborder"></div>
+        </div>
+    </div>
+
     <!-- MODAL KONFIRMASI HAPUS -->
     <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3">
@@ -1186,6 +1426,7 @@
             transactions: [],
             savings: [],
             recurring: [],
+            investments: [],
             debts: [
                 { id: 'd_r1', category: 'running', name: 'Bank Mandiri (Cicilan)', amount: 441670, dueDate: getRelativeDate(10), remainingMonths: 1, paid: false },
                 { id: 'd_r2', category: 'running', name: 'Adira Mobil (Cicilan)', amount: 1850000, dueDate: getRelativeDate(15), remainingMonths: 1, paid: false },
@@ -1248,6 +1489,22 @@
                         category: String(r.category || 'Lainnya'), walletId: r.walletId ? String(r.walletId) : '',
                         day: Math.max(1, Math.min(31, Number(r.day) || 1)), autoPaid: r.autoPaid !== false,
                         active: r.active !== false, nextDate: String(r.nextDate || '')
+                    })) : [];
+                    parsed.investments = Array.isArray(parsed.investments) ? parsed.investments.map(a => ({
+                        id: String(a.id || ('inv_' + Math.random().toString(36).slice(2, 8))),
+                        name: String(a.name || 'Aset'),
+                        symbol: String(a.symbol || ''),
+                        assetType: String(a.assetType || 'Aset Lainnya'),
+                        platform: String(a.platform || ''),
+                        unit: Math.max(0, Number(a.unit) || 0),
+                        unitLabel: String(a.unitLabel || 'unit'),
+                        buyPrice: Math.max(0, Number(a.buyPrice) || 0),
+                        currentPrice: Math.max(0, Number(a.currentPrice) || 0),
+                        buyDate: normalizeIsoDate(a.buyDate) || String(a.buyDate || ''),
+                        notes: String(a.notes || ''),
+                        realizedPnl: Number(a.realizedPnl) || 0,
+                        dividends: Math.max(0, Number(a.dividends) || 0),
+                        history: Array.isArray(a.history) ? a.history : []
                     })) : [];
                     return parsed;
                 }
@@ -1472,7 +1729,7 @@
         }
 
         function isOverlayOpen() {
-            return isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('savings-modal') || isVisibleOverlay('savings-move-modal') || isVisibleOverlay('recurring-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
+            return isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('savings-modal') || isVisibleOverlay('savings-move-modal') || isVisibleOverlay('recurring-modal') || isVisibleOverlay('inv-modal') || isVisibleOverlay('inv-action-modal') || isVisibleOverlay('inv-history-modal') || isVisibleOverlay('confirm-action-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
         }
 
         function closeTopOverlay() {
@@ -1481,6 +1738,10 @@
             if (isVisibleOverlay('savings-move-modal')) { closeSavingsMoveModal(); return true; }
             if (isVisibleOverlay('savings-modal')) { closeSavingsModal(); return true; }
             if (isVisibleOverlay('recurring-modal')) { closeRecurringModal(); return true; }
+            if (isVisibleOverlay('inv-action-modal')) { closeInvActionModal(); return true; }
+            if (isVisibleOverlay('inv-history-modal')) { closeInvHistoryModal(); return true; }
+            if (isVisibleOverlay('inv-modal')) { closeInvestmentModal(); return true; }
+            if (isVisibleOverlay('confirm-action-modal')) { closeConfirmModal(); return true; }
             if (isVisibleOverlay('input-modal')) { closeInputModal(); return true; }
             if (isVisibleOverlay('notif-drawer')) { closeNotifDrawer(); return true; }
             if (isSidebarOpenMobile()) { closeSidebarMobile(); return true; }
@@ -1509,11 +1770,6 @@
             let rearm = true;
 
             if (closeTopOverlay()) {
-            } else if (currentActiveTab === 'transactions' || currentActiveTab === 'cfmonthly') {
-                switchTab('dashboard');
-            } else if (tabStack.length > 1) {
-                tabStack.pop();
-                switchTab(tabStack[tabStack.length - 1], true);
             } else if (currentActiveTab !== 'dashboard') {
                 switchTab('dashboard');
             } else {
@@ -1600,7 +1856,7 @@
 
         function switchTab(tabName, skipStack = false) {
             currentActiveTab = tabName;
-            ['dashboard', 'cfmonthly', 'debts', 'transactions', 'savings', 'recurring', 'settings'].forEach(v => {
+            ['dashboard', 'cfmonthly', 'debts', 'transactions', 'savings', 'recurring', 'investments', 'settings'].forEach(v => {
                 const el = document.getElementById('view-' + v);
                 if (el) {
                     el.classList.add('hidden');
@@ -2468,7 +2724,8 @@
                 debts: appState.debts,
                 categories: appState.categories,
                 savings: appState.savings || [],
-                recurring: appState.recurring || []
+                recurring: appState.recurring || [],
+                investments: appState.investments || []
             };
         }
 
@@ -2811,6 +3068,7 @@ function readJsonRows(ss, name) {
                 if (Array.isArray(data.categories) && data.categories.length > 0) appState.categories = data.categories;
                 if (Array.isArray(data.savings) && data.savings.length > 0) appState.savings = data.savings;
                 if (Array.isArray(data.recurring) && data.recurring.length > 0) appState.recurring = data.recurring;
+                if (Array.isArray(data.investments) && data.investments.length > 0) appState.investments = data.investments;
                 if (data.updatedAt) appState.updatedAt = String(data.updatedAt);
                 saveState(true);
                 const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
@@ -2940,7 +3198,7 @@ function readJsonRows(ss, name) {
         }
 
         function renderAll() {
-            try { renderSavings(); renderRecurring(); } catch (e) { console.error(e); }
+            try { renderSavings(); renderRecurring(); renderInvestments(); } catch (e) { console.error(e); }
             const totalBalance = appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
             animateNumber('stat-balance', totalBalance);
             document.getElementById('stat-wallet-sub').innerHTML = `<span>${appState.wallets.length} akun aktif</span><i class="fa-solid fa-chevron-right text-[8px] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>`;
@@ -4113,6 +4371,536 @@ function readJsonRows(ss, name) {
                 appState.recurring.splice(i, 1);
                 saveState(); showToast('Aturan dihapus');
             });
+        }
+
+        // ===================== INVESTASI & ASET =====================
+        const INV_UNIT_DEFAULTS = {
+            'Saham': 'lembar',
+            'Reksa Dana': 'unit',
+            'Emas': 'gram',
+            'Obligasi / SBN': 'unit',
+            'Kripto': 'koin',
+            'Deposito': 'bilyet',
+            'Properti': 'unit',
+            'Kendaraan': 'unit',
+            'Aset Lainnya': 'unit'
+        };
+        const INV_TYPE_BADGES = {
+            'Saham': { bg: 'bg-sky-500/15 text-sky-300 border-sky-500/30', hex: '#38bdf8', grad: 'linear-gradient(90deg, #0ea5e9, #22d3ee)' },
+            'Reksa Dana': { bg: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', hex: '#34d399', grad: 'linear-gradient(90deg, #10b981, #2dd4bf)' },
+            'Emas': { bg: 'bg-amber-500/15 text-amber-300 border-amber-500/30', hex: '#fbbf24', grad: 'linear-gradient(90deg, #f59e0b, #fde047)' },
+            'Obligasi / SBN': { bg: 'bg-teal-500/15 text-teal-300 border-teal-500/30', hex: '#2dd4bf', grad: 'linear-gradient(90deg, #14b8a6, #34d399)' },
+            'Kripto': { bg: 'bg-purple-500/15 text-purple-300 border-purple-500/30', hex: '#c084fc', grad: 'linear-gradient(90deg, #a855f7, #f472b6)' },
+            'Deposito': { bg: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30', hex: '#818cf8', grad: 'linear-gradient(90deg, #6366f1, #38bdf8)' },
+            'Properti': { bg: 'bg-rose-500/15 text-rose-300 border-rose-500/30', hex: '#fb7185', grad: 'linear-gradient(90deg, #f43f5e, #fb923c)' },
+            'Kendaraan': { bg: 'bg-orange-500/15 text-orange-300 border-orange-500/30', hex: '#fb923c', grad: 'linear-gradient(90deg, #f97316, #fbbf24)' },
+            'Aset Lainnya': { bg: 'bg-slate-600/30 text-slate-300 border-slate-500/30', hex: '#94a3b8', grad: 'linear-gradient(90deg, #64748b, #94a3b8)' }
+        };
+
+        function formatUnit(u) {
+            const n = Number(u) || 0;
+            return Number.isInteger(n) ? n.toLocaleString('id-ID') : n.toLocaleString('id-ID', { maximumFractionDigits: 6 });
+        }
+
+        function syncInvUnitPlaceholder() {
+            const type = document.getElementById('inv-type').value;
+            const unitLabel = document.getElementById('inv-unit-label');
+            if (unitLabel && (!unitLabel.value || Object.values(INV_UNIT_DEFAULTS).includes(unitLabel.value))) {
+                unitLabel.value = INV_UNIT_DEFAULTS[type] || 'unit';
+            }
+        }
+
+        function toggleInvWalletSelect() {
+            const cb = document.getElementById('inv-deduct-wallet');
+            const wrap = document.getElementById('inv-wallet-select-wrap');
+            if (cb && wrap) wrap.classList.toggle('hidden', !cb.checked);
+        }
+
+        function updateInvModalPreview() {
+            const u = Math.max(0, Number(document.getElementById('inv-unit').value) || 0);
+            const cp = Math.max(0, Number(document.getElementById('inv-current-price').value) || 0);
+            const el = document.getElementById('inv-modal-preview');
+            if (el) el.textContent = formatRp(u * cp);
+        }
+
+        function openInvestmentModal(id) {
+            const a = id ? (appState.investments || []).find(x => x.id === id) : null;
+            document.getElementById('inv-id').value = a ? a.id : '';
+            document.getElementById('inv-name').value = a ? a.name : '';
+            document.getElementById('inv-symbol').value = a ? (a.symbol || '') : '';
+            document.getElementById('inv-type').value = a ? (a.assetType || 'Saham') : 'Saham';
+            document.getElementById('inv-platform').value = a ? (a.platform || '') : '';
+            document.getElementById('inv-unit').value = a ? a.unit : '';
+            document.getElementById('inv-unit-label').value = a ? (a.unitLabel || 'unit') : (INV_UNIT_DEFAULTS['Saham'] || 'lembar');
+            document.getElementById('inv-buy-price').value = a ? a.buyPrice : '';
+            document.getElementById('inv-current-price').value = a ? a.currentPrice : '';
+            document.getElementById('inv-buy-date').value = a ? (normalizeIsoDate(a.buyDate) || localIso(new Date())) : localIso(new Date());
+            document.getElementById('inv-notes').value = a ? (a.notes || '') : '';
+            document.getElementById('inv-modal-title').textContent = a ? 'Edit Investasi / Aset' : 'Tambah Investasi / Aset';
+            document.getElementById('inv-modal-submit').textContent = a ? 'Perbarui Aset' : 'Simpan Aset';
+
+            const deductBox = document.getElementById('inv-wallet-deduct-box');
+            const deductCb = document.getElementById('inv-deduct-wallet');
+            if (deductBox && deductCb) {
+                deductBox.classList.toggle('hidden', Boolean(a));
+                deductCb.checked = false;
+                toggleInvWalletSelect();
+                populateWalletSelectElement(document.getElementById('inv-wallet-id'), appState.wallets[0].id);
+            }
+            updateInvModalPreview();
+            openMoveModalShell('inv-modal');
+        }
+
+        function closeInvestmentModal() { closeModalShell('inv-modal'); }
+
+        function saveInvestment(e) {
+            e.preventDefault();
+            const id = document.getElementById('inv-id').value;
+            const name = document.getElementById('inv-name').value.trim();
+            const symbol = document.getElementById('inv-symbol').value.trim().toUpperCase();
+            const assetType = document.getElementById('inv-type').value;
+            const platform = document.getElementById('inv-platform').value.trim();
+            const unit = Math.max(0, Number(document.getElementById('inv-unit').value) || 0);
+            const unitLabel = document.getElementById('inv-unit-label').value.trim() || 'unit';
+            const buyPrice = Math.max(0, Number(document.getElementById('inv-buy-price').value) || 0);
+            const currentPrice = Math.max(0, Number(document.getElementById('inv-current-price').value) || 0);
+            const buyDate = normalizeIsoDate(document.getElementById('inv-buy-date').value) || localIso(new Date());
+            const notes = document.getElementById('inv-notes').value.trim();
+            if (!name || unit <= 0) return;
+
+            if (!Array.isArray(appState.investments)) appState.investments = [];
+            if (id) {
+                const existing = appState.investments.find(x => x.id === id);
+                if (existing) {
+                    Object.assign(existing, { name, symbol, assetType, platform, unit, unitLabel, buyPrice, currentPrice, buyDate, notes });
+                }
+                closeInvestmentModal(); saveState();
+                showToast(`Aset "${name}" diperbarui`);
+                return;
+            }
+
+            const totalBuy = Math.round(unit * buyPrice);
+            const deduct = document.getElementById('inv-deduct-wallet').checked;
+            const walletId = ensureWalletExists(document.getElementById('inv-wallet-id').value);
+            if (deduct && totalBuy > 0) {
+                const w = appState.wallets.find(x => x.id === walletId);
+                if (w && (Number(w.balance) || 0) < totalBuy) {
+                    showToast(`Saldo ${w.name} tidak cukup (${formatRp(w.balance)})`);
+                    return;
+                }
+                adjustWalletBalance(walletId, -totalBuy);
+                const cat = appState.categories.includes('Investasi') ? 'Investasi' : (appState.categories.includes('Lainnya') ? 'Lainnya' : appState.categories[0]);
+                appState.transactions.unshift({
+                    id: 'tx_inv_' + Date.now(),
+                    title: `Beli ${assetType}: ${name}`,
+                    amount: totalBuy,
+                    type: 'expense',
+                    category: cat,
+                    date: buyDate,
+                    walletId,
+                    paid: true
+                });
+            }
+
+            appState.investments.unshift({
+                id: 'inv_' + Date.now(),
+                name, symbol, assetType, platform, unit, unitLabel, buyPrice, currentPrice, buyDate, notes,
+                realizedPnl: 0, dividends: 0,
+                history: [{
+                    id: 'ih_' + Date.now(),
+                    date: buyDate,
+                    action: 'buy',
+                    unit,
+                    pricePerUnit: buyPrice,
+                    totalAmount: totalBuy,
+                    walletId: deduct ? walletId : '',
+                    note: 'Pembelian awal'
+                }]
+            });
+            closeInvestmentModal(); saveState();
+            showToast(deduct ? `Aset "${name}" disimpan & saldo dipotong` : `Aset "${name}" ditambahkan`);
+        }
+
+        function openInvActionModal(id, mode) {
+            const a = (appState.investments || []).find(x => x.id === id);
+            if (!a) return;
+            document.getElementById('inv-act-id').value = a.id;
+            document.getElementById('inv-act-mode').value = mode;
+            document.getElementById('inv-act-name').textContent = a.symbol ? `${a.name} (${a.symbol})` : a.name;
+            document.getElementById('inv-act-holding').textContent = `${formatUnit(a.unit)} ${a.unitLabel}`;
+            document.getElementById('inv-act-note').value = '';
+
+            const unitWrap = document.getElementById('inv-act-unit-wrap');
+            const unitInp = document.getElementById('inv-act-unit');
+            const priceInp = document.getElementById('inv-act-price');
+            const walletBox = document.getElementById('inv-act-wallet-box');
+            const syncCb = document.getElementById('inv-act-sync-wallet');
+            const walletSel = document.getElementById('inv-act-wallet');
+            const previewBox = document.getElementById('inv-act-preview');
+
+            populateWalletSelectElement(walletSel, appState.wallets[0].id);
+
+            if (mode === 'buy') {
+                document.getElementById('inv-act-title').textContent = 'Beli Lagi / Top Up Aset';
+                document.getElementById('inv-act-sub').textContent = 'Menambah unit & menghitung ulang harga beli rata-rata';
+                document.getElementById('inv-act-unit-label').textContent = `Jumlah Tambah (${a.unitLabel})`;
+                document.getElementById('inv-act-price-label').textContent = `Harga Beli per ${a.unitLabel} (Rp)`;
+                document.getElementById('inv-act-wallet-check-label').textContent = 'Potong saldo dompet & catat pengeluaran';
+                document.getElementById('inv-act-submit').textContent = 'Catat Pembelian';
+                unitWrap.classList.remove('hidden');
+                unitInp.required = true; unitInp.value = '';
+                priceInp.value = a.currentPrice || a.buyPrice || '';
+                walletBox.classList.remove('hidden');
+                syncCb.checked = true; walletSel.classList.remove('hidden');
+                previewBox.classList.remove('hidden');
+            } else if (mode === 'sell') {
+                document.getElementById('inv-act-title').textContent = 'Jual / Cairkan Aset';
+                document.getElementById('inv-act-sub').textContent = 'Mengurangi unit & mencatat keuntungan/kerugian terealisasi';
+                document.getElementById('inv-act-unit-label').textContent = `Jumlah Jual (maks ${formatUnit(a.unit)} ${a.unitLabel})`;
+                document.getElementById('inv-act-price-label').textContent = `Harga Jual per ${a.unitLabel} (Rp)`;
+                document.getElementById('inv-act-wallet-check-label').textContent = 'Masukkan hasil jual ke saldo dompet';
+                document.getElementById('inv-act-submit').textContent = 'Jual Aset';
+                unitWrap.classList.remove('hidden');
+                unitInp.required = true; unitInp.value = a.unit;
+                priceInp.value = a.currentPrice || a.buyPrice || '';
+                walletBox.classList.remove('hidden');
+                syncCb.checked = true; walletSel.classList.remove('hidden');
+                previewBox.classList.remove('hidden');
+            } else if (mode === 'revalue') {
+                document.getElementById('inv-act-title').textContent = 'Update Harga Pasar';
+                document.getElementById('inv-act-sub').textContent = 'Perbarui nilai taksiran terkini tanpa mengubah modal beli';
+                document.getElementById('inv-act-price-label').textContent = `Harga Pasar Terbaru per ${a.unitLabel} (Rp)`;
+                document.getElementById('inv-act-submit').textContent = 'Perbarui Harga';
+                unitWrap.classList.add('hidden');
+                unitInp.required = false; unitInp.value = a.unit;
+                priceInp.value = a.currentPrice || '';
+                walletBox.classList.add('hidden');
+                previewBox.classList.remove('hidden');
+            } else if (mode === 'yield') {
+                document.getElementById('inv-act-title').textContent = 'Catat Dividen / Imbal Hasil';
+                document.getElementById('inv-act-sub').textContent = 'Catat dividen, kupon SBN, bunga deposito, atau hasil sewa';
+                document.getElementById('inv-act-price-label').textContent = 'Total Imbal Hasil Diterima (Rp)';
+                document.getElementById('inv-act-wallet-check-label').textContent = 'Masukkan imbal hasil ke saldo dompet';
+                document.getElementById('inv-act-submit').textContent = 'Catat Imbal Hasil';
+                unitWrap.classList.add('hidden');
+                unitInp.required = false; unitInp.value = 1;
+                priceInp.value = '';
+                walletBox.classList.remove('hidden');
+                syncCb.checked = true; walletSel.classList.remove('hidden');
+                previewBox.classList.add('hidden');
+            }
+            updateInvActionPreview();
+            openMoveModalShell('inv-action-modal');
+        }
+
+        function closeInvActionModal() { closeModalShell('inv-action-modal'); }
+
+        function updateInvActionPreview() {
+            const mode = document.getElementById('inv-act-mode').value;
+            const a = (appState.investments || []).find(x => x.id === document.getElementById('inv-act-id').value);
+            const u = Math.max(0, Number(document.getElementById('inv-act-unit').value) || 0);
+            const p = Math.max(0, Number(document.getElementById('inv-act-price').value) || 0);
+            const totalEl = document.getElementById('inv-act-total');
+            if (!totalEl || !a) return;
+            if (mode === 'revalue') {
+                totalEl.textContent = formatRp(a.unit * p);
+            } else if (mode === 'sell') {
+                const pnl = Math.round((p - a.buyPrice) * u);
+                const sign = pnl >= 0 ? '+' : '-';
+                totalEl.textContent = `${formatRp(u * p)} (${sign}${formatRp(Math.abs(pnl))})`;
+            } else {
+                totalEl.textContent = formatRp(u * p);
+            }
+        }
+
+        function submitInvAction(e) {
+            e.preventDefault();
+            const id = document.getElementById('inv-act-id').value;
+            const mode = document.getElementById('inv-act-mode').value;
+            const a = (appState.investments || []).find(x => x.id === id);
+            if (!a) return;
+            const unit = Math.max(0, Number(document.getElementById('inv-act-unit').value) || 0);
+            const price = Math.max(0, Number(document.getElementById('inv-act-price').value) || 0);
+            const syncWallet = document.getElementById('inv-act-sync-wallet').checked;
+            const walletId = ensureWalletExists(document.getElementById('inv-act-wallet').value);
+            const note = document.getElementById('inv-act-note').value.trim();
+            const today = localIso(new Date());
+            if (!Array.isArray(a.history)) a.history = [];
+
+            if (mode === 'buy') {
+                if (unit <= 0) return;
+                const total = Math.round(unit * price);
+                if (syncWallet && total > 0) {
+                    const w = appState.wallets.find(x => x.id === walletId);
+                    if (w && (Number(w.balance) || 0) < total) {
+                        showToast(`Saldo ${w.name} tidak cukup (${formatRp(w.balance)})`);
+                        return;
+                    }
+                    adjustWalletBalance(walletId, -total);
+                    const cat = appState.categories.includes('Investasi') ? 'Investasi' : (appState.categories.includes('Lainnya') ? 'Lainnya' : appState.categories[0]);
+                    appState.transactions.unshift({ id: 'tx_inv_' + Date.now(), title: `Top Up ${a.name}`, amount: total, type: 'expense', category: cat, date: today, walletId, paid: true });
+                }
+                const oldCost = a.unit * a.buyPrice;
+                const newUnit = a.unit + unit;
+                a.buyPrice = newUnit > 0 ? Math.round((oldCost + total) / newUnit) : price;
+                a.unit = newUnit;
+                if (price > 0) a.currentPrice = price;
+                a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'buy', unit, pricePerUnit: price, totalAmount: total, walletId: syncWallet ? walletId : '', note: note || 'Top up aset' });
+                closeInvActionModal(); saveState();
+                showToast(`Top up ${formatUnit(unit)} ${a.unitLabel} ${a.name} berhasil`);
+            } else if (mode === 'sell') {
+                if (unit <= 0 || unit > a.unit) { showToast(`Jumlah jual maksimal ${formatUnit(a.unit)} ${a.unitLabel}`); return; }
+                const total = Math.round(unit * price);
+                const realized = Math.round((price - a.buyPrice) * unit);
+                a.unit = Math.max(0, Number((a.unit - unit).toFixed(8)));
+                a.realizedPnl = (Number(a.realizedPnl) || 0) + realized;
+                if (price > 0) a.currentPrice = price;
+                if (syncWallet && total > 0) {
+                    adjustWalletBalance(walletId, total);
+                    const cat = appState.categories.includes('Investasi') ? 'Investasi' : (appState.categories.includes('Lainnya') ? 'Lainnya' : appState.categories[0]);
+                    appState.transactions.unshift({ id: 'tx_inv_' + Date.now(), title: `Jual ${a.name}`, amount: total, type: 'income', category: cat, date: today, walletId, paid: true });
+                }
+                a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'sell', unit, pricePerUnit: price, totalAmount: total, realizedPnl: realized, walletId: syncWallet ? walletId : '', note: note || 'Penjualan aset' });
+                closeInvActionModal(); saveState();
+                showToast(`Terjual ${formatUnit(unit)} ${a.unitLabel} ${a.name} (${realized >= 0 ? '+' : '-'}${formatRp(Math.abs(realized))})`);
+            } else if (mode === 'revalue') {
+                a.currentPrice = price;
+                a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'revalue', unit: a.unit, pricePerUnit: price, totalAmount: Math.round(a.unit * price), note: note || 'Update harga pasar' });
+                closeInvActionModal(); saveState();
+                showToast(`Harga ${a.name} diperbarui ke ${formatRp(price)}`);
+            } else if (mode === 'yield') {
+                if (price <= 0) return;
+                const amt = Math.round(price);
+                a.dividends = (Number(a.dividends) || 0) + amt;
+                if (syncWallet) {
+                    adjustWalletBalance(walletId, amt);
+                    const cat = appState.categories.includes('Gaji') ? 'Gaji' : (appState.categories.includes('Lainnya') ? 'Lainnya' : appState.categories[0]);
+                    appState.transactions.unshift({ id: 'tx_inv_' + Date.now(), title: `Imbal Hasil ${a.name}`, amount: amt, type: 'income', category: cat, date: today, walletId, paid: true });
+                }
+                a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'yield', unit: 1, pricePerUnit: amt, totalAmount: amt, walletId: syncWallet ? walletId : '', note: note || 'Dividen / Imbal hasil' });
+                closeInvActionModal(); saveState();
+                showToast(`Imbal hasil ${formatRp(amt)} untuk ${a.name} dicatat`);
+            }
+        }
+
+        function openInvHistoryModal(id) {
+            const a = (appState.investments || []).find(x => x.id === id);
+            if (!a) return;
+            document.getElementById('inv-hist-title').textContent = `Riwayat: ${a.name}`;
+            document.getElementById('inv-hist-sub').textContent = `${a.assetType}${a.platform ? ' • ' + a.platform : ''}`;
+            const hist = a.history || [];
+            const labels = { buy: ['Beli', 'text-sky-400 bg-sky-500/15'], sell: ['Jual', 'text-amber-300 bg-amber-500/15'], revalue: ['Update Harga', 'text-purple-300 bg-purple-500/15'], yield: ['Imbal Hasil', 'text-emerald-400 bg-emerald-500/15'] };
+            document.getElementById('inv-hist-list').innerHTML = hist.length
+                ? hist.map(h => {
+                    const [lbl, cls] = labels[h.action] || ['Mutasi', 'text-slate-300 bg-darkinput'];
+                    return `<div class="py-2 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${cls}">${lbl}</span>
+                                <span class="text-[10px] text-slate-400">${formatDateId(h.date)}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-200 truncate mt-0.5">${escapeHtml(h.note || '-')}${h.action === 'buy' || h.action === 'sell' ? ` (${formatUnit(h.unit)} ${escapeHtml(a.unitLabel)} @ ${formatRp(h.pricePerUnit)})` : ''}</p>
+                        </div>
+                        <span class="text-xs font-bold text-white tabular-nums shrink-0">${formatRp(h.totalAmount)}</span>
+                    </div>`;
+                }).join('')
+                : `<p class="text-xs text-slate-400 py-4 text-center">Belum ada riwayat mutasi.</p>`;
+            openMoveModalShell('inv-history-modal');
+        }
+        function closeInvHistoryModal() { closeModalShell('inv-history-modal'); }
+
+        function deleteInvestment(id) {
+            const idx = (appState.investments || []).findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const name = appState.investments[idx].name;
+            openConfirmModal('Hapus Aset', `Hapus "${name}" dari daftar investasi & aset? Riwayat transaksi dompet yang sudah tercatat tidak ikut terhapus.`, () => {
+                const i = (appState.investments || []).findIndex(x => x.id === id);
+                if (i === -1) return;
+                appState.investments.splice(i, 1);
+                saveState();
+                showToast(`Aset "${name}" dihapus`);
+            });
+        }
+
+        function renderInvestments() {
+            const assets = appState.investments || [];
+            const totalValue = assets.reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)), 0);
+            const totalCost = assets.reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.buyPrice) || 0)), 0);
+            const totalUnrealized = totalValue - totalCost;
+            const pnlPct = totalCost > 0 ? ((totalUnrealized / totalCost) * 100) : 0;
+            const totalRealized = assets.reduce((s, a) => s + (Number(a.realizedPnl) || 0) + (Number(a.dividends) || 0), 0);
+
+            const walletTotal = (appState.wallets || []).reduce((s, w) => s + (Number(w.balance) || 0), 0);
+            const savingsTotal = (appState.savings || []).reduce((s, g) => s + (Number(g.saved) || 0), 0);
+            const debtTotal = (appState.debts || []).filter(d => !d.paid).reduce((s, d) => s + (Number(d.amount) || 0), 0);
+            const netWorth = walletTotal + savingsTotal + totalValue - debtTotal;
+
+            // Dashboard summary card
+            const dVal = document.getElementById('dash-inv-value');
+            const dPnl = document.getElementById('dash-inv-pnl');
+            const dNet = document.getElementById('dash-net-worth');
+            if (dVal) dVal.textContent = formatRpShort(totalValue);
+            if (dPnl) {
+                const sign = totalUnrealized >= 0 ? '+' : '-';
+                dPnl.textContent = `${sign}${formatRpShort(Math.abs(totalUnrealized))} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%)`;
+                dPnl.className = `text-xs font-bold tabular-nums truncate ${totalUnrealized >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            }
+            if (dNet) {
+                dNet.textContent = (netWorth < 0 ? '-' : '') + formatRpShort(Math.abs(netWorth));
+                dNet.className = `text-xs font-bold tabular-nums truncate ${netWorth >= 0 ? 'text-sky-300' : 'text-rose-400'}`;
+            }
+
+            const vEl = document.getElementById('inv-total-value');
+            if (!vEl) return;
+            vEl.textContent = formatRp(totalValue);
+            document.getElementById('inv-count-sub').textContent = `${assets.filter(a => a.unit > 0).length} aset aktif • ${assets.length} total`;
+            document.getElementById('inv-total-cost').textContent = formatRp(totalCost);
+            document.getElementById('inv-realized-sub').textContent = `Realisasi & Dividen: ${formatRp(totalRealized)}`;
+
+            const pnlEl = document.getElementById('inv-total-pnl');
+            const sign = totalUnrealized >= 0 ? '+' : '-';
+            pnlEl.textContent = `${sign}${formatRp(Math.abs(totalUnrealized))}`;
+            pnlEl.className = `text-sm sm:text-base font-bold my-0.5 truncate tabular-nums ${totalUnrealized >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            document.getElementById('inv-pnl-pct').textContent = `${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(2)}% dari modal`;
+
+            const nwEl = document.getElementById('inv-net-worth');
+            nwEl.textContent = (netWorth < 0 ? '-' : '') + formatRp(Math.abs(netWorth));
+            nwEl.className = `text-sm sm:text-base font-bold my-0.5 truncate tabular-nums ${netWorth >= 0 ? 'text-purple-300' : 'text-rose-400'}`;
+
+            // Allocation Donut + Bars
+            const allocBody = document.getElementById('inv-allocation-body');
+            const allocBadge = document.getElementById('inv-alloc-badge');
+            const allocMap = {};
+            assets.forEach(a => {
+                const val = (Number(a.unit) || 0) * (Number(a.currentPrice) || 0);
+                if (val <= 0) return;
+                const t = a.assetType || 'Aset Lainnya';
+                allocMap[t] = (allocMap[t] || 0) + val;
+            });
+            const allocRows = Object.entries(allocMap).map(([name, val]) => ({ name, val })).sort((a, b) => b.val - a.val);
+            if (allocBadge) allocBadge.textContent = `${allocRows.length} kategori`;
+
+            if (allocBody) {
+                if (!allocRows.length) {
+                    allocBody.innerHTML = `<p class="text-[11px] text-slate-400 py-3 text-center">Tambahkan aset untuk melihat grafik alokasi portofolio.</p>`;
+                } else {
+                    const size = 104, cx = 52, cy = 52, r = 37, sw = 13, circ = 2 * Math.PI * r;
+                    let cumPct = 0;
+                    const segs = allocRows.map(row => {
+                        const pct = totalValue > 0 ? row.val / totalValue : 0;
+                        const segLen = Math.max(0, pct * circ);
+                        const gap = allocRows.length > 1 ? Math.min(2.5, segLen * 0.25) : 0;
+                        const da = `${Math.max(1, segLen - gap).toFixed(2)} ${(circ - Math.max(1, segLen - gap)).toFixed(2)}`;
+                        const doff = (-cumPct * circ).toFixed(2);
+                        cumPct += pct;
+                        const col = (INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya']).hex;
+                        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="${col}" stroke-width="${sw}" stroke-dasharray="${da}" stroke-dashoffset="${doff}"></circle>`;
+                    }).join('');
+
+                    allocBody.innerHTML = `
+                        <div class="py-2 flex items-center gap-3.5">
+                            <div class="relative shrink-0" style="width:${size}px;height:${size}px;">
+                                <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
+                                    <circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${sw}"></circle>
+                                    ${segs}
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2 pointer-events-none">
+                                    <span class="text-[9px] text-slate-400 leading-tight">Aset</span>
+                                    <span class="text-[10px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalValue)}</span>
+                                </div>
+                            </div>
+                            <div class="flex-1 min-w-0 space-y-1.5">
+                                ${allocRows.map(row => {
+                                    const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
+                                    const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
+                                    return `<div class="space-y-0.5">
+                                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                                            <div class="flex items-center gap-1.5 min-w-0">
+                                                <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${meta.hex};"></span>
+                                                <span class="text-slate-200 truncate">${escapeHtml(row.name)}</span>
+                                                <span class="text-[9px] text-slate-400 tabular-nums">${share}%</span>
+                                            </div>
+                                            <span class="font-bold text-white tabular-nums shrink-0">${formatRp(row.val)}</span>
+                                        </div>
+                                        <div style="width:100%;height:5px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
+                                            <div style="width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
+                                        </div>
+                                    </div>`;
+                                }).join('')}
+                            </div>
+                        </div>`;
+                }
+            }
+
+            // Filter & List
+            const q = (document.getElementById('inv-search')?.value || '').trim().toLowerCase();
+            const fType = document.getElementById('inv-filter-type')?.value || 'all';
+            const filtered = assets.filter(a => {
+                if (fType !== 'all' && a.assetType !== fType) return false;
+                if (q && !`${a.name} ${a.symbol} ${a.platform} ${a.assetType}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            const listEl = document.getElementById('inv-list');
+            if (!listEl) return;
+            if (!filtered.length) {
+                listEl.innerHTML = `<div class="page-section-card text-center text-[11px] text-slate-400 py-6">${assets.length ? 'Tidak ada aset yang cocok dengan filter.' : 'Belum ada data investasi & aset. Tekan <b class="text-emerald-400">+ Tambah Aset</b> untuk mulai mencatat portofolio Anda.'}</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map((a, idx) => {
+                const val = (Number(a.unit) || 0) * (Number(a.currentPrice) || 0);
+                const cost = (Number(a.unit) || 0) * (Number(a.buyPrice) || 0);
+                const pnl = val - cost;
+                const pct = cost > 0 ? (pnl / cost) * 100 : 0;
+                const meta = INV_TYPE_BADGES[a.assetType] || INV_TYPE_BADGES['Aset Lainnya'];
+                const up = pnl >= 0;
+                return `
+                    <div style="animation-delay:${Math.min(idx * 40, 280)}ms" class="animate-list-item page-section-card !border-darkborder space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="text-xs font-bold text-white truncate">${escapeHtml(a.name)}</span>
+                                    ${a.symbol ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-darkinput text-slate-200 border border-darkborder">${escapeHtml(a.symbol)}</span>` : ''}
+                                    <span class="text-[9px] font-semibold px-1.5 py-0.5 rounded border ${meta.bg}">${escapeHtml(a.assetType)}</span>
+                                </div>
+                                <p class="text-[10px] text-slate-400 mt-0.5 truncate">
+                                    ${formatUnit(a.unit)} ${escapeHtml(a.unitLabel)}${a.platform ? ' • ' + escapeHtml(a.platform) : ''}${a.buyDate ? ' • Beli ' + formatDateId(a.buyDate) : ''}
+                                </p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <p class="text-xs sm:text-sm font-bold text-white tabular-nums">${formatRp(val)}</p>
+                                <p class="text-[10px] font-bold tabular-nums ${up ? 'text-emerald-400' : 'text-rose-400'}">${up ? '+' : '-'}${formatRp(Math.abs(pnl))} (${up ? '+' : ''}${pct.toFixed(1)}%)</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-1.5 bg-darkinput/60 border border-darkborder rounded-lg px-2.5 py-1.5 text-[10px]">
+                            <div class="min-w-0">
+                                <span class="text-slate-400 block">Modal / Unit</span>
+                                <span class="font-semibold text-slate-200 tabular-nums truncate block">${formatRp(a.buyPrice)}</span>
+                            </div>
+                            <div class="min-w-0">
+                                <span class="text-slate-400 block">Harga Kini</span>
+                                <span class="font-semibold text-white tabular-nums truncate block">${formatRp(a.currentPrice)}</span>
+                            </div>
+                            <div class="min-w-0 text-right">
+                                <span class="text-slate-400 block">Dividen / Realisasi</span>
+                                <span class="font-semibold text-emerald-400 tabular-nums truncate block">${formatRp((Number(a.realizedPnl) || 0) + (Number(a.dividends) || 0))}</span>
+                            </div>
+                        </div>
+                        ${a.notes ? `<p class="text-[10px] text-slate-400 italic truncate"><i class="fa-solid fa-circle-info mr-1 text-slate-500"></i>${escapeHtml(a.notes)}</p>` : ''}
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <button onclick="openInvActionModal('${a.id}', 'buy')" class="px-2.5 py-1.5 rounded-lg bg-sky-600/20 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[10px] font-semibold transition">+ Beli</button>
+                            <button onclick="openInvActionModal('${a.id}', 'sell')" class="px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 hover:bg-amber-600 hover:text-white text-[10px] font-semibold transition">Jual</button>
+                            <button onclick="openInvActionModal('${a.id}', 'revalue')" class="px-2.5 py-1.5 rounded-lg bg-purple-500/15 border border-purple-500/30 text-purple-300 hover:bg-purple-600 hover:text-white text-[10px] font-semibold transition">Update Harga</button>
+                            <button onclick="openInvActionModal('${a.id}', 'yield')" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-semibold transition">Dividen</button>
+                            <div class="ml-auto flex items-center gap-1">
+                                <button onclick="openInvHistoryModal('${a.id}')" class="icon-btn rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white text-[10px]" title="Riwayat"><i class="fa-solid fa-receipt"></i></button>
+                                <button onclick="openInvestmentModal('${a.id}')" class="icon-btn rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-amber-300 text-[10px]" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                                <button onclick="deleteInvestment('${a.id}')" class="icon-btn rounded-lg bg-darkinput border border-darkborder text-slate-400 hover:text-rose-400 text-[10px]" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
         }
 
         function bootKasFlowFast() {
