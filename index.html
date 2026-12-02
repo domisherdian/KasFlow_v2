@@ -637,12 +637,11 @@
                         </div>
                     </div>
                     <div class="page-section-card !border-violet-500/25 !p-2 space-y-1.5">
-                        <div class="grid grid-cols-3 gap-1 bg-darkinput p-0.5 rounded-lg text-[10px] font-semibold">
-                            <button type="button" onclick="setTxPeriodMode('all')" id="tx-mode-all" class="py-1 rounded-md bg-brand-600 text-white transition">Semua</button>
-                            <button type="button" onclick="setTxPeriodMode('monthly')" id="tx-mode-monthly" class="py-1 rounded-md text-slate-400 hover:text-white transition">Bulanan</button>
+                        <div class="grid grid-cols-2 gap-1 bg-darkinput p-0.5 rounded-lg text-[10px] font-semibold">
+                            <button type="button" onclick="setTxPeriodMode('monthly')" id="tx-mode-monthly" class="py-1 rounded-md bg-brand-600 text-white transition">Bulanan</button>
                             <button type="button" onclick="setTxPeriodMode('daily')" id="tx-mode-daily" class="py-1 rounded-md text-slate-400 hover:text-white transition">Harian</button>
                         </div>
-                        <div id="tx-month-picker-wrap" class="hidden flex items-center gap-1.5">
+                        <div id="tx-month-picker-wrap" class="flex items-center gap-1.5">
                             <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-8 h-8 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Sebelumnya"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
                             <input type="month" id="filter-tx-month" onchange="renderAll()" class="flex-1 h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
                             <button type="button" onclick="stepTxFilterPeriod(1)" class="w-8 h-8 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Berikutnya"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
@@ -5280,11 +5279,11 @@ function readJsonRows(ss, name) {
             }
         }
 
-        let txPeriodMode = 'all';
+        let txPeriodMode = 'monthly';
 
         function setTxPeriodMode(mode) {
-            txPeriodMode = mode || 'all';
-            ['all', 'monthly', 'daily'].forEach(m => {
+            txPeriodMode = (mode === 'daily') ? 'daily' : 'monthly';
+            ['monthly', 'daily'].forEach(m => {
                 const btn = document.getElementById('tx-mode-' + m);
                 if (!btn) return;
                 if (m === txPeriodMode) {
