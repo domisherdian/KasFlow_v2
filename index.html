@@ -5467,14 +5467,12 @@ function readJsonRows(ss, name) {
                 return `- id="${i.id}" | nama="${i.name}" | kode="${cleanSym}" | jenis="${i.assetType}"`;
             }).join('\n');
 
-            const prompt = `Cari harga pasar terbaru (harga penutupan/terkini di bursa) dalam Rupiah (IDR) untuk daftar aset berikut:\n${listDesc}\n\nAturan:\n1. Untuk saham Indonesia (BEI/IDX, misal ENRG, BBCA, BBRI, TLKM), gunakan harga per 1 lembar saham dalam IDR (bukan per lot).\n2. Untuk emas Antam/Pegadaian, gunakan harga per 1 gram dalam IDR.\n3. Untuk saham AS atau aset USD, konversi ke IDR per 1 unit.\n4. Balas HANYA JSON valid berbentuk object {"<id>": <angka_integer_idr>, ...} tanpa teks tambahan atau markdown.\n5. Jika harga benar-benar tidak diketahui, isi 0.`;
+            const prompt = `Gunakan Google Search untuk mencari harga pasar saham/emas terbaru hari ini (harga penutupan atau perdagangan terakhir yang persis di bursa, JANGAN dibulatkan dan JANGAN menebak) dalam Rupiah (IDR) untuk daftar aset berikut:\n${listDesc}\n\nAturan:\n1. Untuk saham Indonesia (BEI/IDX, misal BBCA, ENRG, BBRI, TLKM), gunakan harga persis per 1 lembar saham dalam IDR (bukan per lot).\n2. Untuk emas Antam/Pegadaian, gunakan harga persis per 1 gram dalam IDR.\n3. Untuk saham AS atau aset USD, konversi ke IDR per 1 unit.\n4. Balas HANYA JSON valid berbentuk object {"<id>": <angka_integer_idr>, ...} tanpa teks tambahan.\n5. Jika tidak ditemukan dari hasil pencarian, wajib isi 0.`;
 
             const attempts = [
                 { model: 'gemini-3.8-flash', useSearch: true },
                 { model: 'gemini-3.6-flash', useSearch: true },
-                { model: 'gemini-3.5-flash-lite', useSearch: true },
-                { model: 'gemini-3.8-flash', useSearch: false },
-                { model: 'gemini-3.5-flash-lite', useSearch: false }
+                { model: 'gemini-3.5-flash-lite', useSearch: true }
             ];
             try {
                 const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 6000);
@@ -5678,18 +5676,20 @@ function readJsonRows(ss, name) {
                 }
 
                 let aiAttempted = false;
+                let priceSource = 'Bursa';
                 if (foundPrice === 0 && appState.geminiApiKey) {
                     aiAttempted = true;
                     const aiRes = await fetchPricesViaGeminiAI([{ id: 'single', name, symbol, assetType }]);
                     foundPrice = aiRes.single || 0;
+                    if (foundPrice > 0) priceSource = 'Pencarian AI';
                 }
 
                 if (foundPrice > 0) {
                     document.getElementById('inv-current-price').value = foundPrice;
                     updateInvModalPreview();
-                    showToast(`Harga ditemukan: ${formatRp(foundPrice)}`);
+                    showToast(`Harga ${priceSource}: ${formatRp(foundPrice)}`);
                 } else if (!aiAttempted && (assetType === 'Saham' || assetType === 'Reksa Dana' || assetType === 'Obligasi / SBN')) {
-                    showToast('Harga tidak ditemukan; coba isi Gemini API Key di Pengaturan atau isi manual');
+                    showToast('Harga bursa tidak terjangkau; isi Gemini API Key atau Deploy ulang Apps Script');
                 }
             } catch (e) {
                 showToast('Gagal cek harga otomatis');
