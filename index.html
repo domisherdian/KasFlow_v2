@@ -2987,19 +2987,25 @@
             const code = `function doGet(e) {
   if (e && e.parameter && e.parameter.action === 'stock' && e.parameter.symbol) {
     try {
-      const sym = String(e.parameter.symbol).trim();
+      const sym = String(e.parameter.symbol).trim().toUpperCase();
+      const isIdx = /\.JK$/i.test(sym);
+      const clean = sym.replace(/\.JK$/i, '');
+      const gfTicker = isIdx ? ('IDX:' + clean) : clean;
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let tmp = ss.getSheetByName('_QuoteTmp');
+      if (!tmp) { tmp = ss.insertSheet('_QuoteTmp'); tmp.hideSheet(); }
+      const cell = tmp.getRange('A1');
+      cell.setFormula('=GOOGLEFINANCE("' + gfTicker + '", "price")');
+      SpreadsheetApp.flush();
+      const val = Number(cell.getValue());
+      if (val > 0) {
+        return ContentService.createTextOutput(JSON.stringify({
+          googleFinancePrice: val,
+          currency: isIdx ? 'IDR' : 'USD'
+        })).setMimeType(ContentService.MimeType.JSON);
+      }
       const yfUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1d';
       const resp = UrlFetchApp.fetch(yfUrl, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
-      if (resp.getResponseCode() === 200) {
-        return ContentService.createTextOutput(resp.getContentText()).setMimeType(ContentService.MimeType.JSON);
-      }
-      const clean = sym.replace(/\.JK$/i, '');
-      const gfUrl = 'https://www.google.com/finance/quote/' + encodeURIComponent(clean) + ':IDX';
-      const gfResp = UrlFetchApp.fetch(gfUrl, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
-      const m = gfResp.getContentText().match(/data-last-price="([0-9.,]+)"/);
-      if (m) {
-        return ContentService.createTextOutput(JSON.stringify({ googleFinancePrice: Number(m[1].replace(/,/g, '')) })).setMimeType(ContentService.MimeType.JSON);
-      }
       return ContentService.createTextOutput(resp.getContentText()).setMimeType(ContentService.MimeType.JSON);
     } catch (err) {
       return ContentService.createTextOutput(JSON.stringify({ error: err.toString() })).setMimeType(ContentService.MimeType.JSON);
@@ -5413,7 +5419,11 @@ function readJsonRows(ss, name) {
                         data = JSON.parse(data.contents);
                     }
                     if (data && Number(data.googleFinancePrice) > 0) {
-                        return Math.round(Number(data.googleFinancePrice));
+                        const gp = Number(data.googleFinancePrice);
+                        const gCurr = String(data.currency || 'IDR').toLowerCase();
+                        if (gCurr === 'idr') return Math.round(gp);
+                        if (idrRates && idrRates[gCurr] > 0) return Math.round(gp / Number(idrRates[gCurr]));
+                        return Math.round(gp);
                     }
                     const meta = data && data.chart && data.chart.result && data.chart.result[0] && data.chart.result[0].meta;
                     if (!meta) continue;
@@ -5545,7 +5555,11 @@ function readJsonRows(ss, name) {
             }
 
             if (!opts.silent && lastErrMsg) {
-                showToast(`Cek harga AI gagal (${lastErrMsg.slice(0, 65)})`);
+                if (/429|quota/i.test(lastErrMsg)) {
+                    showToast('Kuota Gemini AI habis (429). Salin & Deploy ulang Script di Pengaturan untuk cek harga via Google Sheets.');
+                } else {
+                    showToast(`Cek harga AI gagal (${lastErrMsg.slice(0, 65)})`);
+                }
             }
             return {};
         }
