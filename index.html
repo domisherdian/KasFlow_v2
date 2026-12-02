@@ -5144,36 +5144,76 @@ function readJsonRows(ss, name) {
             return Math.round(Number(raw.replace(',', '.')) || 0);
         }
 
-        async function fetchPricesViaGeminiAI(items) {
+        async function fetchPricesViaGeminiAI(items, opts = {}) {
             const key = (appState.geminiApiKey || '').trim();
-            if (!key || !items.length) return {};
-            const listDesc = items.map(i => `- id="${i.id}" | nama="${i.name}" | kode="${i.symbol || ''}" | jenis="${i.assetType}"`).join('\n');
-            const prompt = `Cari harga pasar terbaru saat ini dalam Rupiah (IDR) untuk daftar aset berikut:\n${listDesc}\n\nAturan:\n1. Untuk saham Indonesia (misal BBCA, BBRI, TLKM, BMRI, ASII), gunakan harga per 1 lembar saham dalam IDR.\n2. Untuk emas Antam/Pegadaian, gunakan harga per 1 gram dalam IDR.\n3. Untuk saham AS atau aset USD, konversi ke IDR per 1 unit.\n4. Balas HANYA JSON valid berbentuk object {"<id>": <angka_integer_idr>, ...} tanpa teks tambahan.`;
-            try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
-                const res = await fetchWithTimeout(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        contents: [{ parts: [{ text: prompt }] }],
-                        tools: [{ google_search: {} }]
-                    })
-                }, 20000);
-                if (!res.ok) return {};
-                const data = await res.json();
-                const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ');
-                const match = text.match(/\{[\s\S]*\}/);
-                if (!match) return {};
-                const parsed = JSON.parse(match[0]);
-                const out = {};
-                Object.keys(parsed || {}).forEach(k => {
-                    const num = parseAiPriceNumber(parsed[k]);
-                    if (num > 0) out[k] = num;
-                });
-                return out;
-            } catch (e) {
+            if (!key) {
+                if (!opts.silent) showToast('Isi Gemini API Key di Pengaturan & Sheet untuk cek harga saham');
                 return {};
             }
+            if (!items.length) return {};
+
+            const listDesc = items.map(i => {
+                const cleanSym = String(i.symbol || '').replace(/^IDX:/i, '').replace(/\.JK$/i, '').trim();
+                return `- id="${i.id}" | nama="${i.name}" | kode="${cleanSym}" | jenis="${i.assetType}"`;
+            }).join('\n');
+
+            const prompt = `Berikan harga pasar terbaru (harga penutupan/terkini di pasar) dalam Rupiah (IDR) untuk daftar aset berikut:\n${listDesc}\n\nAturan:\n1. Untuk saham Indonesia (BEI/IDX, misal ENRG, BBCA, BBRI, TLKM), gunakan harga per 1 lembar saham dalam IDR.\n2. Untuk emas Antam/Pegadaian, gunakan harga per 1 gram dalam IDR.\n3. Untuk saham AS atau aset USD, konversi ke IDR per 1 unit.\n4. Balas HANYA JSON valid berbentuk object {"<id>": <angka_integer_idr>, ...} tanpa teks tambahan.\n5. Jika harga tidak diketahui, isi 0.`;
+
+            const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+            let lastErrMsg = '';
+
+            for (const model of models) {
+                try {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+                    const res = await fetchWithTimeout(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: prompt }] }],
+                            generationConfig: {
+                                temperature: 0.1,
+                                responseMimeType: 'application/json'
+                            }
+                        })
+                    }, 20000);
+
+                    if (!res.ok) {
+                        let detail = `HTTP ${res.status}`;
+                        try {
+                            const errJson = await res.json();
+                            if (errJson && errJson.error && errJson.error.message) {
+                                detail = `${res.status}: ${errJson.error.message}`;
+                            }
+                        } catch (e) {}
+                        lastErrMsg = detail;
+                        continue;
+                    }
+
+                    const data = await res.json();
+                    const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ').trim();
+                    const match = text.match(/\{[\s\S]*\}/);
+                    if (!match) {
+                        lastErrMsg = 'Respons AI bukan format JSON';
+                        continue;
+                    }
+
+                    const parsed = JSON.parse(match[0]);
+                    const out = {};
+                    Object.keys(parsed || {}).forEach(k => {
+                        const num = Math.round(Number(parsed[k]) || 0);
+                        if (num > 0) out[k] = num;
+                    });
+                    if (Object.keys(out).length > 0) return out;
+                    lastErrMsg = 'AI mengembalikan harga 0';
+                } catch (e) {
+                    lastErrMsg = (e && e.message) ? e.message : 'Gagal terhubung ke Gemini API';
+                }
+            }
+
+            if (!opts.silent && lastErrMsg) {
+                showToast(`Cek harga AI gagal (${lastErrMsg.slice(0, 65)})`);
+            }
+            return {};
         }
 
         function resolveCryptoIdrPrice(asset, idrRates) {
@@ -5282,6 +5322,8 @@ function readJsonRows(ss, name) {
                 if (foundPrice === 0 && appState.geminiApiKey) {
                     const aiRes = await fetchPricesViaGeminiAI([{ id: 'single', name, symbol, assetType }]);
                     foundPrice = aiRes.single || 0;
+                } else if (foundPrice === 0 && !appState.geminiApiKey && (assetType === 'Saham' || assetType === 'Reksa Dana' || assetType === 'Obligasi / SBN')) {
+                    showToast('Isi Gemini API Key di Pengaturan & Sheet untuk cek harga saham');
                 }
 
                 if (foundPrice > 0) {
