@@ -40,7 +40,7 @@
         .bnav-btn.is-active i { transform: scale(1.2); filter: drop-shadow(0 0 6px currentColor); }
         .bnav-btn.is-active span { font-weight: 700; }
         html, body { overscroll-behavior-x: none; }
-        #views-container { touch-action: pan-y; }
+        #views-container { touch-action: pan-y; overflow-x: clip; position: relative; }
         /* Ikon inline (tanpa CDN Font Awesome) */
         .fa-piggy-bank{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zM16 11h.01'/%3E%3C/svg%3E")}
         .fa-repeat{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4M3 11v-1a4 4 0 014-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 01-4 4H3'/%3E%3C/svg%3E")}
@@ -87,9 +87,8 @@
             overflow-x: hidden;
             -webkit-tap-highlight-color: transparent;
         }
-        ::-webkit-scrollbar { width: 4px; height: 4px; }
-        ::-webkit-scrollbar-track { background: #090d16; }
-        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 9999px; }
+        html, body, * { scrollbar-width: none; -ms-overflow-style: none; }
+        ::-webkit-scrollbar { display: none; width: 0; height: 0; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         @keyframes scanLine { 0%, 100% { top: 12%; } 50% { top: 82%; } }
@@ -121,9 +120,10 @@
         #dashboard-stat-cards { touch-action: pan-y; }
 
         :root { --hdr-h: 56px; }
-        html, body { overscroll-behavior-y: none; }
+        html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+        #app-scroll-shell { -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain; }
         .pin-top {
-            position: sticky; top: var(--hdr-h); z-index: 20;
+            position: sticky; top: 0; z-index: 20;
             background-color: var(--kf-bg);
             border-radius: 0 0 1rem 1rem;
             padding: 8px 0.35rem 8px;
@@ -228,7 +228,6 @@
             border-width: 1px !important;
         }
 
-        ::-webkit-scrollbar-track { background: var(--kf-bg) !important; }
 
         .bg-brand-600 { background-color: var(--kf-primary-dark) !important; }
         .hover\:bg-brand-500:hover, .bg-brand-500 { background-color: var(--kf-primary) !important; }
@@ -309,9 +308,9 @@
         }
     </style>
 </head>
-<body class="font-sans antialiased min-h-screen flex flex-col pb-20 lg:pb-6">
+<body class="font-sans antialiased h-full flex flex-col overflow-hidden">
     <!-- Header Atas Kompak -->
-    <header class="sticky top-0 z-30 bg-darkcard/95 backdrop-blur border-b border-darkborder px-3 py-2.5">
+    <header class="shrink-0 z-30 bg-darkcard/95 backdrop-blur border-b border-darkborder px-3 py-2.5">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
                 <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-darkinput text-slate-300 hover:text-white active:scale-95 transition" aria-label="Menu">
@@ -343,9 +342,10 @@
         <span id="ptr-text">Tarik untuk refresh</span>
     </div>
 
-    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden backdrop-blur-xs"></div>
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden backdrop-blur-sm"></div>
 
-    <div class="max-w-6xl w-full mx-auto flex-1 flex gap-4 px-2.5 sm:px-4 pt-3 min-h-[calc(100vh-56px)]">
+    <div id="app-scroll-shell" class="flex-1 overflow-y-auto overflow-x-clip no-scrollbar pb-20 lg:pb-6">
+    <div class="max-w-6xl w-full mx-auto flex gap-4 px-2.5 sm:px-4 pt-3 min-h-full">
         <!-- Sidebar Navigasi & Pengaturan (Kiri) -->
         <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 lg:w-64 bg-darkcard border-r lg:border border-darkborder lg:rounded-2xl p-3 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-200 overflow-y-auto">
             <div class="space-y-4">
@@ -539,6 +539,7 @@
                             <p id="dash-net-worth" class="text-xs font-bold text-sky-300 tabular-nums truncate">Rp 0</p>
                         </div>
                     </div>
+                    <div id="dash-inv-chart" class="pt-2 border-t border-darkborder"></div>
                 </div>
             </div>
 
@@ -637,9 +638,10 @@
                         </div>
                     </div>
                     <div class="page-section-card !border-violet-500/25 !p-2 space-y-1.5">
-                        <div class="grid grid-cols-2 gap-1 bg-darkinput p-0.5 rounded-lg text-[10px] font-semibold">
+                        <div class="grid grid-cols-3 gap-1 bg-darkinput p-0.5 rounded-lg text-[10px] font-semibold">
                             <button type="button" onclick="setTxPeriodMode('monthly')" id="tx-mode-monthly" class="py-1 rounded-md bg-brand-600 text-white transition">Bulanan</button>
                             <button type="button" onclick="setTxPeriodMode('daily')" id="tx-mode-daily" class="py-1 rounded-md text-slate-400 hover:text-white transition">Harian</button>
+                            <button type="button" onclick="setTxPeriodMode('all')" id="tx-mode-all" class="py-1 rounded-md text-slate-400 hover:text-white transition">Semua</button>
                         </div>
                         <div id="tx-month-picker-wrap" class="flex items-center gap-1.5">
                             <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-8 h-8 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Sebelumnya"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
@@ -776,121 +778,123 @@
                 <div id="inv-list" class="space-y-2.5"></div>
             </div>
 
-            <div id="view-settings" class="hidden space-y-3">
-                <div class="page-section-card !border-amber-500/25 space-y-2.5">
+            <div id="view-settings" class="hidden space-y-2.5">
+                <div class="page-section-card !border-amber-500/25 !p-3 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-xs font-bold text-white">Batas Notifikasi Tagihan</h3>
+                            <p class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Pengingat H-berapa hari sebelum jatuh tempo (default 7 hari). Badge ikon layar utama dikontrol oleh launcher/OS HP.</p>
+                        </div>
+                        <span id="notif-lead-badge" class="text-[9.5px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">H-7 Hari</span>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <input type="number" id="setting-notif-days" min="1" max="365" value="7" placeholder="7" class="w-24 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <button type="button" onclick="saveNotifLeadDays()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold transition">Simpan</button>
+                    </div>
+                </div>
+
+                <div class="page-section-card !border-emerald-500/25 !p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm font-bold text-white">Pengaturan Batas Notifikasi Tagihan</h3>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Munculkan notifikasi & pengingat H-berapa hari sebelum jatuh tempo (default 7 hari). Catatan: badge angka di ikon layar utama HP (seperti WhatsApp/Facebook) dikontrol oleh launcher/OS HP (dan hanya muncul untuk PWA yang diinstal/didukung browser, serta tidak semua launcher Android menampilkan angka di shortcut web/PWA).</p>
+                        <div class="min-w-0">
+                            <h3 class="text-xs font-bold text-white">Saldo Dompet</h3>
+                            <p class="text-[9.5px] text-slate-400 mt-0.5">Kelola nama rekening/dompet, atur saldo, atau tambah baru.</p>
                         </div>
-                        <span id="notif-lead-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">H-7 Hari</span>
+                        <button onclick="saveWalletBalances()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold shrink-0 transition">Simpan</button>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <input type="number" id="setting-notif-days" min="1" max="365" value="7" placeholder="Jumlah hari (misal: 7)" class="w-32 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                        <button type="button" onclick="saveNotifLeadDays()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Simpan Batas Hari</button>
-                    </div>
-                </div>
-                <div class="page-section-card !border-emerald-500/25 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h3 class="text-sm font-bold text-white">Pengaturan Saldo Dompet</h3>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Kelola nama rekening/dompet, atur saldo, atau tambahkan dompet baru.</p>
-                        </div>
-                        <button onclick="saveWalletBalances()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Simpan Saldo</button>
-                    </div>
-                    <div id="settings-wallets-list" class="sym-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                    <div class="pt-2.5 border-t border-darkborder">
-                        <p class="text-[10px] font-semibold text-slate-400 mb-1.5">+ Tambah Saldo / Dompet Lain</p>
-                        <div class="grid grid-cols-2 sm:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)_auto] gap-2">
-                            <input type="text" id="new-wallet-name" placeholder="Nama dompet (misal: BCA, GoPay, Dana)" class="col-span-2 sm:col-span-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                            <input type="number" id="new-wallet-balance" placeholder="Saldo awal (Rp)" class="min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                            <button onclick="addNewWallet()" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-600 hover:text-white text-xs font-bold transition">+ Tambah</button>
+                    <div id="settings-wallets-list" class="sym-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+                    <div class="pt-2 border-t border-darkborder">
+                        <p class="text-[9.5px] font-semibold text-slate-400 mb-1.5">+ Tambah Dompet Baru</p>
+                        <div class="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-1.5">
+                            <input type="text" id="new-wallet-name" placeholder="Nama (BCA, GoPay)" class="min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <input type="number" id="new-wallet-balance" placeholder="Saldo (Rp)" class="min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <button onclick="addNewWallet()" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-600 hover:text-white text-[11px] font-semibold shrink-0 transition">+ Tambah</button>
                         </div>
                     </div>
                 </div>
 
-                <div class="page-section-card !border-purple-500/25 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h3 class="text-sm font-bold text-white">Kelola Kategori Transaksi</h3>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Tambah, ubah nama, atau hapus kategori pengeluaran & pemasukan Anda sendiri.</p>
+                <div class="page-section-card !border-purple-500/25 !p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-xs font-bold text-white">Kategori Transaksi</h3>
+                            <p class="text-[9.5px] text-slate-400 mt-0.5">Tambah, edit, atau hapus kategori pengeluaran & pemasukan.</p>
                         </div>
-                        <span id="category-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">0 Kategori</span>
+                        <span id="category-count-badge" class="text-[9.5px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">0 Kategori</span>
                     </div>
-                    <form onsubmit="addCustomCategory(event)" class="flex gap-2">
-                        <input type="text" id="new-category-name" placeholder="Nama kategori baru (misal: Bensin, Kopi)..." class="flex-1 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shrink-0 transition">+ Tambah</button>
+                    <form onsubmit="addCustomCategory(event)" class="flex gap-1.5">
+                        <input type="text" id="new-category-name" placeholder="Nama kategori baru (Bensin, Kopi)..." class="flex-1 min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold shrink-0 transition">+ Tambah</button>
                     </form>
-                    <div id="settings-category-list" class="divide-y divide-darkborder border border-darkborder rounded-xl bg-darkinput/40 px-2.5"></div>
+                    <div id="settings-category-list" class="divide-y divide-darkborder border border-darkborder rounded-lg bg-darkinput/40 px-2.5"></div>
                 </div>
 
-                <div class="page-section-card !border-teal-500/25 space-y-2.5">
+                <div class="page-section-card !border-teal-500/25 !p-3 space-y-2">
                     <div>
-                        <h3 class="text-sm font-bold text-white">Backup & Restore Data Lokal (.json)</h3>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Simpan cadangan seluruh data (dompet, transaksi, tagihan, tabungan, investasi) ke file JSON atau pulihkan di perangkat lain.</p>
+                        <h3 class="text-xs font-bold text-white">Backup & Restore Lokal (.json)</h3>
+                        <p class="text-[9.5px] text-slate-400 mt-0.5">Simpan cadangan seluruh data ke file JSON atau pulihkan di perangkat lain.</p>
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <button type="button" onclick="exportLocalBackupJson()" class="w-full px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-cloud-arrow-down"></i><span>Ekspor Backup (.json)</span>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" onclick="exportLocalBackupJson()" class="w-full px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-cloud-arrow-down text-[10px]"></i><span>Ekspor JSON</span>
                         </button>
-                        <label class="w-full px-3.5 py-2 rounded-xl bg-darkinput border border-darkborder text-slate-200 hover:text-white hover:border-emerald-500/50 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-rotate"></i><span>Impor Backup (.json)</span>
+                        <label class="w-full px-2.5 py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-200 hover:text-white hover:border-emerald-500/50 text-[11px] font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                            <i class="fa-solid fa-rotate text-[10px]"></i><span>Impor JSON</span>
                             <input type="file" accept=".json,application/json" class="hidden" onchange="importLocalBackupJson(event)">
                         </label>
                     </div>
                 </div>
 
-                <div class="page-section-card !border-purple-500/25 space-y-2.5">
-                    <div class="flex items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm font-bold text-white">AI Pencari Harga Saham & Emas (Opsional)</h3>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Harga Emas dunia & Kripto otomatis diambil tanpa kunci apa pun. Untuk harga <strong>Saham (IDX/US)</strong> & <strong>Emas Antam</strong> otomatis via AI, masukkan Gemini API Key Anda (disimpan lokal di perangkat).</p>
+                <div class="page-section-card !border-purple-500/25 !p-3 space-y-2">
+                    <div>
+                        <h3 class="text-xs font-bold text-white">AI Harga Saham & Emas (Opsional)</h3>
+                        <p class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Emas dunia & Kripto otomatis tanpa key. Untuk <strong>Saham (IDX/US)</strong> & <strong>Emas Antam</strong> via AI, masukkan Gemini API Key (disimpan lokal).</p>
+                    </div>
+                    <div class="space-y-1.5 sm:space-y-0 sm:flex sm:gap-1.5">
+                        <input type="password" id="setting-gemini-key" placeholder="AIzaSy... (opsional)" class="w-full sm:flex-1 min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none">
+                        <div class="grid grid-cols-3 sm:flex gap-1.5 shrink-0">
+                            <button type="button" onclick="saveGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold transition">Simpan</button>
+                            <button type="button" onclick="copyGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-darkinput hover:bg-slate-800 border border-darkborder text-slate-200 text-[11px] font-semibold transition" title="Salin API Key"><i class="fa-regular fa-copy mr-1 text-[10px]"></i>Salin</button>
+                            <button type="button" onclick="clearGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition" title="Hapus API Key"><i class="fa-solid fa-trash-can mr-1 text-[10px]"></i>Hapus</button>
                         </div>
                     </div>
-                    <div class="flex flex-wrap sm:flex-nowrap gap-2">
-                        <input type="password" id="setting-gemini-key" placeholder="AIzaSy... (opsional untuk saham & Antam)" class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none">
-                        <button type="button" onclick="saveGeminiApiKey()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition">Simpan Key</button>
-                        <button type="button" onclick="copyGeminiApiKey()" class="px-3 py-2 rounded-xl bg-darkinput hover:bg-slate-800 border border-darkborder text-slate-200 text-xs font-semibold shrink-0 transition" title="Salin API Key"><i class="fa-regular fa-copy mr-1"></i>Salin</button>
-                        <button type="button" onclick="clearGeminiApiKey()" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold shrink-0 transition" title="Hapus API Key"><i class="fa-solid fa-trash-can mr-1"></i>Hapus</button>
-                    </div>
-                    <p class="text-[10px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 leading-relaxed">
+                    <p class="text-[9.5px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1.5 leading-snug">
                         <i class="fa-solid fa-triangle-exclamation mr-1"></i>
-                        <strong>Catatan Akurasi Harga AI:</strong> Perkiraan harga saham, emas, atau aset dari Gemini AI bersifat estimasi/referensi model dan bukan feed pasar real-time resmi. Selalu verifikasi harga akhir sebelum mengambil keputusan transaksi.
+                        <strong>Catatan:</strong> Harga dari Gemini AI bersifat estimasi/referensi, bukan feed pasar real-time resmi.
                     </p>
                 </div>
 
-                <div class="page-section-card !border-sky-500/25 space-y-3">
+                <div class="page-section-card !border-sky-500/25 !p-3 space-y-2">
                     <div>
-                        <h3 class="text-sm font-bold text-white">Integrasi Google Sheets (Auto-Sync)</h3>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Tempel URL Web App Google Apps Script Anda. Perubahan data akan otomatis di-upload ke spreadsheet, sedangkan tarik data dilakukan manual.</p>
+                        <h3 class="text-xs font-bold text-white">Integrasi Google Sheets (Auto-Sync)</h3>
+                        <p class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Tempel URL Web App Google Apps Script. Perubahan otomatis di-upload; tarik data dilakukan manual.</p>
                     </div>
-                    <div class="flex items-center justify-between bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2">
-                        <div>
-                            <p class="text-xs font-semibold text-white">Upload Otomatis Real-Time</p>
-                            <p class="text-[10px] text-slate-400">Otomatis kirim perubahan ke Google Sheets; tarik data hanya manual lewat tombol</p>
+                    <div class="flex items-center justify-between gap-2 bg-darkinput/70 border border-darkborder rounded-lg px-2.5 py-1.5">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-white">Upload Otomatis Real-Time</p>
+                            <p class="text-[9.5px] text-slate-400 truncate">Kirim perubahan otomatis ke Google Sheets</p>
                         </div>
-                        <label class="relative inline-flex items-center cursor-pointer">
+                        <label class="relative inline-flex items-center cursor-pointer shrink-0">
                             <input type="checkbox" id="setting-auto-sync" onchange="toggleAutoSyncSetting()" class="sr-only peer" checked>
-                            <div class="w-9 h-5 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                            <div class="w-8 h-4 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-600"></div>
                         </label>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-semibold text-slate-300 mb-1">URL Web App Google Apps Script</label>
-                        <input type="url" id="setting-sheet-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <label class="block text-[9.5px] font-semibold text-slate-300 mb-1">URL Web App Google Apps Script</label>
+                        <input type="url" id="setting-sheet-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-                        <button onclick="saveSheetUrl()" class="w-full px-3.5 py-2 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold">Simpan URL</button>
-                        <button onclick="pullFromSheet()" class="w-full px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
-                            <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Tarik Data dari Sheet
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button onclick="saveSheetUrl()" class="w-full px-2 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-500 text-white text-[11px] font-semibold transition">Simpan URL</button>
+                        <button onclick="pullFromSheet()" class="w-full px-2 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-semibold transition">
+                            <i class="fa-solid fa-cloud-arrow-down mr-1 text-[10px]"></i>Tarik Data
                         </button>
-                        <button onclick="copyAppsScriptCode()" class="w-full px-3.5 py-2 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white text-xs font-semibold">
-                            <i class="fa-regular fa-copy mr-1"></i> Salin Kode Apps Script
+                        <button onclick="copyAppsScriptCode()" class="w-full px-2 py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white text-[11px] font-semibold transition">
+                            <i class="fa-regular fa-copy mr-1 text-[10px]"></i>Salin Script
                         </button>
                     </div>
                 </div>
             </div>
             </div>
         </main>
+    </div>
     </div>
 
     <!-- Bilah Navigasi Bawah Mobile -->
@@ -920,7 +924,7 @@
     </button>
 
     <!-- MODAL INPUT / EDIT TRANSAKSI & HUTANG -->
-    <div id="input-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="input-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 max-h-[92vh] overflow-y-auto space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <h3 id="modal-main-title" class="text-sm font-bold text-white">Catat Keuangan / Hutang</h3>
@@ -1093,7 +1097,7 @@
     </div>
 
     <!-- MODAL SALDO DOMPET & TRANSFER ANTAR SALDO -->
-    <div id="wallet-modal" onclick="if(event.target === this) closeWalletModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="wallet-modal" onclick="if(event.target === this) closeWalletModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-emerald-500/25 p-4 max-h-[90vh] overflow-y-auto space-y-3.5">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1142,7 +1146,7 @@
     </div>
 
     <!-- MODAL KONFIRMASI DOMPET PELUNASAN CEPAT -->
-    <div id="pay-debt-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="pay-debt-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1167,7 +1171,7 @@
         </div>
     </div>
 
-    <div id="savings-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="savings-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <form onsubmit="saveSavingsGoal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1192,7 +1196,7 @@
         </form>
     </div>
 
-    <div id="savings-move-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="savings-move-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <form onsubmit="confirmSavingsMove(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1221,7 +1225,7 @@
         </form>
     </div>
 
-    <div id="recurring-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="recurring-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <form onsubmit="saveRecurring(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1269,7 +1273,7 @@
     </div>
 
     <!-- MODAL TAMBAH / EDIT INVESTASI & ASET -->
-    <div id="inv-modal" onclick="if(event.target === this) closeInvestmentModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="inv-modal" onclick="if(event.target === this) closeInvestmentModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <form onsubmit="saveInvestment(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-2.5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1363,7 +1367,7 @@
     </div>
 
     <!-- MODAL AKSI ASET (BELI LAGI / JUAL / UPDATE HARGA / DIVIDEN) -->
-    <div id="inv-action-modal" onclick="if(event.target === this) closeInvActionModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="inv-action-modal" onclick="if(event.target === this) closeInvActionModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <form onsubmit="submitInvAction(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1409,7 +1413,7 @@
     </div>
 
     <!-- MODAL RIWAYAT ASET -->
-    <div id="inv-history-modal" onclick="if(event.target === this) closeInvHistoryModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="inv-history-modal" onclick="if(event.target === this) closeInvHistoryModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1423,7 +1427,7 @@
     </div>
 
     <!-- MODAL KONFIRMASI HAPUS -->
-    <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs transition-opacity duration-200">
+    <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <h3 id="confirm-action-title" class="text-sm font-bold text-white">Konfirmasi Hapus</h3>
@@ -1438,7 +1442,7 @@
     </div>
 
     <!-- DRAWER NOTIFIKASI TAGIHAN 30 HARI -->
-    <div id="notif-drawer" onclick="if(event.target === this) closeNotifDrawer()" class="fixed inset-0 z-50 bg-black/70 hidden justify-end backdrop-blur-xs transition-opacity duration-200">
+    <div id="notif-drawer" onclick="if(event.target === this) closeNotifDrawer()" class="fixed inset-0 z-50 bg-black/70 hidden justify-end backdrop-blur-sm transition-opacity duration-200">
         <div class="animate-drawer-right bg-darkcard w-72 lg:w-64 h-full border-l border-darkborder p-3.5 overflow-y-auto space-y-3 shadow-2xl">
             <div class="flex items-center justify-between pb-2.5 border-b border-darkborder">
                 <div>
@@ -1460,7 +1464,7 @@
         function getRelativeDate(offsetDays) {
             const d = new Date();
             d.setDate(d.getDate() + offsetDays);
-            return d.toISOString().split('T')[0];
+            return localIso(d);
         }
 
         function normalizeIsoDate(val) {
@@ -1646,7 +1650,7 @@
             const resolvedWalletId = ensureWalletExists(walletId);
             const safeAmount = Math.max(0, Number(paymentAmount) || 0);
             const txId = 'tx_debt_' + debt.id + '_' + Date.now();
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = localIso(new Date());
             const txCategory = appState.categories.includes('Tagihan') ? 'Tagihan' : (appState.categories.includes('Pinjaman') ? 'Pinjaman' : appState.categories[0]);
             appState.transactions.unshift({
                 id: txId, title: `Pelunasan: ${debt.name}`, amount: safeAmount, type: 'expense',
@@ -1693,7 +1697,7 @@
                         const txCategory = appState.categories.includes('Tagihan') ? 'Tagihan' : (appState.categories.includes('Pinjaman') ? 'Pinjaman' : appState.categories[0]);
                         appState.transactions.unshift({
                             id: txId, title: `Pelunasan: ${debt.name}`, amount: safeAmount, type: 'expense',
-                            category: txCategory, date: new Date().toISOString().split('T')[0], walletId: activeWalletId,
+                            category: txCategory, date: localIso(new Date()), walletId: activeWalletId,
                             paid: true, isDebtPayment: true, linkedDebtId: debt.id
                         });
                         debt.linkedTxId = txId;
@@ -1966,17 +1970,28 @@
             if (activeView) {
                 activeView.classList.remove('hidden');
                 if (swipeDir !== 0) {
-                    const enterX = swipeDir > 0 ? 34 : -34;
+                    const enterX = swipeDir > 0 ? 44 : -44;
+                    activeView.style.willChange = 'transform, opacity';
                     activeView.style.transition = 'none';
                     activeView.style.transform = `translate3d(${enterX}px, 0, 0)`;
-                    activeView.style.opacity = '0.25';
-                    void activeView.offsetWidth;
-                    activeView.style.transition = 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out';
-                    activeView.style.transform = 'translate3d(0, 0, 0)';
-                    activeView.style.opacity = '1';
-                    setTimeout(() => {
-                        if (activeView) { activeView.style.transition = ''; activeView.style.transform = ''; activeView.style.opacity = ''; }
-                    }, 220);
+                    activeView.style.opacity = '0.15';
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            if (!activeView) return;
+                            activeView.style.transition = 'transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease-out';
+                            activeView.style.transform = 'translate3d(0, 0, 0)';
+                            activeView.style.opacity = '1';
+                        });
+                    });
+                    clearTimeout(activeView._enterTimer);
+                    activeView._enterTimer = setTimeout(() => {
+                        if (activeView) {
+                            activeView.style.transition = '';
+                            activeView.style.transform = '';
+                            activeView.style.opacity = '';
+                            activeView.style.willChange = '';
+                        }
+                    }, 260);
                 } else {
                     void activeView.offsetWidth;
                     activeView.classList.add('animate-view-enter');
@@ -1989,6 +2004,8 @@
             updateBottomNavActive(tabName);
             if (!skipStack) updateTabStack(tabName);
             syncNavHash();
+            const sc = document.getElementById('app-scroll-shell');
+            if (sc) sc.scrollTop = 0;
             window.scrollTo(0, 0);
         }
 
@@ -1999,18 +2016,46 @@
             renderAll();
         }
 
-        function filterDebtSubTab(sub) {
+        function filterDebtSubTab(sub, swipeDir = 0) {
             currentDebtSubTab = sub;
             ['running', 'short', 'deferred'].forEach(k => {
-                document.getElementById('panel-debt-' + k).classList.add('hidden');
+                const p = document.getElementById('panel-debt-' + k);
+                p.classList.add('hidden');
+                p.classList.remove('animate-view-enter');
+                p.style.transform = '';
+                p.style.opacity = '';
+                p.style.transition = '';
                 const btn = document.getElementById('dtab-' + k);
                 btn.classList.remove('bg-sky-600', 'bg-amber-600', 'bg-rose-600', 'text-white');
                 btn.classList.add('text-slate-400');
             });
             const targetPanel = document.getElementById('panel-debt-' + sub);
             targetPanel.classList.remove('hidden', 'animate-view-enter');
-            void targetPanel.offsetWidth;
-            targetPanel.classList.add('animate-view-enter');
+            if (swipeDir !== 0) {
+                const enterX = swipeDir > 0 ? 44 : -44;
+                targetPanel.style.transition = 'none';
+                targetPanel.style.transform = `translate3d(${enterX}px, 0, 0)`;
+                targetPanel.style.opacity = '0.15';
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        if (!targetPanel) return;
+                        targetPanel.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease-out';
+                        targetPanel.style.transform = 'translate3d(0, 0, 0)';
+                        targetPanel.style.opacity = '1';
+                    });
+                });
+                clearTimeout(targetPanel._enterTimer);
+                targetPanel._enterTimer = setTimeout(() => {
+                    if (targetPanel) {
+                        targetPanel.style.transition = '';
+                        targetPanel.style.transform = '';
+                        targetPanel.style.opacity = '';
+                    }
+                }, 240);
+            } else {
+                void targetPanel.offsetWidth;
+                targetPanel.classList.add('animate-view-enter');
+            }
             const activeBtn = document.getElementById('dtab-' + sub);
             const colorMap = { running: 'bg-sky-600', short: 'bg-amber-600', deferred: 'bg-rose-600' };
             activeBtn.classList.add(colorMap[sub], 'text-white');
@@ -2137,7 +2182,7 @@
             document.getElementById('btn-submit-debt').textContent = 'Simpan Catatan Hutang';
             document.getElementById('form-tx').reset();
             document.getElementById('form-debt').reset();
-            document.getElementById('tx-date').value = new Date().toISOString().split('T')[0];
+            document.getElementById('tx-date').value = localIso(new Date());
             document.getElementById('debt-due').value = getRelativeDate(14);
             document.getElementById('debt-category-type').value = debtSubCategory;
             const aiPanel = document.getElementById('ai-input-panel');
@@ -3273,22 +3318,56 @@ function readJsonRows(ss, name) {
             const zone = document.getElementById('dash-period-swipe-label');
             if (!zone) return;
             _periodSwipeBound = true;
-            let sx = 0, sy = 0, tracking = false;
+            let sx = 0, sy = 0, curDx = 0, tracking = false, hLock = null;
+            const lbl = () => document.getElementById('dash-period-label');
+            const resetLbl = (anim = true) => {
+                const el = lbl();
+                if (!el) return;
+                el.style.transition = anim ? 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease' : 'none';
+                el.style.transform = 'translate3d(0, 0, 0)';
+                el.style.opacity = '1';
+            };
             zone.addEventListener('touchstart', (e) => {
                 if (e.touches && e.touches.length === 1) {
                     sx = e.touches[0].clientX;
                     sy = e.touches[0].clientY;
+                    curDx = 0;
                     tracking = true;
+                    hLock = null;
+                    resetLbl(false);
                 }
             }, { passive: true });
-            zone.addEventListener('touchend', (e) => {
-                if (!tracking || !e.changedTouches || !e.changedTouches.length) return;
-                tracking = false;
-                const dx = e.changedTouches[0].clientX - sx;
-                const dy = e.changedTouches[0].clientY - sy;
-                if (Math.abs(dx) > 28 && Math.abs(dx) > Math.abs(dy)) {
-                    stepDashboardPeriod(dx < 0 ? 1 : -1);
+            zone.addEventListener('touchmove', (e) => {
+                if (!tracking || !e.touches || e.touches.length !== 1) return;
+                const dx = e.touches[0].clientX - sx;
+                const dy = e.touches[0].clientY - sy;
+                if (hLock === null) {
+                    if (Math.hypot(dx, dy) < 8) return;
+                    hLock = Math.abs(dx) > Math.abs(dy) * 1.2;
                 }
+                if (!hLock) { tracking = false; resetLbl(false); return; }
+                e.preventDefault();
+                curDx = dx;
+                const el = lbl();
+                if (el) {
+                    const clamped = Math.max(-36, Math.min(36, dx * 0.45));
+                    el.style.transform = `translate3d(${clamped.toFixed(1)}px, 0, 0)`;
+                    el.style.opacity = String(Math.max(0.55, 1 - Math.abs(clamped) / 60));
+                }
+            }, { passive: false });
+            zone.addEventListener('touchend', () => {
+                if (!tracking) return;
+                tracking = false;
+                if (hLock && Math.abs(curDx) >= 28) {
+                    stepDashboardPeriod(curDx < 0 ? 1 : -1);
+                }
+                resetLbl(true);
+                hLock = null;
+            }, { passive: true });
+            zone.addEventListener('touchcancel', () => {
+                tracking = false;
+                hLock = null;
+                resetLbl(true);
             }, { passive: true });
         }
 
@@ -3831,7 +3910,7 @@ function readJsonRows(ss, name) {
             fromWallet.balance = (Number(fromWallet.balance) || 0) - amount;
             toWallet.balance = (Number(toWallet.balance) || 0) + amount;
 
-            const todayStr = new Date().toISOString().split('T')[0];
+            const todayStr = localIso(new Date());
             const catName = appState.categories.includes('Lainnya') ? 'Lainnya' : (appState.categories[0] || 'Lainnya');
             const suffixNote = note ? ` (${note})` : '';
             appState.transactions.unshift({
@@ -3964,6 +4043,7 @@ function readJsonRows(ss, name) {
 
             let startX = 0, startY = 0, startTime = 0, currentDx = 0;
             let isSwiping = false, isHorizontalLock = null, mode = null;
+            let swipeRaf = null, swipePendingTimer = null;
 
             function getActiveDebtArea() {
                 return document.getElementById('debt-swipe-area');
@@ -3975,32 +4055,19 @@ function readJsonRows(ss, name) {
             function hasHorizontalScroll(el) {
                 const root = document.getElementById('views-container');
                 while (el && el !== root && el !== document.body) {
-                    if (el.scrollWidth > el.clientWidth + 2) {
+                    if (el.scrollWidth > el.clientWidth + 4) {
                         const ox = getComputedStyle(el).overflowX;
-                        if (ox === 'auto' || ox === 'scroll' || ox === 'clip') return true;
+                        if (ox === 'auto' || ox === 'scroll') return true;
                     }
                     el = el.parentElement;
                 }
                 return false;
             }
 
-            function hasVerticalScroll(el) {
-                const root = document.getElementById('views-container');
-                while (el && el !== root && el !== document.body) {
-                    if (el.scrollHeight > el.clientHeight + 4) {
-                        const oy = getComputedStyle(el).overflowY;
-                        if (oy === 'auto' || oy === 'scroll') return true;
-                    }
-                    el = el.parentElement;
-                }
+            function isBlockedSwipeTarget(target) {
+                if (!target || !target.closest) return true;
+                if (target.closest('header, aside, #sidebar-backdrop, #dashboard-period-bar, input, select, textarea, option, [contenteditable="true"], [data-no-swipe="true"]')) return true;
                 return false;
-            }
-
-            function isTabHeaderOrEmptyZone(target) {
-                if (!target || !target.closest) return false;
-                if (target.closest('button, a, input, select, textarea, label, [role="button"], .stat-card-interactive, .page-section-card, [data-no-swipe="true"]')) return false;
-                if (target.closest('.pin-top, #dash-period-swipe-label')) return true;
-                return Boolean(target.matches('body, html, main, #views-container, #view-dashboard, #view-cfmonthly, #view-transactions, #view-settings'));
             }
 
             function adjacentTab(goingLeft) {
@@ -4015,30 +4082,62 @@ function readJsonRows(ss, name) {
                 return document.getElementById('view-' + currentActiveTab);
             }
 
+            function cancelSwipeTimers() {
+                if (swipeRaf) { cancelAnimationFrame(swipeRaf); swipeRaf = null; }
+                if (swipePendingTimer) { clearTimeout(swipePendingTimer); swipePendingTimer = null; }
+            }
+
             function resetTabViewAnim(animateBack = true) {
                 const el = getActiveTabView();
                 if (!el) return;
-                el.style.transition = animateBack ? 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease' : 'none';
+                el.style.transition = animateBack ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease' : 'none';
                 el.style.transform = '';
                 el.style.opacity = '';
-                if (animateBack) setTimeout(() => { const v = getActiveTabView(); if (v) v.style.transition = ''; }, 220);
-            }
-
-            function isBlankOrEmptyTarget(target) {
-                return isTabHeaderOrEmptyZone(target);
+                if (animateBack) {
+                    clearTimeout(el._resetTimer);
+                    el._resetTimer = setTimeout(() => {
+                        const v = getActiveTabView();
+                        if (v) { v.style.transition = ''; v.style.willChange = ''; }
+                    }, 230);
+                } else {
+                    el.style.willChange = '';
+                }
             }
 
             function resetDebtAnim(animateBack = true) {
                 const debtArea = getActiveDebtArea();
                 if (!debtArea) return;
-                debtArea.style.transition = animateBack ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease' : 'none';
+                debtArea.style.transition = animateBack ? 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease' : 'none';
                 debtArea.style.transform = 'translate3d(0, 0, 0)';
                 debtArea.style.opacity = '1';
                 if (animateBack) {
-                    setTimeout(() => {
+                    clearTimeout(debtArea._resetTimer);
+                    debtArea._resetTimer = setTimeout(() => {
                         const el = getActiveDebtArea();
                         if (el) el.style.transition = '';
-                    }, 240);
+                    }, 230);
+                }
+            }
+
+            function applyDragFrame(dx) {
+                if (mode === 'tab') {
+                    const el = getActiveTabView();
+                    if (el) {
+                        const hasNext = Boolean(adjacentTab(dx < 0));
+                        const damped = dx * (hasNext ? 0.58 : 0.16);
+                        el.style.willChange = 'transform, opacity';
+                        el.style.transition = 'none';
+                        el.style.transform = `translate3d(${damped.toFixed(1)}px, 0, 0)`;
+                        el.style.opacity = String(Math.max(0.76, 1 - Math.min(Math.abs(dx) / 360, 1) * 0.24));
+                    }
+                } else if (mode === 'debt') {
+                    const debtArea = getActiveDebtArea();
+                    if (debtArea) {
+                        const damped = dx * 0.58;
+                        debtArea.style.transition = 'none';
+                        debtArea.style.transform = `translate3d(${damped.toFixed(1)}px, 0, 0)`;
+                        debtArea.style.opacity = String(Math.max(0.74, 1 - Math.min(Math.abs(dx) / 300, 1) * 0.26));
+                    }
                 }
             }
 
@@ -4046,19 +4145,20 @@ function readJsonRows(ss, name) {
                 if (isOverlayOpen()) return;
                 if (!e.touches || e.touches.length !== 1) return;
                 const t = e.target;
-                if (t && t.closest && t.closest('header, aside, #sidebar-backdrop')) return;
+                if (isBlockedSwipeTarget(t) || hasHorizontalScroll(t)) return;
+
+                const container = document.getElementById('views-container');
+                if (container && !container.contains(t) && !t.matches('body, html, main')) return;
+
+                cancelSwipeTimers();
 
                 const debtView = document.getElementById('view-debts');
-                const debtArea = getActiveDebtArea();
                 const inDebtsView = currentActiveTab === 'debts' || (debtView && !debtView.classList.contains('hidden') && debtView.contains(t));
 
-                if (inDebtsView && !t.closest('button, a, input, select, textarea, label, [data-no-swipe="true"]') && !hasHorizontalScroll(t)) {
+                if (inDebtsView) {
                     mode = 'debt';
-                } else if (SWIPE_FREE_TABS.includes(currentActiveTab) && isTabHeaderOrEmptyZone(t)
-                    && !hasHorizontalScroll(t) && !hasVerticalScroll(t)) {
+                } else if (SWIPE_FREE_TABS.includes(currentActiveTab)) {
                     mode = 'tab';
-                } else if (isBlankOrEmptyTarget(t) && !hasHorizontalScroll(t)) {
-                    mode = 'blank';
                 } else {
                     mode = null;
                     return;
@@ -4070,7 +4170,6 @@ function readJsonRows(ss, name) {
                 currentDx = 0;
                 isSwiping = true;
                 isHorizontalLock = null;
-                if (mode === 'debt' && debtArea) debtArea.style.transition = 'none';
             }, { passive: true });
 
             document.addEventListener('touchmove', (e) => {
@@ -4079,39 +4178,32 @@ function readJsonRows(ss, name) {
                 const dy = e.touches[0].clientY - startY;
 
                 if (isHorizontalLock === null) {
-                    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-                    isHorizontalLock = Math.abs(dx) > Math.abs(dy) * 1.45 && Math.abs(dx) > 14;
+                    if (Math.hypot(dx, dy) < 10) return;
+                    isHorizontalLock = Math.abs(dx) > Math.abs(dy) * 1.2;
                 }
                 if (!isHorizontalLock) {
                     isSwiping = false;
                     if (mode === 'debt') resetDebtAnim(false);
                     if (mode === 'tab') resetTabViewAnim(false);
+                    mode = null;
                     return;
                 }
 
+                e.preventDefault();
                 currentDx = dx;
-                if (mode === 'tab') {
-                    const el = getActiveTabView();
-                    if (el) {
-                        const hasNext = Boolean(adjacentTab(dx < 0));
-                        const damped = dx * (hasNext ? 0.55 : 0.15);
-                        el.style.willChange = 'transform, opacity';
-                        el.style.transition = 'none';
-                        el.style.transform = `translate3d(${damped.toFixed(1)}px, 0, 0)`;
-                        el.style.opacity = String(Math.max(0.75, 1 - Math.min(Math.abs(dx) / 360, 1) * 0.25));
-                    }
+                if (!swipeRaf) {
+                    swipeRaf = requestAnimationFrame(() => {
+                        swipeRaf = null;
+                        if (isSwiping && isHorizontalLock) applyDragFrame(currentDx);
+                    });
                 }
-                const debtArea = getActiveDebtArea();
-                if (mode === 'debt' && debtArea) {
-                    const damped = dx * 0.55;
-                    debtArea.style.transform = `translate3d(${damped.toFixed(1)}px, 0, 0)`;
-                    debtArea.style.opacity = String(Math.max(0.72, 1 - Math.min(Math.abs(dx) / 280, 1) * 0.28));
-                }
-            }, { passive: true });
+            }, { passive: false });
 
             document.addEventListener('touchend', () => {
                 if (!isSwiping) return;
                 isSwiping = false;
+                if (swipeRaf) { cancelAnimationFrame(swipeRaf); swipeRaf = null; }
+
                 if (!isHorizontalLock) {
                     if (mode === 'debt') resetDebtAnim(true);
                     if (mode === 'tab') resetTabViewAnim(true);
@@ -4121,8 +4213,8 @@ function readJsonRows(ss, name) {
 
                 const elapsed = Math.max(Date.now() - startTime, 1);
                 const velocity = Math.abs(currentDx) / elapsed;
-                const minDist = Math.min(44, window.innerWidth * 0.12);
-                const isFlick = velocity > 0.32 && Math.abs(currentDx) >= 24;
+                const minDist = Math.min(48, window.innerWidth * 0.14);
+                const isFlick = velocity > 0.3 && Math.abs(currentDx) >= 24;
                 const debtArea = getActiveDebtArea();
 
                 if (Math.abs(currentDx) >= minDist || isFlick) {
@@ -4132,33 +4224,33 @@ function readJsonRows(ss, name) {
                         const debtOrder = ['running', 'short', 'deferred'];
                         let idx = debtOrder.indexOf(currentDebtSubTab);
                         if (idx === -1) idx = 0;
-                        const atEdge = goingLeft ? idx === debtOrder.length - 1 : idx === 0;
-                        const nextTab = atEdge ? adjacentTab(goingLeft) : null;
-                        if (atEdge && !nextTab) { resetDebtAnim(true); }
-                        else {
-                            if (debtArea) {
-                                const exitX = goingLeft ? -90 : 90;
-                                debtArea.style.transition = 'transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.13s ease';
-                                debtArea.style.transform = `translate3d(${exitX}px, 0, 0)`;
-                                debtArea.style.opacity = '0';
-                            }
-                            setTimeout(() => {
-                                resetDebtAnim(false);
-                                if (atEdge) { switchTab(nextTab, false, swipeDir); }
-                                else filterDebtSubTab(debtOrder[goingLeft ? idx + 1 : idx - 1]);
-                            }, 130);
+                        const nextIdx = (idx + (goingLeft ? 1 : -1) + debtOrder.length) % debtOrder.length;
+                        if (debtArea) {
+                            const exitX = goingLeft ? -84 : 84;
+                            debtArea.style.transition = 'transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.13s ease';
+                            debtArea.style.transform = `translate3d(${exitX}px, 0, 0)`;
+                            debtArea.style.opacity = '0';
                         }
-                    } else if (mode === 'tab' || mode === 'blank') {
+                        swipePendingTimer = setTimeout(() => {
+                            swipePendingTimer = null;
+                            resetDebtAnim(false);
+                            filterDebtSubTab(debtOrder[nextIdx], swipeDir);
+                        }, 135);
+                    } else if (mode === 'tab') {
                         const nextTab = adjacentTab(goingLeft);
-                        if (!nextTab) { resetTabViewAnim(true); }
-                        else {
+                        if (!nextTab) {
+                            resetTabViewAnim(true);
+                        } else {
                             const el = getActiveTabView();
                             if (el) {
-                                el.style.transition = 'transform 0.13s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.12s ease';
-                                el.style.transform = `translate3d(${goingLeft ? -72 : 72}px, 0, 0)`;
+                                el.style.transition = 'transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.13s ease';
+                                el.style.transform = `translate3d(${goingLeft ? -84 : 84}px, 0, 0)`;
                                 el.style.opacity = '0';
                             }
-                            setTimeout(() => { switchTab(nextTab, false, swipeDir); }, 115);
+                            swipePendingTimer = setTimeout(() => {
+                                swipePendingTimer = null;
+                                switchTab(nextTab, false, swipeDir);
+                            }, 130);
                         }
                     }
                 } else if (mode === 'debt') {
@@ -4172,6 +4264,7 @@ function readJsonRows(ss, name) {
             document.addEventListener('touchcancel', () => {
                 isSwiping = false;
                 isHorizontalLock = null;
+                cancelSwipeTimers();
                 if (mode === 'debt') resetDebtAnim(true);
                 if (mode === 'tab') resetTabViewAnim(true);
                 mode = null;
@@ -4234,7 +4327,7 @@ function readJsonRows(ss, name) {
             document.addEventListener('touchstart', (e) => {
                 if (isRefreshing || isOverlayOpen()) return;
                 if (!e.touches || e.touches.length !== 1) return;
-                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                const sc = document.getElementById('app-scroll-shell'); const scrollTop = sc ? sc.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
                 if (scrollTop > 2) return;
                 const t = e.target;
                 if (t && t.closest && t.closest('input, textarea, select')) return;
@@ -4247,7 +4340,7 @@ function readJsonRows(ss, name) {
 
             document.addEventListener('touchmove', (e) => {
                 if (!pulling || isRefreshing || !e.touches || e.touches.length !== 1) return;
-                const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+                const sc = document.getElementById('app-scroll-shell'); const scrollTop = sc ? sc.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
                 if (scrollTop > 2) {
                     resetPtr();
                     return;
@@ -5022,6 +5115,61 @@ function readJsonRows(ss, name) {
             const allocRows = Object.entries(allocMap).map(([name, val]) => ({ name, val })).sort((a, b) => b.val - a.val);
             if (allocBadge) allocBadge.textContent = `${allocRows.length} kategori`;
 
+            const dashChartEl = document.getElementById('dash-inv-chart');
+            if (dashChartEl) {
+                if (!allocRows.length) {
+                    dashChartEl.innerHTML = `<div class="flex items-center gap-3 py-1">
+                        <div class="w-12 h-12 rounded-full border-[6px] border-slate-700/40 flex items-center justify-center shrink-0">
+                            <span class="text-[9px] font-bold text-slate-500">0%</span>
+                        </div>
+                        <p class="text-[10.5px] text-slate-400 leading-snug">Belum ada aset tercatat. Ketuk kartu ini untuk menambah investasi atau aset.</p>
+                    </div>`;
+                } else {
+                    const dSize = 86, dCx = 43, dCy = 43, dR = 31, dSw = 11, dCirc = 2 * Math.PI * dR;
+                    let dCum = 0;
+                    const dSegs = allocRows.map(row => {
+                        const pct = totalValue > 0 ? row.val / totalValue : 0;
+                        const segLen = Math.max(0, pct * dCirc);
+                        const gap = allocRows.length > 1 ? Math.min(2.2, segLen * 0.25) : 0;
+                        const da = `${Math.max(1, segLen - gap).toFixed(2)} ${(dCirc - Math.max(1, segLen - gap)).toFixed(2)}`;
+                        const doff = (-dCum * dCirc).toFixed(2);
+                        dCum += pct;
+                        const col = (INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya']).hex;
+                        return `<circle cx="${dCx}" cy="${dCy}" r="${dR}" fill="transparent" stroke="${col}" stroke-width="${dSw}" stroke-dasharray="${da}" stroke-dashoffset="${doff}"></circle>`;
+                    }).join('');
+                    dashChartEl.innerHTML = `<div class="flex items-center gap-3">
+                        <div class="relative shrink-0" style="width:${dSize}px;height:${dSize}px;">
+                            <svg width="${dSize}" height="${dSize}" viewBox="0 0 ${dSize} ${dSize}" style="transform:rotate(-90deg);display:block;">
+                                <circle cx="${dCx}" cy="${dCy}" r="${dR}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${dSw}"></circle>
+                                ${dSegs}
+                            </svg>
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
+                                <span class="text-[8px] text-slate-400 leading-tight">${allocRows.length} Jenis</span>
+                                <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalValue)}</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 min-w-0 space-y-1">
+                            ${allocRows.slice(0, 4).map(row => {
+                                const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
+                                const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
+                                return `<div class="space-y-0.5">
+                                    <div class="flex items-center justify-between gap-2 text-[10.5px]">
+                                        <div class="flex items-center gap-1.5 min-w-0">
+                                            <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${meta.hex};"></span>
+                                            <span class="text-slate-200 truncate">${escapeHtml(row.name)}</span>
+                                        </div>
+                                        <span class="font-bold text-white tabular-nums shrink-0">${share}% <span class="text-slate-400 font-normal">(${formatRpShort(row.val)})</span></span>
+                                    </div>
+                                    <div style="width:100%;height:4px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
+                                        <div style="width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
+                                    </div>
+                                </div>`;
+                            }).join('')}
+                        </div>
+                    </div>`;
+                }
+            }
+
             if (allocBody) {
                 if (!allocRows.length) {
                     allocBody.innerHTML = `<p class="text-[11px] text-slate-400 py-3 text-center">Tambahkan aset untuk melihat grafik alokasi portofolio.</p>`;
@@ -5277,7 +5425,7 @@ function readJsonRows(ss, name) {
                     const parsed = JSON.parse(match[0]);
                     const out = {};
                     Object.keys(parsed || {}).forEach(k => {
-                        const num = Math.round(Number(parsed[k]) || 0);
+                        const num = parseAiPriceNumber(parsed[k]);
                         if (num > 0) out[k] = num;
                     });
                     if (Object.keys(out).length > 0) return out;
@@ -5422,8 +5570,8 @@ function readJsonRows(ss, name) {
         let txPeriodMode = 'monthly';
 
         function setTxPeriodMode(mode) {
-            txPeriodMode = (mode === 'daily') ? 'daily' : 'monthly';
-            ['monthly', 'daily'].forEach(m => {
+            txPeriodMode = (mode === 'daily' || mode === 'all') ? mode : 'monthly';
+            ['monthly', 'daily', 'all'].forEach(m => {
                 const btn = document.getElementById('tx-mode-' + m);
                 if (!btn) return;
                 if (m === txPeriodMode) {
@@ -5492,7 +5640,12 @@ function readJsonRows(ss, name) {
                         return;
                     }
                     openConfirmModal('Pulihkan Data Backup', `Timpa seluruh data saat ini dengan file "${file.name}"?`, () => {
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+                        try {
+                            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+                        } catch (err) {
+                            showToast('Penyimpanan lokal penuh / tidak tersedia');
+                            return;
+                        }
                         appState = loadState();
                         saveState(true);
                         showToast('Backup JSON berhasil dipulihkan!');
