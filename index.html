@@ -847,10 +847,16 @@
                             <p class="text-[10px] text-slate-400 mt-0.5">Harga Emas dunia & Kripto otomatis diambil tanpa kunci apa pun. Untuk harga <strong>Saham (IDX/US)</strong> & <strong>Emas Antam</strong> otomatis via AI, masukkan Gemini API Key Anda (disimpan lokal di perangkat).</p>
                         </div>
                     </div>
-                    <div class="flex gap-2">
-                        <input type="password" id="setting-gemini-key" placeholder="AIzaSy... (opsional untuk saham & Antam)" class="flex-1 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none">
+                    <div class="flex flex-wrap sm:flex-nowrap gap-2">
+                        <input type="password" id="setting-gemini-key" placeholder="AIzaSy... (opsional untuk saham & Antam)" class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none">
                         <button type="button" onclick="saveGeminiApiKey()" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition">Simpan Key</button>
+                        <button type="button" onclick="copyGeminiApiKey()" class="px-3 py-2 rounded-xl bg-darkinput hover:bg-slate-800 border border-darkborder text-slate-200 text-xs font-semibold shrink-0 transition" title="Salin API Key"><i class="fa-regular fa-copy mr-1"></i>Salin</button>
+                        <button type="button" onclick="clearGeminiApiKey()" class="px-3 py-2 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-semibold shrink-0 transition" title="Hapus API Key"><i class="fa-solid fa-trash-can mr-1"></i>Hapus</button>
                     </div>
+                    <p class="text-[10px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2 leading-relaxed">
+                        <i class="fa-solid fa-triangle-exclamation mr-1"></i>
+                        <strong>Catatan Akurasi Harga AI:</strong> Perkiraan harga saham, emas, atau aset dari Gemini AI bersifat estimasi/referensi model dan bukan feed pasar real-time resmi. Selalu verifikasi harga akhir sebelum mengambil keputusan transaksi.
+                    </p>
                 </div>
 
                 <div class="page-section-card !border-sky-500/25 space-y-3">
@@ -1507,6 +1513,7 @@
             sheetUrl: '',
             geminiApiKey: '',
             lastSheetSyncAt: '',
+            lastSheetSyncStatus: '',
             lastBackupAt: '',
             autoSync: true,
             categories: [...DEFAULT_CATEGORIES],
@@ -2846,6 +2853,12 @@
             }
         }
 
+        function formatSheetSyncStatusLabel(status) {
+            if (status === 'verified') return 'Terverifikasi';
+            if (status === 'sent_nocors') return 'Terkirim ke endpoint (no-cors)';
+            return '';
+        }
+
         async function pushToSheet(isManual = false) {
             const url = (appState.sheetUrl || '').trim();
             if (!url) return false;
@@ -2859,15 +2872,25 @@
                 }, 12000);
                 if (res && res.type === 'opaque') {
                     appState.lastSheetSyncAt = new Date().toISOString();
+                    appState.lastSheetSyncStatus = 'sent_nocors';
                     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
                     renderSidebarBackupStatus();
-                    return true;
+                    return 'sent_nocors';
                 }
                 if (res && !res.ok) throw new Error('HTTP ' + res.status);
+                let parsedOk = false;
+                try {
+                    const txt = await res.text();
+                    const j = JSON.parse(txt);
+                    parsedOk = Boolean(j && (j.status === 'ok' || j.ok === true || j.success === true));
+                } catch (e) {
+                    parsedOk = false;
+                }
                 appState.lastSheetSyncAt = new Date().toISOString();
+                appState.lastSheetSyncStatus = parsedOk ? 'verified' : 'sent_nocors';
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
                 renderSidebarBackupStatus();
-                return true;
+                return appState.lastSheetSyncStatus;
             } catch (err) {
                 if (isManual) console.warn('Push sheet error:', err);
                 return false;
@@ -2880,10 +2903,11 @@
             clearTimeout(_autoSyncTimer);
             _autoSyncTimer = setTimeout(async () => {
                 setHeaderSyncIndicator('syncing', 'Mengupload ke Google Sheets...');
-                const ok = await pushToSheet(false);
-                if (ok) {
+                const syncRes = await pushToSheet(false);
+                if (syncRes) {
                     const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    setHeaderSyncIndicator('ok', `Auto-Upload Tersimpan (${nowStr})`);
+                    const stLabel = formatSheetSyncStatusLabel(syncRes);
+                    setHeaderSyncIndicator('ok', `Auto-Upload ${stLabel} (${nowStr})`);
                 } else {
                     setHeaderSyncIndicator('error', 'Auto-Upload Gagal / Timeout');
                 }
@@ -3189,9 +3213,10 @@ function readJsonRows(ss, name) {
                 if (Array.isArray(data.investments)) appState.investments = data.investments;
                 if (data.updatedAt) appState.updatedAt = String(data.updatedAt);
                 appState.lastSheetSyncAt = new Date().toISOString();
+                appState.lastSheetSyncStatus = 'verified';
                 saveState(true);
                 const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                setHeaderSyncIndicator('ok', `Data Ditarik (${nowStr}) • Upload Otomatis`);
+                setHeaderSyncIndicator('ok', `Data Ditarik (${nowStr}) • Terverifikasi`);
                 if (!silent) showToast('Data berhasil ditarik dari Google Sheets!');
                 return true;
             } catch (err) {
@@ -3208,11 +3233,12 @@ function readJsonRows(ss, name) {
             const url = (appState.sheetUrl || '').trim();
             if (url) {
                 setHeaderSyncIndicator('syncing', 'Mengupload ke Google Sheets...');
-                const ok = await pushToSheet(true);
-                if (ok) {
+                const syncRes = await pushToSheet(true);
+                if (syncRes) {
                     const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-                    setHeaderSyncIndicator('ok', `Terupload pukul ${nowStr}`);
-                    showToast('Data berhasil diupload ke Google Sheets');
+                    const stLabel = formatSheetSyncStatusLabel(syncRes);
+                    setHeaderSyncIndicator('ok', `${stLabel} (${nowStr})`);
+                    showToast(syncRes === 'verified' ? 'Data terverifikasi di Google Sheets' : 'Data terkirim ke endpoint (no-cors)');
                 } else {
                     setHeaderSyncIndicator('error', 'Gagal upload ke Sheet');
                     showToast('Gagal upload ke Sheet, cek URL & koneksi Anda');
@@ -3338,8 +3364,12 @@ function readJsonRows(ss, name) {
                 sheetEl.textContent = 'Belum terhubung';
                 sheetEl.className = 'font-semibold text-slate-400 truncate text-right';
             } else if (appState.lastSheetSyncAt) {
-                sheetEl.textContent = formatShortTimeId(appState.lastSheetSyncAt);
-                sheetEl.className = 'font-semibold text-emerald-400 truncate text-right';
+                const stLabel = formatSheetSyncStatusLabel(appState.lastSheetSyncStatus) || 'Terkirim ke endpoint (no-cors)';
+                sheetEl.textContent = `${formatShortTimeId(appState.lastSheetSyncAt)} • ${stLabel}`;
+                sheetEl.title = `${formatShortTimeId(appState.lastSheetSyncAt)} — Status: ${stLabel}`;
+                sheetEl.className = appState.lastSheetSyncStatus === 'verified'
+                    ? 'font-semibold text-emerald-400 truncate text-right'
+                    : 'font-semibold text-amber-300 truncate text-right';
             } else {
                 sheetEl.textContent = 'Siap Sync';
                 sheetEl.className = 'font-semibold text-sky-300 truncate text-right';
@@ -3947,11 +3977,30 @@ function readJsonRows(ss, name) {
                 while (el && el !== root && el !== document.body) {
                     if (el.scrollWidth > el.clientWidth + 2) {
                         const ox = getComputedStyle(el).overflowX;
-                        if (ox === 'auto' || ox === 'scroll') return true;
+                        if (ox === 'auto' || ox === 'scroll' || ox === 'clip') return true;
                     }
                     el = el.parentElement;
                 }
                 return false;
+            }
+
+            function hasVerticalScroll(el) {
+                const root = document.getElementById('views-container');
+                while (el && el !== root && el !== document.body) {
+                    if (el.scrollHeight > el.clientHeight + 4) {
+                        const oy = getComputedStyle(el).overflowY;
+                        if (oy === 'auto' || oy === 'scroll') return true;
+                    }
+                    el = el.parentElement;
+                }
+                return false;
+            }
+
+            function isTabHeaderOrEmptyZone(target) {
+                if (!target || !target.closest) return false;
+                if (target.closest('button, a, input, select, textarea, label, [role="button"], .stat-card-interactive, .page-section-card, [data-no-swipe="true"]')) return false;
+                if (target.closest('.pin-top, #dash-period-swipe-label')) return true;
+                return Boolean(target.matches('body, html, main, #views-container, #view-dashboard, #view-cfmonthly, #view-transactions, #view-settings'));
             }
 
             function adjacentTab(goingLeft) {
@@ -3976,10 +4025,7 @@ function readJsonRows(ss, name) {
             }
 
             function isBlankOrEmptyTarget(target) {
-                if (!target || !target.closest) return false;
-                if (currentActiveTab === 'debts') return false;
-                if (target.closest('button, a, input, select, textarea, label, [role="button"], .stat-card-interactive, #dash-period-swipe-label, [data-no-swipe="true"]')) return false;
-                return Boolean(target.matches('body, html, main, #views-container, #view-dashboard, #view-cfmonthly, #view-transactions, #view-settings, .pin-top'));
+                return isTabHeaderOrEmptyZone(target);
             }
 
             function resetDebtAnim(animateBack = true) {
@@ -4006,13 +4052,12 @@ function readJsonRows(ss, name) {
                 const debtArea = getActiveDebtArea();
                 const inDebtsView = currentActiveTab === 'debts' || (debtView && !debtView.classList.contains('hidden') && debtView.contains(t));
 
-                if (inDebtsView && !t.closest('button, a, input, select, textarea, label, [data-no-swipe="true"]')) {
+                if (inDebtsView && !t.closest('button, a, input, select, textarea, label, [data-no-swipe="true"]') && !hasHorizontalScroll(t)) {
                     mode = 'debt';
-                } else if (SWIPE_FREE_TABS.includes(currentActiveTab) && t && t.closest
-                    && !t.closest('input, select, textarea, #dash-period-swipe-label, [data-no-swipe="true"]')
-                    && !hasHorizontalScroll(t)) {
+                } else if (SWIPE_FREE_TABS.includes(currentActiveTab) && isTabHeaderOrEmptyZone(t)
+                    && !hasHorizontalScroll(t) && !hasVerticalScroll(t)) {
                     mode = 'tab';
-                } else if (isBlankOrEmptyTarget(t)) {
+                } else if (isBlankOrEmptyTarget(t) && !hasHorizontalScroll(t)) {
                     mode = 'blank';
                 } else {
                     mode = null;
@@ -4035,7 +4080,7 @@ function readJsonRows(ss, name) {
 
                 if (isHorizontalLock === null) {
                     if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
-                    isHorizontalLock = Math.abs(dx) > Math.abs(dy) * 1.1;
+                    isHorizontalLock = Math.abs(dx) > Math.abs(dy) * 1.45 && Math.abs(dx) > 14;
                 }
                 if (!isHorizontalLock) {
                     isSwiping = false;
@@ -5105,6 +5150,38 @@ function readJsonRows(ss, name) {
             appState.geminiApiKey = inp ? inp.value.trim() : '';
             saveState(true);
             showToast(appState.geminiApiKey ? 'Gemini API Key disimpan di perangkat' : 'Gemini API Key dihapus');
+        }
+
+        async function copyGeminiApiKey() {
+            const inp = document.getElementById('setting-gemini-key');
+            const keyVal = ((inp && inp.value) || appState.geminiApiKey || '').trim();
+            if (!keyVal) {
+                showToast('Belum ada Gemini API Key untuk disalin');
+                return;
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(keyVal);
+                } else {
+                    const tmp = document.createElement('textarea');
+                    tmp.value = keyVal;
+                    document.body.appendChild(tmp);
+                    tmp.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tmp);
+                }
+                showToast('Gemini API Key disalin ke clipboard');
+            } catch (err) {
+                showToast('Gagal menyalin API Key');
+            }
+        }
+
+        function clearGeminiApiKey() {
+            const inp = document.getElementById('setting-gemini-key');
+            if (inp) inp.value = '';
+            appState.geminiApiKey = '';
+            saveState(true);
+            showToast('Gemini API Key dihapus dari perangkat');
         }
 
         async function fetchPublicMarketRates() {
