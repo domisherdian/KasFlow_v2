@@ -342,7 +342,7 @@
         <span id="ptr-text">Tarik untuk refresh</span>
     </div>
 
-    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+    <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden"></div>
 
     <div id="app-scroll-shell" class="flex-1 overflow-y-auto overflow-x-clip no-scrollbar pb-20 lg:pb-6">
     <div class="max-w-6xl w-full mx-auto flex gap-4 px-2.5 sm:px-4 pt-3 min-h-full">
@@ -924,7 +924,7 @@
     </button>
 
     <!-- MODAL INPUT / EDIT TRANSAKSI & HUTANG -->
-    <div id="input-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="input-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 max-h-[92vh] overflow-y-auto space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <h3 id="modal-main-title" class="text-sm font-bold text-white">Catat Keuangan / Hutang</h3>
@@ -1097,7 +1097,7 @@
     </div>
 
     <!-- MODAL SALDO DOMPET & TRANSFER ANTAR SALDO -->
-    <div id="wallet-modal" onclick="if(event.target === this) closeWalletModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="wallet-modal" onclick="if(event.target === this) closeWalletModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-emerald-500/25 p-4 max-h-[90vh] overflow-y-auto space-y-3.5">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1146,7 +1146,7 @@
     </div>
 
     <!-- MODAL KONFIRMASI DOMPET PELUNASAN CEPAT -->
-    <div id="pay-debt-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="pay-debt-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1171,7 +1171,7 @@
         </div>
     </div>
 
-    <div id="savings-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="savings-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <form onsubmit="saveSavingsGoal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1196,7 +1196,7 @@
         </form>
     </div>
 
-    <div id="savings-move-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="savings-move-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <form onsubmit="confirmSavingsMove(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1225,7 +1225,7 @@
         </form>
     </div>
 
-    <div id="recurring-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="recurring-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <form onsubmit="saveRecurring(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1273,7 +1273,7 @@
     </div>
 
     <!-- MODAL TAMBAH / EDIT INVESTASI & ASET -->
-    <div id="inv-modal" onclick="if(event.target === this) closeInvestmentModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="inv-modal" onclick="if(event.target === this) closeInvestmentModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <form onsubmit="saveInvestment(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-2.5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1367,7 +1367,7 @@
     </div>
 
     <!-- MODAL AKSI ASET (BELI LAGI / JUAL / UPDATE HARGA / DIVIDEN) -->
-    <div id="inv-action-modal" onclick="if(event.target === this) closeInvActionModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="inv-action-modal" onclick="if(event.target === this) closeInvActionModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <form onsubmit="submitInvAction(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1413,7 +1413,7 @@
     </div>
 
     <!-- MODAL RIWAYAT ASET -->
-    <div id="inv-history-modal" onclick="if(event.target === this) closeInvHistoryModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="inv-history-modal" onclick="if(event.target === this) closeInvHistoryModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
@@ -1427,7 +1427,7 @@
     </div>
 
     <!-- MODAL KONFIRMASI HAPUS -->
-    <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-sm transition-opacity duration-200">
+    <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <h3 id="confirm-action-title" class="text-sm font-bold text-white">Konfirmasi Hapus</h3>
@@ -1442,7 +1442,7 @@
     </div>
 
     <!-- DRAWER NOTIFIKASI TAGIHAN 30 HARI -->
-    <div id="notif-drawer" onclick="if(event.target === this) closeNotifDrawer()" class="fixed inset-0 z-50 bg-black/70 hidden justify-end backdrop-blur-sm transition-opacity duration-200">
+    <div id="notif-drawer" onclick="if(event.target === this) closeNotifDrawer()" class="fixed inset-0 z-50 bg-black/70 hidden justify-end transition-opacity duration-200">
         <div class="animate-drawer-right bg-darkcard w-72 lg:w-64 h-full border-l border-darkborder p-3.5 overflow-y-auto space-y-3 shadow-2xl">
             <div class="flex items-center justify-between pb-2.5 border-b border-darkborder">
                 <div>
@@ -1455,7 +1455,7 @@
         </div>
     </div>
 
-    <div id="toast" class="fixed top-14 left-1/2 -translate-x-1/2 z-50 hidden px-3.5 py-2 rounded-full bg-slate-800 border border-emerald-500/40 text-white text-xs font-medium shadow-xl"></div>
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[92vw] text-center px-4 py-2 rounded-full bg-slate-900 border border-emerald-400/60 text-white text-xs font-semibold shadow-2xl"></div>
 
     <script>
         const STORAGE_KEY = 'kasflow_data_sheet_exact_v2';
@@ -2985,6 +2985,16 @@
 
         async function copyAppsScriptCode() {
             const code = `function doGet(e) {
+  if (e && e.parameter && e.parameter.action === 'stock' && e.parameter.symbol) {
+    try {
+      const sym = String(e.parameter.symbol).trim();
+      const yfUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1d';
+      const resp = UrlFetchApp.fetch(yfUrl, { muteHttpExceptions: true });
+      return ContentService.createTextOutput(resp.getContentText()).setMimeType(ContentService.MimeType.JSON);
+    } catch (err) {
+      return ContentService.createTextOutput(JSON.stringify({ error: err.toString() })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
   const lock = LockService.getScriptLock();
   lock.tryLock(5000);
   try {
@@ -5354,6 +5364,51 @@ function readJsonRows(ss, name) {
             return Math.round(Number(raw.replace(',', '.')) || 0);
         }
 
+        function resolveYahooStockSymbol(asset) {
+            let sym = String(asset.symbol || '').trim().toUpperCase();
+            const rawName = String(asset.name || '').trim().toUpperCase();
+            const isExplicitIdx = /^IDX:/i.test(sym) || /\.JK$/i.test(sym) || /\b(IDX|BEI|SAHAM)\b/i.test(rawName);
+            sym = sym.replace(/^(IDX|BEI):/i, '').trim();
+            if (!sym) {
+                const m = rawName.match(/\b([A-Z]{4})\b/);
+                if (m && m[1] !== 'SAHA' && m[1] !== 'BANK') sym = m[1];
+            }
+            if (!sym) return '';
+            if (sym.includes('.')) return sym;
+            if (isExplicitIdx || /^[A-Z]{4}$/.test(sym)) return sym + '.JK';
+            return sym;
+        }
+
+        async function fetchPublicStockPriceIdr(asset, idrRates) {
+            const yfSym = resolveYahooStockSymbol(asset);
+            if (!yfSym) return 0;
+            const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=1d`;
+            const candidates = [];
+            const sheetUrl = (appState.sheetUrl || '').trim();
+            if (sheetUrl) {
+                const sep = sheetUrl.includes('?') ? '&' : '?';
+                candidates.push(`${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(yfSym)}`);
+            }
+            candidates.push(`https://corsproxy.io/?${encodeURIComponent(yfUrl)}`);
+            candidates.push(`https://api.allorigins.win/raw?url=${encodeURIComponent(yfUrl)}`);
+
+            for (const url of candidates) {
+                try {
+                    const res = await fetchWithTimeout(url, { cache: 'no-store' }, 7500);
+                    if (!res.ok) continue;
+                    const data = await res.json();
+                    const meta = data && data.chart && data.chart.result && data.chart.result[0] && data.chart.result[0].meta;
+                    if (!meta) continue;
+                    const rawPrice = Number(meta.regularMarketPrice || meta.chartPreviousClose || 0);
+                    if (!(rawPrice > 0)) continue;
+                    const curr = String(meta.currency || 'IDR').toLowerCase();
+                    if (curr === 'idr') return Math.round(rawPrice);
+                    if (idrRates && idrRates[curr] > 0) return Math.round(rawPrice / Number(idrRates[curr]));
+                } catch (e) {}
+            }
+            return 0;
+        }
+
         async function fetchPricesViaGeminiAI(items, opts = {}) {
             const key = (appState.geminiApiKey || '').trim();
             if (!key) {
@@ -5363,28 +5418,35 @@ function readJsonRows(ss, name) {
             if (!items.length) return {};
 
             const listDesc = items.map(i => {
-                const cleanSym = String(i.symbol || '').replace(/^IDX:/i, '').replace(/\.JK$/i, '').trim();
+                const cleanSym = String(i.symbol || '').replace(/^(IDX|BEI):/i, '').replace(/\.JK$/i, '').trim();
                 return `- id="${i.id}" | nama="${i.name}" | kode="${cleanSym}" | jenis="${i.assetType}"`;
             }).join('\n');
 
-            const prompt = `Berikan harga pasar terbaru (harga penutupan/terkini di pasar) dalam Rupiah (IDR) untuk daftar aset berikut:\n${listDesc}\n\nAturan:\n1. Untuk saham Indonesia (BEI/IDX, misal ENRG, BBCA, BBRI, TLKM), gunakan harga per 1 lembar saham dalam IDR.\n2. Untuk emas Antam/Pegadaian, gunakan harga per 1 gram dalam IDR.\n3. Untuk saham AS atau aset USD, konversi ke IDR per 1 unit.\n4. Balas HANYA JSON valid berbentuk object {"<id>": <angka_integer_idr>, ...} tanpa teks tambahan.\n5. Jika harga tidak diketahui, isi 0.`;
+            const prompt = `Cari harga pasar terbaru (harga penutupan/terkini di bursa) dalam Rupiah (IDR) untuk daftar aset berikut:\n${listDesc}\n\nAturan:\n1. Untuk saham Indonesia (BEI/IDX, misal ENRG, BBCA, BBRI, TLKM), gunakan harga per 1 lembar saham dalam IDR (bukan per lot).\n2. Untuk emas Antam/Pegadaian, gunakan harga per 1 gram dalam IDR.\n3. Untuk saham AS atau aset USD, konversi ke IDR per 1 unit.\n4. Balas HANYA JSON valid berbentuk object {"<id>": <angka_integer_idr>, ...} tanpa teks tambahan atau markdown.\n5. Jika harga benar-benar tidak diketahui, isi 0.`;
 
-            const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+            const attempts = [
+                { model: 'gemini-2.5-flash', useSearch: true },
+                { model: 'gemini-2.0-flash', useSearch: true },
+                { model: 'gemini-2.5-flash', useSearch: false }
+            ];
             let lastErrMsg = '';
 
-            for (const model of models) {
+            for (const att of attempts) {
                 try {
-                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${att.model}:generateContent?key=${encodeURIComponent(key)}`;
+                    const payload = {
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: { temperature: 0.1 }
+                    };
+                    if (att.useSearch) {
+                        payload.tools = [{ google_search: {} }];
+                    } else {
+                        payload.generationConfig.responseMimeType = 'application/json';
+                    }
                     const res = await fetchWithTimeout(url, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({
-                            contents: [{ parts: [{ text: prompt }] }],
-                            generationConfig: {
-                                temperature: 0.1,
-                                responseMimeType: 'application/json'
-                            }
-                        })
+                        body: JSON.stringify(payload)
                     }, 20000);
 
                     if (!res.ok) {
@@ -5456,6 +5518,7 @@ function readJsonRows(ss, name) {
 
             try {
                 const { goldPerGramIdr, idrRates } = await fetchPublicMarketRates();
+                const stockAssets = [];
                 assets.forEach(a => {
                     if (a.assetType === 'Emas') {
                         const isAntam = /antam|ubs|galeri|pegadaian/i.test(`${a.name} ${a.platform}`);
@@ -5477,10 +5540,28 @@ function readJsonRows(ss, name) {
                         } else if (appState.geminiApiKey) {
                             needAi.push(a);
                         }
-                    } else if (a.assetType === 'Saham' || a.assetType === 'Reksa Dana' || a.assetType === 'Obligasi / SBN') {
+                    } else if (a.assetType === 'Saham') {
+                        stockAssets.push(a);
+                    } else if (a.assetType === 'Reksa Dana' || a.assetType === 'Obligasi / SBN') {
                         needAi.push(a);
                     }
                 });
+
+                if (stockAssets.length > 0) {
+                    const stockResults = await Promise.allSettled(stockAssets.map(a => fetchPublicStockPriceIdr(a, idrRates)));
+                    stockAssets.forEach((a, idx) => {
+                        const r = stockResults[idx];
+                        const p = r.status === 'fulfilled' ? r.value : 0;
+                        if (p > 0) {
+                            a.currentPrice = p;
+                            if (!Array.isArray(a.history)) a.history = [];
+                            a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'revalue', unit: a.unit, pricePerUnit: p, totalAmount: Math.round(a.unit * p), note: 'Update harga saham otomatis' });
+                            updatedCount++;
+                        } else {
+                            needAi.push(a);
+                        }
+                    });
+                }
 
                 if (needAi.length > 0 && appState.geminiApiKey) {
                     const aiPrices = await fetchPricesViaGeminiAI(needAi);
@@ -5527,21 +5608,22 @@ function readJsonRows(ss, name) {
                 } else if (assetType === 'Kripto') {
                     const { idrRates } = await fetchPublicMarketRates();
                     foundPrice = resolveCryptoIdrPrice({ name, symbol }, idrRates);
+                } else if (assetType === 'Saham') {
+                    const { idrRates } = await fetchPublicMarketRates();
+                    foundPrice = await fetchPublicStockPriceIdr({ name, symbol, assetType }, idrRates);
                 }
 
                 if (foundPrice === 0 && appState.geminiApiKey) {
                     const aiRes = await fetchPricesViaGeminiAI([{ id: 'single', name, symbol, assetType }]);
                     foundPrice = aiRes.single || 0;
-                } else if (foundPrice === 0 && !appState.geminiApiKey && (assetType === 'Saham' || assetType === 'Reksa Dana' || assetType === 'Obligasi / SBN')) {
-                    showToast('Isi Gemini API Key di Pengaturan & Sheet untuk cek harga saham');
                 }
 
                 if (foundPrice > 0) {
                     document.getElementById('inv-current-price').value = foundPrice;
                     updateInvModalPreview();
                     showToast(`Harga ditemukan: ${formatRp(foundPrice)}`);
-                } else if ((assetType === 'Saham' || assetType === 'Reksa Dana') && !appState.geminiApiKey) {
-                    showToast('Isi Gemini API Key di Pengaturan agar AI bisa mencari harga saham');
+                } else if ((assetType === 'Saham' || assetType === 'Reksa Dana' || assetType === 'Obligasi / SBN') && !appState.geminiApiKey) {
+                    showToast('Harga tidak ditemukan; coba isi Gemini API Key di Pengaturan atau isi manual');
                 } else {
                     showToast('Harga tidak ditemukan otomatis, silakan isi manual');
                 }
