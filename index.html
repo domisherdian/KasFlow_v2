@@ -1028,7 +1028,7 @@
             <i class="fa-solid fa-receipt text-sm mb-0.5 transition-transform"></i><span>Transaksi</span>
         </button>
         <div class="flex items-center justify-center">
-            <button onclick="openInputModal('tx')" class="animate-fab-pulse w-11 h-11 -mt-5 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-emerald-600/30 flex items-center justify-center text-lg active:scale-90 transition" aria-label="Tambah Data">
+            <button onclick="openFabModal()" class="animate-fab-pulse w-11 h-11 -mt-5 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-emerald-600/30 flex items-center justify-center text-lg active:scale-90 transition" aria-label="Tambah Data">
                 <i class="fa-solid fa-plus leading-none"></i>
             </button>
         </div>
@@ -1041,7 +1041,7 @@
         </button>
     </div>
 
-    <button onclick="openInputModal('tx')" class="animate-fab-pulse hidden lg:flex fixed bottom-6 right-6 z-30 items-center gap-2 px-4 py-3 rounded-full bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs shadow-xl shadow-emerald-600/30 active:scale-95 transition">
+    <button onclick="openFabModal()" class="animate-fab-pulse hidden lg:flex fixed bottom-6 right-6 z-30 items-center gap-2 px-4 py-3 rounded-full bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs shadow-xl shadow-emerald-600/30 active:scale-95 transition">
         <i class="fa-solid fa-plus text-sm"></i><span>Catat Baru</span>
     </button>
 
@@ -1052,11 +1052,11 @@
                 <h3 id="modal-main-title" class="text-sm font-bold text-white">Catat Keuangan / Hutang</h3>
                 <button onclick="closeInputModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            <div id="modal-mode-switcher" class="grid grid-cols-2 gap-1 bg-darkinput p-1 rounded-xl text-xs font-semibold">
+            <div id="modal-mode-switcher" class="hidden grid grid-cols-2 gap-1 bg-darkinput p-1 rounded-xl text-xs font-semibold">
                 <button onclick="switchModalMode('tx')" id="mbtn-tx" class="py-1.5 rounded-lg bg-brand-600 text-white transition">Transaksi Biasa</button>
                 <button onclick="switchModalMode('debt')" id="mbtn-debt" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition">Hutang / Cicilan</button>
             </div>
-            <div class="grid grid-cols-2 gap-2">
+            <div id="tx-tools-row" class="grid grid-cols-2 gap-2">
                 <button type="button" onclick="toggleCameraScanner()" id="btn-toggle-cam" class="py-2 px-2.5 rounded-xl bg-darkinput border border-emerald-500/40 text-emerald-400 text-[11px] font-semibold flex items-center justify-center gap-1.5 hover:bg-emerald-500/10 transition">
                     <i class="fa-solid fa-camera"></i><span>Scan Struk</span>
                 </button>
@@ -1085,7 +1085,7 @@
                 </button>
                 <div id="ai-multi-preview" class="hidden bg-darkbg/80 border border-purple-500/30 rounded-lg p-2 space-y-1.5"></div>
             </div>
-            <div class="flex items-center gap-2 pt-0.5">
+            <div id="tx-manual-divider" class="flex items-center gap-2 pt-0.5">
                 <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">2. Input Manual</span>
                 <div class="h-px bg-darkborder flex-1"></div>
             </div>
@@ -2348,11 +2348,27 @@
             sel.innerHTML = appState.categories.map(c => `<option value="${escapeHtml(c)}" ${c === selectedVal ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
         }
 
+        function openFabModal() {
+            if (currentActiveTab === 'debts') {
+                openInputModal('debt', currentDebtSubTab || 'running');
+            } else if (currentActiveTab === 'cfmonthly') {
+                openInputModal('debt', 'running');
+            } else if (currentActiveTab === 'savings') {
+                openSavingsModal();
+            } else if (currentActiveTab === 'investments') {
+                openInvestmentModal();
+            } else if (currentActiveTab === 'recurring') {
+                openRecurringModal();
+            } else {
+                openInputModal('tx');
+            }
+        }
+
         function openInputModal(mode = 'tx', debtSubCategory = 'running') {
             document.getElementById('edit-tx-id').value = '';
             document.getElementById('edit-debt-id').value = '';
-            document.getElementById('modal-main-title').textContent = 'Catat Keuangan / Hutang';
-            document.getElementById('modal-mode-switcher').classList.remove('hidden');
+            document.getElementById('modal-main-title').textContent = mode === 'debt' ? 'Catat Hutang / Cicilan' : 'Catat Transaksi';
+            document.getElementById('modal-mode-switcher').classList.add('hidden');
             document.getElementById('btn-submit-tx').textContent = 'Simpan Transaksi';
             document.getElementById('btn-submit-debt').textContent = 'Simpan Catatan Hutang';
             document.getElementById('form-tx').reset();
@@ -2423,16 +2439,23 @@
         function switchModalMode(mode) {
             const fTx = document.getElementById('form-tx');
             const fDebt = document.getElementById('form-debt');
-            const bTx = document.getElementById('mbtn-tx');
-            const bDebt = document.getElementById('mbtn-debt');
+            const toolsRow = document.getElementById('tx-tools-row');
+            const aiPanel = document.getElementById('ai-input-panel');
+            const manualDiv = document.getElementById('tx-manual-divider');
+            const isEditTx = Boolean(document.getElementById('edit-tx-id')?.value);
+            const isEditDebt = Boolean(document.getElementById('edit-debt-id')?.value);
             if (mode === 'tx') {
                 fTx.classList.remove('hidden'); fDebt.classList.add('hidden');
-                bTx.classList.add('bg-brand-600', 'text-white'); bTx.classList.remove('text-slate-400');
-                bDebt.classList.remove('bg-sky-600', 'text-white'); bDebt.classList.add('text-slate-400');
+                if (toolsRow) toolsRow.classList.remove('hidden');
+                if (manualDiv) manualDiv.classList.remove('hidden');
+                if (!isEditTx) document.getElementById('modal-main-title').textContent = 'Catat Transaksi';
             } else {
+                stopCameraScanner();
                 fTx.classList.add('hidden'); fDebt.classList.remove('hidden');
-                bDebt.classList.add('bg-sky-600', 'text-white'); bDebt.classList.remove('text-slate-400');
-                bTx.classList.remove('bg-brand-600', 'text-white'); bTx.classList.add('text-slate-400');
+                if (toolsRow) toolsRow.classList.add('hidden');
+                if (aiPanel) aiPanel.classList.add('hidden');
+                if (manualDiv) manualDiv.classList.add('hidden');
+                if (!isEditDebt) document.getElementById('modal-main-title').textContent = 'Catat Hutang / Cicilan';
             }
         }
 
