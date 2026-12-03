@@ -311,13 +311,16 @@
 
         body { color-scheme: dark; }
         body.theme-transitioning,
-        body.theme-transitioning *,
-        body.theme-transitioning *::before,
-        body.theme-transitioning *::after {
-            transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                        color 0.22s ease,
-                        border-color 0.26s ease,
-                        box-shadow 0.28s ease !important;
+        body.theme-transitioning header,
+        body.theme-transitioning aside,
+        body.theme-transitioning .pin-top,
+        body.theme-transitioning .page-section-card,
+        body.theme-transitioning .page-summary-card,
+        body.theme-transitioning .stat-card-interactive {
+            transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.25s ease,
+                        border-color 0.28s ease,
+                        box-shadow 0.3s ease !important;
         }
         body.theme-light {
             color-scheme: light;
@@ -848,27 +851,27 @@
                             <span class="text-[9.5px] text-slate-400 truncate">Dompet + Tabungan + Aset - Hutang</span>
                         </div>
                     </div>
-                    <div class="page-section-card !border-teal-500/25 !p-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-1.5 items-center">
-                        <input type="text" id="inv-search" oninput="renderInvestments()" placeholder="Cari nama aset, kode, atau platform..." class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
-                        <select id="inv-filter-type" onchange="renderInvestments()" class="h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
-                            <option value="all">Semua Jenis Aset</option>
-                            <option value="Saham">Saham</option>
-                            <option value="Reksa Dana">Reksa Dana</option>
-                            <option value="Emas">Emas</option>
-                            <option value="Obligasi / SBN">Obligasi / SBN</option>
-                            <option value="Kripto">Kripto</option>
-                            <option value="Deposito">Deposito</option>
-                            <option value="Properti">Properti</option>
-                            <option value="Kendaraan">Kendaraan</option>
-                            <option value="Aset Lainnya">Aset Lainnya</option>
-                        </select>
-                        <button onclick="autoRefreshAllInvestmentPrices()" id="btn-inv-auto-price" class="h-8 px-2.5 rounded-lg bg-purple-600/25 border border-purple-500/40 text-purple-200 hover:bg-purple-600 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 shrink-0">
-                            <i id="inv-auto-icon" class="fa-solid fa-wand-magic-sparkles"></i><span>Update Harga Live</span>
-                        </button>
-                        <button onclick="openInvestmentModal()" class="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 shrink-0">
-                            <i class="fa-solid fa-plus"></i><span>Tambah Aset</span>
-                        </button>
-                    </div>
+                </div>
+                <div class="page-section-card !border-teal-500/25 !p-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-1.5 items-center">
+                    <input type="text" id="inv-search" oninput="renderInvestments()" placeholder="Cari nama aset, kode, atau platform..." class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
+                    <select id="inv-filter-type" onchange="renderInvestments()" class="h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
+                        <option value="all">Semua Jenis Aset</option>
+                        <option value="Saham">Saham</option>
+                        <option value="Reksa Dana">Reksa Dana</option>
+                        <option value="Emas">Emas</option>
+                        <option value="Obligasi / SBN">Obligasi / SBN</option>
+                        <option value="Kripto">Kripto</option>
+                        <option value="Deposito">Deposito</option>
+                        <option value="Properti">Properti</option>
+                        <option value="Kendaraan">Kendaraan</option>
+                        <option value="Aset Lainnya">Aset Lainnya</option>
+                    </select>
+                    <button onclick="autoRefreshAllInvestmentPrices()" id="btn-inv-auto-price" class="h-8 px-2.5 rounded-lg bg-purple-600/25 border border-purple-500/40 text-purple-200 hover:bg-purple-600 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+                        <i id="inv-auto-icon" class="fa-solid fa-wand-magic-sparkles"></i><span>Update Harga Live</span>
+                    </button>
+                    <button onclick="openInvestmentModal()" class="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-plus"></i><span>Tambah Aset</span>
+                    </button>
                 </div>
 
                 <!-- Alokasi Portofolio -->
