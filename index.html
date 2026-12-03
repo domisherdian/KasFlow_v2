@@ -14,13 +14,13 @@
     <title>KasFlow — Keuangan & Tagihan Pribadi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script id="tesseract-script" src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             future: { hoverOnlyWhenSupported: true },
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    fontFamily: { sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'] },
                     colors: {
                         brand: { 500: '#10b981', 600: '#059669' },
                         darkbg: '#090d16',
@@ -418,35 +418,123 @@
         body.theme-light #bnav-transactions.is-active { color: #0369a1 !important; background-color: rgba(2, 132, 199, 0.13) !important; }
         body.theme-light #bnav-cfmonthly.is-active { color: #b45309 !important; background-color: rgba(217, 119, 6, 0.13) !important; }
         body.theme-light .fa-bell { color: #d97706 !important; }
+        /* === TOTAL REDESIGN: NEO-FINTECH VISUAL SYSTEM === */
+        :root {
+            --kf-bg: #050811;
+            --kf-card: #0d1425;
+            --kf-border: rgba(148, 163, 184, 0.15);
+            --kf-input: #141e36;
+            --kf-primary: #10b981;
+            --kf-primary-dark: #059669;
+            --kf-primary-rgb: 16, 185, 129;
+            --kf-accent: #f59e0b;
+            --kf-accent-rgb: 245, 158, 11;
+            --kf-danger: #f43f5e;
+            --kf-danger-rgb: 244, 63, 94;
+            --kf-text: #f8fafc;
+        }
+        body {
+            background-color: var(--kf-bg) !important;
+            background-image: radial-gradient(ellipse 85% 42% at 50% -8%, rgba(16, 185, 129, 0.13), transparent 72%) !important;
+            letter-spacing: -0.01em;
+        }
+        body.theme-light {
+            --kf-bg: #f2f5fa;
+            --kf-card: #ffffff;
+            --kf-border: #e2e8f0;
+            --kf-input: #f8fafc;
+            background-image: radial-gradient(ellipse 85% 40% at 50% -8%, rgba(5, 150, 105, 0.08), transparent 70%) !important;
+        }
+        header {
+            background-color: color-mix(in srgb, var(--kf-card) 86%, transparent) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--kf-border) !important;
+        }
+        .page-section-card, .page-summary-card {
+            border-radius: 1rem !important;
+            border: 1px solid var(--kf-border) !important;
+            padding: 0.875rem !important;
+            box-shadow: 0 10px 30px -18px rgba(2, 6, 23, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.045) !important;
+        }
+        body.theme-light .page-section-card,
+        body.theme-light .page-summary-card {
+            box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04) !important;
+        }
+        .hero-allowance-card {
+            background:
+                radial-gradient(circle at 92% 12%, rgba(56, 189, 248, 0.18), transparent 45%),
+                radial-gradient(circle at 8% 85%, rgba(16, 185, 129, 0.22), transparent 50%),
+                linear-gradient(145deg, #0f1f33 0%, #0b1324 58%, #0d1425 100%);
+            border: 1px solid rgba(52, 211, 153, 0.32);
+            box-shadow: 0 18px 40px -20px rgba(16, 185, 129, 0.35), inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+        }
+        body.theme-light .hero-allowance-card {
+            background:
+                radial-gradient(circle at 92% 12%, rgba(14, 165, 233, 0.11), transparent 45%),
+                radial-gradient(circle at 8% 85%, rgba(16, 185, 129, 0.14), transparent 50%),
+                linear-gradient(145deg, #ecfdf5 0%, #f0f9ff 60%, #ffffff 100%) !important;
+            border: 1px solid #a7f3d0 !important;
+            box-shadow: 0 12px 28px -12px rgba(5, 150, 105, 0.16) !important;
+        }
+        .kf-bottom-dock {
+            background-color: color-mix(in srgb, var(--kf-card) 88%, transparent) !important;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--kf-border) !important;
+        }
+        .quick-chip-btn {
+            transition: transform 0.14s ease, border-color 0.18s ease, background-color 0.18s ease;
+        }
+        .quick-chip-btn:active { transform: scale(0.95); }
+        .kf-sheet-handle {
+            width: 38px; height: 4px; border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.35); margin: 0 auto 8px;
+        }
+        .kf-form-label {
+            display: block; font-size: 10px; font-weight: 700;
+            letter-spacing: 0.02em; color: #94a3b8; margin-bottom: 4px;
+        }
+        .kf-form-input {
+            width: 100%; padding: 0.55rem 0.75rem; font-size: 12px;
+            border-radius: 0.85rem; background-color: var(--kf-input);
+            border: 1px solid var(--kf-border); color: var(--kf-text);
+            outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .kf-form-input:focus {
+            border-color: var(--kf-primary);
+            box-shadow: 0 0 0 2px rgba(var(--kf-primary-rgb), 0.15);
+        }
     </style>
 </head>
 <body class="font-sans antialiased h-full flex flex-col overflow-hidden">
     <!-- Header Atas Kompak -->
-    <header class="shrink-0 z-30 bg-darkcard border-b border-darkborder px-3 py-2.5">
+    <header class="shrink-0 z-30 px-3 sm:px-4 py-2.5">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5">
-                <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg bg-darkinput text-slate-300 hover:text-white active:scale-95 transition" aria-label="Menu">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <button onclick="toggleSidebar()" class="lg:hidden w-9 h-9 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white active:scale-95 transition flex items-center justify-center shrink-0" aria-label="Menu">
                     <i class="fa-solid fa-bars text-sm"></i>
                 </button>
-                <div>
+                <div class="hidden sm:flex w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-xs items-center justify-center shadow-md shadow-emerald-600/25 shrink-0">KF</div>
+                <div class="min-w-0">
                     <div class="flex items-center gap-2">
-                        <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">KasFlow</h1>
-                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/35">Auto-Sync</span>
+                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">KasFlow</h1>
+                        <span id="header-greeting-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 truncate">Hari Ini</span>
                     </div>
-                    <p id="header-sync-status" class="text-[10px] text-emerald-400/80 mt-0.5 flex items-center gap-1">
-                        <span id="header-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-                        <span id="header-sync-text">Tagihan Bulanan & Hutang Tersinkron</span>
+                    <p id="header-sync-status" class="text-[10px] text-emerald-400/80 mt-0.5 flex items-center gap-1.5 truncate">
+                        <span id="header-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse shrink-0"></span>
+                        <span id="header-sync-text" class="truncate">Tagihan Bulanan & Hutang Tersinkron</span>
                     </p>
                 </div>
             </div>
-            <div class="flex items-center gap-1.5">
-                <button onclick="openAiAdvisorModal()" class="px-2.5 py-1.5 rounded-lg bg-sky-600/25 border border-sky-400/50 text-sky-300 hover:bg-sky-600 hover:text-white text-[11px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0" title="Asisten Keuangan AI">
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openAiAdvisorModal()" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-sky-500/20 to-emerald-500/20 border border-sky-400/40 text-sky-300 hover:from-sky-600 hover:to-emerald-600 hover:text-white text-[11px] font-bold transition flex items-center gap-1.5 whitespace-nowrap shrink-0" title="Asisten Keuangan AI">
                     <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i><span>Tanya AI</span>
                 </button>
-                <button id="btn-theme-toggle" onclick="toggleAppTheme()" class="p-2 rounded-lg bg-darkinput border border-darkborder text-amber-300 hover:text-white transition" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
+                <button id="btn-theme-toggle" onclick="toggleAppTheme()" class="w-8 h-8 rounded-full bg-darkinput border border-darkborder text-amber-300 hover:text-white transition flex items-center justify-center" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
                     <i id="theme-toggle-icon" class="fa-solid fa-sun text-xs"></i>
                 </button>
-                <button onclick="openNotifDrawer()" class="relative p-2 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white transition" title="Pengingat Tagihan">
+                <button onclick="openNotifDrawer()" class="relative w-8 h-8 rounded-full bg-darkinput border border-darkborder text-slate-300 hover:text-white transition flex items-center justify-center" title="Pengingat Tagihan">
                     <i class="fa-solid fa-bell text-xs"></i>
                     <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
                 </button>
@@ -471,37 +559,49 @@
                     <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Menu & Pengaturan</span>
                     <button onclick="toggleSidebar()" class="p-1.5 rounded-lg text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <div>
-                    <p class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider px-2 mb-1.5">Menu Utama</p>
-                    <nav class="space-y-1 text-xs">
-                        <button onclick="switchTab('dashboard'); closeSidebarMobile();" id="side-dashboard" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg bg-brand-600/20 text-emerald-400 font-semibold transition">
-                            <i class="fa-solid fa-chart-pie w-3.5 text-center"></i><span>Dasbor Utama</span>
-                        </button>
-                        <button onclick="switchTab('cfmonthly'); closeSidebarMobile();" id="side-cfmonthly" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
-                            <i class="fa-solid fa-calendar-check w-3.5 text-center"></i><span>Tagihan Bulanan</span>
-                        </button>
-                        <button onclick="switchTab('debts'); closeSidebarMobile();" id="side-debts" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
-                            <i class="fa-solid fa-hand-holding-dollar w-3.5 text-center"></i><span>Hutang / Piutang</span>
-                        </button>
-                        <button onclick="switchTab('transactions'); closeSidebarMobile();" id="side-transactions" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
-                            <i class="fa-solid fa-receipt w-3.5 text-center"></i><span>Transaksi Lengkap</span>
-                        </button>
-                        <button onclick="switchTab('wallets'); closeSidebarMobile();" id="side-wallets" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
-                            <i class="fa-solid fa-wallet w-3.5 text-center"></i><span>Dompet & Saldo</span>
-                        </button>
-                        <button onclick="switchTab('savings'); closeSidebarMobile();" id="side-savings" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
-                            <i class="fa-solid fa-piggy-bank w-3.5 text-center"></i><span>Tabungan</span>
-                        </button>
-                        <button onclick="switchTab('investments'); closeSidebarMobile();" id="side-investments" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
-                            <i class="fa-solid fa-arrow-trend-up w-3.5 text-center"></i><span>Investasi & Aset</span>
-                        </button>
-                        <button onclick="switchTab('recurring'); closeSidebarMobile();" id="side-recurring" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
-                            <i class="fa-solid fa-repeat w-3.5 text-center"></i><span>Transaksi Berulang</span>
-                        </button>
-                        <button onclick="switchTab('settings'); closeSidebarMobile();" id="side-settings" class="side-btn w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-slate-400 hover:bg-darkinput hover:text-white transition">
-                            <i class="fa-solid fa-sliders w-3.5 text-center"></i><span>Pengaturan & Sheet</span>
-                        </button>
-                    </nav>
+                <div class="space-y-3">
+                    <div>
+                        <p class="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Harian & Arus Kas</p>
+                        <nav class="space-y-0.5 text-xs">
+                            <button onclick="switchTab('dashboard'); closeSidebarMobile();" id="side-dashboard" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-600/20 text-emerald-400 font-semibold transition">
+                                <i class="fa-solid fa-chart-pie w-3.5 text-center"></i><span>Dasbor Utama</span>
+                            </button>
+                            <button onclick="switchTab('transactions'); closeSidebarMobile();" id="side-transactions" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <i class="fa-solid fa-receipt w-3.5 text-center"></i><span>Transaksi Lengkap</span>
+                            </button>
+                            <button onclick="switchTab('wallets'); closeSidebarMobile();" id="side-wallets" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <i class="fa-solid fa-wallet w-3.5 text-center"></i><span>Dompet & Saldo</span>
+                            </button>
+                        </nav>
+                    </div>
+                    <div>
+                        <p class="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Tagihan & Kewajiban</p>
+                        <nav class="space-y-0.5 text-xs">
+                            <button onclick="switchTab('cfmonthly'); closeSidebarMobile();" id="side-cfmonthly" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <i class="fa-solid fa-calendar-check w-3.5 text-center"></i><span>Tagihan Bulanan</span>
+                            </button>
+                            <button onclick="switchTab('debts'); closeSidebarMobile();" id="side-debts" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <i class="fa-solid fa-hand-holding-dollar w-3.5 text-center"></i><span>Hutang / Piutang</span>
+                            </button>
+                            <button onclick="switchTab('recurring'); closeSidebarMobile();" id="side-recurring" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <i class="fa-solid fa-repeat w-3.5 text-center"></i><span>Transaksi Berulang</span>
+                            </button>
+                        </nav>
+                    </div>
+                    <div>
+                        <p class="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Aset & Sistem</p>
+                        <nav class="space-y-0.5 text-xs">
+                            <button onclick="switchTab('savings'); closeSidebarMobile();" id="side-savings" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <i class="fa-solid fa-piggy-bank w-3.5 text-center"></i><span>Tabungan</span>
+                            </button>
+                            <button onclick="switchTab('investments'); closeSidebarMobile();" id="side-investments" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <i class="fa-solid fa-arrow-trend-up w-3.5 text-center"></i><span>Investasi & Aset</span>
+                            </button>
+                            <button onclick="switchTab('settings'); closeSidebarMobile();" id="side-settings" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <i class="fa-solid fa-sliders w-3.5 text-center"></i><span>Pengaturan & Sheet</span>
+                            </button>
+                        </nav>
+                    </div>
                 </div>
             </div>
             <div class="mt-auto pt-3 space-y-2.5">
@@ -539,128 +639,143 @@
         <!-- Konten Utama -->
         <main class="flex-1 min-w-0 flex flex-col">
             <div id="views-container" class="flex-1 flex flex-col">
-            <!-- VIEW 1: DASBOR UTAMA -->
-            <div id="view-dashboard" class="space-y-2 animate-view-enter">
-                <div class="pin-top space-y-1.5">
-                <div id="dashboard-period-bar" class="bg-darkcard border border-indigo-500/25 rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 select-none">
-                    <button type="button" onclick="stepDashboardPeriod(-1)" class="w-6 h-6 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center text-xs transition shrink-0" title="Bulan Sebelumnya" aria-label="Bulan Sebelumnya">
+            <!-- VIEW 1: DASBOR UTAMA (FOCUSED FINTECH REDESIGN) -->
+            <div id="view-dashboard" class="space-y-3 animate-view-enter">
+                <div class="pin-top">
+                <div id="dashboard-period-bar" class="bg-darkcard border border-darkborder rounded-2xl px-3 py-1.5 flex items-center justify-between gap-2 select-none">
+                    <button type="button" onclick="stepDashboardPeriod(-1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center text-xs transition shrink-0" title="Bulan Sebelumnya" aria-label="Bulan Sebelumnya">
                         <i class="fa-solid fa-chevron-left text-[10px]"></i>
                     </button>
-                    <div id="dash-period-swipe-label" class="flex items-center justify-center gap-1.5 min-w-0 flex-1 py-0.5 cursor-grab active:cursor-grabbing" title="Geser kiri/kanan untuk ganti bulan">
-                        <span id="dash-period-label" class="text-xs font-bold text-white truncate"></span>
-                        <button type="button" onclick="resetDashboardPeriodToCurrent()" id="dash-period-now-btn" class="hidden px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[9.5px] font-semibold transition shrink-0" title="Kembali ke Bulan Ini">
+                    <div id="dash-period-swipe-label" class="flex items-center justify-center gap-2 min-w-0 flex-1 py-0.5 cursor-grab active:cursor-grabbing" title="Geser kiri/kanan untuk ganti bulan">
+                        <span id="dash-period-label" class="text-xs font-extrabold text-white tracking-tight truncate"></span>
+                        <button type="button" onclick="resetDashboardPeriodToCurrent()" id="dash-period-now-btn" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[9.5px] font-bold transition shrink-0" title="Kembali ke Bulan Ini">
                             Bulan Ini
                         </button>
                     </div>
-                    <button type="button" onclick="stepDashboardPeriod(1)" class="w-6 h-6 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center text-xs transition shrink-0" title="Bulan Berikutnya" aria-label="Bulan Berikutnya">
+                    <button type="button" onclick="stepDashboardPeriod(1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center text-xs transition shrink-0" title="Bulan Berikutnya" aria-label="Bulan Berikutnya">
                         <i class="fa-solid fa-chevron-right text-[10px]"></i>
                     </button>
                 </div>
-                <div id="dashboard-stat-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-2 items-stretch">
-                    <div onclick="openWalletModal()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openWalletModal();}" class="stat-card-interactive h-full min-h-[70px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl py-2.5 px-3 border border-emerald-500/25 hover:border-emerald-400 group">
-                        <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
-                            <span class="truncate">Saldo Saat Ini</span>
-                            <i class="fa-solid fa-wallet text-emerald-400 shrink-0 text-[11px]"></i>
-                        </div>
-                        <p id="stat-balance" class="text-[13px] sm:text-sm font-bold text-white leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                        <p id="stat-wallet-sub" class="text-[9.5px] text-emerald-400/90 truncate flex items-center justify-between gap-1">
-                            <span class="truncate">Saldo dompet & transfer</span>
-                            <i class="fa-solid fa-chevron-right text-[8px] opacity-60 shrink-0"></i>
-                        </p>
-                    </div>
-                    <div onclick="openTransactionsWithFilter('expense')" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[70px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl py-2.5 px-3 border border-rose-500/25 hover:border-rose-400 group">
-                        <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
-                            <span class="truncate">Pengeluaran</span>
-                            <i class="fa-solid fa-arrow-trend-down text-rose-400 shrink-0 text-[11px]"></i>
-                        </div>
-                        <p id="stat-expense" class="text-[13px] sm:text-sm font-bold text-rose-400 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                        <p id="stat-expense-sub" class="text-[9.5px] text-slate-400 truncate flex items-center justify-between gap-1">
-                            <span class="truncate">Klik untuk rincian</span>
-                            <i class="fa-solid fa-chevron-right text-[8px] opacity-60 shrink-0"></i>
-                        </p>
-                    </div>
-                    <div onclick="openTransactionsWithFilter('income')" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[70px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl py-2.5 px-3 border border-sky-500/25 hover:border-sky-400 group">
-                        <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
-                            <span class="truncate">Pemasukan</span>
-                            <i class="fa-solid fa-arrow-trend-up text-sky-400 shrink-0 text-[11px]"></i>
-                        </div>
-                        <p id="stat-income" class="text-[13px] sm:text-sm font-bold text-sky-300 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                        <p id="stat-income-sub" class="text-[9.5px] text-slate-400 truncate flex items-center justify-between gap-1">
-                            <span class="truncate">Klik untuk rincian</span>
-                            <i class="fa-solid fa-chevron-right text-[8px] opacity-60 shrink-0"></i>
-                        </p>
-                    </div>
-                    <div onclick="switchTab('debts'); filterDebtSubTab('short');" role="button" tabindex="0" class="stat-card-interactive h-full min-h-[70px] flex flex-col justify-between bg-darkcard hover:bg-darkinput/80 cursor-pointer rounded-xl py-2.5 px-3 border border-amber-500/25 hover:border-amber-400 group">
-                        <div class="flex items-center justify-between gap-1 text-slate-400 text-[10px] font-medium">
-                            <span class="truncate">Tagihan Jangka Pendek</span>
-                            <i class="fa-solid fa-hourglass-half text-amber-400 shrink-0 text-[11px]"></i>
-                        </div>
-                        <p id="stat-short-debt" class="text-[13px] sm:text-sm font-bold text-amber-300 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                        <p id="stat-short-sub" class="text-[9.5px] text-slate-400 truncate flex items-center justify-between gap-1">
-                            <span class="truncate">Klik lihat jatuh tempo</span>
-                            <i class="fa-solid fa-chevron-right text-[8px] opacity-60 shrink-0"></i>
-                        </p>
-                    </div>
-                </div>
                 </div>
 
-                <!-- Transaksi Terbaru -->
-                <div class="page-section-card !border-teal-500/25 !p-2.5">
-                    <div class="flex items-center justify-between mb-1">
-                        <h2 class="text-xs font-bold text-white">Transaksi Terbaru</h2>
-                        <button onclick="openTransactionsWithFilter('all')" class="text-[10px] font-semibold text-emerald-400 hover:underline">Semua Transaksi</button>
+                <!-- HERO CARD TUNGGAL RAPAT: JATAH HARIAN, PEMASUKAN/PENGELUARAN DI ATAS, SISA AMAN & TAGIHAN DI BAWAH -->
+                <div id="hero-daily-card" class="hero-allowance-card rounded-2xl p-3 space-y-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">Jatah Aman Hari Ini</span>
+                                <span id="hero-daily-status-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Hemat</span>
+                            </div>
+                            <p id="hero-daily-allowance" class="text-lg sm:text-xl font-extrabold text-white tracking-tight tabular-nums mt-0.5 leading-tight">Rp 0</p>
+                            <p id="hero-daily-sub" class="text-[10px] text-slate-300 mt-0.5 truncate">Sisa aman dibagi sisa hari bulan ini</p>
+                        </div>
+                        <button type="button" onclick="openWalletModal()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-darkbg/65 border border-emerald-500/30 text-right hover:border-emerald-400 transition">
+                            <span class="block text-[9px] font-medium text-slate-400">Saldo Operasional</span>
+                            <span id="hero-op-balance" class="block text-xs font-extrabold text-emerald-300 tabular-nums">Rp 0</span>
+                        </button>
                     </div>
-                    <div id="dashboard-tx-list" class="divide-y divide-darkborder"></div>
+
+                    <!-- 4 Kartu Seragam Rapat (Baris Atas: Pemasukan & Pengeluaran | Baris Bawah: Sisa Aman & Tagihan) -->
+                    <div class="grid grid-cols-2 gap-1.5 items-stretch">
+                        <button type="button" onclick="openTransactionsWithFilter('income')" class="min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-sky-400/50 rounded-xl p-2 text-left transition min-w-0">
+                            <span class="block text-[9px] text-slate-400 truncate">Pemasukan</span>
+                            <span id="stat-income" class="block text-xs font-extrabold text-sky-300 tabular-nums truncate">Rp 0</span>
+                            <span id="hero-inc-sub" class="block text-[8.5px] text-slate-400 truncate">Klik untuk rincian →</span>
+                        </button>
+                        <button type="button" onclick="openTransactionsWithFilter('expense')" class="min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-rose-400/50 rounded-xl p-2 text-left transition min-w-0">
+                            <span class="block text-[9px] text-slate-400 truncate">Pengeluaran</span>
+                            <span id="stat-expense" class="block text-xs font-extrabold text-rose-400 tabular-nums truncate">Rp 0</span>
+                            <span id="hero-exp-sub" class="block text-[8.5px] text-slate-400 truncate">Klik untuk rincian →</span>
+                        </button>
+                        <div class="min-h-[54px] flex flex-col justify-between bg-darkbg/55 border border-darkborder rounded-xl p-2 min-w-0">
+                            <span class="block text-[9px] text-slate-400 truncate">Sisa Aman Setelah Tagihan</span>
+                            <span id="hero-safe-balance" class="block text-xs font-extrabold text-white tabular-nums truncate">Rp 0</span>
+                            <span class="block text-[8.5px] text-slate-400 truncate">Saldo dikurangi tagihan</span>
+                        </div>
+                        <button type="button" onclick="switchTab('cfmonthly')" class="min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-amber-400/50 rounded-xl p-2 text-left transition min-w-0">
+                            <span class="block text-[9px] text-slate-400 truncate">Tagihan Jatuh Tempo</span>
+                            <span id="hero-upcoming-bills" class="block text-xs font-extrabold text-amber-300 tabular-nums truncate">Rp 0</span>
+                            <span id="hero-short-sub" class="block text-[8.5px] text-amber-300/80 truncate">Jangka Pendek: Rp 0</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-[9.5px]">
+                            <span class="text-slate-300 font-medium">Pengeluaran vs Pemasukan Bulan Ini</span>
+                            <span id="hero-budget-pct" class="font-bold text-emerald-300 tabular-nums">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full bg-darkbg/75 overflow-hidden">
+                            <div id="hero-budget-bar" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Streak & Kalender Mini 7 Hari (Klik tetap di Dasbor, tidak pindah halaman) -->
+                    <div class="pt-2 border-t border-emerald-500/20 space-y-1.5">
+                        <div class="flex items-center justify-between gap-2 text-[9.5px]">
+                            <span id="hero-streak-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold shrink-0">🔥 0 hari beruntun</span>
+                            <span id="hero-today-spend" class="text-slate-300 truncate tabular-nums">Keluar hari ini: Rp 0</span>
+                        </div>
+                        <div id="hero-mini-calendar" class="grid grid-cols-7 gap-1"></div>
+                        <p id="hero-minical-detail" class="hidden text-[9.5px] text-slate-300 bg-darkbg/50 border border-darkborder rounded-lg px-2 py-1 truncate"></p>
+                    </div>
                 </div>
 
-                <!-- Pengingat Tagihan 30 Hari ke Depan -->
-                <div class="page-section-card !border-amber-500/25 !p-2.5">
-                    <div class="flex items-center justify-between mb-1">
-                        <div class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-bell text-amber-400 text-xs"></i>
-                            <h2 id="dash-upcoming-title" class="text-xs font-bold text-white">Tagihan Mendatang</h2>
-                        </div>
-                        <button onclick="openNotifDrawer()" class="text-[10px] font-semibold text-emerald-400 hover:underline">Lihat Semua</button>
+                <!-- PENGINGAT TAGIHAN MENDESAK (MUNCUL HANYA JIKA ADA JATUH TEMPO <= 7 HARI) -->
+                <button type="button" id="dash-urgent-bill-pill" onclick="switchTab('cfmonthly')" class="hidden w-full px-3.5 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-left flex items-center justify-between gap-2 hover:bg-amber-500/15 transition">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <i class="fa-solid fa-bell text-amber-400 text-xs shrink-0"></i>
+                        <span id="dash-urgent-bill-text" class="text-[11px] font-semibold text-amber-200 truncate">Tagihan jatuh tempo</span>
                     </div>
-                    <div id="dashboard-upcoming-list" class="space-y-1.5"></div>
+                    <span class="text-[10px] font-bold text-amber-300 shrink-0">Bayar →</span>
+                </button>
+
+                <!-- CATAT CEPAT 1-TAP -->
+                <div class="page-section-card space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-6 h-6 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center text-[11px] shrink-0"><i class="fa-solid fa-bolt"></i></span>
+                            <h2 class="text-xs font-extrabold text-white truncate">Catat Cepat 1-Tap</h2>
+                        </div>
+                        <button type="button" onclick="openQuickPresetsModal()" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] font-semibold text-emerald-400 hover:border-emerald-500/40 transition shrink-0">Atur</button>
+                    </div>
+                    <div id="quick-catat-row" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
                 </div>
 
-                <!-- Matriks Kategori -->
-                <div class="page-section-card !border-purple-500/25">
-                    <div class="flex items-center justify-between mb-2">
-                        <div class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-chart-simple text-rose-400 text-xs"></i>
-                            <h2 class="text-xs font-bold text-white">Matriks Kategori</h2>
+                <!-- BENTO GRID 2 KOLOM: TRANSAKSI TERBARU + MATRIKS KATEGORI -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
+                    <div class="page-section-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <h2 class="text-xs font-extrabold text-white">Transaksi Terbaru</h2>
+                            <button onclick="openTransactionsWithFilter('all')" class="text-[10px] font-bold text-emerald-400 hover:underline">Semua →</button>
                         </div>
-                        <span id="cat-matrix-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30">0 kategori</span>
+                        <div id="dashboard-tx-list" class="divide-y divide-darkborder"></div>
                     </div>
-                    <div id="cat-matrix-body" class="divide-y divide-darkborder"></div>
+
+                    <div class="page-section-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-1.5">
+                                <i class="fa-solid fa-chart-simple text-rose-400 text-xs"></i>
+                                <h2 class="text-xs font-extrabold text-white">Pengeluaran Kategori</h2>
+                            </div>
+                            <span id="cat-matrix-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">0 kategori</span>
+                        </div>
+                        <div id="cat-matrix-body" class="divide-y divide-darkborder"></div>
+                    </div>
                 </div>
 
-                <!-- Ringkasan Investasi & Aset -->
-                <div onclick="switchTab('investments')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('investments');}" class="page-section-card !border-emerald-500/25 hover:border-emerald-400/60 cursor-pointer transition space-y-2">
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-arrow-trend-up text-emerald-400 text-xs"></i>
-                            <h2 class="text-xs font-bold text-white">Investasi & Aset</h2>
-                        </div>
-                        <span class="text-[10px] font-semibold text-emerald-400 flex items-center gap-1">Kelola Portofolio <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2.5 py-1.5 min-w-0">
-                            <p class="text-[9px] text-slate-400 truncate">Nilai Aset</p>
-                            <p id="dash-inv-value" class="text-xs font-bold text-white tabular-nums truncate">Rp 0</p>
-                        </div>
-                        <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2.5 py-1.5 min-w-0">
-                            <p class="text-[9px] text-slate-400 truncate">Untung / Rugi</p>
-                            <p id="dash-inv-pnl" class="text-xs font-bold text-emerald-400 tabular-nums truncate">Rp 0 (0%)</p>
-                        </div>
-                        <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2.5 py-1.5 min-w-0">
-                            <p class="text-[9px] text-slate-400 truncate">Kekayaan Bersih</p>
-                            <p id="dash-net-worth" class="text-xs font-bold text-sky-300 tabular-nums truncate">Rp 0</p>
+                <!-- STRIP RINGKAS KEKAYAAN BERSIH & ASET -->
+                <div onclick="switchTab('investments')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('investments');}" class="page-section-card hover:border-emerald-400/50 cursor-pointer transition flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                        <div class="min-w-0">
+                            <p class="text-[10px] text-slate-400 font-medium">Kekayaan Bersih • Aset <span id="dash-inv-value" class="text-slate-200 font-bold tabular-nums">Rp 0</span></p>
+                            <p id="dash-net-worth" class="text-xs sm:text-sm font-extrabold text-sky-300 tabular-nums truncate">Rp 0</p>
                         </div>
                     </div>
-                    <div id="dash-inv-chart" class="pt-2 border-t border-darkborder"></div>
+                    <div class="text-right shrink-0">
+                        <p id="dash-inv-pnl" class="text-[11px] font-bold text-emerald-400 tabular-nums">Rp 0 (0%)</p>
+                        <span class="text-[9.5px] font-semibold text-slate-400">Portofolio →</span>
+                    </div>
                 </div>
             </div>
 
@@ -671,6 +786,15 @@
                         <div class="flex items-center justify-between gap-2 px-2.5">
                             <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-wide">Total Tagihan Bulanan</span>
                             <h3 id="cf-total-header" class="text-sm font-bold text-white tabular-nums text-right">Rp 0</h3>
+                        </div>
+                        <div class="space-y-1 px-0.5">
+                            <div class="flex items-center justify-between text-[10px]">
+                                <span class="text-slate-400 font-medium">Progres Pelunasan Tagihan</span>
+                                <span id="cf-progress-label" class="font-bold text-emerald-400 tabular-nums">0 / 0 lunas (0%)</span>
+                            </div>
+                            <div class="w-full h-1.5 rounded-full bg-darkinput overflow-hidden">
+                                <div id="cf-progress-bar" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width:0%;"></div>
+                            </div>
                         </div>
                         <div class="grid grid-cols-3 gap-2">
                             <button type="button" onclick="switchTab('debts'); filterDebtSubTab('running');" class="bg-darkinput/80 border border-sky-500/30 hover:border-sky-500/60 rounded-lg px-2 py-1.5 flex flex-col items-start justify-center gap-0.5 text-left transition min-w-0">
@@ -699,17 +823,7 @@
                     </p>
                     <div id="list-cf-full" class="divide-y divide-darkborder"></div>
                 </div>
-                <div class="page-section-card !border-emerald-500/25">
-                    <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xs font-bold text-emerald-400">Rincian Piutang (Uang Dipinjamkan)</h3>
-                        <button onclick="openInputModal('debt', 'receivable')" class="text-[10px] font-semibold text-emerald-400">+ Tambah Piutang</button>
-                    </div>
-                    <p class="text-[10px] text-slate-400 mb-2 pb-2 border-b border-darkborder">
-                        <i class="fa-solid fa-hand-holding-dollar text-emerald-400 mr-1"></i>
-                        Catatan piutang aktif &amp; lunas (tidak menambah Total Tagihan Bulanan; pelunasan masuk ke dompet).
-                    </p>
-                    <div id="list-cf-receivable" class="divide-y divide-darkborder"></div>
-                </div>
+
             </div>
 
             <!-- VIEW 3: HUTANG / PIUTANG -->
@@ -811,11 +925,14 @@
                             <input type="date" id="filter-tx-day" onchange="renderAll()" class="flex-1 h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
                             <button type="button" onclick="stepTxFilterPeriod(1)" class="w-8 h-8 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Berikutnya"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
                         </div>
-                        <select id="filter-tx-type" onchange="renderAll()" class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                            <input type="text" id="filter-tx-search" oninput="renderAll()" placeholder="Cari nama transaksi atau kategori..." class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
+                            <select id="filter-tx-type" onchange="renderAll()" class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
                             <option value="all">Semua Tipe</option>
                             <option value="expense">Pengeluaran Saja</option>
                             <option value="income">Pemasukan Saja</option>
                         </select>
+                        </div>
                         <div id="tx-period-summary" class="hidden grid grid-cols-2 gap-1.5 pt-1 border-t border-darkborder text-[10px]">
                             <div class="flex items-center justify-between bg-darkinput/60 rounded-lg px-2 py-1">
                                 <span class="text-slate-400">Masuk:</span>
@@ -1085,25 +1202,25 @@
     </div>
     </div>
 
-    <!-- Bilah Navigasi Bawah Mobile -->
-    <div class="fixed bottom-0 inset-x-0 z-30 lg:hidden bg-darkcard border-t border-darkborder px-1 py-1.5 grid grid-cols-5 items-center">
-        <button id="bnav-dashboard" onclick="switchTab('dashboard')" class="bnav-btn is-active flex flex-col items-center justify-center text-[10px] text-emerald-400 font-bold bg-emerald-500/10 hover:text-emerald-400 active:scale-90 transition py-1 rounded-xl">
-            <i class="fa-solid fa-house text-sm mb-0.5 transition-transform"></i><span>Dashboard</span>
+    <!-- Bilah Navigasi Bawah Mobile (Glassmorphic Dock) -->
+    <div class="kf-bottom-dock fixed bottom-0 inset-x-0 z-30 lg:hidden px-2 py-1.5 grid grid-cols-5 items-center">
+        <button id="bnav-dashboard" onclick="switchTab('dashboard')" class="bnav-btn is-active flex flex-col items-center justify-center text-[10px] text-emerald-400 font-bold bg-emerald-500/10 hover:text-emerald-400 active:scale-90 transition py-1.5 rounded-2xl">
+            <i class="fa-solid fa-house text-sm mb-0.5 transition-transform"></i><span>Dasbor</span>
         </button>
-        <button id="bnav-transactions" onclick="openTransactionsWithFilter('all')" class="bnav-btn flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-sky-400 active:scale-90 transition py-1 rounded-xl">
+        <button id="bnav-transactions" onclick="openTransactionsWithFilter('all')" class="bnav-btn flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-sky-400 active:scale-90 transition py-1.5 rounded-2xl">
             <i class="fa-solid fa-receipt text-sm mb-0.5 transition-transform"></i><span>Transaksi</span>
         </button>
         <div class="flex items-center justify-center">
-            <button onclick="openFabModal()" class="animate-fab-pulse w-11 h-11 -mt-5 rounded-full bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-emerald-600/30 flex items-center justify-center text-lg active:scale-90 transition" aria-label="Tambah Data">
+            <button onclick="openFabModal()" class="animate-fab-pulse w-12 h-12 -mt-6 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white shadow-xl shadow-emerald-600/35 flex items-center justify-center text-lg active:scale-90 transition" aria-label="Tambah Data">
                 <i class="fa-solid fa-plus leading-none"></i>
             </button>
         </div>
-        <button id="bnav-cfmonthly" onclick="switchTab('cfmonthly')" class="bnav-btn flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-amber-400 active:scale-90 transition py-1 rounded-xl">
+        <button id="bnav-cfmonthly" onclick="switchTab('cfmonthly')" class="bnav-btn flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-amber-400 active:scale-90 transition py-1.5 rounded-2xl">
             <i class="fa-solid fa-calendar-check text-sm mb-0.5 transition-transform"></i><span>Tagihan</span>
         </button>
-        <button id="bnav-notif" onclick="openNotifDrawer()" class="bnav-btn relative flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-rose-400 active:scale-90 transition py-1 rounded-xl">
+        <button id="bnav-notif" onclick="openNotifDrawer()" class="bnav-btn relative flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-rose-400 active:scale-90 transition py-1.5 rounded-2xl">
             <i class="fa-solid fa-bell text-sm mb-0.5 transition-transform"></i><span>Notif</span>
-            <span id="bottom-notif-badge" class="hidden absolute top-0 right-1/4 w-3.5 h-3.5 rounded-full bg-rose-500 text-white text-[8px] font-bold flex items-center justify-center">0</span>
+            <span id="bottom-notif-badge" class="hidden absolute top-0.5 right-1/4 w-3.5 h-3.5 rounded-full bg-rose-500 text-white text-[8px] font-bold flex items-center justify-center">0</span>
         </button>
     </div>
 
@@ -1111,63 +1228,70 @@
         <i class="fa-solid fa-plus text-sm"></i><span>Catat Baru</span>
     </button>
 
-    <!-- MODAL INPUT / EDIT TRANSAKSI & HUTANG -->
+    <!-- MODAL INPUT / EDIT TRANSAKSI & HUTANG (REDESIGNED) -->
     <div id="input-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 max-h-[92vh] overflow-y-auto space-y-3">
-            <div class="flex items-center justify-between pb-2 border-b border-darkborder">
-                <h3 id="modal-main-title" class="text-sm font-bold text-white">Catat Keuangan / Hutang</h3>
-                <button onclick="closeInputModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 pt-2.5 max-h-[92vh] overflow-y-auto space-y-3">
+            <div class="kf-sheet-handle sm:hidden"></div>
+            <div class="flex items-center justify-between pb-2.5 border-b border-darkborder">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-7 h-7 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-plus"></i></span>
+                    <h3 id="modal-main-title" class="text-sm font-extrabold text-white truncate">Catat Transaksi</h3>
+                </div>
+                <button onclick="closeInputModal()" class="w-8 h-8 rounded-full bg-darkinput border border-darkborder text-slate-400 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark text-xs"></i></button>
             </div>
-            <div id="modal-mode-switcher" class="hidden grid grid-cols-2 gap-1 bg-darkinput p-1 rounded-xl text-xs font-semibold">
-                <button onclick="switchModalMode('tx')" id="mbtn-tx" class="py-1.5 rounded-lg bg-brand-600 text-white transition">Transaksi Biasa</button>
-                <button onclick="switchModalMode('debt')" id="mbtn-debt" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition">Hutang / Cicilan</button>
+
+            <div id="modal-mode-switcher" class="hidden grid grid-cols-2 gap-1 bg-darkinput p-1 rounded-2xl text-xs font-bold border border-darkborder">
+                <button onclick="switchModalMode('tx')" id="mbtn-tx" class="py-1.5 rounded-xl bg-brand-600 text-white transition">Transaksi Biasa</button>
+                <button onclick="switchModalMode('debt')" id="mbtn-debt" class="py-1.5 rounded-xl text-slate-400 hover:text-white transition">Hutang / Cicilan</button>
             </div>
+
+            <!-- Baris Alat Cepat: Input AI Kompak + Scan Struk -->
             <div id="tx-tools-row" class="grid grid-cols-2 gap-2">
-                <button type="button" onclick="toggleCameraScanner()" id="btn-toggle-cam" class="py-2 px-2.5 rounded-xl bg-darkinput border border-emerald-500/40 text-emerald-400 text-[11px] font-semibold flex items-center justify-center gap-1.5 hover:bg-emerald-500/10 transition">
+                <button type="button" onclick="toggleCameraScanner()" id="btn-toggle-cam" class="py-2 px-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[11px] font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-500/20 transition">
                     <i class="fa-solid fa-camera"></i><span>Scan Struk</span>
                 </button>
-                <button type="button" onclick="toggleAiInputBox()" id="btn-toggle-ai" class="py-2 px-2.5 rounded-xl bg-darkinput border border-purple-500/40 text-purple-300 text-[11px] font-semibold flex items-center justify-center gap-1.5 hover:bg-purple-500/10 transition">
+                <button type="button" onclick="toggleAiInputBox()" id="btn-toggle-ai" class="py-2 px-3 rounded-2xl bg-purple-500/10 border border-purple-500/35 text-purple-300 text-[11px] font-bold flex items-center justify-center gap-1.5 hover:bg-purple-500/20 transition">
                     <i class="fa-solid fa-wand-magic-sparkles"></i><span>Input AI</span>
                 </button>
             </div>
 
-            <div id="ai-input-panel" class="bg-darkinput/90 border border-purple-500/40 rounded-xl p-2.5 space-y-2">
+            <!-- Panel Input AI Kompak -->
+            <div id="ai-input-panel" class="bg-darkinput/80 border border-purple-500/35 rounded-2xl p-2.5 space-y-2">
                 <div class="flex items-center justify-between">
-                    <span class="text-[10px] font-bold text-purple-300 uppercase tracking-wider">1. Input AI (Otomatis)</span>
-                    <button type="button" onclick="toggleAiInputBox()" class="text-[10px] text-slate-400 hover:text-white">Sembunyikan</button>
+                    <span class="text-[10px] font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-bolt text-[9px]"></i>Ketik / Ucapkan Otomatis</span>
+                    <button type="button" onclick="toggleAiInputBox()" class="text-[10px] text-slate-400 hover:text-white">Tutup</button>
                 </div>
-                <p id="ai-input-hint" class="text-[10px] text-slate-400 leading-relaxed">
-                    Otomatis arahkan ke semua form! Contoh: <em>"kopi 25rb"</em>, <em>"hendra minjem uang 250rb"</em>, <em>"nabung 5jt"</em>, <em>"wifi 300rb tiap tgl 15"</em>, atau <em>"beli BBCA 100 lembar 9500"</em>.
-                </p>
                 <div class="flex gap-1.5">
-                    <input type="text" id="ai-prompt-text" oninput="updateAiCalcPreview()" placeholder="Ketik catatan transaksi/hutang di sini..." class="flex-1 px-2.5 py-2 text-xs rounded-lg bg-darkbg border border-darkborder text-white focus:border-purple-500 outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();processAiTextInput();}">
-                    <button type="button" id="btn-ai-voice" onclick="startAiVoiceInput()" class="px-2.5 py-2 rounded-lg bg-darkbg border border-darkborder text-purple-300 hover:text-white text-xs" title="Input Suara">
+                    <input type="text" id="ai-prompt-text" oninput="updateAiCalcPreview()" placeholder='Misal: "kopi 25rb", "hendra minjem 250rb"' class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkbg border border-darkborder text-white focus:border-purple-500 outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();processAiTextInput();}">
+                    <button type="button" id="btn-ai-voice" onclick="startAiVoiceInput()" class="w-9 rounded-xl bg-darkbg border border-darkborder text-purple-300 hover:text-white text-xs flex items-center justify-center shrink-0" title="Input Suara">
                         <i class="fa-solid fa-microphone"></i>
                     </button>
+                    <button type="button" id="btn-ai-process" onclick="processAiTextInput()" class="px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition" title="Proses Otomatis">
+                        Isi
+                    </button>
                 </div>
+                <p id="ai-input-hint" class="text-[9.5px] text-slate-400 leading-snug">Otomatis mengenali transaksi, hutang, piutang, tabungan, berulang, &amp; aset.</p>
                 <p id="ai-calc-preview" class="hidden text-xs font-bold text-emerald-400 tabular-nums"></p>
-                <button type="button" id="btn-ai-process" onclick="processAiTextInput()" class="w-full py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
-                    <i class="fa-solid fa-bolt mr-1"></i> Proses & Isi Form Otomatis
-                </button>
-                <div id="ai-multi-preview" class="hidden bg-darkbg/80 border border-purple-500/30 rounded-lg p-2 space-y-1.5"></div>
+                <div id="ai-multi-preview" class="hidden bg-darkbg/80 border border-purple-500/30 rounded-xl p-2 space-y-1.5"></div>
             </div>
-            <div id="tx-manual-divider" class="flex items-center gap-2 pt-0.5">
-                <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">2. Input Manual</span>
+
+            <div id="tx-manual-divider" class="flex items-center gap-2">
+                <div class="h-px bg-darkborder flex-1"></div>
+                <span class="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest">Detail Transaksi</span>
                 <div class="h-px bg-darkborder flex-1"></div>
             </div>
 
+            <!-- Kamera Scan Struk -->
             <div id="camera-scanner-box" class="hidden bg-darkinput/60 rounded-2xl border border-emerald-500/30 overflow-hidden space-y-2.5 p-2.5">
                 <div id="live-cam-container" onclick="if(activeCameraStream){captureAndScanReceipt();}" class="relative w-full aspect-[4/3] bg-slate-950 rounded-xl overflow-hidden border border-emerald-500/30 shadow-inner cursor-pointer">
                     <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
                     <img id="scanner-captured-preview" alt="Hasil jepretan struk" class="hidden w-full h-full object-contain bg-slate-950">
                     <div id="scanner-laser-line" class="scanner-laser"></div>
                     <div id="scanner-flash" class="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-200"></div>
-                    <!-- 4 sudut bingkai scanner modern -->
                     <div class="pointer-events-none absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-emerald-400/90 rounded-tl-md"></div>
                     <div class="pointer-events-none absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-emerald-400/90 rounded-tr-md"></div>
                     <div class="pointer-events-none absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-emerald-400/90 rounded-bl-md"></div>
                     <div class="pointer-events-none absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-emerald-400/90 rounded-br-md"></div>
-                    <!-- Bar atas di dalam viewfinder -->
                     <div class="absolute top-2.5 inset-x-2.5 flex items-center justify-between gap-2 pointer-events-none">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 text-[10px] font-semibold text-emerald-300 border border-emerald-500/30">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Live Scan
@@ -1200,7 +1324,7 @@
                 <p id="ocr-status-text" class="hidden text-[10px] text-center text-amber-300 font-medium py-0.5"></p>
                 <div id="live-cam-controls" class="grid grid-cols-[auto_1fr] gap-2 items-center">
                     <label class="py-2.5 px-3.5 rounded-xl bg-darkcard border border-darkborder text-slate-200 text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer hover:border-emerald-500/40 transition">
-                        <i class="fa-solid fa-image"></i><span>Galeri / Foto</span>
+                        <i class="fa-solid fa-image"></i><span>Galeri</span>
                         <input type="file" accept="image/*" class="hidden" onchange="handleReceiptUpload(event)">
                     </label>
                     <button type="button" id="btn-capture-receipt" onclick="captureAndScanReceipt()" class="py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 active:scale-[0.98] text-white text-xs font-bold flex items-center justify-center gap-2 shadow-md shadow-emerald-600/25 transition">
@@ -1209,119 +1333,125 @@
                 </div>
             </div>
 
-            <!-- FORM 1: TRANSAKSI BIASA -->
-            <form id="form-tx" onsubmit="saveTransaction(event)" class="space-y-2.5">
+            <!-- FORM 1: TRANSAKSI BIASA (HERO NOMINAL + PILL TOGGLE) -->
+            <form id="form-tx" onsubmit="saveTransaction(event)" class="space-y-3">
                 <input type="hidden" id="edit-tx-id" value="">
+                <div class="grid grid-cols-2 gap-1.5 bg-darkinput p-1 rounded-2xl border border-darkborder">
+                    <button type="button" id="tx-pill-expense" onclick="setTxTypePill('expense')" class="py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow transition">Pengeluaran (-)</button>
+                    <button type="button" id="tx-pill-income" onclick="setTxTypePill('income')" class="py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition">Pemasukan (+)</button>
+                </div>
+                <select id="tx-type" onchange="syncTxTypePills()" class="hidden">
+                    <option value="expense">Pengeluaran (-)</option>
+                    <option value="income">Pemasukan (+)</option>
+                </select>
+
+                <!-- Hero Nominal Input -->
+                <div class="bg-darkinput/90 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5">
+                    <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal</label>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-base font-extrabold text-slate-400">Rp</span>
+                        <input type="number" inputmode="numeric" id="tx-amount" required min="1" placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="kf-form-label">Keterangan</label>
+                    <input type="text" id="tx-title" required placeholder="Contoh: Makan Siang, Gaji, Listrik" class="kf-form-input">
+                </div>
+
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-[10px] font-semibold text-slate-300 mb-1">Jenis</label>
-                        <select id="tx-type" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white">
-                            <option value="expense">Pengeluaran (-)</option>
-                            <option value="income">Pemasukan (+)</option>
-                        </select>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="text-[10px] font-bold text-slate-400">Kategori</label>
+                            <button type="button" onclick="closeInputModal(); switchTab('settings');" class="text-[9.5px] font-semibold text-emerald-400 hover:underline">+ Kelola</button>
+                        </div>
+                        <select id="tx-category" class="kf-form-input"></select>
                     </div>
                     <div>
-                        <label class="block text-[10px] font-semibold text-slate-300 mb-1">Status Pembayaran</label>
-                        <select id="tx-paid" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white">
+                        <label class="kf-form-label">Dompet</label>
+                        <select id="tx-wallet" class="kf-form-input"></select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="kf-form-label">Tanggal</label>
+                        <input type="date" id="tx-date" required class="kf-form-input">
+                    </div>
+                    <div>
+                        <label class="kf-form-label">Status</label>
+                        <select id="tx-paid" class="kf-form-input">
                             <option value="true">Lunas (Potong Saldo)</option>
                             <option value="false">Belum Lunas (Tertunda)</option>
                         </select>
                     </div>
                 </div>
-                <div>
-                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nama / Keterangan</label>
-                    <input type="text" id="tx-title" required placeholder="Contoh: Belanja Harian, Gaji, Listrik" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nominal (Rp)</label>
-                        <input type="number" id="tx-amount" required min="1" placeholder="50000" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                    </div>
-                    <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="block text-[10px] font-semibold text-slate-300">Kategori</label>
-                            <button type="button" onclick="closeInputModal(); switchTab('settings');" class="text-[9px] text-emerald-400 hover:underline">+ Kelola</button>
-                        </div>
-                        <select id="tx-category" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white"></select>
-                    </div>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="block text-[10px] font-semibold text-slate-300 mb-1">Tanggal</label>
-                        <input type="date" id="tx-date" required class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-semibold text-slate-300 mb-1">Dompet / Akun</label>
-                        <select id="tx-wallet" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white"></select>
-                    </div>
-                </div>
-                <button type="submit" id="btn-submit-tx" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-bold shadow transition">Simpan Transaksi</button>
+                <button type="submit" id="btn-submit-tx" class="w-full py-3 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/25 transition">Simpan Transaksi</button>
             </form>
 
             <!-- FORM 2: HUTANG / CICILAN / PIUTANG -->
             <form id="form-debt" onsubmit="saveDebt(event)" class="hidden space-y-2.5">
                 <input type="hidden" id="edit-debt-id" value="">
                 <div>
-                    <label class="block text-[10px] font-semibold text-slate-300 mb-1">Tipe Catatan</label>
-                    <select id="debt-category-type" onchange="toggleDebtFields()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                        <option value="running">1. Tagihan Berjalan (Cicilan Rutin -> Masuk Tagihan Bulanan)</option>
-                        <option value="short">2. Tagihan Jangka Pendek (Tempo Singkat -> Masuk Tagihan Bulanan)</option>
-                        <option value="deferred">3. Hutang Tertunda / Pinjol (Belum Tau Kapan Dibayar)</option>
-                        <option value="receivable">4. Piutang (Orang Meminjam Uang ke Saya)</option>
+                    <label class="kf-form-label">Tipe Catatan</label>
+                    <select id="debt-category-type" onchange="toggleDebtFields()" class="kf-form-input">
+                        <option value="running">1. Tagihan Berjalan (Cicilan Rutin)</option>
+                        <option value="short">2. Tagihan Jangka Pendek (Tempo Singkat)</option>
+                        <option value="deferred">3. Hutang Tertunda / Pinjol</option>
+                        <option value="receivable">4. Piutang (Uang Dipinjamkan)</option>
                     </select>
                 </div>
+                <div class="bg-darkinput/90 border border-sky-500/30 rounded-2xl px-3.5 py-2.5">
+                    <label id="debt-amount-label" class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal Tagihan</label>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-base font-extrabold text-slate-400">Rp</span>
+                        <input type="number" inputmode="numeric" id="debt-amount" required min="1" placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
+                    </div>
+                </div>
                 <div>
-                    <label id="debt-name-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Nama Pemberi Pinjaman / Aplikasi</label>
-                    <input type="text" id="debt-name" required placeholder="Contoh: Kredivo, Budi, Koperasi, KKB" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                    <label id="debt-name-label" class="kf-form-label">Nama Pemberi Pinjaman / Aplikasi</label>
+                    <input type="text" id="debt-name" required placeholder="Contoh: Kredivo, Budi, Koperasi, KKB" class="kf-form-input">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label id="debt-amount-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Nominal Tagihan (Rp)</label>
-                        <input type="number" id="debt-amount" required min="1" placeholder="500000" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                    </div>
                     <div id="debt-due-wrapper">
-                        <label id="debt-due-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Jatuh Tempo</label>
-                        <input type="date" id="debt-due" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white">
+                        <label id="debt-due-label" class="kf-form-label">Jatuh Tempo</label>
+                        <input type="date" id="debt-due" class="kf-form-input">
                     </div>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
                     <div id="debt-tenor-wrapper">
-                        <label class="block text-[10px] font-semibold text-slate-300 mb-1">Sisa Tenor (Bulan)</label>
-                        <input type="number" id="debt-tenor" min="1" value="1" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white">
-                    </div>
-                    <div>
-                        <label class="block text-[10px] font-semibold text-slate-300 mb-1">Status</label>
-                        <select id="debt-paid" onchange="toggleDebtPaymentWalletRow(); toggleDebtFields();" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white">
-                            <option value="false">Belum Lunas</option>
-                            <option value="true">Sudah Lunas</option>
-                        </select>
+                        <label class="kf-form-label">Sisa Tenor (Bulan)</label>
+                        <input type="number" id="debt-tenor" min="1" value="1" class="kf-form-input">
                     </div>
                 </div>
-                <div id="debt-lend-wallet-wrapper" class="hidden rounded-xl bg-darkinput/60 border border-emerald-500/25 p-2.5 space-y-2">
+                <div>
+                    <label class="kf-form-label">Status</label>
+                    <select id="debt-paid" onchange="toggleDebtPaymentWalletRow(); toggleDebtFields();" class="kf-form-input">
+                        <option value="false">Belum Lunas</option>
+                        <option value="true">Sudah Lunas</option>
+                    </select>
+                </div>
+                <div id="debt-lend-wallet-wrapper" class="hidden rounded-2xl bg-darkinput/60 border border-emerald-500/25 p-2.5 space-y-2">
                     <label class="flex items-center gap-2 text-[11px] font-semibold text-emerald-300 cursor-pointer select-none">
                         <input type="checkbox" id="debt-lend-deduct" onchange="toggleDebtLendWalletSelect()" class="w-3.5 h-3.5 rounded accent-emerald-500">
                         <span>Potong saldo dompet saat meminjamkan</span>
                     </label>
                     <div id="debt-lend-wallet-select-wrap" class="hidden">
-                        <select id="debt-lend-wallet" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-emerald-500/40 text-white focus:border-emerald-500 outline-none"></select>
-                        <p class="text-[10px] text-slate-400 mt-1">Saldo dompet terpilih akan dikurangi sekarang & dicatat sebagai transaksi pengeluaran.</p>
+                        <select id="debt-lend-wallet" class="kf-form-input"></select>
+                        <p class="text-[10px] text-slate-400 mt-1">Saldo dompet terpilih akan dikurangi sekarang &amp; dicatat sebagai pengeluaran.</p>
                     </div>
                 </div>
                 <div id="debt-payment-wallet-wrapper" class="hidden">
-                    <label id="debt-payment-wallet-label" class="block text-[10px] font-semibold text-emerald-300 mb-1">Dompet Pembayaran Pelunasan</label>
-                    <select id="debt-payment-wallet" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-emerald-500/40 text-white focus:border-emerald-500 outline-none"></select>
-                    <p id="debt-payment-wallet-hint" class="text-[10px] text-slate-400 mt-1">Saldo dompet terpilih akan dipotong tepat satu kali dan dicatat sebagai transaksi pengeluaran.</p>
+                    <label id="debt-payment-wallet-label" class="block text-[10px] font-bold text-emerald-300 mb-1">Dompet Pembayaran Pelunasan</label>
+                    <select id="debt-payment-wallet" class="kf-form-input"></select>
+                    <p id="debt-payment-wallet-hint" class="text-[10px] text-slate-400 mt-1">Saldo dompet terpilih akan dipotong tepat satu kali dan dicatat sebagai pengeluaran.</p>
                 </div>
-                <button type="submit" id="btn-submit-debt" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition">Simpan Catatan Hutang</button>
+                <button type="submit" id="btn-submit-debt" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-extrabold shadow-lg transition">Simpan Catatan Hutang</button>
             </form>
-
-
         </div>
     </div>
 
     <!-- MODAL SALDO DOMPET & TRANSFER ANTAR SALDO -->
     <div id="wallet-modal" onclick="if(event.target === this) closeWalletModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-emerald-500/25 p-4 max-h-[90vh] overflow-y-auto space-y-3.5">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-emerald-500/25 p-4 max-h-[90vh] overflow-y-auto space-y-3.5">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 class="text-sm font-bold text-white">Saldo Dompet</h3>
@@ -1368,9 +1498,62 @@
         </div>
     </div>
 
+    <!-- MODAL SESUAIKAN SALDO ASLI (QUICK RECONCILE) -->
+    <div id="reconcile-modal" onclick="if(event.target === this) closeReconcileModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="submitReconcileBalance(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-emerald-500/30 p-4 space-y-3">
+            <div class="flex items-center justify-between pb-2 border-b border-darkborder">
+                <div>
+                    <h3 class="text-sm font-bold text-white">Sesuaikan Saldo Asli</h3>
+                    <p id="rec-wallet-name" class="text-[10px] text-emerald-400 mt-0.5 font-semibold">-</p>
+                </div>
+                <button type="button" onclick="closeReconcileModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="rec-wallet-id" value="">
+            <div class="bg-darkinput/80 border border-darkborder rounded-xl p-2.5 flex items-center justify-between text-xs">
+                <span class="text-slate-400">Saldo di KasFlow</span>
+                <span id="rec-app-balance" class="font-bold text-white tabular-nums">Rp 0</span>
+            </div>
+            <div>
+                <label class="block text-[10px] font-semibold text-slate-300 mb-1">Saldo Asli di Rekening / Tunai Saat Ini (Rp)</label>
+                <input type="number" inputmode="numeric" id="rec-actual-balance" required oninput="updateReconcilePreview()" placeholder="Masukkan saldo sebenarnya..." class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-darkinput border border-emerald-500/40 text-white focus:border-emerald-500 outline-none">
+            </div>
+            <div id="rec-diff-box" class="bg-darkinput/60 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between text-[11px]">
+                <span class="text-slate-400">Selisih Penyesuaian</span>
+                <span id="rec-diff-val" class="font-bold text-slate-300 tabular-nums">Rp 0</span>
+            </div>
+            <div>
+                <label class="block text-[10px] font-semibold text-slate-300 mb-1">Catatan Transaksi Penyesuaian</label>
+                <input type="text" id="rec-note" value="Penyesuaian Saldo" placeholder="Misal: Selisih jajan 2 hari" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+            </div>
+            <p class="text-[10px] text-slate-400 leading-snug">KasFlow otomatis mencatat transaksi <strong>Penyesuaian Saldo</strong> agar riwayat tetap rapi dan saldo cocok.</p>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="closeReconcileModal()" class="py-2 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white text-xs font-semibold transition">Batal</button>
+                <button type="submit" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">Cocokkan Saldo</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- MODAL ATUR PRESET CATAT CEPAT 1-TAP -->
+    <div id="quick-presets-modal" onclick="if(event.target === this) closeQuickPresetsModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="saveQuickPresets(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-2 border-b border-darkborder">
+                <div>
+                    <h3 class="text-sm font-bold text-white">Atur Preset Catat Cepat 1-Tap</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Sesuaikan 4 tombol pintas pengeluaran harian Anda</p>
+                </div>
+                <button type="button" onclick="closeQuickPresetsModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="quick-presets-editor-list" class="space-y-2"></div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="closeQuickPresetsModal()" class="py-2 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white text-xs font-semibold transition">Batal</button>
+                <button type="submit" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">Simpan Preset</button>
+            </div>
+        </form>
+    </div>
+
     <!-- MODAL KONFIRMASI DOMPET PELUNASAN CEPAT -->
     <div id="pay-debt-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="pay-debt-modal-title" class="text-sm font-bold text-white">Konfirmasi Pelunasan</h3>
@@ -1395,7 +1578,7 @@
     </div>
 
     <div id="savings-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveSavingsGoal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+        <form onsubmit="saveSavingsGoal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="savings-modal-title" class="text-sm font-bold text-white">Target Tabungan Baru</h3>
@@ -1424,7 +1607,7 @@
     </div>
 
     <div id="savings-move-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="confirmSavingsMove(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+        <form onsubmit="confirmSavingsMove(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="savings-move-modal-title" class="text-sm font-bold text-white">Setor ke Tabungan</h3>
@@ -1453,7 +1636,7 @@
     </div>
 
     <div id="recurring-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveRecurring(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+        <form onsubmit="saveRecurring(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="recurring-modal-title" class="text-sm font-bold text-white">Transaksi Berulang</h3>
@@ -1505,7 +1688,7 @@
 
     <!-- MODAL TAMBAH / EDIT INVESTASI & ASET -->
     <div id="inv-modal" onclick="if(event.target === this) closeInvestmentModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveInvestment(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-2.5 max-h-[92vh] overflow-y-auto">
+        <form onsubmit="saveInvestment(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-2.5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="inv-modal-title" class="text-sm font-bold text-white">Tambah Investasi / Aset</h3>
@@ -1603,7 +1786,7 @@
 
     <!-- MODAL AKSI ASET (BELI LAGI / JUAL / UPDATE HARGA / DIVIDEN) -->
     <div id="inv-action-modal" onclick="if(event.target === this) closeInvActionModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="submitInvAction(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+        <form onsubmit="submitInvAction(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="inv-act-title" class="text-sm font-bold text-white">Aksi Aset</h3>
@@ -1652,7 +1835,7 @@
 
     <!-- MODAL RIWAYAT ASET -->
     <div id="inv-history-modal" onclick="if(event.target === this) closeInvHistoryModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3 max-h-[85vh] overflow-y-auto">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="inv-hist-title" class="text-sm font-bold text-white">Riwayat Aset</h3>
@@ -1666,7 +1849,7 @@
 
     <!-- MODAL KONFIRMASI HAPUS -->
     <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-2xl sm:rounded-2xl border border-darkborder p-4 space-y-3">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <h3 id="confirm-action-title" class="text-sm font-bold text-white">Konfirmasi Hapus</h3>
                 <button type="button" onclick="closeConfirmModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
@@ -1695,7 +1878,7 @@
 
     <!-- MODAL ASISTEN ANALISIS KEUANGAN AI -->
     <div id="ai-advisor-modal" onclick="if(event.target === this) closeAiAdvisorModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-purple-500/30 p-4 max-h-[90vh] flex flex-col gap-3">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-purple-500/30 p-4 max-h-[90vh] flex flex-col gap-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder shrink-0">
                 <div>
                     <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
@@ -1788,6 +1971,12 @@
             lastBackupAt: '',
             autoSync: true,
             categories: [...DEFAULT_CATEGORIES],
+            quickPresets: [
+                { id: 'qp1', icon: '🍽️', title: 'Makan', amount: 25000, category: 'Belanja Harian' },
+                { id: 'qp2', icon: '☕', title: 'Kopi', amount: 20000, category: 'Belanja Harian' },
+                { id: 'qp3', icon: '⛽', title: 'Bensin', amount: 30000, category: 'Operasional' },
+                { id: 'qp4', icon: '🅿️', title: 'Parkir', amount: 5000, category: 'Operasional' }
+            ],
             wallets: [{ id: 'w1', name: 'Saldo Rekening / Tunai', balance: 0 }],
             transactions: [],
             savings: [],
@@ -1887,6 +2076,9 @@
                     parsed.savings = normalizeSavingsList(parsed.savings);
                     parsed.recurring = normalizeRecurringList(parsed.recurring);
                     parsed.investments = normalizeInvestmentsList(parsed.investments);
+                    if (!Array.isArray(parsed.quickPresets) || parsed.quickPresets.length === 0) {
+                        parsed.quickPresets = JSON.parse(JSON.stringify(defaultData.quickPresets));
+                    }
                     return parsed;
                 }
             } catch (e) { console.error(e); }
@@ -2084,14 +2276,25 @@
             return target.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
         }
 
-        function showToast(msg) {
+        function showToast(msg, actionLabel, onAction) {
             const t = document.getElementById('toast');
-            t.textContent = msg;
+            t.innerHTML = '';
+            const span = document.createElement('span');
+            span.textContent = msg;
+            t.appendChild(span);
+            if (actionLabel && typeof onAction === 'function') {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = actionLabel;
+                btn.className = 'ml-2.5 px-2 py-0.5 rounded-full bg-rose-500/25 border border-rose-400/50 text-rose-200 hover:bg-rose-500 hover:text-white text-[10px] font-bold transition';
+                btn.onclick = () => { t.classList.add('hidden'); onAction(); };
+                t.appendChild(btn);
+            }
             t.classList.remove('hidden', 'animate-toast');
             void t.offsetWidth;
             t.classList.add('animate-toast');
             clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2600);
+            window._toastTimer = setTimeout(() => t.classList.add('hidden'), actionLabel ? 4200 : 2600);
         }
 
         function escapeHtml(str) {
@@ -2128,10 +2331,12 @@
         }
 
         function isOverlayOpen() {
-            return isVisibleOverlay('ai-advisor-modal') || isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('savings-modal') || isVisibleOverlay('savings-move-modal') || isVisibleOverlay('recurring-modal') || isVisibleOverlay('inv-modal') || isVisibleOverlay('inv-action-modal') || isVisibleOverlay('inv-history-modal') || isVisibleOverlay('confirm-action-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
+            return isVisibleOverlay('reconcile-modal') || isVisibleOverlay('quick-presets-modal') || isVisibleOverlay('ai-advisor-modal') || isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('savings-modal') || isVisibleOverlay('savings-move-modal') || isVisibleOverlay('recurring-modal') || isVisibleOverlay('inv-modal') || isVisibleOverlay('inv-action-modal') || isVisibleOverlay('inv-history-modal') || isVisibleOverlay('confirm-action-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
         }
 
         function closeTopOverlay() {
+            if (isVisibleOverlay('reconcile-modal')) { closeReconcileModal(); return true; }
+            if (isVisibleOverlay('quick-presets-modal')) { closeQuickPresetsModal(); return true; }
             if (isVisibleOverlay('ai-advisor-modal')) { closeAiAdvisorModal(); return true; }
             if (isVisibleOverlay('wallet-modal')) { closeWalletModal(); return true; }
             if (isVisibleOverlay('pay-debt-modal')) { closePayDebtModal(); return true; }
@@ -2520,6 +2725,7 @@
             document.getElementById('form-tx').reset();
             document.getElementById('form-debt').reset();
             document.getElementById('tx-date').value = localIso(new Date());
+            syncTxTypePills();
             document.getElementById('debt-due').value = isReceivable ? '' : getRelativeDate(14);
             document.getElementById('debt-category-type').value = debtSubCategory;
             const lendCb = document.getElementById('debt-lend-deduct');
@@ -2550,6 +2756,7 @@
             document.getElementById('btn-submit-tx').textContent = 'Perbarui Transaksi';
             document.getElementById('edit-tx-id').value = tx.id;
             document.getElementById('tx-type').value = tx.type;
+            syncTxTypePills();
             document.getElementById('tx-paid').value = tx.paid ? 'true' : 'false';
             document.getElementById('tx-title').value = tx.title;
             document.getElementById('tx-amount').value = tx.amount;
@@ -2582,6 +2789,26 @@
         function closeInputModal() {
             stopCameraScanner();
             closeModalShell('input-modal');
+        }
+
+        function syncTxTypePills() {
+            const val = document.getElementById('tx-type')?.value || 'expense';
+            const pExp = document.getElementById('tx-pill-expense');
+            const pInc = document.getElementById('tx-pill-income');
+            if (!pExp || !pInc) return;
+            if (val === 'income') {
+                pInc.className = 'py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow transition';
+                pExp.className = 'py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
+            } else {
+                pExp.className = 'py-2 rounded-xl text-xs font-bold bg-rose-600 text-white shadow transition';
+                pInc.className = 'py-2 rounded-xl text-xs font-bold text-slate-400 hover:text-white transition';
+            }
+        }
+
+        function setTxTypePill(val) {
+            const sel = document.getElementById('tx-type');
+            if (sel) sel.value = val === 'income' ? 'income' : 'expense';
+            syncTxTypePills();
         }
 
         function switchModalMode(mode) {
@@ -2860,6 +3087,7 @@
             } else {
                 switchModalMode('tx');
                 document.getElementById('tx-type').value = isIncome ? 'income' : 'expense';
+                syncTxTypePills();
                 document.getElementById('tx-title').value = cleanTitle;
                 if (amount > 0) document.getElementById('tx-amount').value = amount;
                 document.getElementById('tx-category').value = matchCategoryByText(lower, isIncome);
@@ -2969,6 +3197,7 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
                         const it = normalized[0];
                         switchModalMode('tx');
                         document.getElementById('tx-type').value = it.type;
+                        syncTxTypePills();
                         document.getElementById('tx-title').value = it.title;
                         document.getElementById('tx-amount').value = it.amount;
                         document.getElementById('tx-category').value = it.category;
@@ -3440,6 +3669,7 @@ Balas HANYA JSON object: {"merchant":"Nama toko/transaksi","total":12345,"date":
             }
 
             document.getElementById('tx-type').value = 'expense';
+            syncTxTypePills();
             document.getElementById('tx-title').value = merchantName;
             if (/Indomaret|Alfamart|Alfamidi|Superindo|Hypermart|Transmart|Lawson|FamilyMart/i.test(merchantName) && appState.categories.includes('Belanja Harian')) {
                 document.getElementById('tx-category').value = 'Belanja Harian';
@@ -4657,11 +4887,7 @@ function readJsonRows(ss, name) {
             const totalBalance = appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
             const dashWallets = appState.wallets.filter(w => w.showOnDashboard !== false);
             const dashBalance = dashWallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
-            animateNumber('stat-balance', dashBalance);
-            const dashSubText = dashWallets.length === appState.wallets.length
-                ? `${appState.wallets.length} akun aktif`
-                : `${dashWallets.length} dari ${appState.wallets.length} dompet`;
-            document.getElementById('stat-wallet-sub').innerHTML = `<span>${dashSubText}</span><i class="fa-solid fa-chevron-right text-[8px] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>`;
+
             const wpTotal = document.getElementById('wallets-page-total');
             const wpCount = document.getElementById('wallets-page-count');
             const wpDashTotal = document.getElementById('wallets-page-dash-total');
@@ -4678,11 +4904,9 @@ function readJsonRows(ss, name) {
             const paidExpenses = periodTx.filter(t => t.type === 'expense' && t.paid);
             const unpaidExpenses = periodTx.filter(t => t.type === 'expense' && !t.paid);
             animateNumber('stat-expense', paidExpenses.reduce((sum, t) => sum + t.amount, 0));
-            document.getElementById('stat-expense-sub').innerHTML = `<span>${periodLabel} • ${unpaidExpenses.length} belum lunas</span><i class="fa-solid fa-chevron-right text-[8px] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>`;
 
             const paidIncomes = periodTx.filter(t => t.type === 'income' && t.paid);
             animateNumber('stat-income', paidIncomes.reduce((sum, t) => sum + t.amount, 0));
-            document.getElementById('stat-income-sub').innerHTML = `<span>${periodLabel} • ${paidIncomes.length} masuk</span><i class="fa-solid fa-chevron-right text-[8px] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>`;
 
             const activeRunning = appState.debts.filter(d => d.category === 'running' && !d.paid);
             const activeShort = appState.debts.filter(d => d.category === 'short' && !d.paid);
@@ -4696,15 +4920,19 @@ function readJsonRows(ss, name) {
             const cfRecEl = document.getElementById('cf-receivable-sub');
             if (cfRecEl) cfRecEl.textContent = formatRp(sumReceivable);
 
-            animateNumber('stat-short-debt', sumShort);
-            document.getElementById('stat-short-sub').innerHTML = `<span>${activeShort.length} pinjaman aktif</span><i class="fa-solid fa-chevron-right text-[8px] opacity-60 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all"></i>`;
-
             const walletContainer = document.getElementById('settings-wallets-list');
             if (walletContainer) {
+                const absWalletTotal = appState.wallets.reduce((s, item) => s + Math.max(0, Number(item.balance) || 0), 0);
                 walletContainer.innerHTML = appState.wallets.map(w => {
                     const isShown = w.showOnDashboard !== false;
+                    const sharePct = absWalletTotal > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0, Number(w.balance) || 0) / absWalletTotal) * 100))) : 0;
                     return `
                     <div class="bg-darkinput/80 border ${isShown ? 'border-emerald-500/30' : 'border-darkborder'} rounded-xl p-2.5 space-y-2">
+                        <div class="flex items-center justify-between text-[9.5px] text-slate-400">
+                            <span>Porsi Saldo</span>
+                            <span class="font-bold text-emerald-400 tabular-nums">${sharePct}%</span>
+                        </div>
+                        <div class="w-full h-1 rounded-full bg-darkbg/70 overflow-hidden"><div class="h-full rounded-full bg-emerald-400" style="width:${sharePct}%"></div></div>
                         <div class="flex items-center justify-between gap-2">
                             <input type="text" id="wallet-name-${w.id}" value="${escapeHtml(w.name)}" class="flex-1 bg-darkbg border border-darkborder rounded-lg px-2.5 py-1.5 text-xs font-semibold text-white focus:border-emerald-500 outline-none">
                             ${appState.wallets.length > 1 ? `<button type="button" onclick="deleteWallet('${w.id}')" class="p-1.5 rounded-lg bg-darkbg border border-darkborder text-slate-400 hover:text-rose-400 transition" title="Hapus Dompet"><i class="fa-solid fa-trash-can text-[10px]"></i></button>` : ''}
@@ -4713,10 +4941,13 @@ function readJsonRows(ss, name) {
                             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">Rp</span>
                             <input type="number" id="wallet-inp-${w.id}" value="${w.balance}" class="w-full bg-darkbg border border-darkborder rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-bold text-emerald-400 focus:border-emerald-500 outline-none">
                         </div>
-                        <label class="flex items-center justify-between gap-2 pt-1 border-t border-darkborder/70 cursor-pointer select-none">
-                            <span class="text-[10.5px] font-medium ${isShown ? 'text-emerald-400' : 'text-slate-400'}">Tampilkan di Dasbor</span>
-                            <input type="checkbox" id="wallet-dash-${w.id}" ${isShown ? 'checked' : ''} onchange="toggleWalletDashboard('${w.id}')" class="w-3.5 h-3.5 rounded accent-emerald-500 cursor-pointer">
-                        </label>
+                        <div class="flex items-center justify-between gap-2 pt-1 border-t border-darkborder/70">
+                            <label class="flex items-center gap-1.5 cursor-pointer select-none">
+                                <input type="checkbox" id="wallet-dash-${w.id}" ${isShown ? 'checked' : ''} onchange="toggleWalletDashboard('${w.id}')" class="w-3.5 h-3.5 rounded accent-emerald-500 cursor-pointer">
+                                <span class="text-[10.5px] font-medium ${isShown ? 'text-emerald-400' : 'text-slate-400'}">Tampil di Dasbor</span>
+                            </label>
+                            <button type="button" onclick="openReconcileModal('${w.id}')" class="px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[10px] font-semibold transition">Sesuaikan Saldo Asli</button>
+                        </div>
                     </div>
                 `;
                 }).join('');
@@ -4838,9 +5069,7 @@ function readJsonRows(ss, name) {
                 `;
             };
 
-            document.getElementById('dashboard-upcoming-list').innerHTML = dashboardUpcomingDebts.length
-                ? dashboardUpcomingDebts.slice(0, 4).map((d, i) => renderUpcomingItem(d, i, true)).join('')
-                : `<p class="text-[11px] text-slate-400 py-2 text-center">Tidak ada tagihan jatuh tempo dalam 30 hari ke depan.</p>`;
+
 
             document.getElementById('notif-full-list').innerHTML = notifUpcomingDebts.length
                 ? notifUpcomingDebts.map((d, i) => renderUpcomingItem(d, i)).join('')
@@ -4874,9 +5103,8 @@ function readJsonRows(ss, name) {
                 `;
             };
 
-            const dashUpTitle = document.getElementById('dash-upcoming-title'); if (dashUpTitle) dashUpTitle.textContent = 'Tagihan Mendatang (30 Hari)';
             document.getElementById('dashboard-tx-list').innerHTML = periodTx.length
-                ? periodTx.slice(0, 3).map((t, i) => renderTxRow(t, i)).join('')
+                ? periodTx.slice(0, 4).map((t, i) => renderTxRow(t, i)).join('')
                 : `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada transaksi pada ${escapeHtml(periodLabel)}.</p>`;
 
             const filterType = document.getElementById('filter-tx-type').value;
@@ -4885,8 +5113,13 @@ function readJsonRows(ss, name) {
             if (monthInp && !monthInp.value) monthInp.value = `${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, '0')}`;
             if (dayInp && !dayInp.value) dayInp.value = localIso(new Date());
 
+            const searchQuery = (document.getElementById('filter-tx-search')?.value || '').trim().toLowerCase();
             const filteredTx = appState.transactions.filter(t => {
                 if (filterType !== 'all' && t.type !== filterType) return false;
+                if (searchQuery) {
+                    const wName = ((appState.wallets.find(w => w.id === t.walletId) || {}).name || '').toLowerCase();
+                    if (!`${t.title} ${t.category} ${wName}`.toLowerCase().includes(searchQuery)) return false;
+                }
                 const dIso = normalizeIsoDate(t.date) || String(t.date || '');
                 if (txPeriodMode === 'monthly' && monthInp && monthInp.value) {
                     return dIso.startsWith(monthInp.value + '-');
@@ -4927,7 +5160,7 @@ function readJsonRows(ss, name) {
                 : `${dashWallets.length} dari ${appState.wallets.length} dompet`;
             if (txBadgeEl) txBadgeEl.textContent = `${filteredTx.length} transaksi`;
             document.getElementById('full-tx-list').innerHTML = filteredTx.length
-                ? filteredTx.map((t, i) => renderTxRow(t, i)).join('')
+                ? renderGroupedTxList(filteredTx, renderTxRow)
                 : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada transaksi untuk filter ini.</p>`;
 
             const renderDebtRow = (d, showCategoryBadge = false, idx = 0) => {
@@ -4979,17 +5212,16 @@ function readJsonRows(ss, name) {
                 `;
             };
 
-            const cfItems = appState.debts.filter(d => d.category === 'running' || d.category === 'short');
+            const cfItems = appState.debts
+                .filter(d => d.category === 'running' || d.category === 'short')
+                .slice()
+                .sort((a, b) => {
+                    if (Boolean(a.paid) !== Boolean(b.paid)) return a.paid ? 1 : -1;
+                    return getDaysUntil(a.dueDate) - getDaysUntil(b.dueDate);
+                });
             document.getElementById('list-cf-full').innerHTML = cfItems.length
                 ? cfItems.map((d, i) => renderDebtRow(d, true, i)).join('')
                 : `<p class="text-xs text-slate-400 py-4 text-center">Belum ada data tagihan bulanan.</p>`;
-            const cfRecItems = appState.debts.filter(d => d.category === 'receivable');
-            const cfRecListEl = document.getElementById('list-cf-receivable');
-            if (cfRecListEl) {
-                cfRecListEl.innerHTML = cfRecItems.length
-                    ? cfRecItems.map((d, i) => renderDebtRow(d, true, i)).join('')
-                    : `<p class="text-xs text-slate-400 py-4 text-center">Belum ada catatan piutang.</p>`;
-            }
 
             const tabSummaryMeta = {
                 running: {
@@ -5030,7 +5262,453 @@ function readJsonRows(ss, name) {
 
             renderCategoryMatrix();
             renderDebtOverviewChart();
+            renderHeroAndQuickActions();
             if (isVisibleOverlay('wallet-modal')) renderWalletModalContent();
+        }
+
+        // ===== HERO CARD, JATAH HARIAN, STREAK, KALENDER MINI, CATAT CEPAT 1-TAP & SESUAIKAN SALDO =====
+        function computeRecordingStreak() {
+            const txDates = new Set(
+                (appState.transactions || [])
+                    .map(t => normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10))
+                    .filter(Boolean)
+            );
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const todayIso = localIso(today);
+            const yest = new Date(today);
+            yest.setDate(yest.getDate() - 1);
+            const yestIso = localIso(yest);
+
+            let cursor = null;
+            if (txDates.has(todayIso)) cursor = new Date(today);
+            else if (txDates.has(yestIso)) cursor = new Date(yest);
+            else return { streak: 0, recordedToday: false };
+
+            let streak = 0;
+            while (txDates.has(localIso(cursor)) && streak < 3650) {
+                streak++;
+                cursor.setDate(cursor.getDate() - 1);
+            }
+            return { streak, recordedToday: txDates.has(todayIso) };
+        }
+
+        function renderGroupedTxList(txList, renderTxRowFn) {
+            const todayIso = localIso(new Date());
+            const yest = new Date(); yest.setDate(yest.getDate() - 1);
+            const yestIso = localIso(yest);
+            const groups = [];
+            const map = {};
+            txList.forEach(t => {
+                const key = normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10) || 'Tanpa Tanggal';
+                if (!map[key]) {
+                    map[key] = { date: key, items: [], exp: 0, inc: 0 };
+                    groups.push(map[key]);
+                }
+                map[key].items.push(t);
+                if (t.paid) {
+                    if (t.type === 'expense') map[key].exp += Number(t.amount) || 0;
+                    else map[key].inc += Number(t.amount) || 0;
+                }
+            });
+            let idxCounter = 0;
+            return groups.map(g => {
+                const label = g.date === todayIso ? 'Hari Ini' : g.date === yestIso ? 'Kemarin' : formatDateId(g.date);
+                const sumParts = [];
+                if (g.inc > 0) sumParts.push(`<span class="text-emerald-400">+${formatRpShort(g.inc)}</span>`);
+                if (g.exp > 0) sumParts.push(`<span class="text-rose-400">-${formatRpShort(g.exp)}</span>`);
+                const rowsHtml = g.items.map(item => renderTxRowFn(item, idxCounter++)).join('');
+                return `<div class="py-1.5">
+                    <div class="flex items-center justify-between gap-2 px-1 py-1 mb-0.5 rounded-lg bg-darkinput/55 text-[10px]">
+                        <span class="font-bold text-slate-200">${escapeHtml(label)}</span>
+                        <div class="flex items-center gap-2 font-bold tabular-nums">${sumParts.join(' ') || '<span class="text-slate-400">Rp 0</span>'}</div>
+                    </div>
+                    <div class="divide-y divide-darkborder">${rowsHtml}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function quickDepositSavings(goalId, amount) {
+            const g = (appState.savings || []).find(x => x.id === goalId);
+            if (!g) return;
+            const walletId = ensureWalletExists(g.lastWalletId || appState.wallets[0].id);
+            const wallet = appState.wallets.find(w => w.id === walletId);
+            if (!wallet) return;
+            if ((Number(wallet.balance) || 0) < amount) {
+                showToast(`Saldo ${wallet.name} tidak cukup (${formatRp(wallet.balance)})`);
+                return;
+            }
+            adjustWalletBalance(walletId, -amount);
+            g.saved = (Number(g.saved) || 0) + amount;
+            g.lastWalletId = walletId;
+            if (!Array.isArray(g.history)) g.history = [];
+            const hId = 'sh_' + Date.now();
+            g.history.unshift({ id: hId, date: localIso(new Date()), type: 'deposit', amount, walletId });
+            if (g.history.length > 50) g.history.length = 50;
+            saveState();
+            showToast(`✓ Setor ${formatRp(amount)} ke ${g.name}`, 'Batalkan', () => {
+                adjustWalletBalance(walletId, amount);
+                g.saved = Math.max(0, (Number(g.saved) || 0) - amount);
+                g.history = (g.history || []).filter(h => h.id !== hId);
+                saveState();
+                showToast('Setoran dibatalkan');
+            });
+        }
+
+        function updateHeaderGreeting() {
+            const pill = document.getElementById('header-greeting-pill');
+            if (!pill) return;
+            const h = new Date().getHours();
+            const greet = h < 11 ? 'Selamat Pagi 👋' : h < 15 ? 'Selamat Siang ☀️' : h < 18 ? 'Selamat Sore 🌤️' : 'Selamat Malam 🌙';
+            pill.textContent = greet;
+        }
+
+        function renderHeroAndQuickActions() {
+            updateHeaderGreeting();
+            const dashWallets = (appState.wallets || []).filter(w => w.showOnDashboard !== false);
+            const opBalance = dashWallets.reduce((s, w) => s + (Number(w.balance) || 0), 0);
+            const activeBills = (appState.debts || [])
+                .filter(d => !d.paid && (d.category === 'running' || d.category === 'short'))
+                .reduce((s, d) => s + (Number(d.amount) || 0), 0);
+            const safeBalance = opBalance - activeBills;
+
+            const now = new Date();
+            const isCurrentPeriod = dashSelectedYear === now.getFullYear() && dashSelectedMonth === String(now.getMonth() + 1).padStart(2, '0');
+            const totalDaysInPeriod = new Date(dashSelectedYear, parseInt(dashSelectedMonth, 10), 0).getDate();
+            const remainingDays = isCurrentPeriod ? Math.max(1, totalDaysInPeriod - now.getDate() + 1) : Math.max(1, totalDaysInPeriod);
+            const dailyAllowance = safeBalance > 0 ? Math.floor(safeBalance / remainingDays) : 0;
+
+            const periodTx = (appState.transactions || []).filter(isTxInDashboardPeriod);
+            const monthExp = periodTx.filter(t => t.type === 'expense' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const monthInc = periodTx.filter(t => t.type === 'income' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+            const todayIso = localIso(now);
+            const todayExp = (appState.transactions || [])
+                .filter(t => t.type === 'expense' && t.paid && (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === todayIso)
+                .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+            const shortDebts = (appState.debts || []).filter(d => !d.paid && d.category === 'short');
+            const shortTotal = shortDebts.reduce((s, d) => s + (Number(d.amount) || 0), 0);
+            const incCount = periodTx.filter(t => t.type === 'income' && t.paid).length;
+            const expUnpaid = periodTx.filter(t => t.type === 'expense' && !t.paid).length;
+
+            const allowEl = document.getElementById('hero-daily-allowance');
+            const subEl = document.getElementById('hero-daily-sub');
+            const opEl = document.getElementById('hero-op-balance');
+            const safeEl = document.getElementById('hero-safe-balance');
+            const billsEl = document.getElementById('hero-upcoming-bills');
+            const shortSubEl = document.getElementById('hero-short-sub');
+            const incSubEl = document.getElementById('hero-inc-sub');
+            const expSubEl = document.getElementById('hero-exp-sub');
+            const statusBadge = document.getElementById('hero-daily-status-badge');
+            const pctEl = document.getElementById('hero-budget-pct');
+            const barEl = document.getElementById('hero-budget-bar');
+            const streakEl = document.getElementById('hero-streak-badge');
+            const todaySpendEl = document.getElementById('hero-today-spend');
+            const miniCalEl = document.getElementById('hero-mini-calendar');
+
+            if (allowEl) {
+                allowEl.textContent = formatRp(dailyAllowance) + '/hr';
+                allowEl.className = `text-lg sm:text-xl font-extrabold tracking-tight tabular-nums mt-0.5 leading-tight ${safeBalance > 0 ? 'text-white' : 'text-rose-400'}`;
+            }
+            if (subEl) {
+                subEl.textContent = safeBalance > 0
+                    ? `Sisa aman ${formatRp(safeBalance)} • ${remainingDays} hari tersisa`
+                    : `Saldo kurang ${formatRp(Math.abs(safeBalance))} untuk menutup tagihan aktif`;
+            }
+            if (opEl) opEl.textContent = formatRp(opBalance);
+            if (safeEl) {
+                safeEl.textContent = (safeBalance < 0 ? '-' : '') + formatRp(Math.abs(safeBalance));
+                safeEl.className = `block text-xs sm:text-sm font-extrabold tabular-nums truncate ${safeBalance >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
+            }
+            if (billsEl) billsEl.textContent = formatRp(activeBills);
+            if (shortSubEl) shortSubEl.textContent = `Jangka Pendek: ${formatRp(shortTotal)} (${shortDebts.length})`;
+            if (incSubEl) incSubEl.textContent = `${incCount} pemasukan →`;
+            if (expSubEl) expSubEl.textContent = expUnpaid > 0 ? `${expUnpaid} belum lunas →` : 'Klik untuk rincian →';
+
+            if (statusBadge) {
+                if (todayExp === 0) {
+                    statusBadge.textContent = 'Hari Tanpa Jajan';
+                    statusBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35';
+                } else if (dailyAllowance > 0 && todayExp <= dailyAllowance) {
+                    statusBadge.textContent = 'Hemat • Aman';
+                    statusBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/35';
+                } else {
+                    statusBadge.textContent = 'Boros • Over Jatah';
+                    statusBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/35';
+                }
+            }
+
+            const ratioBase = monthInc > 0 ? monthInc : (opBalance + monthExp);
+            const rawPct = ratioBase > 0 ? Math.round((monthExp / ratioBase) * 100) : 0;
+            const barWidth = Math.min(100, Math.max(0, rawPct));
+            if (pctEl) {
+                pctEl.textContent = monthInc > 0 ? `${rawPct}% dari pemasukan` : (monthExp > 0 ? `${formatRpShort(monthExp)} keluar` : '0%');
+                pctEl.className = `font-bold tabular-nums ${rawPct > 90 ? 'text-rose-400' : rawPct > 70 ? 'text-amber-300' : 'text-emerald-300'}`;
+            }
+            if (barEl) {
+                barEl.style.width = barWidth + '%';
+                barEl.className = `h-full rounded-full transition-all duration-500 ${rawPct > 90 ? 'bg-rose-400' : rawPct > 70 ? 'bg-amber-400' : 'bg-emerald-400'}`;
+            }
+
+            const { streak, recordedToday } = computeRecordingStreak();
+            if (streakEl) {
+                streakEl.textContent = streak > 0
+                    ? `🔥 ${streak} hari catat beruntun`
+                    : '🔥 Mulai streak hari ini';
+                streakEl.className = recordedToday
+                    ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10px] font-bold shrink-0'
+                    : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-darkbg/60 border border-darkborder text-slate-300 text-[10px] font-semibold shrink-0';
+            }
+            if (!window._selectedHeroDayIso) window._selectedHeroDayIso = todayIso;
+            const selIso = window._selectedHeroDayIso;
+            const selDayTx = (appState.transactions || []).filter(t => (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === selIso);
+            const selDayExp = selDayTx.filter(t => t.type === 'expense' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            if (todaySpendEl) {
+                todaySpendEl.textContent = selIso === todayIso
+                    ? `Keluar hari ini: ${formatRp(selDayExp)}`
+                    : `Keluar ${formatDateId(selIso)}: ${formatRp(selDayExp)}`;
+            }
+
+            const detailEl = document.getElementById('hero-minical-detail');
+            if (detailEl) {
+                if (selDayTx.length > 0) {
+                    const summary = selDayTx.slice(0, 3).map(t => `${t.title} (${t.type === 'income' ? '+' : '-'}${formatRpShort(t.amount)})`).join(' • ');
+                    detailEl.textContent = `${selIso === todayIso ? 'Hari Ini' : formatDateId(selIso)}: ${summary}${selDayTx.length > 3 ? ` (+${selDayTx.length - 3} lagi)` : ''}`;
+                    detailEl.classList.remove('hidden');
+                } else if (selIso !== todayIso) {
+                    detailEl.textContent = `${formatDateId(selIso)}: Tidak ada transaksi tercatat`;
+                    detailEl.classList.remove('hidden');
+                } else {
+                    detailEl.classList.add('hidden');
+                }
+            }
+
+            if (miniCalEl) {
+                const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+                const cells = [];
+                for (let offset = -6; offset <= 0; offset++) {
+                    const d = new Date(now);
+                    d.setDate(now.getDate() + offset);
+                    const iso = localIso(d);
+                    const dayExp = (appState.transactions || [])
+                        .filter(t => t.type === 'expense' && t.paid && (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === iso)
+                        .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                    const hasAnyTx = (appState.transactions || []).some(t => (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === iso);
+                    const isSelected = iso === selIso;
+                    let dotCls = 'bg-slate-600';
+                    if (hasAnyTx) {
+                        dotCls = (dailyAllowance > 0 && dayExp > dailyAllowance) ? 'bg-rose-400' : 'bg-emerald-400';
+                    }
+                    cells.push(`
+                        <button type="button" onclick="selectHeroMiniCalDay('${iso}')" title="${escapeHtml(formatDateId(iso))}: ${formatRp(dayExp)}" class="flex flex-col items-center justify-center py-1 rounded-lg ${isSelected ? 'bg-emerald-500/25 border border-emerald-400' : 'bg-darkbg/50 border border-darkborder/70'} hover:border-emerald-400/60 transition">
+                            <span class="text-[8.5px] font-semibold ${isSelected ? 'text-emerald-300' : 'text-slate-400'} leading-none">${dayNames[d.getDay()]}</span>
+                            <span class="text-[10px] font-extrabold text-white leading-tight my-0.5 tabular-nums">${d.getDate()}</span>
+                            <span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>
+                        </button>
+                    `);
+                }
+                miniCalEl.innerHTML = cells.join('');
+            }
+
+
+
+            // Update CFMonthly progress bar
+            const allBills = (appState.debts || []).filter(d => d.category === 'running' || d.category === 'short');
+            const paidBillsCount = allBills.filter(d => d.paid).length;
+            const cfPct = allBills.length > 0 ? Math.round((paidBillsCount / allBills.length) * 100) : 0;
+            const cfLbl = document.getElementById('cf-progress-label');
+            const cfBar = document.getElementById('cf-progress-bar');
+            if (cfLbl) cfLbl.textContent = `${paidBillsCount} / ${allBills.length} lunas (${cfPct}%)`;
+            if (cfBar) cfBar.style.width = cfPct + '%';
+
+            // Update conditional urgent bill pill (<= 7 hari)
+            const urgentPill = document.getElementById('dash-urgent-bill-pill');
+            const urgentText = document.getElementById('dash-urgent-bill-text');
+            if (urgentPill && urgentText) {
+                const urgentBill = (appState.debts || [])
+                    .filter(d => !d.paid && (d.category === 'running' || d.category === 'short') && d.dueDate)
+                    .map(d => ({ ...d, dl: getDaysUntil(d.dueDate) }))
+                    .filter(d => d.dl <= 7)
+                    .sort((a, b) => a.dl - b.dl)[0];
+                if (urgentBill) {
+                    const when = urgentBill.dl < 0 ? `telat ${Math.abs(urgentBill.dl)} hari` : urgentBill.dl === 0 ? 'hari ini' : `${urgentBill.dl} hari lagi`;
+                    urgentText.textContent = `${urgentBill.name} (${formatRp(urgentBill.amount)}) jatuh tempo ${when}`;
+                    urgentPill.classList.remove('hidden');
+                } else {
+                    urgentPill.classList.add('hidden');
+                }
+            }
+
+            renderQuickCatatRow();
+        }
+
+        function selectHeroMiniCalDay(isoDate) {
+            window._selectedHeroDayIso = isoDate;
+            renderHeroAndQuickActions();
+        }
+
+        function openTransactionsDay(isoDate) {
+            setTxPeriodMode('daily');
+            const dayInp = document.getElementById('filter-tx-day');
+            if (dayInp) dayInp.value = isoDate;
+            openTransactionsWithFilter('all');
+        }
+
+        function renderQuickCatatRow() {
+            const row = document.getElementById('quick-catat-row');
+            if (!row) return;
+            const presets = (appState.quickPresets && appState.quickPresets.length)
+                ? appState.quickPresets
+                : defaultData.quickPresets;
+            row.innerHTML = presets.map(p => `
+                <button type="button" onclick="quickLogPreset('${escapeHtml(p.id)}')" class="quick-chip-btn flex items-center justify-between gap-1.5 px-2.5 py-2 rounded-xl bg-darkinput/85 border border-darkborder hover:border-emerald-500/50 text-left">
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <span class="text-sm leading-none shrink-0">${escapeHtml(p.icon || '⚡')}</span>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-bold text-white truncate leading-tight">${escapeHtml(p.title)}</p>
+                            <p class="text-[9.5px] font-semibold text-emerald-400 tabular-nums leading-tight">${formatRpShort(p.amount)}</p>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-plus text-[9px] text-slate-400 shrink-0"></i>
+                </button>
+            `).join('');
+        }
+
+        function quickLogPreset(presetId) {
+            const presets = appState.quickPresets || defaultData.quickPresets;
+            const p = presets.find(x => x.id === presetId);
+            if (!p || !(Number(p.amount) > 0)) return;
+            const dashWallets = (appState.wallets || []).filter(w => w.showOnDashboard !== false);
+            const targetWalletId = ensureWalletExists((dashWallets[0] || appState.wallets[0] || {}).id);
+            const txId = 'tx_quick_' + Date.now();
+            const cat = appState.categories.includes(p.category) ? p.category : (appState.categories[0] || 'Lainnya');
+            const amount = Math.round(Number(p.amount));
+            appState.transactions.unshift({
+                id: txId,
+                title: p.title,
+                amount,
+                type: 'expense',
+                category: cat,
+                date: localIso(new Date()),
+                walletId: targetWalletId,
+                paid: true
+            });
+            adjustWalletBalance(targetWalletId, -amount);
+            saveState();
+            const wName = (appState.wallets.find(w => w.id === targetWalletId) || {}).name || 'Dompet';
+            showToast(`✓ ${p.title} ${formatRp(amount)} (${wName})`, 'Batalkan', () => {
+                deleteTxItem(txId);
+            });
+        }
+
+        function openQuickPresetsModal() {
+            const presets = (appState.quickPresets && appState.quickPresets.length)
+                ? appState.quickPresets
+                : JSON.parse(JSON.stringify(defaultData.quickPresets));
+            const list = document.getElementById('quick-presets-editor-list');
+            if (!list) return;
+            const catOpts = (selected) => appState.categories.map(c => `<option value="${escapeHtml(c)}" ${c === selected ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+            list.innerHTML = presets.map((p, idx) => `
+                <div class="bg-darkinput/70 border border-darkborder rounded-xl p-2.5 space-y-2">
+                    <div class="grid grid-cols-[48px_1fr_1fr] gap-1.5">
+                        <input type="text" id="qp-icon-${idx}" value="${escapeHtml(p.icon || '⚡')}" maxlength="4" class="px-2 py-1.5 text-center text-xs rounded-lg bg-darkbg border border-darkborder text-white outline-none">
+                        <input type="text" id="qp-title-${idx}" value="${escapeHtml(p.title)}" required placeholder="Nama" class="px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-white outline-none">
+                        <input type="number" id="qp-amount-${idx}" value="${Number(p.amount) || 0}" required min="1" placeholder="Nominal" class="px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-emerald-400 font-bold outline-none">
+                    </div>
+                    <select id="qp-cat-${idx}" class="w-full px-2.5 py-1.5 text-[11px] rounded-lg bg-darkbg border border-darkborder text-white outline-none">${catOpts(p.category)}</select>
+                </div>
+            `).join('');
+            openMoveModalShell('quick-presets-modal');
+        }
+
+        function closeQuickPresetsModal() { closeModalShell('quick-presets-modal'); }
+
+        function saveQuickPresets(e) {
+            e.preventDefault();
+            const current = (appState.quickPresets && appState.quickPresets.length)
+                ? appState.quickPresets
+                : JSON.parse(JSON.stringify(defaultData.quickPresets));
+            appState.quickPresets = current.map((p, idx) => ({
+                id: p.id || ('qp_' + idx),
+                icon: (document.getElementById('qp-icon-' + idx)?.value || '⚡').trim() || '⚡',
+                title: (document.getElementById('qp-title-' + idx)?.value || p.title).trim() || p.title,
+                amount: Math.max(1, Math.round(Number(document.getElementById('qp-amount-' + idx)?.value) || p.amount)),
+                category: document.getElementById('qp-cat-' + idx)?.value || appState.categories[0] || 'Lainnya'
+            }));
+            closeQuickPresetsModal();
+            saveState();
+            showToast('Preset Catat Cepat 1-Tap diperbarui');
+        }
+
+        function openReconcileModal(walletId) {
+            const w = appState.wallets.find(item => item.id === walletId);
+            if (!w) return;
+            document.getElementById('rec-wallet-id').value = w.id;
+            document.getElementById('rec-wallet-name').textContent = w.name;
+            document.getElementById('rec-app-balance').textContent = formatRp(w.balance);
+            document.getElementById('rec-actual-balance').value = w.balance;
+            document.getElementById('rec-note').value = 'Penyesuaian Saldo';
+            updateReconcilePreview();
+            openMoveModalShell('reconcile-modal');
+            setTimeout(() => document.getElementById('rec-actual-balance').focus(), 80);
+        }
+
+        function closeReconcileModal() { closeModalShell('reconcile-modal'); }
+
+        function updateReconcilePreview() {
+            const wid = document.getElementById('rec-wallet-id').value;
+            const w = appState.wallets.find(item => item.id === wid);
+            const appBal = w ? (Number(w.balance) || 0) : 0;
+            const raw = document.getElementById('rec-actual-balance').value;
+            const diffEl = document.getElementById('rec-diff-val');
+            if (!diffEl) return;
+            if (raw === '') {
+                diffEl.textContent = 'Rp 0';
+                diffEl.className = 'font-bold text-slate-400 tabular-nums';
+                return;
+            }
+            const diff = Math.round((Number(raw) || 0) - appBal);
+            if (diff === 0) {
+                diffEl.textContent = 'Sudah Cocok (Rp 0)';
+                diffEl.className = 'font-bold text-emerald-400 tabular-nums';
+            } else if (diff > 0) {
+                diffEl.textContent = `+${formatRp(diff)} (Pemasukan)`;
+                diffEl.className = 'font-bold text-emerald-400 tabular-nums';
+            } else {
+                diffEl.textContent = `-${formatRp(Math.abs(diff))} (Pengeluaran)`;
+                diffEl.className = 'font-bold text-rose-400 tabular-nums';
+            }
+        }
+
+        function submitReconcileBalance(e) {
+            e.preventDefault();
+            const wid = document.getElementById('rec-wallet-id').value;
+            const w = appState.wallets.find(item => item.id === wid);
+            if (!w) return;
+            const actual = Math.round(Number(document.getElementById('rec-actual-balance').value) || 0);
+            const diff = actual - (Number(w.balance) || 0);
+            if (diff === 0) {
+                closeReconcileModal();
+                showToast(`Saldo ${w.name} sudah cocok`);
+                return;
+            }
+            const note = (document.getElementById('rec-note').value || '').trim() || 'Penyesuaian Saldo';
+            const cat = appState.categories.includes('Lainnya') ? 'Lainnya' : (appState.categories[0] || 'Lainnya');
+            appState.transactions.unshift({
+                id: 'tx_recbal_' + Date.now(),
+                title: `${note} (${w.name})`,
+                amount: Math.abs(diff),
+                type: diff > 0 ? 'income' : 'expense',
+                category: cat,
+                date: localIso(new Date()),
+                walletId: w.id,
+                paid: true
+            });
+            w.balance = actual;
+            closeReconcileModal();
+            saveState();
+            showToast(`Saldo ${w.name} disesuaikan ke ${formatRp(actual)} (selisih ${diff > 0 ? '+' : '-'}${formatRp(Math.abs(diff))})`);
         }
 
         function formatRpShort(num) {
@@ -5075,7 +5753,10 @@ function readJsonRows(ss, name) {
                             <p class="text-xs font-semibold text-white truncate">${escapeHtml(w.name)}</p>
                             <p class="text-[10px] ${isShown ? 'text-emerald-400/90' : 'text-slate-400'}">${isShown ? 'Tampil di Dasbor' : 'Disembunyikan dari Dasbor'}</p>
                         </div>
-                        <span class="text-xs font-bold ${cClass.split(' ')[0]} tabular-nums shrink-0">${formatRp(w.balance)}</span>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="text-xs font-bold ${cClass.split(' ')[0]} tabular-nums">${formatRp(w.balance)}</span>
+                            <button type="button" onclick="openReconcileModal('${w.id}')" class="px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[9.5px] font-semibold transition" title="Cocokkan dengan saldo asli">Sesuaikan</button>
+                        </div>
                     </div>
                 `;
             }).join('') + `<div class="pt-1 flex justify-end"><button type="button" onclick="closeWalletModal(); switchTab('wallets');" class="text-[10.5px] font-semibold text-sky-400 hover:underline">Atur Dompet & Tampilan Dasbor →</button></div>`;
@@ -5738,14 +6419,15 @@ function readJsonRows(ss, name) {
                 return `<div class="page-section-card !border-emerald-500/20 space-y-2">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="text-xs font-bold text-white truncate">${escapeHtml(g.name)}${done ? ' <span class="text-[9px] font-semibold text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded-full ml-1">Tercapai</span>' : ''}</p>
+                            <p class="text-xs font-bold text-white truncate">${escapeHtml(g.name)}${(() => { if (!target) return ''; if (done) return ' <span class="text-[9px] font-semibold text-emerald-300 bg-emerald-500/15 px-1.5 py-0.5 rounded-full ml-1">Tercapai 🎉</span>'; if (pct >= 75) return ' <span class="text-[9px] font-semibold text-sky-300 bg-sky-500/15 px-1.5 py-0.5 rounded-full ml-1">Hampir Tercapai</span>'; if (pct >= 50) return ' <span class="text-[9px] font-semibold text-amber-300 bg-amber-500/15 px-1.5 py-0.5 rounded-full ml-1">Setengah Jalan</span>'; return ''; })()}</p>
                             <p class="text-[10px] text-slate-400 mt-0.5">${target > 0 ? 'Target ' + formatRp(target) + ' • ' + pct + '%' : 'Tanpa target'}</p>
                         </div>
                         <p class="text-sm font-bold text-emerald-400 tabular-nums shrink-0">${formatRp(saved)}</p>
                     </div>
                     ${target > 0 ? `<div class="h-1.5 rounded-full bg-darkinput overflow-hidden"><div class="h-full rounded-full ${done ? 'bg-emerald-400' : 'bg-emerald-600'}" style="width:${pct}%"></div></div>` : ''}
                     ${hist ? `<div class="space-y-0.5 pt-0.5">${hist}</div>` : ''}
-                    <div class="grid grid-cols-4 gap-1.5 pt-0.5">
+                    <div class="grid grid-cols-5 gap-1.5 pt-0.5">
+                        <button onclick="quickDepositSavings('${g.id}', 50000)" class="py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10.5px] font-bold transition" title="Setor cepat Rp 50.000">+50rb</button>
                         <button onclick="openSavingsMove('${g.id}','deposit')" class="col-span-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition">Setor</button>
                         <button onclick="openSavingsMove('${g.id}','withdraw')" class="py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white text-[11px] font-semibold transition">Tarik</button>
                         <div class="flex gap-1.5">
@@ -5925,7 +6607,11 @@ function readJsonRows(ss, name) {
                 list.innerHTML = '<div class="page-section-card text-center text-[11px] text-slate-400 py-6">Belum ada transaksi berulang. Contoh: gaji tanggal 25, listrik tanggal 10, langganan bulanan.</div>';
                 return;
             }
-            list.innerHTML = rules.map(r => {
+            const sortedRules = rules.slice().sort((a, b) => {
+                if (Boolean(a.active) !== Boolean(b.active)) return a.active ? -1 : 1;
+                return String(a.nextDate || '9999').localeCompare(String(b.nextDate || '9999'));
+            });
+            list.innerHTML = sortedRules.map(r => {
                 const inc = r.type === 'income';
                 const w = appState.wallets.find(x => x.id === r.walletId);
                 return `<div class="page-section-card ${r.active ? '' : 'opacity-60'} space-y-2">
@@ -5937,8 +6623,12 @@ function readJsonRows(ss, name) {
                         <p class="text-sm font-bold tabular-nums shrink-0 ${inc ? 'text-emerald-400' : 'text-rose-400'}">${inc ? '+' : '-'}${formatRp(r.amount)}</p>
                     </div>
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] ${r.active ? 'text-sky-300' : 'text-amber-400'}">${r.active ? 'Berikutnya: ' + escapeHtml(r.nextDate) : 'Dijeda'} • ${r.autoPaid !== false ? 'Lunas otomatis' : 'Belum lunas'}</span>
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            ${r.active && r.nextDate ? (() => { const dl = getDaysUntil(r.nextDate); const lbl = dl <= 0 ? 'Hari ini' : dl === 1 ? 'Besok' : dl + ' hari lagi'; return `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${dl <= 3 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'bg-sky-500/15 text-sky-300 border border-sky-500/30'} shrink-0">${lbl}</span>`; })() : ''}
+                            <span class="text-[10px] ${r.active ? 'text-sky-300' : 'text-amber-400'} truncate">${r.active ? escapeHtml(r.nextDate) : 'Dijeda'} • ${r.autoPaid !== false ? 'Lunas otomatis' : 'Belum lunas'}</span>
+                        </div>
                         <div class="flex gap-1.5 shrink-0">
+                            <button onclick="triggerRecurringNow('${r.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-semibold transition" title="Catat transaksi sekarang">Catat</button>
                             <button onclick="toggleRecurring('${r.id}')" class="px-2 py-1 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white text-[10px] font-semibold transition">${r.active ? 'Jeda' : 'Aktifkan'}</button>
                             <button onclick="openRecurringModal('${r.id}')" class="px-2 py-1 rounded-lg bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10px] transition" title="Edit"><i class="fa-solid fa-pen"></i></button>
                             <button onclick="deleteRecurring('${r.id}')" class="px-2 py-1 rounded-lg bg-darkinput border border-darkborder text-rose-400 hover:text-rose-300 text-[10px] transition" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
@@ -5994,6 +6684,30 @@ function readJsonRows(ss, name) {
             closeRecurringModal(); saveState();
             showToast(id ? 'Transaksi berulang diperbarui' : 'Transaksi berulang dibuat');
             processRecurring();
+        }
+
+        function triggerRecurringNow(id) {
+            const r = (appState.recurring || []).find(x => x.id === id);
+            if (!r) return;
+            const walletId = ensureWalletExists(r.walletId);
+            const paid = r.autoPaid !== false;
+            const txId = 'tx_recnow_' + r.id + '_' + Date.now();
+            appState.transactions.unshift({
+                id: txId,
+                title: r.title,
+                amount: r.amount,
+                type: r.type,
+                category: r.category,
+                date: localIso(new Date()),
+                walletId,
+                paid,
+                recurringId: r.id
+            });
+            if (paid) adjustWalletBalance(walletId, r.type === 'income' ? r.amount : -r.amount);
+            saveState();
+            showToast(`✓ "${r.title}" (${formatRp(r.amount)}) dicatat`, 'Batalkan', () => {
+                deleteTxItem(txId);
+            });
         }
 
         function toggleRecurring(id) {
@@ -6429,62 +7143,6 @@ function readJsonRows(ss, name) {
             });
             const allocRows = Object.entries(allocMap).map(([name, val]) => ({ name, val })).sort((a, b) => b.val - a.val);
             if (allocBadge) allocBadge.textContent = `${allocRows.length} kategori`;
-
-            const dashChartEl = document.getElementById('dash-inv-chart');
-            if (dashChartEl) {
-                if (!allocRows.length) {
-                    dashChartEl.innerHTML = `<div class="flex items-center gap-3 py-1">
-                        <div class="w-12 h-12 rounded-full border-[6px] border-slate-700/40 flex items-center justify-center shrink-0">
-                            <span class="text-[9px] font-bold text-slate-500">0%</span>
-                        </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">Belum ada aset tercatat. Ketuk kartu ini untuk menambah investasi atau aset.</p>
-                    </div>`;
-                } else {
-                    const dSize = 86, dCx = 43, dCy = 43, dR = 31, dSw = 11, dCirc = 2 * Math.PI * dR;
-                    let dCum = 0;
-                    const dSegs = allocRows.map(row => {
-                        const pct = totalValue > 0 ? row.val / totalValue : 0;
-                        const segLen = Math.max(0, pct * dCirc);
-                        const gap = allocRows.length > 1 ? Math.min(2.2, segLen * 0.25) : 0;
-                        const da = `${Math.max(1, segLen - gap).toFixed(2)} ${(dCirc - Math.max(1, segLen - gap)).toFixed(2)}`;
-                        const doff = (-dCum * dCirc).toFixed(2);
-                        dCum += pct;
-                        const col = (INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya']).hex;
-                        return `<circle cx="${dCx}" cy="${dCy}" r="${dR}" fill="transparent" stroke="${col}" stroke-width="${dSw}" stroke-dasharray="${da}" stroke-dashoffset="${doff}"></circle>`;
-                    }).join('');
-                    dashChartEl.innerHTML = `<div class="flex items-center gap-3">
-                        <div class="relative shrink-0" style="width:${dSize}px;height:${dSize}px;">
-                            <svg width="${dSize}" height="${dSize}" viewBox="0 0 ${dSize} ${dSize}" style="transform:rotate(-90deg);display:block;">
-                                <circle cx="${dCx}" cy="${dCy}" r="${dR}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${dSw}"></circle>
-                                ${dSegs}
-                            </svg>
-                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
-                                <span class="text-[8px] text-slate-400 leading-tight">${allocRows.length} Jenis</span>
-                                <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalValue)}</span>
-                            </div>
-                        </div>
-                        <div class="flex-1 min-w-0 space-y-1">
-                            ${allocRows.slice(0, 4).map(row => {
-                                const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
-                                const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
-                                return `<div class="space-y-0.5">
-                                    <div class="flex items-center justify-between gap-2 text-[10.5px]">
-                                        <div class="flex items-center gap-1.5 min-w-0">
-                                            <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${meta.hex};"></span>
-                                            <span class="text-slate-200 truncate">${escapeHtml(row.name)}</span>
-                                            <span class="text-[9.5px] font-semibold text-slate-400 tabular-nums shrink-0">${share}%</span>
-                                        </div>
-                                        <span class="font-bold text-white tabular-nums shrink-0">${formatRp(row.val)}</span>
-                                    </div>
-                                    <div style="width:100%;height:4px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
-                                        <div style="width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
-                                    </div>
-                                </div>`;
-                            }).join('')}
-                        </div>
-                    </div>`;
-                }
-            }
 
             if (allocBody) {
                 if (!allocRows.length) {
