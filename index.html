@@ -3018,7 +3018,461 @@
         }
 
         async function copyAppsScriptCode() {
-            const code = `// ===== KasFlow • Google Apps Script (Web App) =====\n// Deploy: Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone\n\nfunction jsonOut_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doGet(e) {\n  const params = (e && e.parameter) ? e.parameter : {};\n\n  // --- Harga saham: satu simbol ---\n  if (params.action === 'stock' && params.symbol) {\n    try {\n      const q = getStockQuotes_([String(params.symbol)]);\n      const r = q[String(params.symbol)];\n      if (r && r.status === 'ok') return jsonOut_(r);\n      return jsonOut_({\n        status: 'not_found',\n        symbol: String(params.symbol).toUpperCase(),\n        error: 'Harga tidak ditemukan dari Google Finance maupun Yahoo Finance'\n      });\n    } catch (err) {\n      return jsonOut_({ status: 'error', error: err && err.message ? err.message : String(err) });\n    }\n  }\n\n  // --- Harga saham: banyak simbol sekaligus (hemat waktu & tidak saling menimpa) ---\n  if (params.action === 'stocks' && params.symbols) {\n    try {\n      const list = String(params.symbols).split(',').map(s => s.trim()).filter(Boolean).slice(0, 20);\n      return jsonOut_({ status: 'ok', quotes: getStockQuotes_(list) });\n    } catch (err) {\n      return jsonOut_({ status: 'error', error: err && err.message ? err.message : String(err) });\n    }\n  }\n\n  // --- Baca data sinkronisasi ---\n  const lock = LockService.getScriptLock();\n  lock.tryLock(5000);\n  try {\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    const meta = readSyncMeta(ss);\n    return jsonOut_({\n      status: 'ok',\n      updatedAt: meta.updatedAt || '',\n      syncedAt: new Date().toISOString(),\n      wallets: readWallets(ss),\n      transactions: readTransactions(ss),\n      debts: readDebts(ss),\n      categories: readCategories(ss),\n      savings: readJsonRows(ss, 'Tabungan'),\n      recurring: readJsonRows(ss, 'Berulang'),\n      investments: readJsonRows(ss, 'Investasi'),\n      has: {\n        savings: !!ss.getSheetByName('Tabungan'),\n        recurring: !!ss.getSheetByName('Berulang'),\n        investments: !!ss.getSheetByName('Investasi')\n      }\n    });\n  } finally {\n    try { lock.releaseLock(); } catch (e) {}\n  }\n}\n\n// ---------- Harga saham ----------\n// Kode 4 huruf tanpa akhiran (mis. BBCA) dicoba sebagai saham IDX dulu, lalu sebagai saham AS (mis. AAPL).\nfunction stockCandidates_(rawSym) {\n  const sym = String(rawSym || '').trim().toUpperCase();\n  const explicitIdx = /\\.JK$/i.test(sym) || /^IDX:/i.test(sym);\n  const clean = sym.replace(/\\.JK$/i, '').replace(/^IDX:/i, '').trim();\n  if (!clean) return [];\n  if (explicitIdx) return [{ gf: 'IDX:' + clean, yf: clean + '.JK', currency: 'IDR', symbol: clean }];\n  if (/^[A-Z0-9]{4}$/.test(clean)) {\n    return [\n      { gf: 'IDX:' + clean, yf: clean + '.JK', currency: 'IDR', symbol: clean },\n      { gf: clean, yf: clean, currency: 'USD', symbol: clean }\n    ];\n  }\n  return [{ gf: clean, yf: clean, currency: 'USD', symbol: clean }];\n}\n\nfunction getStockQuotes_(rawSymbols) {\n  const plans = {};\n  const gfTickers = [];\n  rawSymbols.forEach(raw => {\n    const cands = stockCandidates_(raw);\n    plans[raw] = cands;\n    cands.forEach(c => { if (gfTickers.indexOf(c.gf) === -1) gfTickers.push(c.gf); });\n  });\n\n  // 1) Google Finance lewat sel sementara (dikunci supaya permintaan paralel tidak saling menimpa)\n  const gfPrices = {};\n  if (gfTickers.length > 0) {\n    const lock = LockService.getScriptLock();\n    lock.waitLock(25000);\n    try {\n      const ss = SpreadsheetApp.getActiveSpreadsheet();\n      let tmp = ss.getSheetByName('_QuoteTmp');\n      if (!tmp) { tmp = ss.insertSheet('_QuoteTmp'); tmp.hideSheet(); }\n      const range = tmp.getRange(1, 1, gfTickers.length, 1);\n      range.clearContent();\n      SpreadsheetApp.flush();\n      range.setFormulas(gfTickers.map(t => ['=GOOGLEFINANCE("' + t.replace(/"/g, '') + '", "price")']));\n      SpreadsheetApp.flush();\n      let values = [];\n      for (let i = 0; i < 6; i++) {\n        Utilities.sleep(400);\n        SpreadsheetApp.flush();\n        values = range.getValues();\n        if (values.every(v => typeof v[0] === 'number' && isFinite(v[0]) && v[0] > 0)) break;\n      }\n      gfTickers.forEach((t, i) => {\n        const v = values[i] ? values[i][0] : null;\n        if (typeof v === 'number' && isFinite(v) && v > 0) gfPrices[t] = v;\n      });\n      range.clearContent();\n    } finally {\n      try { lock.releaseLock(); } catch (e) {}\n    }\n  }\n\n  // 2) Yahoo Finance untuk yang belum ketemu\n  const result = {};\n  const needYahoo = [];\n  rawSymbols.forEach(raw => {\n    const cands = plans[raw];\n    for (let i = 0; i < cands.length; i++) {\n      const c = cands[i];\n      if (gfPrices[c.gf] > 0) {\n        result[raw] = {\n          status: 'ok', source: 'googlefinance', symbol: c.symbol,\n          googleFinancePrice: gfPrices[c.gf], price: gfPrices[c.gf], currency: c.currency\n        };\n        return;\n      }\n    }\n    needYahoo.push(raw);\n  });\n\n  if (needYahoo.length > 0) {\n    const reqs = [];\n    const reqMap = [];\n    needYahoo.forEach(raw => {\n      plans[raw].forEach(c => {\n        reqs.push({\n          url: 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(c.yf) + '?interval=1d&range=1d',\n          muteHttpExceptions: true,\n          headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json' }\n        });\n        reqMap.push({ raw: raw, cand: c });\n      });\n    });\n    let responses = [];\n    try { responses = UrlFetchApp.fetchAll(reqs); } catch (e) { responses = []; }\n    responses.forEach((resp, i) => {\n      const raw = reqMap[i].raw, c = reqMap[i].cand;\n      if (result[raw]) return;\n      try {\n        if (resp.getResponseCode() !== 200) return;\n        const parsed = JSON.parse(resp.getContentText());\n        const meta = parsed && parsed.chart && parsed.chart.result && parsed.chart.result[0] ? parsed.chart.result[0].meta : null;\n        const p = meta ? Number(meta.regularMarketPrice || meta.chartPreviousClose || 0) : 0;\n        if (isFinite(p) && p > 0) {\n          result[raw] = { status: 'ok', source: 'yahoo', symbol: c.yf, price: p, currency: (meta && meta.currency) || c.currency };\n        }\n      } catch (err) {}\n    });\n  }\n\n  rawSymbols.forEach(raw => {\n    if (!result[raw]) result[raw] = { status: 'not_found', symbol: String(raw).toUpperCase() };\n  });\n  return result;\n}\n\n// ---------- Sinkronisasi data ----------\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(10000);\n  try {\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';\n    const data = JSON.parse(rawBody);\n    if (!data || typeof data !== 'object') {\n      return jsonOut_({ status: 'error', message: 'Payload tidak valid' });\n    }\n\n    const incomingUpdatedAt = data.updatedAt ? String(data.updatedAt) : new Date().toISOString();\n    const currentMeta = readSyncMeta(ss);\n    const incomingTime = Date.parse(incomingUpdatedAt) || 0;\n    const currentTime = Date.parse(currentMeta.updatedAt || '') || 0;\n    const forcePush = Boolean(data.force);\n\n    if (!forcePush && currentTime > 0 && incomingTime > 0 && incomingTime < currentTime) {\n      return jsonOut_({\n        status: 'skipped_stale',\n        message: 'Data di Sheet lebih baru dari data yang dikirim',\n        updatedAt: currentMeta.updatedAt\n      });\n    }\n\n    if (Array.isArray(data.wallets) && data.wallets.length > 0) {\n      writeSheet(ss, 'Dompet', ['ID', 'Nama Dompet', 'Saldo'],\n        data.wallets.map(w => [String(w.id || ''), String(w.name || 'Dompet'), Number(w.balance) || 0])\n      );\n    }\n\n    if (Array.isArray(data.transactions)) {\n      writeSheet(ss, 'Transaksi',\n        ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'ID Dompet', 'Lunas', 'Terkait Hutang', 'ID Hutang',\n         'ID Berulang', 'ID Hutang Asal', 'Jatuh Tempo Lama', 'Tenor Lama'],\n        data.transactions.map(t => [\n          String(t.id || ''), String(t.date || ''), String(t.title || ''), String(t.category || 'Lainnya'),\n          t.type === 'income' ? 'income' : 'expense', Number(t.amount) || 0, String(t.walletId || ''),\n          t.paid ? 'YA' : 'BELUM', t.isDebtPayment ? 'YA' : 'TIDAK', String(t.linkedDebtId || ''),\n          String(t.recurringId || ''), String(t.rolledDebtId || ''), String(t.prevDueDate || ''), Number(t.prevMonths) || 0\n        ])\n      );\n    }\n\n    if (Array.isArray(data.debts)) {\n      writeSheet(ss, 'Tagihan',\n        ['ID', 'Kategori', 'Nama', 'Nominal', 'Jatuh Tempo', 'Sisa Tenor', 'Lunas', 'ID Transaksi', 'Dompet Bayar', 'Nominal Bayar', 'Hari Jatuh Tempo'],\n        data.debts.map(d => [\n          String(d.id || ''), String(d.category || 'running'), String(d.name || ''), Number(d.amount) || 0,\n          String(d.dueDate || ''), Number(d.remainingMonths) || 0, d.paid ? 'YA' : 'BELUM',\n          String(d.linkedTxId || ''), String(d.paidFromWalletId || ''), Number(d.paidAmount) || 0, Number(d.dueDay) || 0\n        ])\n      );\n    }\n\n    if (Array.isArray(data.categories) && data.categories.length > 0) {\n      const cleanCats = data.categories.map(c => [String(c || '').trim()]).filter(r => r[0]);\n      if (cleanCats.length > 0) {\n        writeSheet(ss, 'Kategori', ['Nama Kategori'], cleanCats);\n      }\n    }\n\n    if (Array.isArray(data.savings)) {\n      writeSheet(ss, 'Tabungan', ['ID', 'Nama', 'Target', 'Terkumpul', 'Data JSON'],\n        data.savings.map(g => [String(g.id || ''), String(g.name || ''), Number(g.target) || 0, Number(g.saved) || 0, JSON.stringify(g)])\n      );\n    }\n\n    if (Array.isArray(data.recurring)) {\n      writeSheet(ss, 'Berulang', ['ID', 'Judul', 'Nominal', 'Tanggal', 'Data JSON'],\n        data.recurring.map(r => [String(r.id || ''), String(r.title || ''), Number(r.amount) || 0, Number(r.day) || 0, JSON.stringify(r)])\n      );\n    }\n\n    if (Array.isArray(data.investments)) {\n      writeSheet(ss, 'Investasi', ['ID', 'Nama Aset', 'Jenis', 'Nilai Kini', 'Data JSON'],\n        data.investments.map(a => [String(a.id || ''), String(a.name || ''), String(a.assetType || ''), Number((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)) || 0, JSON.stringify(a)])\n      );\n    }\n\n    writeSyncMeta(ss, incomingUpdatedAt);\n    return jsonOut_({ status: 'ok', updatedAt: incomingUpdatedAt, syncedAt: new Date().toISOString() });\n  } catch (err) {\n    return jsonOut_({ status: 'error', message: err.toString() });\n  } finally {\n    try { lock.releaseLock(); } catch (e) {}\n  }\n}\n\nfunction readSyncMeta(ss) {\n  const s = ss.getSheetByName('_SyncMeta');\n  if (!s || s.getLastRow() < 2) return { updatedAt: '' };\n  const val = String(s.getRange(2, 1).getValue() || '').trim();\n  return { updatedAt: val };\n}\n\nfunction writeSyncMeta(ss, updatedAtIso) {\n  let s = ss.getSheetByName('_SyncMeta');\n  if (!s) s = ss.insertSheet('_SyncMeta');\n  s.clearContents();\n  s.getRange(1, 1, 1, 2).setValues([['UpdatedAt', 'LastSyncedAt']]);\n  s.getRange(2, 1, 1, 2).setValues([[updatedAtIso, new Date().toISOString()]]);\n}\n\nfunction writeSheet(ss, name, headers, rows) {\n  let sheet = ss.getSheetByName(name);\n  if (!sheet) sheet = ss.insertSheet(name);\n  sheet.clearContents();\n  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);\n  if (rows && rows.length > 0) sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);\n}\n\nfunction formatSheetDate(val) {\n  if (!val) return '';\n  if (val instanceof Date && !isNaN(val.getTime())) {\n    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';\n    return Utilities.formatDate(val, tz, 'yyyy-MM-dd');\n  }\n  const str = String(val).trim();\n  const iso = str.match(/^(\\d{4}-\\d{2}-\\d{2})/);\n  if (iso) return iso[1];\n  const months = {\n    jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',\n    jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'\n  };\n  const eng = str.match(/(?:[A-Za-z]{3,9}\\s+)?([A-Za-z]{3})[a-z]*\\s+(\\d{1,2})(?:,?\\s*(\\d{4}))?/i);\n  if (eng && months[eng[1].toLowerCase().slice(0, 3)]) {\n    const mm = months[eng[1].toLowerCase().slice(0, 3)];\n    const dd = eng[2].padStart(2, '0');\n    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';\n    const yyyy = eng[3] || Utilities.formatDate(new Date(), tz, 'yyyy');\n    return yyyy + '-' + mm + '-' + dd;\n  }\n  return str.slice(0, 10);\n}\n\nfunction readWallets(ss) {\n  const s = ss.getSheetByName('Dompet');\n  if (!s || s.getLastRow() < 2) return [];\n  return s.getRange(2, 1, s.getLastRow() - 1, 3).getValues().filter(r => r[0] || r[1])\n    .map((r, idx) => ({ id: String(r[0] || ('w_' + (idx + 1))), name: String(r[1] || 'Dompet'), balance: Number(r[2]) || 0 }));\n}\n\nfunction readTransactions(ss) {\n  const s = ss.getSheetByName('Transaksi');\n  if (!s || s.getLastRow() < 2) return [];\n  const lastCol = Math.min(s.getLastColumn(), 14);\n  return s.getRange(2, 1, s.getLastRow() - 1, lastCol).getValues().filter(r => r[0] || r[2])\n    .map((r, idx) => {\n      const tx = {\n        id: String(r[0] || ('tx_' + (idx + 1))), date: formatSheetDate(r[1]), title: String(r[2] || ''),\n        category: String(r[3] || 'Lainnya'), type: String(r[4] || 'expense').toLowerCase() === 'income' ? 'income' : 'expense',\n        amount: Number(r[5]) || 0, walletId: String(r[6] || ''), paid: String(r[7] || '').toUpperCase() === 'YA',\n        isDebtPayment: String(r[8] || '').toUpperCase() === 'YA', linkedDebtId: String(r[9] || '')\n      };\n      if (r[10]) tx.recurringId = String(r[10]);\n      if (r[11]) {\n        tx.rolledDebtId = String(r[11]);\n        tx.prevDueDate = formatSheetDate(r[12]);\n        tx.prevMonths = Number(r[13]) || 0;\n      }\n      return tx;\n    });\n}\n\nfunction readDebts(ss) {\n  const s = ss.getSheetByName('Tagihan');\n  if (!s || s.getLastRow() < 2) return [];\n  const lastCol = Math.min(s.getLastColumn(), 11);\n  return s.getRange(2, 1, s.getLastRow() - 1, lastCol).getValues().filter(r => r[0] || r[2])\n    .map((r, idx) => {\n      const d = {\n        id: String(r[0] || ('d_' + (idx + 1))), category: String(r[1] || 'running').trim().toLowerCase(), name: String(r[2] || ''),\n        amount: Number(r[3]) || 0, dueDate: formatSheetDate(r[4]), remainingMonths: Number(r[5]) || 0,\n        paid: String(r[6] || '').toUpperCase() === 'YA', linkedTxId: String(r[7] || ''),\n        paidFromWalletId: String(r[8] || ''), paidAmount: Number(r[9]) || 0\n      };\n      if (Number(r[10]) > 0) d.dueDay = Number(r[10]);\n      return d;\n    });\n}\n\nfunction readCategories(ss) {\n  const s = ss.getSheetByName('Kategori');\n  if (!s || s.getLastRow() < 2) return [];\n  return s.getRange(2, 1, s.getLastRow() - 1, 1).getValues().map(r => String(r[0] || '').trim()).filter(Boolean);\n}\n\nfunction readJsonRows(ss, name) {\n  const s = ss.getSheetByName(name);\n  if (!s || s.getLastRow() < 2) return [];\n  return s.getRange(2, 5, s.getLastRow() - 1, 1).getValues().map(r => {\n    try { return JSON.parse(String(r[0] || '')); } catch (e) { return null; }\n  }).filter(Boolean);\n}\n`;
+            const code = `// ===== KasFlow • Google Apps Script (Web App) =====
+// Deploy: Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  const params = (e && e.parameter) ? e.parameter : {};
+
+  // --- Harga saham: satu simbol ---
+  if (params.action === 'stock' && params.symbol) {
+    try {
+      const q = getStockQuotes_([String(params.symbol)]);
+      const r = q[String(params.symbol)];
+      if (r && r.status === 'ok') return jsonOut_(r);
+      return jsonOut_({
+        status: 'not_found',
+        symbol: String(params.symbol).toUpperCase(),
+        error: 'Harga tidak ditemukan dari Google Finance maupun Yahoo Finance'
+      });
+    } catch (err) {
+      return jsonOut_({ status: 'error', error: err && err.message ? err.message : String(err) });
+    }
+  }
+
+  // --- Harga saham: banyak simbol sekaligus (hemat waktu & tidak saling menimpa) ---
+  if (params.action === 'stocks' && params.symbols) {
+    try {
+      const list = String(params.symbols).split(',').map(s => s.trim()).filter(Boolean).slice(0, 20);
+      return jsonOut_({ status: 'ok', quotes: getStockQuotes_(list) });
+    } catch (err) {
+      return jsonOut_({ status: 'error', error: err && err.message ? err.message : String(err) });
+    }
+  }
+
+  // --- Harga Emas Antam / Pegadaian 1 gram ---
+  if (params.action === 'gold') {
+    try {
+      return jsonOut_(getAntamGoldQuote_());
+    } catch (err) {
+      return jsonOut_({ status: 'error', error: err && err.message ? err.message : String(err) });
+    }
+  }
+
+  // --- Baca data sinkronisasi ---
+  const lock = LockService.getScriptLock();
+  lock.tryLock(5000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const meta = readSyncMeta(ss);
+    return jsonOut_({
+      status: 'ok',
+      updatedAt: meta.updatedAt || '',
+      syncedAt: new Date().toISOString(),
+      wallets: readWallets(ss),
+      transactions: readTransactions(ss),
+      debts: readDebts(ss),
+      categories: readCategories(ss),
+      savings: readJsonRows(ss, 'Tabungan'),
+      recurring: readJsonRows(ss, 'Berulang'),
+      investments: readJsonRows(ss, 'Investasi'),
+      has: {
+        savings: !!ss.getSheetByName('Tabungan'),
+        recurring: !!ss.getSheetByName('Berulang'),
+        investments: !!ss.getSheetByName('Investasi')
+      }
+    });
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
+  }
+}
+
+// ---------- Harga saham ----------
+// Kode 4 huruf tanpa akhiran (mis. BBCA) dicoba sebagai saham IDX dulu, lalu sebagai saham AS (mis. AAPL).
+function stockCandidates_(rawSym) {
+  const sym = String(rawSym || '').trim().toUpperCase();
+  const explicitIdx = /\\.JK$/i.test(sym) || /^IDX:/i.test(sym);
+  const clean = sym.replace(/\\.JK$/i, '').replace(/^IDX:/i, '').trim();
+  if (!clean) return [];
+  if (explicitIdx) return [{ gf: 'IDX:' + clean, yf: clean + '.JK', currency: 'IDR', symbol: clean }];
+  if (/^[A-Z0-9]{4}$/.test(clean)) {
+    return [
+      { gf: 'IDX:' + clean, yf: clean + '.JK', currency: 'IDR', symbol: clean },
+      { gf: clean, yf: clean, currency: 'USD', symbol: clean }
+    ];
+  }
+  return [{ gf: clean, yf: clean, currency: 'USD', symbol: clean }];
+}
+
+function getStockQuotes_(rawSymbols) {
+  const plans = {};
+  const gfTickers = [];
+  rawSymbols.forEach(raw => {
+    const cands = stockCandidates_(raw);
+    plans[raw] = cands;
+    cands.forEach(c => { if (gfTickers.indexOf(c.gf) === -1) gfTickers.push(c.gf); });
+  });
+
+  // 1) Google Finance lewat sel sementara (dikunci supaya permintaan paralel tidak saling menimpa)
+  const gfPrices = {};
+  if (gfTickers.length > 0) {
+    const lock = LockService.getScriptLock();
+    lock.waitLock(25000);
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      let tmp = ss.getSheetByName('_QuoteTmp');
+      if (!tmp) { tmp = ss.insertSheet('_QuoteTmp'); tmp.hideSheet(); }
+      const range = tmp.getRange(1, 1, gfTickers.length, 1);
+      range.clearContent();
+      SpreadsheetApp.flush();
+      range.setFormulas(gfTickers.map(t => ['=GOOGLEFINANCE("' + t.replace(/"/g, '') + '", "price")']));
+      SpreadsheetApp.flush();
+      let values = [];
+      for (let i = 0; i < 6; i++) {
+        Utilities.sleep(400);
+        SpreadsheetApp.flush();
+        values = range.getValues();
+        const okMap = {};
+        gfTickers.forEach((t, idx) => {
+          const v = values[idx] ? values[idx][0] : null;
+          if (typeof v === 'number' && isFinite(v) && v > 0) okMap[t] = true;
+        });
+        if (rawSymbols.every(raw => plans[raw].some(c => okMap[c.gf]))) break;
+      }
+      gfTickers.forEach((t, i) => {
+        const v = values[i] ? values[i][0] : null;
+        if (typeof v === 'number' && isFinite(v) && v > 0) gfPrices[t] = v;
+      });
+      range.clearContent();
+    } finally {
+      try { lock.releaseLock(); } catch (e) {}
+    }
+  }
+
+  // 2) Yahoo Finance untuk yang belum ketemu
+  const result = {};
+  const needYahoo = [];
+  rawSymbols.forEach(raw => {
+    const cands = plans[raw];
+    for (let i = 0; i < cands.length; i++) {
+      const c = cands[i];
+      if (gfPrices[c.gf] > 0) {
+        result[raw] = {
+          status: 'ok', source: 'googlefinance', symbol: c.symbol,
+          googleFinancePrice: gfPrices[c.gf], price: gfPrices[c.gf], currency: c.currency
+        };
+        return;
+      }
+    }
+    needYahoo.push(raw);
+  });
+
+  if (needYahoo.length > 0) {
+    const reqs = [];
+    const reqMap = [];
+    const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+    needYahoo.forEach(raw => {
+      plans[raw].forEach(c => {
+        reqs.push({
+          url: 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(c.yf) + '?interval=1d&range=1d',
+          muteHttpExceptions: true,
+          headers: { 'User-Agent': ua, 'Accept': 'application/json' }
+        });
+        reqMap.push({ raw: raw, cand: c, kind: 'yahoo' });
+        reqs.push({
+          url: 'https://query2.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(c.yf) + '?interval=1d&range=1d',
+          muteHttpExceptions: true,
+          headers: { 'User-Agent': ua, 'Accept': 'application/json' }
+        });
+        reqMap.push({ raw: raw, cand: c, kind: 'yahoo' });
+        if (/\\.JK$/i.test(c.yf)) {
+          reqs.push({
+            url: 'https://www.google.com/finance/quote/' + encodeURIComponent(c.symbol) + ':IDX',
+            muteHttpExceptions: true,
+            headers: { 'User-Agent': ua }
+          });
+          reqMap.push({ raw: raw, cand: c, kind: 'gf_html' });
+          reqs.push({
+            url: 'https://stockanalysis.com/quote/idx/' + encodeURIComponent(c.symbol.toLowerCase()) + '/',
+            muteHttpExceptions: true,
+            headers: { 'User-Agent': ua }
+          });
+          reqMap.push({ raw: raw, cand: c, kind: 'stockanalysis' });
+        }
+      });
+    });
+    let responses = [];
+    try { responses = UrlFetchApp.fetchAll(reqs); } catch (e) { responses = []; }
+    responses.forEach((resp, i) => {
+      const item = reqMap[i];
+      const raw = item.raw, c = item.cand;
+      if (result[raw]) return;
+      try {
+        if (resp.getResponseCode() !== 200) return;
+        const body = resp.getContentText();
+        if (item.kind === 'yahoo') {
+          const parsed = JSON.parse(body);
+          const meta = parsed && parsed.chart && parsed.chart.result && parsed.chart.result[0] ? parsed.chart.result[0].meta : null;
+          const p = meta ? Number(meta.regularMarketPrice || meta.chartPreviousClose || 0) : 0;
+          if (isFinite(p) && p > 0) {
+            result[raw] = { status: 'ok', source: 'yahoo', symbol: c.yf, price: p, currency: (meta && meta.currency) || c.currency };
+          }
+        } else if (item.kind === 'gf_html') {
+          const m = body.match(/data-last-price="([0-9.,]+)"/);
+          const p = m ? Number(m[1].replace(/,/g, '')) : 0;
+          if (isFinite(p) && p > 0) {
+            result[raw] = { status: 'ok', source: 'googlefinance_html', symbol: c.symbol, googleFinancePrice: p, price: p, currency: 'IDR' };
+          }
+        } else if (item.kind === 'stockanalysis') {
+          const m = body.match(/<div[^>]*class="[^"]*text-4xl[^"]*"[^>]*>\\s*([0-9][0-9.,]*)/i)
+            || body.match(/"price"\\s*:\\s*([0-9]+(?:\\.[0-9]+)?)/i);
+          const p = m ? Number(String(m[1]).replace(/,/g, '')) : 0;
+          if (isFinite(p) && p > 0) {
+            result[raw] = { status: 'ok', source: 'stockanalysis', symbol: c.symbol, price: p, currency: 'IDR' };
+          }
+        }
+      } catch (err) {}
+    });
+  }
+
+  rawSymbols.forEach(raw => {
+    if (!result[raw]) result[raw] = { status: 'not_found', symbol: String(raw).toUpperCase() };
+  });
+  return result;
+}
+
+
+function parseIdrInt_(str) {
+  const clean = String(str || '').replace(/[^0-9]/g, '');
+  const n = Number(clean);
+  return (isFinite(n) && n >= 100000 && n <= 20000000) ? n : 0;
+}
+
+function getAntamGoldQuote_() {
+  const ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+  let antam1g = 0, pegadaian1g = 0;
+  try {
+    const res = UrlFetchApp.fetch('https://harga-emas.org/', { muteHttpExceptions: true, headers: { 'User-Agent': ua } });
+    if (res.getResponseCode() === 200) {
+      const html = res.getContentText();
+      const rowMatch = html.match(/<tr[^>]*>\\s*<td[^>]*>\\s*1\\s*<\\/td>\\s*<td[^>]*>([0-9.,\\s]+)<\\/td>\\s*<td[^>]*>([0-9.,\\s]+)<\\/td>/i);
+      if (rowMatch) {
+        antam1g = parseIdrInt_(rowMatch[1]);
+        pegadaian1g = parseIdrInt_(rowMatch[2]);
+      }
+      if (!antam1g) {
+        const lmMatch = html.match(/1\\s*gram[^0-9]{0,40}(?:Rp\\.?\\s*)?([12][.,][0-9]{3}[.,][0-9]{3})/i);
+        if (lmMatch) antam1g = parseIdrInt_(lmMatch[1]);
+      }
+    }
+  } catch (e) {}
+  if (antam1g > 0 || pegadaian1g > 0) {
+    return { status: 'ok', source: 'harga-emas.org', antam1g: antam1g || pegadaian1g, pegadaian1g: pegadaian1g || antam1g };
+  }
+  return { status: 'not_found', antam1g: 0, pegadaian1g: 0 };
+}
+
+// ---------- Sinkronisasi data ----------
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+    const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
+    const data = JSON.parse(rawBody);
+    if (!data || typeof data !== 'object') {
+      return jsonOut_({ status: 'error', message: 'Payload tidak valid' });
+    }
+
+    const incomingUpdatedAt = data.updatedAt ? String(data.updatedAt) : new Date().toISOString();
+    const currentMeta = readSyncMeta(ss);
+    const incomingTime = Date.parse(incomingUpdatedAt) || 0;
+    const currentTime = Date.parse(currentMeta.updatedAt || '') || 0;
+    const forcePush = Boolean(data.force);
+
+    if (!forcePush && currentTime > 0 && incomingTime > 0 && incomingTime < currentTime) {
+      return jsonOut_({
+        status: 'skipped_stale',
+        message: 'Data di Sheet lebih baru dari data yang dikirim',
+        updatedAt: currentMeta.updatedAt
+      });
+    }
+
+    if (Array.isArray(data.wallets) && data.wallets.length > 0) {
+      writeSheet(ss, 'Dompet', ['ID', 'Nama Dompet', 'Saldo'],
+        data.wallets.map(w => [String(w.id || ''), String(w.name || 'Dompet'), Number(w.balance) || 0])
+      );
+    }
+
+    if (Array.isArray(data.transactions)) {
+      writeSheet(ss, 'Transaksi',
+        ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'ID Dompet', 'Lunas', 'Terkait Hutang', 'ID Hutang',
+         'ID Berulang', 'ID Hutang Asal', 'Jatuh Tempo Lama', 'Tenor Lama'],
+        data.transactions.map(t => [
+          String(t.id || ''), String(t.date || ''), String(t.title || ''), String(t.category || 'Lainnya'),
+          t.type === 'income' ? 'income' : 'expense', Number(t.amount) || 0, String(t.walletId || ''),
+          t.paid ? 'YA' : 'BELUM', t.isDebtPayment ? 'YA' : 'TIDAK', String(t.linkedDebtId || ''),
+          String(t.recurringId || ''), String(t.rolledDebtId || ''), String(t.prevDueDate || ''), Number(t.prevMonths) || 0
+        ])
+      );
+    }
+
+    if (Array.isArray(data.debts)) {
+      writeSheet(ss, 'Tagihan',
+        ['ID', 'Kategori', 'Nama', 'Nominal', 'Jatuh Tempo', 'Sisa Tenor', 'Lunas', 'ID Transaksi', 'Dompet Bayar', 'Nominal Bayar', 'Hari Jatuh Tempo'],
+        data.debts.map(d => [
+          String(d.id || ''), String(d.category || 'running'), String(d.name || ''), Number(d.amount) || 0,
+          String(d.dueDate || ''), Number(d.remainingMonths) || 0, d.paid ? 'YA' : 'BELUM',
+          String(d.linkedTxId || ''), String(d.paidFromWalletId || ''), Number(d.paidAmount) || 0, Number(d.dueDay) || 0
+        ])
+      );
+    }
+
+    if (Array.isArray(data.categories) && data.categories.length > 0) {
+      const cleanCats = data.categories.map(c => [String(c || '').trim()]).filter(r => r[0]);
+      if (cleanCats.length > 0) {
+        writeSheet(ss, 'Kategori', ['Nama Kategori'], cleanCats);
+      }
+    }
+
+    if (Array.isArray(data.savings)) {
+      writeSheet(ss, 'Tabungan', ['ID', 'Nama', 'Target', 'Terkumpul', 'Data JSON'],
+        data.savings.map(g => [String(g.id || ''), String(g.name || ''), Number(g.target) || 0, Number(g.saved) || 0, JSON.stringify(g)])
+      );
+    }
+
+    if (Array.isArray(data.recurring)) {
+      writeSheet(ss, 'Berulang', ['ID', 'Judul', 'Nominal', 'Tanggal', 'Data JSON'],
+        data.recurring.map(r => [String(r.id || ''), String(r.title || ''), Number(r.amount) || 0, Number(r.day) || 0, JSON.stringify(r)])
+      );
+    }
+
+    if (Array.isArray(data.investments)) {
+      writeSheet(ss, 'Investasi', ['ID', 'Nama Aset', 'Jenis', 'Nilai Kini', 'Data JSON'],
+        data.investments.map(a => [String(a.id || ''), String(a.name || ''), String(a.assetType || ''), Number((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)) || 0, JSON.stringify(a)])
+      );
+    }
+
+    writeSyncMeta(ss, incomingUpdatedAt);
+    return jsonOut_({ status: 'ok', updatedAt: incomingUpdatedAt, syncedAt: new Date().toISOString() });
+  } catch (err) {
+    return jsonOut_({ status: 'error', message: err.toString() });
+  } finally {
+    try { lock.releaseLock(); } catch (e) {}
+  }
+}
+
+function readSyncMeta(ss) {
+  const s = ss.getSheetByName('_SyncMeta');
+  if (!s || s.getLastRow() < 2) return { updatedAt: '' };
+  const val = String(s.getRange(2, 1).getValue() || '').trim();
+  return { updatedAt: val };
+}
+
+function writeSyncMeta(ss, updatedAtIso) {
+  let s = ss.getSheetByName('_SyncMeta');
+  if (!s) s = ss.insertSheet('_SyncMeta');
+  s.clearContents();
+  s.getRange(1, 1, 1, 2).setValues([['UpdatedAt', 'LastSyncedAt']]);
+  s.getRange(2, 1, 1, 2).setValues([[updatedAtIso, new Date().toISOString()]]);
+}
+
+function writeSheet(ss, name, headers, rows) {
+  let sheet = ss.getSheetByName(name);
+  if (!sheet) sheet = ss.insertSheet(name);
+  sheet.clearContents();
+  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  if (rows && rows.length > 0) sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
+}
+
+function formatSheetDate(val) {
+  if (!val) return '';
+  if (val instanceof Date && !isNaN(val.getTime())) {
+    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+    return Utilities.formatDate(val, tz, 'yyyy-MM-dd');
+  }
+  const str = String(val).trim();
+  const iso = str.match(/^(\\d{4}-\\d{2}-\\d{2})/);
+  if (iso) return iso[1];
+  const months = {
+    jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
+    jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
+  };
+  const eng = str.match(/(?:[A-Za-z]{3,9}\\s+)?([A-Za-z]{3})[a-z]*\\s+(\\d{1,2})(?:,?\\s*(\\d{4}))?/i);
+  if (eng && months[eng[1].toLowerCase().slice(0, 3)]) {
+    const mm = months[eng[1].toLowerCase().slice(0, 3)];
+    const dd = eng[2].padStart(2, '0');
+    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
+    const yyyy = eng[3] || Utilities.formatDate(new Date(), tz, 'yyyy');
+    return yyyy + '-' + mm + '-' + dd;
+  }
+  return str.slice(0, 10);
+}
+
+function readWallets(ss) {
+  const s = ss.getSheetByName('Dompet');
+  if (!s || s.getLastRow() < 2) return [];
+  return s.getRange(2, 1, s.getLastRow() - 1, 3).getValues().filter(r => r[0] || r[1])
+    .map((r, idx) => ({ id: String(r[0] || ('w_' + (idx + 1))), name: String(r[1] || 'Dompet'), balance: Number(r[2]) || 0 }));
+}
+
+function readTransactions(ss) {
+  const s = ss.getSheetByName('Transaksi');
+  if (!s || s.getLastRow() < 2) return [];
+  const lastCol = Math.min(s.getLastColumn(), 14);
+  return s.getRange(2, 1, s.getLastRow() - 1, lastCol).getValues().filter(r => r[0] || r[2])
+    .map((r, idx) => {
+      const tx = {
+        id: String(r[0] || ('tx_' + (idx + 1))), date: formatSheetDate(r[1]), title: String(r[2] || ''),
+        category: String(r[3] || 'Lainnya'), type: String(r[4] || 'expense').toLowerCase() === 'income' ? 'income' : 'expense',
+        amount: Number(r[5]) || 0, walletId: String(r[6] || ''), paid: String(r[7] || '').toUpperCase() === 'YA',
+        isDebtPayment: String(r[8] || '').toUpperCase() === 'YA', linkedDebtId: String(r[9] || '')
+      };
+      if (r[10]) tx.recurringId = String(r[10]);
+      if (r[11]) {
+        tx.rolledDebtId = String(r[11]);
+        tx.prevDueDate = formatSheetDate(r[12]);
+        tx.prevMonths = Number(r[13]) || 0;
+      }
+      return tx;
+    });
+}
+
+function readDebts(ss) {
+  const s = ss.getSheetByName('Tagihan');
+  if (!s || s.getLastRow() < 2) return [];
+  const lastCol = Math.min(s.getLastColumn(), 11);
+  return s.getRange(2, 1, s.getLastRow() - 1, lastCol).getValues().filter(r => r[0] || r[2])
+    .map((r, idx) => {
+      const d = {
+        id: String(r[0] || ('d_' + (idx + 1))), category: String(r[1] || 'running').trim().toLowerCase(), name: String(r[2] || ''),
+        amount: Number(r[3]) || 0, dueDate: formatSheetDate(r[4]), remainingMonths: Number(r[5]) || 0,
+        paid: String(r[6] || '').toUpperCase() === 'YA', linkedTxId: String(r[7] || ''),
+        paidFromWalletId: String(r[8] || ''), paidAmount: Number(r[9]) || 0
+      };
+      if (Number(r[10]) > 0) d.dueDay = Number(r[10]);
+      return d;
+    });
+}
+
+function readCategories(ss) {
+  const s = ss.getSheetByName('Kategori');
+  if (!s || s.getLastRow() < 2) return [];
+  return s.getRange(2, 1, s.getLastRow() - 1, 1).getValues().map(r => String(r[0] || '').trim()).filter(Boolean);
+}
+
+function readJsonRows(ss, name) {
+  const s = ss.getSheetByName(name);
+  if (!s || s.getLastRow() < 2) return [];
+  return s.getRange(2, 5, s.getLastRow() - 1, 1).getValues().map(r => {
+    try { return JSON.parse(String(r[0] || '')); } catch (e) { return null; }
+  }).filter(Boolean);
+}
+`;
             const ta = document.createElement('textarea');
             ta.value = code;
             ta.setAttribute('readonly', '');
@@ -3860,16 +4314,6 @@
 
             const donutBlock = `
                 <div class="py-2 flex items-center gap-3">
-                    <div class="relative shrink-0" style="width:${size}px;height:${size}px;">
-                        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
-                            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${strokeWidth}"></circle>
-                            ${donutSegments}
-                        </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
-                            <span class="text-[8px] text-slate-400 leading-tight">Total</span>
-                            <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalExpense)}</span>
-                        </div>
-                    </div>
                     <div class="flex-1 min-w-0 space-y-1">
                         ${rows.map((r, idx) => {
                             const sharePct = totalExpense > 0 ? Math.round((r.expense / totalExpense) * 100) : 0;
@@ -3881,8 +4325,9 @@
                                         <div class="flex items-center gap-1.5 min-w-0">
                                             <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color:${p.hex};"></span>
                                             <span class="text-slate-200 truncate">${escapeHtml(r.name)}</span>
+                                            <span class="text-[9.5px] font-semibold text-slate-400 tabular-nums shrink-0">${sharePct}%</span>
                                         </div>
-                                        <span class="font-bold text-white tabular-nums shrink-0">${sharePct}% <span class="text-slate-400 font-normal">(${formatRpShort(r.expense)})</span></span>
+                                        <span class="font-bold text-white tabular-nums shrink-0">${formatRpShort(r.expense)}</span>
                                     </div>
                                     <div style="width:100%;height:4px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
                                         <div style="width:${widthPct}%;height:100%;border-radius:9999px;background:${p.grad};transition:width 0.45s ease;"></div>
@@ -3890,6 +4335,16 @@
                                 </div>
                             `;
                         }).join('')}
+                    </div>
+                    <div class="relative shrink-0" style="width:${size}px;height:${size}px;">
+                        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
+                            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${strokeWidth}"></circle>
+                            ${donutSegments}
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
+                            <span class="text-[8px] text-slate-400 leading-tight">Total</span>
+                            <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalExpense)}</span>
+                        </div>
                     </div>
                 </div>
             `;
@@ -5018,8 +5473,9 @@
                                         <div class="flex items-center gap-1.5 min-w-0">
                                             <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${meta.hex};"></span>
                                             <span class="text-slate-200 truncate">${escapeHtml(row.name)}</span>
+                                            <span class="text-[9.5px] font-semibold text-slate-400 tabular-nums shrink-0">${share}%</span>
                                         </div>
-                                        <span class="font-bold text-white tabular-nums shrink-0">${share}% <span class="text-slate-400 font-normal">(${formatRpShort(row.val)})</span></span>
+                                        <span class="font-bold text-white tabular-nums shrink-0">${formatRpShort(row.val)}</span>
                                     </div>
                                     <div style="width:100%;height:4px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
                                         <div style="width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
@@ -5321,6 +5777,61 @@
                         }
                     } catch (e) {}
                 }
+                const saUrl = `https://stockanalysis.com/quote/idx/${encodeURIComponent(clean.toLowerCase())}/`;
+                const saProxies = [
+                    { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(saUrl)}`, wrapped: false },
+                    { url: `https://api.allorigins.win/get?url=${encodeURIComponent(saUrl)}`, wrapped: true }
+                ];
+                for (const item of saProxies) {
+                    try {
+                        const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 7000);
+                        if (!res.ok) continue;
+                        let htmlText = '';
+                        if (item.wrapped) { const j = await res.json(); htmlText = (j && j.contents) ? j.contents : ''; }
+                        else { htmlText = await res.text(); }
+                        const m = htmlText.match(/<div[^>]*class="[^"]*text-4xl[^"]*"[^>]*>\s*([0-9][0-9.,]*)/i)
+                            || htmlText.match(/"price"\s*:\s*([0-9]+(?:\.[0-9]+)?)/i);
+                        if (m) {
+                            const pr = Math.round(Number(String(m[1]).replace(/,/g, '')) || 0);
+                            if (pr > 0) return pr;
+                        }
+                    } catch (e) {}
+                }
+            }
+            return 0;
+        }
+
+        async function fetchAntamGoldPriceIdr(isPegadaian = false) {
+            const url = (appState.sheetUrl || '').trim();
+            if (url) {
+                try {
+                    const sep = url.includes('?') ? '&' : '?';
+                    const res = await fetchWithTimeout(`${url}${sep}action=gold&_t=${Date.now()}`, { cache: 'no-store' }, 15000);
+                    if (res.ok) {
+                        const d = await res.json();
+                        const val = isPegadaian ? (Number(d.pegadaian1g) || Number(d.antam1g) || 0) : (Number(d.antam1g) || 0);
+                        if (val > 0) return Math.round(val);
+                    }
+                } catch (e) {}
+            }
+            const proxies = [
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent('https://harga-emas.org/')}`, wrapped: false },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent('https://harga-emas.org/')}`, wrapped: true }
+            ];
+            for (const item of proxies) {
+                try {
+                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 7000);
+                    if (!res.ok) continue;
+                    let htmlText = '';
+                    if (item.wrapped) { const j = await res.json(); htmlText = (j && j.contents) ? j.contents : ''; }
+                    else { htmlText = await res.text(); }
+                    const rowMatch = htmlText.match(/<tr[^>]*>\s*<td[^>]*>\s*1\s*<\/td>\s*<td[^>]*>([0-9.,\s]+)<\/td>\s*<td[^>]*>([0-9.,\s]+)<\/td>/i);
+                    if (rowMatch) {
+                        const raw = isPegadaian ? rowMatch[2] : rowMatch[1];
+                        const p = Number(String(raw).replace(/[^0-9]/g, ''));
+                        if (p >= 100000 && p <= 20000000) return p;
+                    }
+                } catch (e) {}
             }
             return 0;
         }
@@ -5486,11 +5997,12 @@
             try {
                 const { goldPerGramIdr, idrRates } = await fetchPublicMarketRates();
                 const stockAssets = [];
+                const antamAssets = [];
                 assets.forEach(a => {
                     if (a.assetType === 'Emas') {
                         const isAntam = /antam|ubs|galeri|pegadaian/i.test(`${a.name} ${a.platform}`);
-                        if (isAntam && appState.geminiApiKey) {
-                            needAi.push(a);
+                        if (isAntam) {
+                            antamAssets.push(a);
                         } else if (goldPerGramIdr > 0) {
                             a.currentPrice = goldPerGramIdr;
                             if (!Array.isArray(a.history)) a.history = [];
@@ -5535,6 +6047,27 @@
                     });
                 }
 
+                if (antamAssets.length > 0) {
+                    const needPegadaian = antamAssets.some(a => /pegadaian/i.test(`${a.name} ${a.platform}`));
+                    const needAntam = antamAssets.some(a => !/pegadaian/i.test(`${a.name} ${a.platform}`));
+                    const [antamP, pegP] = await Promise.all([
+                        needAntam ? fetchAntamGoldPriceIdr(false) : 0,
+                        needPegadaian ? fetchAntamGoldPriceIdr(true) : 0
+                    ]);
+                    antamAssets.forEach(a => {
+                        const isPeg = /pegadaian/i.test(`${a.name} ${a.platform}`);
+                        const p = isPeg ? (pegP || antamP) : antamP;
+                        if (p > 0) {
+                            a.currentPrice = p;
+                            if (!Array.isArray(a.history)) a.history = [];
+                            a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: p, totalAmount: Math.round(a.unit * p), note: isPeg ? 'Update harga emas Pegadaian otomatis' : 'Update harga emas Antam otomatis' });
+                            updatedCount++;
+                        } else {
+                            needAi.push(a);
+                        }
+                    });
+                }
+
                 if (needAi.length > 0 && appState.geminiApiKey) {
                     const aiPrices = await fetchPricesViaGeminiAI(needAi);
                     needAi.forEach(a => {
@@ -5543,9 +6076,21 @@
                             if (!Array.isArray(a.history)) a.history = [];
                             a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: aiPrices[a.id], totalAmount: Math.round(a.unit * aiPrices[a.id]), note: 'Update harga otomatis oleh AI' });
                             updatedCount++;
+                            a._aiUpdated = true;
                         }
                     });
                 }
+
+                // Fallback ke harga emas spot dunia jika Antam & AI gagal (mis. kuota AI 429)
+                antamAssets.forEach(a => {
+                    if (!a._aiUpdated && a.assetType === 'Emas' && goldPerGramIdr > 0 && !a.history?.some(h => h.date === today && /Antam|Pegadaian/.test(h.note || ''))) {
+                        a.currentPrice = goldPerGramIdr;
+                        if (!Array.isArray(a.history)) a.history = [];
+                        a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: goldPerGramIdr, totalAmount: Math.round(a.unit * goldPerGramIdr), note: 'Update harga emas spot (cadangan)' });
+                        updatedCount++;
+                    }
+                    delete a._aiUpdated;
+                });
 
                 if (updatedCount > 0) {
                     saveState();
@@ -5574,9 +6119,14 @@
 
             try {
                 let foundPrice = 0;
-                if (assetType === 'Emas' && !(/antam|ubs|galeri|pegadaian/i.test(name) && appState.geminiApiKey)) {
+                let spotGoldFallback = 0;
+                if (assetType === 'Emas') {
+                    const isAntam = /antam|ubs|galeri|pegadaian/i.test(name);
+                    const isPeg = /pegadaian/i.test(name);
+                    if (isAntam) foundPrice = await fetchAntamGoldPriceIdr(isPeg);
                     const { goldPerGramIdr } = await fetchPublicMarketRates();
-                    foundPrice = goldPerGramIdr;
+                    spotGoldFallback = goldPerGramIdr;
+                    if (!isAntam && foundPrice === 0) foundPrice = goldPerGramIdr;
                 } else if (assetType === 'Kripto') {
                     const { idrRates } = await fetchPublicMarketRates();
                     foundPrice = resolveCryptoIdrPrice({ name, symbol }, idrRates);
@@ -5592,6 +6142,11 @@
                     const aiRes = await fetchPricesViaGeminiAI([{ id: 'single', name, symbol, assetType }]);
                     foundPrice = aiRes.single || 0;
                     if (foundPrice > 0) priceSource = 'Pencarian AI';
+                }
+
+                if (foundPrice === 0 && assetType === 'Emas' && spotGoldFallback > 0) {
+                    foundPrice = spotGoldFallback;
+                    priceSource = 'Emas Spot';
                 }
 
                 if (foundPrice > 0) {
