@@ -1387,7 +1387,10 @@
                 <input type="number" step="any" min="0.000001" id="inv-act-unit" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
             <div id="inv-act-price-wrap">
-                <label id="inv-act-price-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Harga / Nominal (Rp)</label>
+                <div class="flex items-center justify-between mb-1">
+                    <label id="inv-act-price-label" class="block text-[10px] font-semibold text-slate-300">Harga / Nominal (Rp)</label>
+                    <button type="button" onclick="autoFetchActionAssetPrice()" id="btn-inv-act-fetch" class="text-[10px] font-bold text-purple-300 hover:text-purple-200 flex items-center gap-1"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Cek Harga Terkini</span></button>
+                </div>
                 <input type="number" step="any" min="0" id="inv-act-price" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
             <div id="inv-act-preview" class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 text-[11px] text-slate-300 flex items-center justify-between">
@@ -4327,7 +4330,7 @@ function readJsonRows(ss, name) {
                                             <span class="text-slate-200 truncate">${escapeHtml(r.name)}</span>
                                             <span class="text-[9.5px] font-semibold text-slate-400 tabular-nums shrink-0">${sharePct}%</span>
                                         </div>
-                                        <span class="font-bold text-white tabular-nums shrink-0">${formatRpShort(r.expense)}</span>
+                                        <span class="font-bold text-white tabular-nums shrink-0">${formatRp(r.expense)}</span>
                                     </div>
                                     <div style="width:100%;height:4px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
                                         <div style="width:${widthPct}%;height:100%;border-radius:9999px;background:${p.grad};transition:width 0.45s ease;"></div>
@@ -5188,6 +5191,8 @@ function readJsonRows(ss, name) {
             const syncCb = document.getElementById('inv-act-sync-wallet');
             const walletSel = document.getElementById('inv-act-wallet');
             const previewBox = document.getElementById('inv-act-preview');
+            const actFetchBtn = document.getElementById('btn-inv-act-fetch');
+            if (actFetchBtn) actFetchBtn.classList.toggle('hidden', mode === 'yield');
 
             populateWalletSelectElement(walletSel, appState.wallets[0].id);
 
@@ -5475,7 +5480,7 @@ function readJsonRows(ss, name) {
                                             <span class="text-slate-200 truncate">${escapeHtml(row.name)}</span>
                                             <span class="text-[9.5px] font-semibold text-slate-400 tabular-nums shrink-0">${share}%</span>
                                         </div>
-                                        <span class="font-bold text-white tabular-nums shrink-0">${formatRpShort(row.val)}</span>
+                                        <span class="font-bold text-white tabular-nums shrink-0">${formatRp(row.val)}</span>
                                     </div>
                                     <div style="width:100%;height:4px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
                                         <div style="width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
@@ -6108,52 +6113,84 @@ function readJsonRows(ss, name) {
             }
         }
 
+        async function lookupSingleAssetLivePrice({ name, symbol, assetType, platform = '' }) {
+            let foundPrice = 0;
+            let spotGoldFallback = 0;
+            if (assetType === 'Emas') {
+                const combined = `${name} ${platform}`;
+                const isAntam = /antam|ubs|galeri|pegadaian/i.test(combined);
+                const isPeg = /pegadaian/i.test(combined);
+                if (isAntam) foundPrice = await fetchAntamGoldPriceIdr(isPeg);
+                const { goldPerGramIdr } = await fetchPublicMarketRates();
+                spotGoldFallback = goldPerGramIdr;
+                if (!isAntam && foundPrice === 0) foundPrice = goldPerGramIdr;
+            } else if (assetType === 'Kripto') {
+                const { idrRates } = await fetchPublicMarketRates();
+                foundPrice = resolveCryptoIdrPrice({ name, symbol }, idrRates);
+            } else if (assetType === 'Saham') {
+                const { idrRates } = await fetchPublicMarketRates();
+                foundPrice = await fetchPublicStockPriceIdr({ name, symbol, assetType }, idrRates);
+            }
+
+            let aiAttempted = false;
+            let priceSource = 'Bursa';
+            if (foundPrice === 0 && appState.geminiApiKey) {
+                aiAttempted = true;
+                const aiRes = await fetchPricesViaGeminiAI([{ id: 'single', name, symbol, assetType }]);
+                foundPrice = aiRes.single || 0;
+                if (foundPrice > 0) priceSource = 'Pencarian AI';
+            }
+
+            if (foundPrice === 0 && assetType === 'Emas' && spotGoldFallback > 0) {
+                foundPrice = spotGoldFallback;
+                priceSource = 'Emas Spot';
+            }
+            return { foundPrice, priceSource, aiAttempted };
+        }
+
         async function autoFetchSingleAssetPrice() {
             const name = document.getElementById('inv-name').value.trim();
             const symbol = document.getElementById('inv-symbol').value.trim().toUpperCase();
             const assetType = document.getElementById('inv-type').value;
+            const platform = document.getElementById('inv-platform').value.trim();
             const btn = document.getElementById('btn-inv-single-fetch');
             if (!name && !symbol) { showToast('Isi nama atau kode aset dulu'); return; }
             if (btn) btn.disabled = true;
             showToast('Mencari harga saat ini...');
 
             try {
-                let foundPrice = 0;
-                let spotGoldFallback = 0;
-                if (assetType === 'Emas') {
-                    const isAntam = /antam|ubs|galeri|pegadaian/i.test(name);
-                    const isPeg = /pegadaian/i.test(name);
-                    if (isAntam) foundPrice = await fetchAntamGoldPriceIdr(isPeg);
-                    const { goldPerGramIdr } = await fetchPublicMarketRates();
-                    spotGoldFallback = goldPerGramIdr;
-                    if (!isAntam && foundPrice === 0) foundPrice = goldPerGramIdr;
-                } else if (assetType === 'Kripto') {
-                    const { idrRates } = await fetchPublicMarketRates();
-                    foundPrice = resolveCryptoIdrPrice({ name, symbol }, idrRates);
-                } else if (assetType === 'Saham') {
-                    const { idrRates } = await fetchPublicMarketRates();
-                    foundPrice = await fetchPublicStockPriceIdr({ name, symbol, assetType }, idrRates);
-                }
-
-                let aiAttempted = false;
-                let priceSource = 'Bursa';
-                if (foundPrice === 0 && appState.geminiApiKey) {
-                    aiAttempted = true;
-                    const aiRes = await fetchPricesViaGeminiAI([{ id: 'single', name, symbol, assetType }]);
-                    foundPrice = aiRes.single || 0;
-                    if (foundPrice > 0) priceSource = 'Pencarian AI';
-                }
-
-                if (foundPrice === 0 && assetType === 'Emas' && spotGoldFallback > 0) {
-                    foundPrice = spotGoldFallback;
-                    priceSource = 'Emas Spot';
-                }
-
+                const { foundPrice, priceSource, aiAttempted } = await lookupSingleAssetLivePrice({ name, symbol, assetType, platform });
                 if (foundPrice > 0) {
                     document.getElementById('inv-current-price').value = foundPrice;
                     updateInvModalPreview();
                     showToast(`Harga ${priceSource}: ${formatRp(foundPrice)}`);
                 } else if (!aiAttempted && (assetType === 'Saham' || assetType === 'Reksa Dana' || assetType === 'Obligasi / SBN')) {
+                    showToast('Harga bursa tidak terjangkau; isi Gemini API Key atau Deploy ulang Apps Script');
+                }
+            } catch (e) {
+                showToast('Gagal cek harga otomatis');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        async function autoFetchActionAssetPrice() {
+            const id = document.getElementById('inv-act-id').value;
+            const a = (appState.investments || []).find(x => x.id === id);
+            if (!a) return;
+            const btn = document.getElementById('btn-inv-act-fetch');
+            if (btn) btn.disabled = true;
+            showToast('Mencari harga terkini...');
+
+            try {
+                const { foundPrice, priceSource, aiAttempted } = await lookupSingleAssetLivePrice({
+                    name: a.name, symbol: a.symbol, assetType: a.assetType, platform: a.platform || ''
+                });
+                if (foundPrice > 0) {
+                    document.getElementById('inv-act-price').value = foundPrice;
+                    updateInvActionPreview();
+                    showToast(`Harga ${priceSource}: ${formatRp(foundPrice)}`);
+                } else if (!aiAttempted && (a.assetType === 'Saham' || a.assetType === 'Reksa Dana' || a.assetType === 'Obligasi / SBN')) {
                     showToast('Harga bursa tidak terjangkau; isi Gemini API Key atau Deploy ulang Apps Script');
                 }
             } catch (e) {
