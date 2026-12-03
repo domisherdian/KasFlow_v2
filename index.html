@@ -1551,6 +1551,46 @@
         let currentDebtSubTab = 'running';
         let lastBackPressTime = 0;
 
+        function normalizeSavingsList(arr) {
+            return Array.isArray(arr) ? arr.map(g => ({
+                        id: String(g.id || ('sv_' + Math.random().toString(36).slice(2, 8))), name: String(g.name || 'Tabungan'),
+                        target: Math.max(0, Number(g.target) || 0), saved: Math.max(0, Number(g.saved) || 0),
+                        lastWalletId: g.lastWalletId ? String(g.lastWalletId) : '', history: Array.isArray(g.history) ? g.history : []
+                    })) : [];
+        }
+
+        function normalizeRecurringList(arr) {
+            return Array.isArray(arr) ? arr.map(r => ({
+                        id: String(r.id || ('rc_' + Math.random().toString(36).slice(2, 8))), title: String(r.title || 'Transaksi'),
+                        amount: Math.max(0, Number(r.amount) || 0), type: r.type === 'income' ? 'income' : 'expense',
+                        category: String(r.category || 'Lainnya'), walletId: r.walletId ? String(r.walletId) : '',
+                        day: Math.max(1, Math.min(31, Number(r.day) || 1)), autoPaid: r.autoPaid !== false,
+                        active: r.active !== false, nextDate: String(r.nextDate || '')
+                    })) : [];
+        }
+
+        function normalizeInvestmentsList(arr) {
+            return Array.isArray(arr) ? arr.map(a => ({
+                        id: String(a.id || ('inv_' + Math.random().toString(36).slice(2, 8))),
+                        name: String(a.name || 'Aset'),
+                        symbol: String(a.symbol || ''),
+                        assetType: String(a.assetType || 'Aset Lainnya'),
+                        platform: String(a.platform || ''),
+                        unit: Math.max(0, Number(a.unit) || 0),
+                        unitLabel: String(a.unitLabel || 'unit'),
+                        buyPrice: Math.max(0, Number(a.buyPrice) || 0),
+                        currentPrice: Math.max(0, Number(a.currentPrice) || 0),
+                        buyDate: normalizeIsoDate(a.buyDate) || String(a.buyDate || ''),
+                        notes: String(a.notes || ''),
+                        realizedPnl: Number(a.realizedPnl) || 0,
+                        dividends: Math.max(0, Number(a.dividends) || 0),
+                        history: Array.isArray(a.history) ? a.history : []
+                    })) : [];
+        }
+
+        let _uidCounterKF = 0;
+        function uidKF(prefix) { _uidCounterKF = (_uidCounterKF + 1) % 100000; return prefix + Date.now() + '_' + _uidCounterKF; }
+
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
@@ -1577,34 +1617,9 @@
                         paidFromWalletId: d.paidFromWalletId ? String(d.paidFromWalletId) : '',
                         paidAmount: d.paidAmount !== undefined && d.paidAmount !== null && d.paidAmount !== '' ? Math.max(0, Number(d.paidAmount) || 0) : 0
                     })) : [];
-                    parsed.savings = Array.isArray(parsed.savings) ? parsed.savings.map(g => ({
-                        id: String(g.id || ('sv_' + Math.random().toString(36).slice(2, 8))), name: String(g.name || 'Tabungan'),
-                        target: Math.max(0, Number(g.target) || 0), saved: Math.max(0, Number(g.saved) || 0),
-                        lastWalletId: g.lastWalletId ? String(g.lastWalletId) : '', history: Array.isArray(g.history) ? g.history : []
-                    })) : [];
-                    parsed.recurring = Array.isArray(parsed.recurring) ? parsed.recurring.map(r => ({
-                        id: String(r.id || ('rc_' + Math.random().toString(36).slice(2, 8))), title: String(r.title || 'Transaksi'),
-                        amount: Math.max(0, Number(r.amount) || 0), type: r.type === 'income' ? 'income' : 'expense',
-                        category: String(r.category || 'Lainnya'), walletId: r.walletId ? String(r.walletId) : '',
-                        day: Math.max(1, Math.min(31, Number(r.day) || 1)), autoPaid: r.autoPaid !== false,
-                        active: r.active !== false, nextDate: String(r.nextDate || '')
-                    })) : [];
-                    parsed.investments = Array.isArray(parsed.investments) ? parsed.investments.map(a => ({
-                        id: String(a.id || ('inv_' + Math.random().toString(36).slice(2, 8))),
-                        name: String(a.name || 'Aset'),
-                        symbol: String(a.symbol || ''),
-                        assetType: String(a.assetType || 'Aset Lainnya'),
-                        platform: String(a.platform || ''),
-                        unit: Math.max(0, Number(a.unit) || 0),
-                        unitLabel: String(a.unitLabel || 'unit'),
-                        buyPrice: Math.max(0, Number(a.buyPrice) || 0),
-                        currentPrice: Math.max(0, Number(a.currentPrice) || 0),
-                        buyDate: normalizeIsoDate(a.buyDate) || String(a.buyDate || ''),
-                        notes: String(a.notes || ''),
-                        realizedPnl: Number(a.realizedPnl) || 0,
-                        dividends: Math.max(0, Number(a.dividends) || 0),
-                        history: Array.isArray(a.history) ? a.history : []
-                    })) : [];
+                    parsed.savings = normalizeSavingsList(parsed.savings);
+                    parsed.recurring = normalizeRecurringList(parsed.recurring);
+                    parsed.investments = normalizeInvestmentsList(parsed.investments);
                     return parsed;
                 }
             } catch (e) { console.error(e); }
@@ -2901,38 +2916,45 @@
         function formatSheetSyncStatusLabel(status) {
             if (status === 'verified') return 'Terverifikasi';
             if (status === 'sent_nocors') return 'Terkirim ke endpoint (no-cors)';
+            if (status === 'stale') return 'Sheet lebih baru';
             return '';
         }
 
-        async function pushToSheet(isManual = false) {
+        async function pushToSheet(isManual = false, force = false) {
             const url = (appState.sheetUrl || '').trim();
             if (!url) return false;
             try {
                 const payload = buildSheetPayload();
-                const res = await fetchWithTimeout(url, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify(payload)
-                }, 12000);
+                if (force) payload.force = true;
+                const reqInit = { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) };
+                let res = null;
+                try {
+                    // Mode cors lebih dulu supaya balasan Sheet (mis. data Sheet lebih baru) bisa dibaca
+                    res = await fetchWithTimeout(url, { ...reqInit, mode: 'cors' }, 15000);
+                } catch (corsErr) {
+                    res = await fetchWithTimeout(url, { ...reqInit, mode: 'no-cors' }, 12000);
+                }
                 if (res && res.type === 'opaque') {
                     appState.lastSheetSyncAt = new Date().toISOString();
                     appState.lastSheetSyncStatus = 'sent_nocors';
+                    appState.lastSyncedUpdatedAt = payload.updatedAt;
                     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
                     renderSidebarBackupStatus();
                     return 'sent_nocors';
                 }
                 if (res && !res.ok) throw new Error('HTTP ' + res.status);
-                let parsedOk = false;
-                try {
-                    const txt = await res.text();
-                    const j = JSON.parse(txt);
-                    parsedOk = Boolean(j && (j.status === 'ok' || j.ok === true || j.success === true));
-                } catch (e) {
-                    parsedOk = false;
+                let parsed = null;
+                try { parsed = JSON.parse(await res.text()); } catch (e) { parsed = null; }
+                if (parsed && parsed.status === 'skipped_stale') {
+                    appState.lastSheetSyncStatus = 'stale';
+                    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
+                    renderSidebarBackupStatus();
+                    return 'stale';
                 }
+                const parsedOk = Boolean(parsed && (parsed.status === 'ok' || parsed.ok === true || parsed.success === true));
                 appState.lastSheetSyncAt = new Date().toISOString();
                 appState.lastSheetSyncStatus = parsedOk ? 'verified' : 'sent_nocors';
+                if (parsedOk) appState.lastSyncedUpdatedAt = payload.updatedAt;
                 try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
                 renderSidebarBackupStatus();
                 return appState.lastSheetSyncStatus;
@@ -2942,6 +2964,15 @@
             }
         }
 
+        function confirmForceUploadToSheet() {
+            openConfirmModal('Data Sheet Lebih Baru', 'Data di Google Sheets lebih baru daripada data di perangkat ini. Timpa Sheet dengan data perangkat ini? (Pilih Batal lalu tekan "Tarik" jika ingin mengambil data Sheet.)', async () => {
+                setHeaderSyncIndicator('syncing', 'Menimpa data Sheet...');
+                const r = await pushToSheet(true, true);
+                if (r && r !== 'stale') { setHeaderSyncIndicator('ok', 'Sheet diperbarui dari perangkat ini'); showToast('Sheet berhasil ditimpa dengan data perangkat ini'); }
+                else { setHeaderSyncIndicator('error', 'Gagal upload ke Sheet'); showToast('Gagal menimpa data Sheet'); }
+            });
+        }
+
         function scheduleAutoPushToSheet() {
             const url = (appState.sheetUrl || '').trim();
             if (!url || appState.autoSync === false) return;
@@ -2949,7 +2980,10 @@
             _autoSyncTimer = setTimeout(async () => {
                 setHeaderSyncIndicator('syncing', 'Mengupload ke Google Sheets...');
                 const syncRes = await pushToSheet(false);
-                if (syncRes) {
+                if (syncRes === 'stale') {
+                    setHeaderSyncIndicator('error', 'Sheet lebih baru • tekan Tarik');
+                    showToast('Data di Google Sheets lebih baru. Tekan "Tarik" untuk mengambilnya.');
+                } else if (syncRes) {
                     const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                     const stLabel = formatSheetSyncStatusLabel(syncRes);
                     setHeaderSyncIndicator('ok', `Auto-Upload ${stLabel} (${nowStr})`);
@@ -2984,235 +3018,7 @@
         }
 
         async function copyAppsScriptCode() {
-            const code = `function doGet(e) {
-  if (e && e.parameter && e.parameter.action === 'stock' && e.parameter.symbol) {
-    try {
-      const sym = String(e.parameter.symbol).trim().toUpperCase();
-      const isIdx = /\.JK$/i.test(sym);
-      const clean = sym.replace(/\.JK$/i, '');
-      const gfTicker = isIdx ? ('IDX:' + clean) : clean;
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
-      let tmp = ss.getSheetByName('_QuoteTmp');
-      if (!tmp) { tmp = ss.insertSheet('_QuoteTmp'); tmp.hideSheet(); }
-      const cell = tmp.getRange('A1');
-      cell.setFormula('=GOOGLEFINANCE("' + gfTicker + '", "price")');
-      SpreadsheetApp.flush();
-      const val = Number(cell.getValue());
-      if (val > 0) {
-        return ContentService.createTextOutput(JSON.stringify({
-          googleFinancePrice: val,
-          currency: isIdx ? 'IDR' : 'USD'
-        })).setMimeType(ContentService.MimeType.JSON);
-      }
-      const yfUrl = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(sym) + '?interval=1d&range=1d';
-      const resp = UrlFetchApp.fetch(yfUrl, { muteHttpExceptions: true, headers: { 'User-Agent': 'Mozilla/5.0' } });
-      return ContentService.createTextOutput(resp.getContentText()).setMimeType(ContentService.MimeType.JSON);
-    } catch (err) {
-      return ContentService.createTextOutput(JSON.stringify({ error: err.toString() })).setMimeType(ContentService.MimeType.JSON);
-    }
-  }
-  const lock = LockService.getScriptLock();
-  lock.tryLock(5000);
-  try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const meta = readSyncMeta(ss);
-    return ContentService.createTextOutput(JSON.stringify({
-      status: 'ok',
-      updatedAt: meta.updatedAt || '',
-      syncedAt: new Date().toISOString(),
-      wallets: readWallets(ss),
-      transactions: readTransactions(ss),
-      debts: readDebts(ss),
-      categories: readCategories(ss),
-      savings: readJsonRows(ss, 'Tabungan'),
-      recurring: readJsonRows(ss, 'Berulang'),
-      investments: readJsonRows(ss, 'Investasi')
-    })).setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    try { lock.releaseLock(); } catch (e) {}
-  }
-}
-
-function doPost(e) {
-  const lock = LockService.getScriptLock();
-  lock.waitLock(10000);
-  try {
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';
-    const data = JSON.parse(rawBody);
-    if (!data || typeof data !== 'object') {
-      return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: 'Payload tidak valid' })).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    const incomingUpdatedAt = data.updatedAt ? String(data.updatedAt) : new Date().toISOString();
-    const currentMeta = readSyncMeta(ss);
-    const incomingTime = Date.parse(incomingUpdatedAt) || 0;
-    const currentTime = Date.parse(currentMeta.updatedAt || '') || 0;
-    const forcePush = Boolean(data.force);
-
-    if (!forcePush && currentTime > 0 && incomingTime > 0 && incomingTime < currentTime) {
-      return ContentService.createTextOutput(JSON.stringify({
-        status: 'skipped_stale',
-        message: 'Data di Sheet lebih baru dari data yang dikirim',
-        updatedAt: currentMeta.updatedAt
-      })).setMimeType(ContentService.MimeType.JSON);
-    }
-
-    if (Array.isArray(data.wallets) && data.wallets.length > 0) {
-      writeSheet(ss, 'Dompet', ['ID', 'Nama Dompet', 'Saldo'],
-        data.wallets.map(w => [String(w.id || ''), String(w.name || 'Dompet'), Number(w.balance) || 0])
-      );
-    }
-
-    if (Array.isArray(data.transactions)) {
-      writeSheet(ss, 'Transaksi',
-        ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'ID Dompet', 'Lunas', 'Terkait Hutang', 'ID Hutang'],
-        data.transactions.map(t => [
-          String(t.id || ''), String(t.date || ''), String(t.title || ''), String(t.category || 'Lainnya'),
-          t.type === 'income' ? 'income' : 'expense', Number(t.amount) || 0, String(t.walletId || ''),
-          t.paid ? 'YA' : 'BELUM', t.isDebtPayment ? 'YA' : 'TIDAK', String(t.linkedDebtId || '')
-        ])
-      );
-    }
-
-    if (Array.isArray(data.debts)) {
-      writeSheet(ss, 'Tagihan',
-        ['ID', 'Kategori', 'Nama', 'Nominal', 'Jatuh Tempo', 'Sisa Tenor', 'Lunas', 'ID Transaksi', 'Dompet Bayar', 'Nominal Bayar'],
-        data.debts.map(d => [
-          String(d.id || ''), String(d.category || 'running'), String(d.name || ''), Number(d.amount) || 0,
-          String(d.dueDate || ''), Number(d.remainingMonths) || 0, d.paid ? 'YA' : 'BELUM',
-          String(d.linkedTxId || ''), String(d.paidFromWalletId || ''), Number(d.paidAmount) || 0
-        ])
-      );
-    }
-
-    if (Array.isArray(data.categories) && data.categories.length > 0) {
-      const cleanCats = data.categories.map(c => [String(c || '').trim()]).filter(r => r[0]);
-      if (cleanCats.length > 0) {
-        writeSheet(ss, 'Kategori', ['Nama Kategori'], cleanCats);
-      }
-    }
-
-    if (Array.isArray(data.savings)) {
-      writeSheet(ss, 'Tabungan', ['ID', 'Nama', 'Target', 'Terkumpul', 'Data JSON'],
-        data.savings.map(g => [String(g.id || ''), String(g.name || ''), Number(g.target) || 0, Number(g.saved) || 0, JSON.stringify(g)])
-      );
-    }
-
-    if (Array.isArray(data.recurring)) {
-      writeSheet(ss, 'Berulang', ['ID', 'Judul', 'Nominal', 'Tanggal', 'Data JSON'],
-        data.recurring.map(r => [String(r.id || ''), String(r.title || ''), Number(r.amount) || 0, Number(r.day) || 0, JSON.stringify(r)])
-      );
-    }
-
-    if (Array.isArray(data.investments)) {
-      writeSheet(ss, 'Investasi', ['ID', 'Nama Aset', 'Jenis', 'Nilai Kini', 'Data JSON'],
-        data.investments.map(a => [String(a.id || ''), String(a.name || ''), String(a.assetType || ''), Number((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)) || 0, JSON.stringify(a)])
-      );
-    }
-
-    writeSyncMeta(ss, incomingUpdatedAt);
-    return ContentService.createTextOutput(JSON.stringify({ status: 'ok', updatedAt: incomingUpdatedAt, syncedAt: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
-  } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.toString() })).setMimeType(ContentService.MimeType.JSON);
-  } finally {
-    try { lock.releaseLock(); } catch (e) {}
-  }
-}
-
-function readSyncMeta(ss) {
-  const s = ss.getSheetByName('_SyncMeta');
-  if (!s || s.getLastRow() < 2) return { updatedAt: '' };
-  const val = String(s.getRange(2, 1).getValue() || '').trim();
-  return { updatedAt: val };
-}
-
-function writeSyncMeta(ss, updatedAtIso) {
-  let s = ss.getSheetByName('_SyncMeta');
-  if (!s) s = ss.insertSheet('_SyncMeta');
-  s.clearContents();
-  s.getRange(1, 1, 1, 2).setValues([['UpdatedAt', 'LastSyncedAt']]);
-  s.getRange(2, 1, 1, 2).setValues([[updatedAtIso, new Date().toISOString()]]);
-}
-
-function writeSheet(ss, name, headers, rows) {
-  let sheet = ss.getSheetByName(name);
-  if (!sheet) sheet = ss.insertSheet(name);
-  sheet.clearContents();
-  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
-  if (rows && rows.length > 0) sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);
-}
-
-function formatSheetDate(val) {
-  if (!val) return '';
-  if (val instanceof Date && !isNaN(val.getTime())) {
-    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
-    return Utilities.formatDate(val, tz, 'yyyy-MM-dd');
-  }
-  const str = String(val).trim();
-  const iso = str.match(/^(\\d{4}-\\d{2}-\\d{2})/);
-  if (iso) return iso[1];
-  const months = {
-    jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',
-    jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'
-  };
-  const eng = str.match(/(?:[A-Za-z]{3,9}\\s+)?([A-Za-z]{3})[a-z]*\\s+(\\d{1,2})(?:,?\\s*(\\d{4}))?/i);
-  if (eng && months[eng[1].toLowerCase().slice(0, 3)]) {
-    const mm = months[eng[1].toLowerCase().slice(0, 3)];
-    const dd = eng[2].padStart(2, '0');
-    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';
-    const yyyy = eng[3] || Utilities.formatDate(new Date(), tz, 'yyyy');
-    return yyyy + '-' + mm + '-' + dd;
-  }
-  return str.slice(0, 10);
-}
-
-function readWallets(ss) {
-  const s = ss.getSheetByName('Dompet');
-  if (!s || s.getLastRow() < 2) return [];
-  return s.getRange(2, 1, s.getLastRow() - 1, 3).getValues().filter(r => r[0] || r[1])
-    .map((r, idx) => ({ id: String(r[0] || ('w_' + (idx + 1))), name: String(r[1] || 'Dompet'), balance: Number(r[2]) || 0 }));
-}
-
-function readTransactions(ss) {
-  const s = ss.getSheetByName('Transaksi');
-  if (!s || s.getLastRow() < 2) return [];
-  const lastCol = Math.min(s.getLastColumn(), 10);
-  return s.getRange(2, 1, s.getLastRow() - 1, lastCol).getValues().filter(r => r[0] || r[2])
-    .map((r, idx) => ({
-      id: String(r[0] || ('tx_' + (idx + 1))), date: formatSheetDate(r[1]), title: String(r[2] || ''),
-      category: String(r[3] || 'Lainnya'), type: String(r[4] || 'expense').toLowerCase() === 'income' ? 'income' : 'expense',
-      amount: Number(r[5]) || 0, walletId: String(r[6] || ''), paid: String(r[7] || '').toUpperCase() === 'YA',
-      isDebtPayment: String(r[8] || '').toUpperCase() === 'YA', linkedDebtId: String(r[9] || '')
-    }));
-}
-
-function readDebts(ss) {
-  const s = ss.getSheetByName('Tagihan');
-  if (!s || s.getLastRow() < 2) return [];
-  const lastCol = Math.min(s.getLastColumn(), 10);
-  return s.getRange(2, 1, s.getLastRow() - 1, lastCol).getValues().filter(r => r[0] || r[2])
-    .map((r, idx) => ({
-      id: String(r[0] || ('d_' + (idx + 1))), category: String(r[1] || 'running').trim().toLowerCase(), name: String(r[2] || ''),
-      amount: Number(r[3]) || 0, dueDate: formatSheetDate(r[4]), remainingMonths: Number(r[5]) || 0,
-      paid: String(r[6] || '').toUpperCase() === 'YA', linkedTxId: String(r[7] || ''),
-      paidFromWalletId: String(r[8] || ''), paidAmount: Number(r[9]) || 0
-    }));
-}
-
-function readCategories(ss) {
-  const s = ss.getSheetByName('Kategori');
-  if (!s || s.getLastRow() < 2) return [];
-  return s.getRange(2, 1, s.getLastRow() - 1, 1).getValues().map(r => String(r[0] || '').trim()).filter(Boolean);
-}
-
-function readJsonRows(ss, name) {
-  const s = ss.getSheetByName(name);
-  if (!s || s.getLastRow() < 2) return [];
-  return s.getRange(2, 5, s.getLastRow() - 1, 1).getValues().map(r => {
-    try { return JSON.parse(String(r[0] || '')); } catch (e) { return null; }
-  }).filter(Boolean);
-}`;
+            const code = `// ===== KasFlow • Google Apps Script (Web App) =====\n// Deploy: Deploy > New deployment > Web app > Execute as: Me > Who has access: Anyone\n\nfunction jsonOut_(obj) {\n  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);\n}\n\nfunction doGet(e) {\n  const params = (e && e.parameter) ? e.parameter : {};\n\n  // --- Harga saham: satu simbol ---\n  if (params.action === 'stock' && params.symbol) {\n    try {\n      const q = getStockQuotes_([String(params.symbol)]);\n      const r = q[String(params.symbol)];\n      if (r && r.status === 'ok') return jsonOut_(r);\n      return jsonOut_({\n        status: 'not_found',\n        symbol: String(params.symbol).toUpperCase(),\n        error: 'Harga tidak ditemukan dari Google Finance maupun Yahoo Finance'\n      });\n    } catch (err) {\n      return jsonOut_({ status: 'error', error: err && err.message ? err.message : String(err) });\n    }\n  }\n\n  // --- Harga saham: banyak simbol sekaligus (hemat waktu & tidak saling menimpa) ---\n  if (params.action === 'stocks' && params.symbols) {\n    try {\n      const list = String(params.symbols).split(',').map(s => s.trim()).filter(Boolean).slice(0, 20);\n      return jsonOut_({ status: 'ok', quotes: getStockQuotes_(list) });\n    } catch (err) {\n      return jsonOut_({ status: 'error', error: err && err.message ? err.message : String(err) });\n    }\n  }\n\n  // --- Baca data sinkronisasi ---\n  const lock = LockService.getScriptLock();\n  lock.tryLock(5000);\n  try {\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    const meta = readSyncMeta(ss);\n    return jsonOut_({\n      status: 'ok',\n      updatedAt: meta.updatedAt || '',\n      syncedAt: new Date().toISOString(),\n      wallets: readWallets(ss),\n      transactions: readTransactions(ss),\n      debts: readDebts(ss),\n      categories: readCategories(ss),\n      savings: readJsonRows(ss, 'Tabungan'),\n      recurring: readJsonRows(ss, 'Berulang'),\n      investments: readJsonRows(ss, 'Investasi'),\n      has: {\n        savings: !!ss.getSheetByName('Tabungan'),\n        recurring: !!ss.getSheetByName('Berulang'),\n        investments: !!ss.getSheetByName('Investasi')\n      }\n    });\n  } finally {\n    try { lock.releaseLock(); } catch (e) {}\n  }\n}\n\n// ---------- Harga saham ----------\n// Kode 4 huruf tanpa akhiran (mis. BBCA) dicoba sebagai saham IDX dulu, lalu sebagai saham AS (mis. AAPL).\nfunction stockCandidates_(rawSym) {\n  const sym = String(rawSym || '').trim().toUpperCase();\n  const explicitIdx = /\\.JK$/i.test(sym) || /^IDX:/i.test(sym);\n  const clean = sym.replace(/\\.JK$/i, '').replace(/^IDX:/i, '').trim();\n  if (!clean) return [];\n  if (explicitIdx) return [{ gf: 'IDX:' + clean, yf: clean + '.JK', currency: 'IDR', symbol: clean }];\n  if (/^[A-Z0-9]{4}$/.test(clean)) {\n    return [\n      { gf: 'IDX:' + clean, yf: clean + '.JK', currency: 'IDR', symbol: clean },\n      { gf: clean, yf: clean, currency: 'USD', symbol: clean }\n    ];\n  }\n  return [{ gf: clean, yf: clean, currency: 'USD', symbol: clean }];\n}\n\nfunction getStockQuotes_(rawSymbols) {\n  const plans = {};\n  const gfTickers = [];\n  rawSymbols.forEach(raw => {\n    const cands = stockCandidates_(raw);\n    plans[raw] = cands;\n    cands.forEach(c => { if (gfTickers.indexOf(c.gf) === -1) gfTickers.push(c.gf); });\n  });\n\n  // 1) Google Finance lewat sel sementara (dikunci supaya permintaan paralel tidak saling menimpa)\n  const gfPrices = {};\n  if (gfTickers.length > 0) {\n    const lock = LockService.getScriptLock();\n    lock.waitLock(25000);\n    try {\n      const ss = SpreadsheetApp.getActiveSpreadsheet();\n      let tmp = ss.getSheetByName('_QuoteTmp');\n      if (!tmp) { tmp = ss.insertSheet('_QuoteTmp'); tmp.hideSheet(); }\n      const range = tmp.getRange(1, 1, gfTickers.length, 1);\n      range.clearContent();\n      SpreadsheetApp.flush();\n      range.setFormulas(gfTickers.map(t => ['=GOOGLEFINANCE("' + t.replace(/"/g, '') + '", "price")']));\n      SpreadsheetApp.flush();\n      let values = [];\n      for (let i = 0; i < 6; i++) {\n        Utilities.sleep(400);\n        SpreadsheetApp.flush();\n        values = range.getValues();\n        if (values.every(v => typeof v[0] === 'number' && isFinite(v[0]) && v[0] > 0)) break;\n      }\n      gfTickers.forEach((t, i) => {\n        const v = values[i] ? values[i][0] : null;\n        if (typeof v === 'number' && isFinite(v) && v > 0) gfPrices[t] = v;\n      });\n      range.clearContent();\n    } finally {\n      try { lock.releaseLock(); } catch (e) {}\n    }\n  }\n\n  // 2) Yahoo Finance untuk yang belum ketemu\n  const result = {};\n  const needYahoo = [];\n  rawSymbols.forEach(raw => {\n    const cands = plans[raw];\n    for (let i = 0; i < cands.length; i++) {\n      const c = cands[i];\n      if (gfPrices[c.gf] > 0) {\n        result[raw] = {\n          status: 'ok', source: 'googlefinance', symbol: c.symbol,\n          googleFinancePrice: gfPrices[c.gf], price: gfPrices[c.gf], currency: c.currency\n        };\n        return;\n      }\n    }\n    needYahoo.push(raw);\n  });\n\n  if (needYahoo.length > 0) {\n    const reqs = [];\n    const reqMap = [];\n    needYahoo.forEach(raw => {\n      plans[raw].forEach(c => {\n        reqs.push({\n          url: 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(c.yf) + '?interval=1d&range=1d',\n          muteHttpExceptions: true,\n          headers: { 'User-Agent': 'Mozilla/5.0', 'Accept': 'application/json' }\n        });\n        reqMap.push({ raw: raw, cand: c });\n      });\n    });\n    let responses = [];\n    try { responses = UrlFetchApp.fetchAll(reqs); } catch (e) { responses = []; }\n    responses.forEach((resp, i) => {\n      const raw = reqMap[i].raw, c = reqMap[i].cand;\n      if (result[raw]) return;\n      try {\n        if (resp.getResponseCode() !== 200) return;\n        const parsed = JSON.parse(resp.getContentText());\n        const meta = parsed && parsed.chart && parsed.chart.result && parsed.chart.result[0] ? parsed.chart.result[0].meta : null;\n        const p = meta ? Number(meta.regularMarketPrice || meta.chartPreviousClose || 0) : 0;\n        if (isFinite(p) && p > 0) {\n          result[raw] = { status: 'ok', source: 'yahoo', symbol: c.yf, price: p, currency: (meta && meta.currency) || c.currency };\n        }\n      } catch (err) {}\n    });\n  }\n\n  rawSymbols.forEach(raw => {\n    if (!result[raw]) result[raw] = { status: 'not_found', symbol: String(raw).toUpperCase() };\n  });\n  return result;\n}\n\n// ---------- Sinkronisasi data ----------\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(10000);\n  try {\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    const rawBody = e && e.postData && e.postData.contents ? e.postData.contents : '{}';\n    const data = JSON.parse(rawBody);\n    if (!data || typeof data !== 'object') {\n      return jsonOut_({ status: 'error', message: 'Payload tidak valid' });\n    }\n\n    const incomingUpdatedAt = data.updatedAt ? String(data.updatedAt) : new Date().toISOString();\n    const currentMeta = readSyncMeta(ss);\n    const incomingTime = Date.parse(incomingUpdatedAt) || 0;\n    const currentTime = Date.parse(currentMeta.updatedAt || '') || 0;\n    const forcePush = Boolean(data.force);\n\n    if (!forcePush && currentTime > 0 && incomingTime > 0 && incomingTime < currentTime) {\n      return jsonOut_({\n        status: 'skipped_stale',\n        message: 'Data di Sheet lebih baru dari data yang dikirim',\n        updatedAt: currentMeta.updatedAt\n      });\n    }\n\n    if (Array.isArray(data.wallets) && data.wallets.length > 0) {\n      writeSheet(ss, 'Dompet', ['ID', 'Nama Dompet', 'Saldo'],\n        data.wallets.map(w => [String(w.id || ''), String(w.name || 'Dompet'), Number(w.balance) || 0])\n      );\n    }\n\n    if (Array.isArray(data.transactions)) {\n      writeSheet(ss, 'Transaksi',\n        ['ID', 'Tanggal', 'Judul', 'Kategori', 'Tipe', 'Nominal', 'ID Dompet', 'Lunas', 'Terkait Hutang', 'ID Hutang',\n         'ID Berulang', 'ID Hutang Asal', 'Jatuh Tempo Lama', 'Tenor Lama'],\n        data.transactions.map(t => [\n          String(t.id || ''), String(t.date || ''), String(t.title || ''), String(t.category || 'Lainnya'),\n          t.type === 'income' ? 'income' : 'expense', Number(t.amount) || 0, String(t.walletId || ''),\n          t.paid ? 'YA' : 'BELUM', t.isDebtPayment ? 'YA' : 'TIDAK', String(t.linkedDebtId || ''),\n          String(t.recurringId || ''), String(t.rolledDebtId || ''), String(t.prevDueDate || ''), Number(t.prevMonths) || 0\n        ])\n      );\n    }\n\n    if (Array.isArray(data.debts)) {\n      writeSheet(ss, 'Tagihan',\n        ['ID', 'Kategori', 'Nama', 'Nominal', 'Jatuh Tempo', 'Sisa Tenor', 'Lunas', 'ID Transaksi', 'Dompet Bayar', 'Nominal Bayar', 'Hari Jatuh Tempo'],\n        data.debts.map(d => [\n          String(d.id || ''), String(d.category || 'running'), String(d.name || ''), Number(d.amount) || 0,\n          String(d.dueDate || ''), Number(d.remainingMonths) || 0, d.paid ? 'YA' : 'BELUM',\n          String(d.linkedTxId || ''), String(d.paidFromWalletId || ''), Number(d.paidAmount) || 0, Number(d.dueDay) || 0\n        ])\n      );\n    }\n\n    if (Array.isArray(data.categories) && data.categories.length > 0) {\n      const cleanCats = data.categories.map(c => [String(c || '').trim()]).filter(r => r[0]);\n      if (cleanCats.length > 0) {\n        writeSheet(ss, 'Kategori', ['Nama Kategori'], cleanCats);\n      }\n    }\n\n    if (Array.isArray(data.savings)) {\n      writeSheet(ss, 'Tabungan', ['ID', 'Nama', 'Target', 'Terkumpul', 'Data JSON'],\n        data.savings.map(g => [String(g.id || ''), String(g.name || ''), Number(g.target) || 0, Number(g.saved) || 0, JSON.stringify(g)])\n      );\n    }\n\n    if (Array.isArray(data.recurring)) {\n      writeSheet(ss, 'Berulang', ['ID', 'Judul', 'Nominal', 'Tanggal', 'Data JSON'],\n        data.recurring.map(r => [String(r.id || ''), String(r.title || ''), Number(r.amount) || 0, Number(r.day) || 0, JSON.stringify(r)])\n      );\n    }\n\n    if (Array.isArray(data.investments)) {\n      writeSheet(ss, 'Investasi', ['ID', 'Nama Aset', 'Jenis', 'Nilai Kini', 'Data JSON'],\n        data.investments.map(a => [String(a.id || ''), String(a.name || ''), String(a.assetType || ''), Number((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)) || 0, JSON.stringify(a)])\n      );\n    }\n\n    writeSyncMeta(ss, incomingUpdatedAt);\n    return jsonOut_({ status: 'ok', updatedAt: incomingUpdatedAt, syncedAt: new Date().toISOString() });\n  } catch (err) {\n    return jsonOut_({ status: 'error', message: err.toString() });\n  } finally {\n    try { lock.releaseLock(); } catch (e) {}\n  }\n}\n\nfunction readSyncMeta(ss) {\n  const s = ss.getSheetByName('_SyncMeta');\n  if (!s || s.getLastRow() < 2) return { updatedAt: '' };\n  const val = String(s.getRange(2, 1).getValue() || '').trim();\n  return { updatedAt: val };\n}\n\nfunction writeSyncMeta(ss, updatedAtIso) {\n  let s = ss.getSheetByName('_SyncMeta');\n  if (!s) s = ss.insertSheet('_SyncMeta');\n  s.clearContents();\n  s.getRange(1, 1, 1, 2).setValues([['UpdatedAt', 'LastSyncedAt']]);\n  s.getRange(2, 1, 1, 2).setValues([[updatedAtIso, new Date().toISOString()]]);\n}\n\nfunction writeSheet(ss, name, headers, rows) {\n  let sheet = ss.getSheetByName(name);\n  if (!sheet) sheet = ss.insertSheet(name);\n  sheet.clearContents();\n  sheet.getRange(1, 1, 1, headers.length).setValues([headers]);\n  if (rows && rows.length > 0) sheet.getRange(2, 1, rows.length, headers.length).setValues(rows);\n}\n\nfunction formatSheetDate(val) {\n  if (!val) return '';\n  if (val instanceof Date && !isNaN(val.getTime())) {\n    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';\n    return Utilities.formatDate(val, tz, 'yyyy-MM-dd');\n  }\n  const str = String(val).trim();\n  const iso = str.match(/^(\\d{4}-\\d{2}-\\d{2})/);\n  if (iso) return iso[1];\n  const months = {\n    jan: '01', feb: '02', mar: '03', apr: '04', may: '05', jun: '06',\n    jul: '07', aug: '08', sep: '09', oct: '10', nov: '11', dec: '12'\n  };\n  const eng = str.match(/(?:[A-Za-z]{3,9}\\s+)?([A-Za-z]{3})[a-z]*\\s+(\\d{1,2})(?:,?\\s*(\\d{4}))?/i);\n  if (eng && months[eng[1].toLowerCase().slice(0, 3)]) {\n    const mm = months[eng[1].toLowerCase().slice(0, 3)];\n    const dd = eng[2].padStart(2, '0');\n    const tz = Session.getScriptTimeZone() || 'Asia/Jakarta';\n    const yyyy = eng[3] || Utilities.formatDate(new Date(), tz, 'yyyy');\n    return yyyy + '-' + mm + '-' + dd;\n  }\n  return str.slice(0, 10);\n}\n\nfunction readWallets(ss) {\n  const s = ss.getSheetByName('Dompet');\n  if (!s || s.getLastRow() < 2) return [];\n  return s.getRange(2, 1, s.getLastRow() - 1, 3).getValues().filter(r => r[0] || r[1])\n    .map((r, idx) => ({ id: String(r[0] || ('w_' + (idx + 1))), name: String(r[1] || 'Dompet'), balance: Number(r[2]) || 0 }));\n}\n\nfunction readTransactions(ss) {\n  const s = ss.getSheetByName('Transaksi');\n  if (!s || s.getLastRow() < 2) return [];\n  const lastCol = Math.min(s.getLastColumn(), 14);\n  return s.getRange(2, 1, s.getLastRow() - 1, lastCol).getValues().filter(r => r[0] || r[2])\n    .map((r, idx) => {\n      const tx = {\n        id: String(r[0] || ('tx_' + (idx + 1))), date: formatSheetDate(r[1]), title: String(r[2] || ''),\n        category: String(r[3] || 'Lainnya'), type: String(r[4] || 'expense').toLowerCase() === 'income' ? 'income' : 'expense',\n        amount: Number(r[5]) || 0, walletId: String(r[6] || ''), paid: String(r[7] || '').toUpperCase() === 'YA',\n        isDebtPayment: String(r[8] || '').toUpperCase() === 'YA', linkedDebtId: String(r[9] || '')\n      };\n      if (r[10]) tx.recurringId = String(r[10]);\n      if (r[11]) {\n        tx.rolledDebtId = String(r[11]);\n        tx.prevDueDate = formatSheetDate(r[12]);\n        tx.prevMonths = Number(r[13]) || 0;\n      }\n      return tx;\n    });\n}\n\nfunction readDebts(ss) {\n  const s = ss.getSheetByName('Tagihan');\n  if (!s || s.getLastRow() < 2) return [];\n  const lastCol = Math.min(s.getLastColumn(), 11);\n  return s.getRange(2, 1, s.getLastRow() - 1, lastCol).getValues().filter(r => r[0] || r[2])\n    .map((r, idx) => {\n      const d = {\n        id: String(r[0] || ('d_' + (idx + 1))), category: String(r[1] || 'running').trim().toLowerCase(), name: String(r[2] || ''),\n        amount: Number(r[3]) || 0, dueDate: formatSheetDate(r[4]), remainingMonths: Number(r[5]) || 0,\n        paid: String(r[6] || '').toUpperCase() === 'YA', linkedTxId: String(r[7] || ''),\n        paidFromWalletId: String(r[8] || ''), paidAmount: Number(r[9]) || 0\n      };\n      if (Number(r[10]) > 0) d.dueDay = Number(r[10]);\n      return d;\n    });\n}\n\nfunction readCategories(ss) {\n  const s = ss.getSheetByName('Kategori');\n  if (!s || s.getLastRow() < 2) return [];\n  return s.getRange(2, 1, s.getLastRow() - 1, 1).getValues().map(r => String(r[0] || '').trim()).filter(Boolean);\n}\n\nfunction readJsonRows(ss, name) {\n  const s = ss.getSheetByName(name);\n  if (!s || s.getLastRow() < 2) return [];\n  return s.getRange(2, 5, s.getLastRow() - 1, 1).getValues().map(r => {\n    try { return JSON.parse(String(r[0] || '')); } catch (e) { return null; }\n  }).filter(Boolean);\n}\n`;
             const ta = document.createElement('textarea');
             ta.value = code;
             ta.setAttribute('readonly', '');
@@ -3243,6 +3049,12 @@ function readJsonRows(ss, name) {
 
                 const remoteTime = Date.parse(data.updatedAt || '') || 0;
                 const localTime = Date.parse(appState.updatedAt || '') || 0;
+                const remoteEmpty = !(Array.isArray(data.wallets) && data.wallets.length) && !(Array.isArray(data.transactions) && data.transactions.length) && !(Array.isArray(data.debts) && data.debts.length);
+                if (remoteEmpty && !remoteTime) {
+                    setHeaderSyncIndicator('ok', 'Sheet masih kosong');
+                    if (!silent) showToast('Sheet masih kosong. Tekan Sinkron/Upload dulu agar data lokal tersimpan di Sheet.');
+                    return false;
+                }
                 if (silent && localTime > 0 && remoteTime > 0 && localTime > remoteTime) {
                     const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                     setHeaderSyncIndicator('ok', `Data Lokal Lebih Baru (${nowStr})`);
@@ -3279,10 +3091,17 @@ function readJsonRows(ss, name) {
                     }));
                 }
                 if (Array.isArray(data.categories) && data.categories.length > 0) appState.categories = data.categories;
-                if (Array.isArray(data.savings)) appState.savings = data.savings;
-                if (Array.isArray(data.recurring)) appState.recurring = data.recurring;
-                if (Array.isArray(data.investments)) appState.investments = data.investments;
+                const hasSheet = data.has || {};
+                const applyList = (key, arr, norm) => {
+                    if (!Array.isArray(arr)) return;
+                    // Daftar kosong dari Sheet tidak menghapus data lokal, kecuali tab-nya memang ada di Sheet
+                    if (arr.length > 0 || hasSheet[key] === true) appState[key] = norm(arr);
+                };
+                applyList('savings', data.savings, normalizeSavingsList);
+                applyList('recurring', data.recurring, normalizeRecurringList);
+                applyList('investments', data.investments, normalizeInvestmentsList);
                 if (data.updatedAt) appState.updatedAt = String(data.updatedAt);
+                appState.lastSyncedUpdatedAt = appState.updatedAt || '';
                 appState.lastSheetSyncAt = new Date().toISOString();
                 appState.lastSheetSyncStatus = 'verified';
                 saveState(true);
@@ -3297,6 +3116,34 @@ function readJsonRows(ss, name) {
             }
         }
 
+        let _remoteCheckBusy = false, _lastRemoteCheckAt = 0;
+        // Cek diam-diam apakah Sheet lebih baru. Tarik otomatis hanya jika perangkat ini tidak punya perubahan yang belum terupload.
+        async function autoCheckRemoteUpdate() {
+            const url = (appState.sheetUrl || '').trim();
+            if (!url || appState.autoSync === false || _remoteCheckBusy || navigator.onLine === false) return;
+            if (Date.now() - _lastRemoteCheckAt < 20000) return;
+            _remoteCheckBusy = true; _lastRemoteCheckAt = Date.now();
+            try {
+                const sep = url.includes('?') ? '&' : '?';
+                const res = await fetchWithTimeout(`${url}${sep}_t=${Date.now()}`, { cache: 'no-store' }, 12000);
+                if (!res.ok) return;
+                const data = await res.json();
+                const remote = Date.parse(data && data.updatedAt || '') || 0;
+                const local = Date.parse(appState.updatedAt || '') || 0;
+                const synced = Date.parse(appState.lastSyncedUpdatedAt || '') || 0;
+                if (!remote || remote <= local) return;
+                if (local > synced) {
+                    showToast('Data Sheet lebih baru, tapi perangkat ini punya perubahan belum terupload. Tekan "Tarik" atau "Sinkron" untuk memilih.');
+                    return;
+                }
+                const ok = await pullFromSheet(true);
+                if (ok) showToast('Data diperbarui dari Google Sheets');
+            } catch (e) {
+            } finally {
+                _remoteCheckBusy = false;
+            }
+        }
+
         async function manualSync() {
             const icon = document.getElementById('sync-icon');
             if (icon) icon.classList.add('fa-spin');
@@ -3305,7 +3152,10 @@ function readJsonRows(ss, name) {
             if (url) {
                 setHeaderSyncIndicator('syncing', 'Mengupload ke Google Sheets...');
                 const syncRes = await pushToSheet(true);
-                if (syncRes) {
+                if (syncRes === 'stale') {
+                    setHeaderSyncIndicator('error', 'Sheet lebih baru • tekan Tarik');
+                    confirmForceUploadToSheet();
+                } else if (syncRes) {
                     const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
                     const stLabel = formatSheetSyncStatusLabel(syncRes);
                     setHeaderSyncIndicator('ok', `${stLabel} (${nowStr})`);
@@ -4853,7 +4703,7 @@ function readJsonRows(ss, name) {
                 name, symbol, assetType, platform, unit, unitLabel, buyPrice, currentPrice, buyDate, notes,
                 realizedPnl: 0, dividends: 0,
                 history: [{
-                    id: 'ih_' + Date.now(),
+                    id: uidKF('ih_'),
                     date: buyDate,
                     action: 'buy',
                     unit,
@@ -4991,7 +4841,7 @@ function readJsonRows(ss, name) {
                 a.buyPrice = newUnit > 0 ? Math.round((oldCost + total) / newUnit) : price;
                 a.unit = newUnit;
                 if (price > 0) a.currentPrice = price;
-                a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'buy', unit, pricePerUnit: price, totalAmount: total, walletId: syncWallet ? walletId : '', note: note || 'Top up aset' });
+                a.history.unshift({ id: uidKF('ih_'), date: today, action: 'buy', unit, pricePerUnit: price, totalAmount: total, walletId: syncWallet ? walletId : '', note: note || 'Top up aset' });
                 closeInvActionModal(); saveState();
                 showToast(`Top up ${formatUnit(unit)} ${a.unitLabel} ${a.name} berhasil`);
             } else if (mode === 'sell') {
@@ -5006,12 +4856,12 @@ function readJsonRows(ss, name) {
                     const cat = appState.categories.includes('Investasi') ? 'Investasi' : (appState.categories.includes('Lainnya') ? 'Lainnya' : appState.categories[0]);
                     appState.transactions.unshift({ id: 'tx_inv_' + Date.now(), title: `Jual ${a.name}`, amount: total, type: 'income', category: cat, date: today, walletId, paid: true });
                 }
-                a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'sell', unit, pricePerUnit: price, totalAmount: total, realizedPnl: realized, walletId: syncWallet ? walletId : '', note: note || 'Penjualan aset' });
+                a.history.unshift({ id: uidKF('ih_'), date: today, action: 'sell', unit, pricePerUnit: price, totalAmount: total, realizedPnl: realized, walletId: syncWallet ? walletId : '', note: note || 'Penjualan aset' });
                 closeInvActionModal(); saveState();
                 showToast(`Terjual ${formatUnit(unit)} ${a.unitLabel} ${a.name} (${realized >= 0 ? '+' : '-'}${formatRp(Math.abs(realized))})`);
             } else if (mode === 'revalue') {
                 a.currentPrice = price;
-                a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'revalue', unit: a.unit, pricePerUnit: price, totalAmount: Math.round(a.unit * price), note: note || 'Update harga pasar' });
+                a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: price, totalAmount: Math.round(a.unit * price), note: note || 'Update harga pasar' });
                 closeInvActionModal(); saveState();
                 showToast(`Harga ${a.name} diperbarui ke ${formatRp(price)}`);
             } else if (mode === 'yield') {
@@ -5023,7 +4873,7 @@ function readJsonRows(ss, name) {
                     const cat = appState.categories.includes('Gaji') ? 'Gaji' : (appState.categories.includes('Lainnya') ? 'Lainnya' : appState.categories[0]);
                     appState.transactions.unshift({ id: 'tx_inv_' + Date.now(), title: `Imbal Hasil ${a.name}`, amount: amt, type: 'income', category: cat, date: today, walletId, paid: true });
                 }
-                a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'yield', unit: 1, pricePerUnit: amt, totalAmount: amt, walletId: syncWallet ? walletId : '', note: note || 'Dividen / Imbal hasil' });
+                a.history.unshift({ id: uidKF('ih_'), date: today, action: 'yield', unit: 1, pricePerUnit: amt, totalAmount: amt, walletId: syncWallet ? walletId : '', note: note || 'Dividen / Imbal hasil' });
                 closeInvActionModal(); saveState();
                 showToast(`Imbal hasil ${formatRp(amt)} untuk ${a.name} dicatat`);
             }
@@ -5395,47 +5245,62 @@ function readJsonRows(ss, name) {
             return sym;
         }
 
-        async function fetchPublicStockPriceIdr(asset, idrRates) {
-            const yfSym = resolveYahooStockSymbol(asset);
-            if (!yfSym) return 0;
+        function isExplicitIdxAsset(asset) {
+            const sym = String(asset.symbol || '').trim().toUpperCase();
+            const rawName = String(asset.name || '').trim().toUpperCase();
+            return /^(IDX|BEI):/i.test(sym) || /\.JK$/i.test(sym) || /\b(IDX|BEI|SAHAM)\b/i.test(rawName);
+        }
+
+        // Kode 4 huruf tanpa penanda (mis. BBCA / AAPL) dicoba sebagai saham IDX dulu, lalu saham luar negeri
+        function getStockSymbolPlan(asset) {
+            const yf = resolveYahooStockSymbol(asset);
+            if (!yf) return null;
+            const plain = yf.replace(/\.JK$/i, '');
+            const ambiguous = /\.JK$/i.test(yf) && !isExplicitIdxAsset(asset) && /^[A-Z]{4}$/.test(plain);
+            return { yf, plain, ambiguous, sheetSym: ambiguous ? plain : yf };
+        }
+
+        function parseStockQuoteToIdr(data, idrRates) {
+            if (!data || data.status === 'not_found' || data.status === 'error') return 0;
+            const toIdr = (price, cur) => {
+                const c = String(cur || 'IDR').toLowerCase();
+                if (!(price > 0)) return 0;
+                if (c === 'idr') return Math.round(price);
+                if (idrRates && idrRates[c] > 0) return Math.round(price / Number(idrRates[c]));
+                return 0;
+            };
+            if (Number(data.googleFinancePrice) > 0) return toIdr(Number(data.googleFinancePrice), data.currency || 'IDR');
+            if (Number(data.price) > 0) return toIdr(Number(data.price), data.currency || 'IDR');
+            const meta = data.chart && data.chart.result && data.chart.result[0] && data.chart.result[0].meta;
+            if (meta) return toIdr(Number(meta.regularMarketPrice || meta.chartPreviousClose || 0), meta.currency);
+            return 0;
+        }
+
+        async function fetchStockQuoteBySymbol(yfSym, sheetSym, idrRates) {
             const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=1d`;
             const yfUrl2 = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=1d`;
             const candidates = [];
             const sheetUrl = (appState.sheetUrl || '').trim();
             if (sheetUrl) {
                 const sep = sheetUrl.includes('?') ? '&' : '?';
-                candidates.push({ url: `${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(yfSym)}`, wrapped: false });
+                candidates.push({ url: `${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(sheetSym)}`, wrapped: false, timeout: 20000 });
             }
-            candidates.push({ url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false });
-            candidates.push({ url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl2)}`, wrapped: true });
-            candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false });
+            candidates.push({ url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false, timeout: 7000 });
+            candidates.push({ url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl2)}`, wrapped: true, timeout: 7000 });
+            candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false, timeout: 7000 });
 
             for (const item of candidates) {
                 try {
-                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 7000);
+                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, item.timeout);
                     if (!res.ok) continue;
                     let data = await res.json();
-                    if (item.wrapped && data && typeof data.contents === 'string') {
-                        data = JSON.parse(data.contents);
-                    }
-                    if (data && Number(data.googleFinancePrice) > 0) {
-                        const gp = Number(data.googleFinancePrice);
-                        const gCurr = String(data.currency || 'IDR').toLowerCase();
-                        if (gCurr === 'idr') return Math.round(gp);
-                        if (idrRates && idrRates[gCurr] > 0) return Math.round(gp / Number(idrRates[gCurr]));
-                        return Math.round(gp);
-                    }
-                    const meta = data && data.chart && data.chart.result && data.chart.result[0] && data.chart.result[0].meta;
-                    if (!meta) continue;
-                    const rawPrice = Number(meta.regularMarketPrice || meta.chartPreviousClose || 0);
-                    if (!(rawPrice > 0)) continue;
-                    const curr = String(meta.currency || 'IDR').toLowerCase();
-                    if (curr === 'idr') return Math.round(rawPrice);
-                    if (idrRates && idrRates[curr] > 0) return Math.round(rawPrice / Number(idrRates[curr]));
+                    if (item.wrapped && data && typeof data.contents === 'string') data = JSON.parse(data.contents);
+                    const p = parseStockQuoteToIdr(data, idrRates);
+                    if (p > 0) return p;
                 } catch (e) {}
             }
 
-            if (yfSym.endsWith('.JK')) {
+            if (/\.JK$/i.test(yfSym)) {
                 const clean = yfSym.replace(/\.JK$/i, '');
                 const gfUrl = `https://www.google.com/finance/quote/${encodeURIComponent(clean)}:IDX`;
                 const gfProxies = [
@@ -5447,21 +5312,47 @@ function readJsonRows(ss, name) {
                         const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 7000);
                         if (!res.ok) continue;
                         let htmlText = '';
-                        if (item.wrapped) {
-                            const j = await res.json();
-                            htmlText = (j && j.contents) ? j.contents : '';
-                        } else {
-                            htmlText = await res.text();
-                        }
+                        if (item.wrapped) { const j = await res.json(); htmlText = (j && j.contents) ? j.contents : ''; }
+                        else { htmlText = await res.text(); }
                         const m = htmlText.match(/data-last-price="([0-9.,]+)"/);
                         if (m) {
-                            const p = Math.round(Number(m[1].replace(/,/g, '')) || 0);
-                            if (p > 0) return p;
+                            const pr = Math.round(Number(m[1].replace(/,/g, '')) || 0);
+                            if (pr > 0) return pr;
                         }
                     } catch (e) {}
                 }
             }
             return 0;
+        }
+
+        async function fetchPublicStockPriceIdr(asset, idrRates) {
+            const plan = getStockSymbolPlan(asset);
+            if (!plan) return 0;
+            let price = await fetchStockQuoteBySymbol(plan.yf, plan.sheetSym, idrRates);
+            if (!(price > 0) && plan.ambiguous) price = await fetchStockQuoteBySymbol(plan.plain, plan.plain, idrRates);
+            return price;
+        }
+
+        // Ambil banyak harga saham sekaligus lewat Apps Script (action=stocks)
+        async function fetchStockPricesViaSheetBatch(assets, idrRates) {
+            const out = {};
+            const url = (appState.sheetUrl || '').trim();
+            if (!url || !assets.length) return out;
+            const plans = assets.map(a => ({ a, plan: getStockSymbolPlan(a) })).filter(x => x.plan);
+            if (!plans.length) return out;
+            const syms = [...new Set(plans.map(x => x.plan.sheetSym))].slice(0, 20);
+            try {
+                const sep = url.includes('?') ? '&' : '?';
+                const res = await fetchWithTimeout(`${url}${sep}action=stocks&symbols=${encodeURIComponent(syms.join(','))}&_t=${Date.now()}`, { cache: 'no-store' }, 30000);
+                if (!res.ok) return out;
+                const data = await res.json();
+                if (!data || !data.quotes) return out;
+                plans.forEach(({ a, plan }) => {
+                    const p = parseStockQuoteToIdr(data.quotes[plan.sheetSym], idrRates);
+                    if (p > 0) out[a.id] = p;
+                });
+            } catch (e) {}
+            return out;
         }
 
         async function fetchPricesViaGeminiAI(items, opts = {}) {
@@ -5603,7 +5494,7 @@ function readJsonRows(ss, name) {
                         } else if (goldPerGramIdr > 0) {
                             a.currentPrice = goldPerGramIdr;
                             if (!Array.isArray(a.history)) a.history = [];
-                            a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'revalue', unit: a.unit, pricePerUnit: goldPerGramIdr, totalAmount: Math.round(a.unit * goldPerGramIdr), note: 'Update harga emas spot otomatis' });
+                            a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: goldPerGramIdr, totalAmount: Math.round(a.unit * goldPerGramIdr), note: 'Update harga emas spot otomatis' });
                             updatedCount++;
                         }
                     } else if (a.assetType === 'Kripto') {
@@ -5611,7 +5502,7 @@ function readJsonRows(ss, name) {
                         if (p > 0) {
                             a.currentPrice = p;
                             if (!Array.isArray(a.history)) a.history = [];
-                            a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'revalue', unit: a.unit, pricePerUnit: p, totalAmount: Math.round(a.unit * p), note: 'Update harga kripto otomatis' });
+                            a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: p, totalAmount: Math.round(a.unit * p), note: 'Update harga kripto otomatis' });
                             updatedCount++;
                         } else if (appState.geminiApiKey) {
                             needAi.push(a);
@@ -5624,14 +5515,19 @@ function readJsonRows(ss, name) {
                 });
 
                 if (stockAssets.length > 0) {
-                    const stockResults = await Promise.allSettled(stockAssets.map(a => fetchPublicStockPriceIdr(a, idrRates)));
-                    stockAssets.forEach((a, idx) => {
-                        const r = stockResults[idx];
-                        const p = r.status === 'fulfilled' ? r.value : 0;
+                    const priceById = await fetchStockPricesViaSheetBatch(stockAssets, idrRates);
+                    const restAssets = stockAssets.filter(a => !(priceById[a.id] > 0));
+                    const restResults = await Promise.allSettled(restAssets.map(a => fetchPublicStockPriceIdr(a, idrRates)));
+                    restAssets.forEach((a, idx) => {
+                        const r = restResults[idx];
+                        if (r.status === 'fulfilled' && r.value > 0) priceById[a.id] = r.value;
+                    });
+                    stockAssets.forEach((a) => {
+                        const p = priceById[a.id] || 0;
                         if (p > 0) {
                             a.currentPrice = p;
                             if (!Array.isArray(a.history)) a.history = [];
-                            a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'revalue', unit: a.unit, pricePerUnit: p, totalAmount: Math.round(a.unit * p), note: 'Update harga saham otomatis' });
+                            a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: p, totalAmount: Math.round(a.unit * p), note: 'Update harga saham otomatis' });
                             updatedCount++;
                         } else {
                             needAi.push(a);
@@ -5645,7 +5541,7 @@ function readJsonRows(ss, name) {
                         if (aiPrices[a.id] > 0) {
                             a.currentPrice = aiPrices[a.id];
                             if (!Array.isArray(a.history)) a.history = [];
-                            a.history.unshift({ id: 'ih_' + Date.now(), date: today, action: 'revalue', unit: a.unit, pricePerUnit: aiPrices[a.id], totalAmount: Math.round(a.unit * aiPrices[a.id]), note: 'Update harga otomatis oleh AI' });
+                            a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: aiPrices[a.id], totalAmount: Math.round(a.unit * aiPrices[a.id]), note: 'Update harga otomatis oleh AI' });
                             updatedCount++;
                         }
                     });
@@ -5806,6 +5702,9 @@ function readJsonRows(ss, name) {
             if (window.__kasflowBooted) return;
             window.__kasflowBooted = true;
             syncHeaderHeight();
+            setTimeout(() => { try { autoCheckRemoteUpdate(); } catch (e) {} }, 1500);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { autoCheckRemoteUpdate(); } catch (e) {} } });
+            window.addEventListener('online', () => { try { autoCheckRemoteUpdate(); } catch (e) {} });
             try { processRecurring(); } catch (e) { console.error(e); }
             document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { processRecurring(); } catch (e) {} } });
             window.addEventListener('resize', syncHeaderHeight);
