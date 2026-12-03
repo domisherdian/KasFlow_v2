@@ -310,6 +310,15 @@
         .fa-moon{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 009 9 9 9 0 11-9-9z'/%3E%3C/svg%3E")}
 
         body { color-scheme: dark; }
+        body.theme-transitioning,
+        body.theme-transitioning *,
+        body.theme-transitioning *::before,
+        body.theme-transitioning *::after {
+            transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        color 0.22s ease,
+                        border-color 0.26s ease,
+                        box-shadow 0.28s ease !important;
+        }
         body.theme-light {
             color-scheme: light;
             --kf-bg: #eef2f6;
@@ -6799,8 +6808,16 @@ Format jawaban: maksimal 4-5 kalimat atau poin singkat yang mudah dibaca di laya
             }
         }
 
-        function applyTheme(theme) {
+        let _themeTransTimer = null;
+        function applyTheme(theme, animate = false) {
             const isLight = theme === 'light';
+            if (animate) {
+                document.body.classList.add('theme-transitioning');
+                clearTimeout(_themeTransTimer);
+                _themeTransTimer = setTimeout(() => {
+                    document.body.classList.remove('theme-transitioning');
+                }, 320);
+            }
             document.body.classList.toggle('theme-light', isLight);
             const meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute('content', isLight ? '#f1f5f9' : '#080d1a');
@@ -6827,7 +6844,7 @@ Format jawaban: maksimal 4-5 kalimat atau poin singkat yang mudah dibaca di laya
 
         function setAppTheme(theme) {
             appState.theme = theme === 'light' ? 'light' : 'dark';
-            applyTheme(appState.theme);
+            applyTheme(appState.theme, true);
             saveState(true);
             showToast(appState.theme === 'light' ? 'Tema Terang diaktifkan' : 'Tema Gelap diaktifkan');
         }
