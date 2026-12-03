@@ -319,7 +319,7 @@
                 <div>
                     <div class="flex items-center gap-2">
                         <h1 class="text-sm sm:text-base font-bold tracking-tight text-white">KasFlow</h1>
-                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Auto-Sync</span>
+                        <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/35">Auto-Sync</span>
                     </div>
                     <p id="header-sync-status" class="text-[10px] text-emerald-400/80 mt-0.5 flex items-center gap-1">
                         <span id="header-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
@@ -328,6 +328,9 @@
                 </div>
             </div>
             <div class="flex items-center gap-1.5">
+                <button onclick="openAiAdvisorModal()" class="px-2.5 py-1.5 rounded-lg bg-sky-600/25 border border-sky-400/50 text-sky-300 hover:bg-sky-600 hover:text-white text-[11px] font-bold transition flex items-center gap-1" title="Asisten Keuangan AI">
+                    <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i><span>Tanya AI</span>
+                </button>
                 <button onclick="openNotifDrawer()" class="relative p-2 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white transition" title="Pengingat Tagihan">
                     <i class="fa-solid fa-bell text-xs"></i>
                     <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
@@ -958,9 +961,10 @@
                     </button>
                 </div>
                 <p id="ai-calc-preview" class="hidden text-xs font-bold text-emerald-400 tabular-nums"></p>
-                <button type="button" onclick="processAiTextInput()" class="w-full py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
+                <button type="button" id="btn-ai-process" onclick="processAiTextInput()" class="w-full py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold transition">
                     <i class="fa-solid fa-bolt mr-1"></i> Proses & Isi Form Otomatis
                 </button>
+                <div id="ai-multi-preview" class="hidden bg-darkbg/80 border border-purple-500/30 rounded-lg p-2 space-y-1.5"></div>
             </div>
             <div class="flex items-center gap-2 pt-0.5">
                 <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">2. Input Manual</span>
@@ -984,6 +988,10 @@
                     </label>
                 </div>
                 <canvas id="camera-canvas" class="hidden"></canvas>
+                <label class="flex items-center justify-between gap-2 bg-darkinput/80 border border-purple-500/30 rounded-lg px-2.5 py-1.5 cursor-pointer">
+                    <span class="text-[10px] text-purple-200 font-medium flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-purple-300 text-[9px]"></i>Scan AI Vision (struk buram / tulisan tangan)</span>
+                    <input type="checkbox" id="scan-ai-vision-toggle" class="rounded border-darkborder bg-darkbg text-purple-500">
+                </label>
                 <p id="ocr-status-text" class="hidden text-[10px] text-center text-amber-300 font-medium py-1"></p>
                 <div id="live-cam-controls" class="grid grid-cols-2 gap-1.5">
                     <button type="button" onclick="captureAndScanReceipt()" class="py-2 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center justify-center gap-1.5">
@@ -1458,6 +1466,35 @@
         </div>
     </div>
 
+    <!-- MODAL ASISTEN ANALISIS KEUANGAN AI -->
+    <div id="ai-advisor-modal" onclick="if(event.target === this) closeAiAdvisorModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-purple-500/30 p-4 max-h-[90vh] flex flex-col gap-3">
+            <div class="flex items-center justify-between pb-2 border-b border-darkborder shrink-0">
+                <div>
+                    <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-300 text-xs"></i>
+                        <span>Asisten Analisis Keuangan</span>
+                    </h3>
+                    <p id="ai-advisor-mode-note" class="text-[10px] text-slate-400 mt-0.5">Analisis langsung dari data KasFlow Anda</p>
+                </div>
+                <button type="button" onclick="closeAiAdvisorModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="flex flex-wrap gap-1.5 shrink-0">
+                <button type="button" onclick="askAiAdvisor('Analisis kondisi keuangan bulan ini secara ringkas')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Analisis bulan ini</button>
+                <button type="button" onclick="askAiAdvisor('Pengeluaran terbesar ke mana dan bagaimana cara hematnya?')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Pengeluaran terbesar</button>
+                <button type="button" onclick="askAiAdvisor('Tagihan atau hutang mana yang sebaiknya diprioritaskan lunas duluan?')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Prioritas hutang</button>
+                <button type="button" onclick="askAiAdvisor('Berapa sisa dana aman setelah memperhitungkan tagihan bulan ini?')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Sisa dana aman</button>
+            </div>
+            <div id="ai-advisor-output" class="flex-1 min-h-[160px] max-h-[45vh] overflow-y-auto bg-darkinput/50 border border-darkborder rounded-xl p-3 text-xs text-slate-200 leading-relaxed space-y-2">
+                <p class="text-slate-400 text-[11px]">Pilih salah satu topik di atas atau ketik pertanyaan tentang keuangan, tagihan, maupun portofolio Anda.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); askAiAdvisor(document.getElementById('ai-advisor-input').value);" class="flex gap-1.5 shrink-0">
+                <input type="text" id="ai-advisor-input" placeholder="Tanya kondisi keuangan Anda..." class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none">
+                <button type="submit" id="btn-ai-advisor-send" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition">Kirim</button>
+            </form>
+        </div>
+    </div>
+
     <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[92vw] text-center px-4 py-2 rounded-full bg-slate-900 border border-emerald-400/60 text-white text-xs font-semibold shadow-2xl"></div>
 
     <script>
@@ -1846,10 +1883,11 @@
         }
 
         function isOverlayOpen() {
-            return isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('savings-modal') || isVisibleOverlay('savings-move-modal') || isVisibleOverlay('recurring-modal') || isVisibleOverlay('inv-modal') || isVisibleOverlay('inv-action-modal') || isVisibleOverlay('inv-history-modal') || isVisibleOverlay('confirm-action-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
+            return isVisibleOverlay('ai-advisor-modal') || isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('savings-modal') || isVisibleOverlay('savings-move-modal') || isVisibleOverlay('recurring-modal') || isVisibleOverlay('inv-modal') || isVisibleOverlay('inv-action-modal') || isVisibleOverlay('inv-history-modal') || isVisibleOverlay('confirm-action-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
         }
 
         function closeTopOverlay() {
+            if (isVisibleOverlay('ai-advisor-modal')) { closeAiAdvisorModal(); return true; }
             if (isVisibleOverlay('wallet-modal')) { closeWalletModal(); return true; }
             if (isVisibleOverlay('pay-debt-modal')) { closePayDebtModal(); return true; }
             if (isVisibleOverlay('savings-move-modal')) { closeSavingsMoveModal(); return true; }
@@ -2205,6 +2243,9 @@
             document.getElementById('debt-category-type').value = debtSubCategory;
             const aiPanel = document.getElementById('ai-input-panel');
             aiPanel.classList.remove('hidden');
+            const multiPrev = document.getElementById('ai-multi-preview');
+            if (multiPrev) { multiPrev.classList.add('hidden'); multiPrev.innerHTML = ''; }
+            window._aiParsedMultiItems = [];
             const aiInp = document.getElementById('ai-prompt-text');
             if (aiInp) { aiInp.value = ''; updateAiCalcPreview(); setTimeout(() => aiInp.focus(), 60); }
             document.getElementById('tx-wallet').innerHTML = appState.wallets.map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('');
@@ -2365,9 +2406,26 @@
             return 0;
         }
 
-        function processAiTextInput() {
-            const rawInput = document.getElementById('ai-prompt-text').value.trim();
-            if (!rawInput) { showToast('Ketik atau ucapkan catatan terlebih dahulu'); return; }
+        function matchWalletIdByText(text) {
+            const lower = String(text || '').toLowerCase();
+            if (!lower || !Array.isArray(appState.wallets)) return appState.wallets[0]?.id || 'w1';
+            const exact = appState.wallets.find(w => lower.includes(w.name.toLowerCase()));
+            if (exact) return exact.id;
+            const tokMatch = appState.wallets.find(w => w.name.toLowerCase().split(/\s+|\//).some(tok => tok.length >= 3 && lower.includes(tok)));
+            return tokMatch ? tokMatch.id : (appState.wallets[0]?.id || 'w1');
+        }
+
+        function matchCategoryByText(text, isIncome = false) {
+            const lower = String(text || '').toLowerCase();
+            const matchedCat = appState.categories.find(c => lower.includes(c.toLowerCase()));
+            if (matchedCat) return matchedCat;
+            if (isIncome && appState.categories.includes('Gaji')) return 'Gaji';
+            if (/(listrik|air|wifi|internet|pulsa|token|tagihan)/.test(lower) && appState.categories.includes('Tagihan')) return 'Tagihan';
+            if (/(makan|kopi|belanja|indomaret|alfamart|warung|sayur)/.test(lower) && appState.categories.includes('Belanja Harian')) return 'Belanja Harian';
+            return appState.categories[0] || 'Lainnya';
+        }
+
+        function processAiLocalFallback(rawInput) {
             const lower = rawInput.toLowerCase();
             const amount = parseNaturalAmount(rawInput);
             const isDebt = /(hutang|utang|pinjam|pinjol|cicil|cicilan|kredivo|akulaku|paylater|tempo)/.test(lower);
@@ -2377,7 +2435,7 @@
                 .replace(/rp\.?\s?\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)?/gi, '')
                 .replace(/\b\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)\b/gi, '')
                 .replace(/\b\d{4,}\b/g, '')
-                .replace(/\b(beli|bayar|buat|untuk|dari|ke|masuk|tempo\s*\d+\s*hari)\b/gi, ' ')
+                .replace(/\b(beli|bayar|buat|untuk|dari|ke|masuk|pakai|via|tempo\s*\d+\s*hari)\b/gi, ' ')
                 .replace(/\s+/g, ' ').trim();
             if (!cleanTitle) cleanTitle = isDebt ? 'Pinjaman / Cicilan' : (isIncome ? 'Pemasukan' : 'Pengeluaran');
             cleanTitle = cleanTitle.charAt(0).toUpperCase() + cleanTitle.slice(1);
@@ -2398,14 +2456,129 @@
                 document.getElementById('tx-type').value = isIncome ? 'income' : 'expense';
                 document.getElementById('tx-title').value = cleanTitle;
                 if (amount > 0) document.getElementById('tx-amount').value = amount;
-                const matchedCat = appState.categories.find(c => lower.includes(c.toLowerCase()));
-                if (matchedCat) document.getElementById('tx-category').value = matchedCat;
-                else if (isIncome && appState.categories.includes('Gaji')) document.getElementById('tx-category').value = 'Gaji';
-                else if (/(listrik|air|wifi|internet|pulsa|token|tagihan)/.test(lower) && appState.categories.includes('Tagihan')) document.getElementById('tx-category').value = 'Tagihan';
-                else if (/(makan|kopi|belanja|indomaret|alfamart|warung|sayur)/.test(lower) && appState.categories.includes('Belanja Harian')) document.getElementById('tx-category').value = 'Belanja Harian';
+                document.getElementById('tx-category').value = matchCategoryByText(lower, isIncome);
+                document.getElementById('tx-wallet').value = matchWalletIdByText(lower);
             }
             document.getElementById('ai-input-panel').classList.add('hidden');
-            showToast(_calc ? `Total dihitung: ${formatRp(_calc.total)}. Silakan cek & simpan` : 'AI berhasil mengisi formulir! Silakan cek & simpan');
+            showToast(_calc ? `Total dihitung: ${formatRp(_calc.total)}. Silakan cek & simpan` : 'Form diisi otomatis! Silakan cek & simpan');
+        }
+
+        function renderAiMultiPreview(items) {
+            const box = document.getElementById('ai-multi-preview');
+            if (!box) return;
+            window._aiParsedMultiItems = items;
+            box.classList.remove('hidden');
+            box.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-bold text-purple-300">${items.length} Transaksi Terdeteksi AI</span>
+                    <button type="button" onclick="document.getElementById('ai-multi-preview').classList.add('hidden')" class="text-[10px] text-slate-400 hover:text-white">Tutup</button>
+                </div>
+                <div class="divide-y divide-darkborder max-h-40 overflow-y-auto">
+                    ${items.map((it) => {
+                        const wName = (appState.wallets.find(w => w.id === it.walletId) || {}).name || 'Dompet';
+                        const isInc = it.type === 'income';
+                        return `<div class="py-1.5 flex items-center justify-between gap-2 text-[10.5px]">
+                            <div class="min-w-0">
+                                <p class="font-semibold text-white truncate">${escapeHtml(it.title)}</p>
+                                <p class="text-[9.5px] text-slate-400 truncate">${escapeHtml(it.category)} • ${escapeHtml(wName)}</p>
+                            </div>
+                            <span class="font-bold tabular-nums shrink-0 ${isInc ? 'text-emerald-400' : 'text-rose-400'}">${isInc ? '+' : '-'}${formatRp(it.amount)}</span>
+                        </div>`;
+                    }).join('')}
+                </div>
+                <button type="button" onclick="saveAiMultiItems()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Simpan Semua (${items.length} Transaksi)</button>
+            `;
+        }
+
+        function saveAiMultiItems() {
+            const items = window._aiParsedMultiItems || [];
+            if (!items.length) return;
+            const today = localIso(new Date());
+            items.forEach(it => {
+                const walletId = ensureWalletExists(it.walletId);
+                const amount = Math.max(0, Math.round(Number(it.amount) || 0));
+                if (!it.title || amount <= 0) return;
+                const type = it.type === 'income' ? 'income' : 'expense';
+                appState.transactions.unshift({
+                    id: uidKF('tx_ai_'),
+                    title: it.title,
+                    amount,
+                    type,
+                    category: it.category || appState.categories[0] || 'Lainnya',
+                    date: it.date || today,
+                    walletId,
+                    paid: true
+                });
+                adjustWalletBalance(walletId, type === 'income' ? amount : -amount);
+            });
+            window._aiParsedMultiItems = [];
+            closeInputModal();
+            saveState();
+            showToast(`${items.length} transaksi AI disimpan & saldo diperbarui`);
+        }
+
+        async function processAiTextInput() {
+            const rawInput = document.getElementById('ai-prompt-text').value.trim();
+            if (!rawInput) { showToast('Ketik atau ucapkan catatan terlebih dahulu'); return; }
+            const multiPrev = document.getElementById('ai-multi-preview');
+            if (multiPrev) { multiPrev.classList.add('hidden'); multiPrev.innerHTML = ''; }
+
+            const amountHits = rawInput.match(/\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)|\b\d{4,}\b/gi) || [];
+            const looksComplex = !findAmountExpression(rawInput) && (amountHits.length >= 2 || /,|\bdan\b|\bterus\b|\blalu\b/i.test(rawInput));
+
+            if (!looksComplex || !appState.geminiApiKey) {
+                processAiLocalFallback(rawInput);
+                return;
+            }
+
+            const btn = document.getElementById('btn-ai-process');
+            if (btn) { btn.disabled = true; btn.innerHTML = '<i class="fa-solid fa-rotate fa-spin mr-1"></i> Memproses AI...'; }
+
+            try {
+                const cats = appState.categories.join(', ');
+                const wallets = appState.wallets.map(w => w.name).join(', ');
+                const prompt = `Ekstrak semua transaksi keuangan dari kalimat bahasa Indonesia berikut menjadi array JSON.
+Kalimat: "${rawInput}"
+Daftar kategori tersedia: ${cats}
+Daftar dompet tersedia: ${wallets}
+Tanggal hari ini: ${localIso(new Date())}
+
+Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","category":"...","walletName":"...","date":"YYYY-MM-DD"}]`;
+                const res = await callGeminiApi_([{ text: prompt }], { jsonMode: true, timeoutMs: 14000 });
+                if (res.ok && Array.isArray(res.parsedJson) && res.parsedJson.length > 0) {
+                    const normalized = res.parsedJson.map(it => ({
+                        title: String(it.title || 'Transaksi').trim(),
+                        amount: parseAiPriceNumber(it.amount),
+                        type: it.type === 'income' ? 'income' : 'expense',
+                        category: matchCategoryByText(it.category || it.title, it.type === 'income'),
+                        walletId: matchWalletIdByText(it.walletName || rawInput),
+                        date: normalizeIsoDate(it.date) || localIso(new Date())
+                    })).filter(it => it.amount > 0);
+
+                    if (normalized.length >= 2) {
+                        renderAiMultiPreview(normalized);
+                        showToast(`${normalized.length} transaksi siap disimpan`);
+                        return;
+                    } else if (normalized.length === 1) {
+                        const it = normalized[0];
+                        switchModalMode('tx');
+                        document.getElementById('tx-type').value = it.type;
+                        document.getElementById('tx-title').value = it.title;
+                        document.getElementById('tx-amount').value = it.amount;
+                        document.getElementById('tx-category').value = it.category;
+                        document.getElementById('tx-wallet').value = it.walletId;
+                        document.getElementById('tx-date').value = it.date;
+                        document.getElementById('ai-input-panel').classList.add('hidden');
+                        showToast('AI mengisi form beserta dompet!');
+                        return;
+                    }
+                }
+                processAiLocalFallback(rawInput);
+            } catch (e) {
+                processAiLocalFallback(rawInput);
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-bolt mr-1"></i> Proses & Isi Form Otomatis'; }
+            }
         }
 
         function startAiVoiceInput() {
@@ -2541,17 +2714,57 @@
             });
         }
 
+        async function analyzeReceiptWithGeminiVision(dataUrl) {
+            if (!appState.geminiApiKey) return false;
+            const m = String(dataUrl || '').match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+            if (!m) return false;
+            const prompt = `Baca foto struk/nota belanja ini dan ekstrak informasi transaksi.
+Kategori tersedia: ${appState.categories.join(', ')}
+Dompet tersedia: ${appState.wallets.map(w => w.name).join(', ')}
+Balas HANYA JSON object: {"merchant":"Nama toko/transaksi","total":12345,"date":"YYYY-MM-DD atau kosong","category":"...","walletName":"..."}`;
+            const res = await callGeminiApi_([
+                { text: prompt },
+                { inlineData: { mimeType: m[1], data: m[2] } }
+            ], { jsonMode: true, timeoutMs: 20000 });
+            if (!res.ok || !res.parsedJson || typeof res.parsedJson !== 'object') return false;
+            const d = res.parsedJson;
+            const total = parseAiPriceNumber(d.total);
+            if (!(total > 0)) return false;
+            document.getElementById('tx-type').value = 'expense';
+            document.getElementById('tx-title').value = String(d.merchant || 'Belanja Struk').trim();
+            document.getElementById('tx-amount').value = total;
+            if (d.date && normalizeIsoDate(d.date)) document.getElementById('tx-date').value = normalizeIsoDate(d.date);
+            document.getElementById('tx-category').value = matchCategoryByText(d.category || d.merchant || '', false);
+            if (d.walletName) document.getElementById('tx-wallet').value = matchWalletIdByText(d.walletName);
+            showToast(`Scan AI Vision: ${d.merchant || 'Struk'} (${formatRp(total)})`);
+            return true;
+        }
+
         async function runOcrOnImage(imageSource) {
             const statusEl = document.getElementById('ocr-status-text');
+            const useVision = Boolean(document.getElementById('scan-ai-vision-toggle')?.checked);
             statusEl.classList.remove('hidden');
-            statusEl.textContent = 'Mempertajam gambar & membaca struk...';
+            statusEl.textContent = useVision ? 'Membaca struk dengan Gemini AI Vision...' : 'Mempertajam gambar & membaca struk...';
             try {
-                await ensureTesseractLoaded();
                 const processedSrc = await preprocessReceiptImage(imageSource);
+                if (useVision && appState.geminiApiKey) {
+                    const ok = await analyzeReceiptWithGeminiVision(imageSource);
+                    if (ok) { stopCameraScanner(); return; }
+                    statusEl.textContent = 'AI Vision gagal/habis kuota, beralih ke OCR lokal...';
+                }
+                await ensureTesseractLoaded();
                 const result = await Tesseract.recognize(processedSrc, 'eng');
                 fillFormFromReceiptText(result.data.text || '');
+                if (!(Number(document.getElementById('tx-amount').value) > 0) && !useVision && appState.geminiApiKey) {
+                    statusEl.textContent = 'OCR lokal belum menemukan total, mencoba Gemini AI Vision...';
+                    await analyzeReceiptWithGeminiVision(imageSource);
+                }
                 stopCameraScanner();
             } catch (err) {
+                if (appState.geminiApiKey && await analyzeReceiptWithGeminiVision(imageSource)) {
+                    stopCameraScanner();
+                    return;
+                }
                 statusEl.textContent = 'Gagal membaca otomatis. Silakan isi nominal secara manual.';
                 showToast('Struk difoto, silakan lengkapi nominal');
             }
@@ -6288,6 +6501,195 @@ function readJsonRows(ss, name) {
                 }
             };
             reader.readAsText(file);
+        }
+
+        let _cachedGeminiDynModels = null;
+        async function callGeminiApi_(parts, opts = {}) {
+            const key = (appState.geminiApiKey || '').trim();
+            if (!key) return { ok: false, error: 'Gemini API Key belum diisi', isQuota: false };
+            const useSearch = Boolean(opts.useSearch);
+            const jsonMode = Boolean(opts.jsonMode);
+            const timeoutMs = opts.timeoutMs || 20000;
+
+            const models = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+            if (!_cachedGeminiDynModels) {
+                try {
+                    const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 5000);
+                    if (listRes.ok) {
+                        const listJson = await listRes.json();
+                        _cachedGeminiDynModels = (listJson.models || [])
+                            .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+                            .map(m => String(m.name || '').replace(/^models\//, ''))
+                            .filter(n => /gemini-.*flash/i.test(n) && !/tts|live|image|audio|2\.0|2\.5/i.test(n))
+                            .slice(0, 2);
+                    }
+                } catch (e) {}
+            }
+            if (Array.isArray(_cachedGeminiDynModels)) {
+                _cachedGeminiDynModels.forEach(m => { if (!models.includes(m)) models.unshift(m); });
+            }
+
+            let lastErr = '';
+            for (const model of models) {
+                try {
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
+                    const payload = { contents: [{ parts }], generationConfig: { temperature: 0.2 } };
+                    if (useSearch) payload.tools = [{ google_search: {} }];
+                    else if (jsonMode) payload.generationConfig.responseMimeType = 'application/json';
+
+                    const res = await fetchWithTimeout(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    }, timeoutMs);
+
+                    if (!res.ok) {
+                        let detail = `HTTP ${res.status}`;
+                        try {
+                            const ej = await res.json();
+                            if (ej?.error?.message) detail = `${res.status}: ${ej.error.message}`;
+                        } catch (e) {}
+                        lastErr = detail;
+                        continue;
+                    }
+                    const data = await res.json();
+                    const text = (data.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join(' ').trim();
+                    if (!text) { lastErr = 'Respons AI kosong'; continue; }
+                    let parsedJson = null;
+                    if (jsonMode) {
+                        const jm = text.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
+                        if (jm) { try { parsedJson = JSON.parse(jm[1]); } catch (e) {} }
+                    }
+                    return { ok: true, text, parsedJson };
+                } catch (e) {
+                    lastErr = e?.message || 'Koneksi gagal';
+                }
+            }
+            return { ok: false, error: lastErr, isQuota: /429|quota/i.test(lastErr) };
+        }
+
+        function buildFinancialSnapshotSummary() {
+            const totalBalance = (appState.wallets || []).reduce((s, w) => s + (Number(w.balance) || 0), 0);
+            const periodTx = appState.transactions.filter(isTxInDashboardPeriod);
+            const monthInc = periodTx.filter(t => t.type === 'income' && t.paid).reduce((s, t) => s + t.amount, 0);
+            const monthExp = periodTx.filter(t => t.type === 'expense' && t.paid).reduce((s, t) => s + t.amount, 0);
+            const catMap = {};
+            periodTx.filter(t => t.type === 'expense' && t.paid).forEach(t => {
+                catMap[t.category || 'Lainnya'] = (catMap[t.category || 'Lainnya'] || 0) + t.amount;
+            });
+            const topCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+            const activeDebts = (appState.debts || []).filter(d => !d.paid);
+            const monthlyBills = activeDebts.filter(d => d.category === 'running' || d.category === 'short').reduce((s, d) => s + d.amount, 0);
+            const pinjolDebts = activeDebts.filter(d => d.category === 'deferred').reduce((s, d) => s + d.amount, 0);
+            const nearestDebt = activeDebts.filter(d => d.dueDate).sort((a, b) => getDaysUntil(a.dueDate) - getDaysUntil(b.dueDate))[0] || null;
+            const totalSavings = (appState.savings || []).reduce((s, g) => s + (Number(g.saved) || 0), 0);
+            const invVal = (appState.investments || []).reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)), 0);
+            const invCost = (appState.investments || []).reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.buyPrice) || 0)), 0);
+            return {
+                periodLabel: formatDashboardPeriodLabel(),
+                totalBalance, monthInc, monthExp,
+                netCashflow: monthInc - monthExp,
+                topCats, monthlyBills, pinjolDebts,
+                activeDebtCount: activeDebts.length,
+                nearestDebt, totalSavings, invVal,
+                invPnl: invVal - invCost,
+                safeCashAfterBills: totalBalance - monthlyBills
+            };
+        }
+
+        function generateLocalFinancialAdvice(question, snap) {
+            const q = String(question || '').toLowerCase();
+            const lines = [];
+            lines.push(`<p class="font-bold text-purple-300">Ringkasan ${escapeHtml(snap.periodLabel)} (Analisis Lokal)</p>`);
+            if (/hutang|tagihan|prioritas|cicil/.test(q)) {
+                lines.push(`<p>Tagihan bulanan aktif: <strong>${formatRp(snap.monthlyBills)}</strong>, pinjol/tertunda: <strong>${formatRp(snap.pinjolDebts)}</strong> (${snap.activeDebtCount} item belum lunas).</p>`);
+                if (snap.nearestDebt) {
+                    const dl = getDaysUntil(snap.nearestDebt.dueDate);
+                    lines.push(`<p>Prioritas terdekat: <strong>${escapeHtml(snap.nearestDebt.name)}</strong> (${formatRp(snap.nearestDebt.amount)}, ${dl < 0 ? 'telat ' + Math.abs(dl) + ' hari' : dl === 0 ? 'jatuh tempo hari ini' : dl + ' hari lagi'}).</p>`);
+                }
+                lines.push(`<p>${snap.safeCashAfterBills >= 0 ? 'Saldo dompet saat ini mencukupi untuk menutup seluruh tagihan bulanan aktif.' : 'Saldo dompet belum cukup menutup seluruh tagihan bulanan (kurang ' + formatRp(Math.abs(snap.safeCashAfterBills)) + '); prioritaskan tagihan jatuh tempo terdekat terlebih dahulu.'}</p>`);
+            } else if (/hemat|pengeluaran|terbesar|boros/.test(q)) {
+                if (snap.topCats.length) {
+                    const [topName, topVal] = snap.topCats[0];
+                    const pct = snap.monthExp > 0 ? Math.round((topVal / snap.monthExp) * 100) : 0;
+                    lines.push(`<p>Pengeluaran terbesar bulan ini ada di <strong>${escapeHtml(topName)}</strong> sebesar <strong>${formatRp(topVal)}</strong> (${pct}% dari total keluar ${formatRp(snap.monthExp)}).</p>`);
+                    if (snap.topCats.length > 1) {
+                        lines.push(`<p>Kategori berikutnya: ${snap.topCats.slice(1, 3).map(([n, v]) => `${escapeHtml(n)} (${formatRp(v)})`).join(', ')}.</p>`);
+                    }
+                } else {
+                    lines.push(`<p>Belum ada pengeluaran lunas yang tercatat pada ${escapeHtml(snap.periodLabel)}.</p>`);
+                }
+            } else if (/sisa|aman|dana/.test(q)) {
+                lines.push(`<p>Total saldo dompet: <strong>${formatRp(snap.totalBalance)}</strong> • Tagihan bulanan belum lunas: <strong>${formatRp(snap.monthlyBills)}</strong>.</p>`);
+                lines.push(`<p>Sisa dana aman setelah dikurangi tagihan bulanan: <strong class="${snap.safeCashAfterBills >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${snap.safeCashAfterBills < 0 ? '-' : ''}${formatRp(Math.abs(snap.safeCashAfterBills))}</strong>.</p>`);
+            } else {
+                lines.push(`<p>Pemasukan: <strong class="text-sky-300">${formatRp(snap.monthInc)}</strong> • Pengeluaran: <strong class="text-rose-400">${formatRp(snap.monthExp)}</strong> • Arus kas bersih: <strong class="${snap.netCashflow >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${snap.netCashflow < 0 ? '-' : '+'}${formatRp(Math.abs(snap.netCashflow))}</strong>.</p>`);
+                lines.push(`<p>Saldo dompet: <strong>${formatRp(snap.totalBalance)}</strong> • Tabungan: <strong>${formatRp(snap.totalSavings)}</strong> • Portofolio Aset: <strong>${formatRp(snap.invVal)}</strong> (P/L ${snap.invPnl >= 0 ? '+' : '-'}${formatRp(Math.abs(snap.invPnl))}).</p>`);
+                if (snap.topCats.length) lines.push(`<p>Pos pengeluaran terbesar: <strong>${escapeHtml(snap.topCats[0][0])}</strong> (${formatRp(snap.topCats[0][1])}).</p>`);
+            }
+            return lines.join('');
+        }
+
+        function openAiAdvisorModal() {
+            const m = document.getElementById('ai-advisor-modal');
+            if (!m) return;
+            const note = document.getElementById('ai-advisor-mode-note');
+            if (note) {
+                note.textContent = appState.geminiApiKey
+                    ? 'Mode Gemini AI aktif (cadangan analisis lokal siap offline)'
+                    : 'Mode Analisis Lokal (isi Gemini API Key di Pengaturan untuk jawaban AI lebih mendalam)';
+            }
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeAiAdvisorModal() {
+            const m = document.getElementById('ai-advisor-modal');
+            if (!m) return;
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        async function askAiAdvisor(rawQuestion) {
+            const question = String(rawQuestion || '').trim();
+            if (!question) return;
+            const inp = document.getElementById('ai-advisor-input');
+            const out = document.getElementById('ai-advisor-output');
+            const btn = document.getElementById('btn-ai-advisor-send');
+            if (inp) inp.value = '';
+            const snap = buildFinancialSnapshotSummary();
+
+            out.innerHTML = `<p class="text-[11px] text-purple-300 font-semibold">Pertanyaan: ${escapeHtml(question)}</p><p class="text-slate-400 text-[11px]"><i class="fa-solid fa-rotate fa-spin mr-1"></i>Menganalisis data keuangan Anda...</p>`;
+            if (btn) btn.disabled = true;
+
+            try {
+                if (appState.geminiApiKey) {
+                    const contextStr = `Periode: ${snap.periodLabel}
+Saldo Dompet: ${formatRp(snap.totalBalance)}
+Pemasukan Bulan Ini: ${formatRp(snap.monthInc)}
+Pengeluaran Bulan Ini: ${formatRp(snap.monthExp)}
+Top Kategori Keluar: ${snap.topCats.map(([k, v]) => k + ' ' + formatRp(v)).join(', ') || 'Belum ada'}
+Tagihan Bulanan Belum Lunas: ${formatRp(snap.monthlyBills)}
+Pinjol/Tertunda: ${formatRp(snap.pinjolDebts)}
+Tabungan: ${formatRp(snap.totalSavings)}
+Nilai Investasi & Aset: ${formatRp(snap.invVal)} (Untung/Rugi: ${formatRp(snap.invPnl)})`;
+                    const prompt = `Kamu asisten keuangan pribadi untuk aplikasi KasFlow. Jawab pertanyaan pengguna dalam bahasa Indonesia yang ringkas, praktis, dan langsung merujuk pada angka nyata berikut:
+${contextStr}
+
+Pertanyaan: "${question}"
+Format jawaban: maksimal 4-5 kalimat atau poin singkat yang mudah dibaca di layar HP.`;
+                    const res = await callGeminiApi_([{ text: prompt }], { jsonMode: false, timeoutMs: 18000 });
+                    if (res.ok && res.text) {
+                        const formatted = escapeHtml(res.text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+                        out.innerHTML = `<p class="text-[11px] text-purple-300 font-semibold mb-1.5">Pertanyaan: ${escapeHtml(question)}</p><div class="text-slate-200 leading-relaxed">${formatted}</div>`;
+                        return;
+                    }
+                }
+                const localHtml = generateLocalFinancialAdvice(question, snap);
+                out.innerHTML = `<p class="text-[11px] text-purple-300 font-semibold mb-1.5">Pertanyaan: ${escapeHtml(question)}</p>${localHtml}`;
+            } finally {
+                if (btn) btn.disabled = false;
+            }
         }
 
         function bootKasFlowFast() {
