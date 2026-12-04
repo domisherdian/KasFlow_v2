@@ -10254,12 +10254,21 @@ function readJsonRows(ss, name) {
             return Boolean((appState.geminiApiKey || '').trim() || (appState.groqApiKey || '').trim() || (appState.openrouterApiKey || '').trim());
         }
 
-        async function callOpenAiCompatApi_(endpoint, apiKey, model, promptText, jsonMode, timeoutMs, extraHeaders = {}) {
+        async function callOpenAiCompatApi_(endpoint, apiKey, model, promptText, jsonMode, timeoutMs, extraHeaders = {}, opts = {}) {
             try {
+                const msgs = [];
+                if (opts.systemPrompt) msgs.push({ role: 'system', content: String(opts.systemPrompt) });
+                if (Array.isArray(opts.messages) && opts.messages.length) {
+                    opts.messages.forEach(m => {
+                        if (m && m.content) msgs.push({ role: m.role === 'assistant' ? 'assistant' : 'user', content: String(m.content) });
+                    });
+                } else {
+                    msgs.push({ role: 'user', content: promptText });
+                }
                 const body = {
                     model,
-                    temperature: 0.2,
-                    messages: [{ role: 'user', content: promptText }]
+                    temperature: typeof opts.temperature === 'number' ? opts.temperature : (jsonMode ? 0.15 : 0.65),
+                    messages: msgs
                 };
                 if (jsonMode) body.response_format = { type: 'json_object' };
                 const res = await fetchWithTimeout(endpoint, {
@@ -10303,37 +10312,39 @@ function readJsonRows(ss, name) {
                     : pref === 'openrouter'
                         ? ['openrouter', 'groq', 'gemini']
                         : ['groq', 'gemini', 'openrouter'];
-                let lastAltErr = '';
+                const errors = [];
                 for (const prov of order) {
                     if (prov === 'groq' && groqKey) {
-                        const r = await callOpenAiCompatApi_('https://api.groq.com/openai/v1/chat/completions', groqKey, 'llama-3.3-70b-versatile', promptText, false, Math.min(timeoutMs, 10000));
+                        const r = await callOpenAiCompatApi_('https://api.groq.com/openai/v1/chat/completions', groqKey, 'llama-3.3-70b-versatile', promptText, false, Math.min(timeoutMs, 10000), {}, opts);
                         if (r.ok) {
                             if (jsonMode && !r.parsedJson) {
                                 const jm = r.text.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
                                 if (jm) { try { r.parsedJson = JSON.parse(jm[1]); } catch (_) {} }
                             }
-                            return r;
+                            return { ...r, provider: 'Groq' };
                         }
-                        lastAltErr = 'Groq: ' + r.error;
+                        errors.push('Groq: ' + r.error);
                     } else if (prov === 'openrouter' && orKey) {
-                        const r = await callOpenAiCompatApi_('https://openrouter.ai/api/v1/chat/completions', orKey, 'meta-llama/llama-3.3-70b-instruct:free', promptText, false, Math.min(timeoutMs, 12000), { 'X-Title': 'KasFlow' });
+                        const r = await callOpenAiCompatApi_('https://openrouter.ai/api/v1/chat/completions', orKey, 'meta-llama/llama-3.3-70b-instruct:free', promptText, false, Math.min(timeoutMs, 12000), { 'X-Title': 'KasFlow' }, opts);
                         if (r.ok) {
                             if (jsonMode && !r.parsedJson) {
                                 const jm = r.text.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
                                 if (jm) { try { r.parsedJson = JSON.parse(jm[1]); } catch (_) {} }
                             }
-                            return r;
+                            return { ...r, provider: 'OpenRouter' };
                         }
-                        lastAltErr = 'OpenRouter: ' + r.error;
+                        errors.push('OpenRouter: ' + r.error);
                     } else if (prov === 'gemini' && gemKey) {
                         const gr = await callGeminiDirect_(parts, opts);
-                        if (gr.ok) return gr;
-                        lastAltErr = 'Gemini: ' + gr.error;
+                        if (gr.ok) return { ...gr, provider: 'Gemini' };
+                        errors.push('Gemini: ' + gr.error);
                     }
                 }
-                return { ok: false, error: lastAltErr || 'API Key AI belum diisi', isQuota: /429|quota/i.test(lastAltErr) };
+                const errSummary = errors.join(' | ');
+                return { ok: false, error: errSummary || 'API Key AI belum diisi', isQuota: /429|quota/i.test(errSummary) };
             }
-            return callGeminiDirect_(parts, opts);
+            const directRes = await callGeminiDirect_(parts, opts);
+            return directRes.ok ? { ...directRes, provider: 'Gemini' } : directRes;
         }
 
         async function callGeminiDirect_(parts, opts = {}) {
@@ -10343,7 +10354,7 @@ function readJsonRows(ss, name) {
             const jsonMode = Boolean(opts.jsonMode);
             const timeoutMs = opts.timeoutMs || 20000;
 
-            const models = ['gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'];
+            const models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.6-flash'];
             if (!_cachedGeminiDynModels) {
                 try {
                     const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 5000);
@@ -10352,8 +10363,8 @@ function readJsonRows(ss, name) {
                         _cachedGeminiDynModels = (listJson.models || [])
                             .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
                             .map(m => String(m.name || '').replace(/^models\//, ''))
-                            .filter(n => /gemini-.*flash/i.test(n) && !/tts|live|image|audio|2\.0|2\.5/i.test(n))
-                            .slice(0, 2);
+                            .filter(n => /gemini-.*flash/i.test(n) && !/tts|live|image|audio|1\./i.test(n))
+                            .slice(0, 3);
                     }
                 } catch (e) {}
             }
@@ -10361,11 +10372,19 @@ function readJsonRows(ss, name) {
                 _cachedGeminiDynModels.forEach(m => { if (!models.includes(m)) models.unshift(m); });
             }
 
+            const contents = Array.isArray(opts.messages) && opts.messages.length
+                ? opts.messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: String(m.content) }] }))
+                : [{ parts }];
+
             let lastErr = '';
             for (const model of models) {
                 try {
                     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`;
-                    const payload = { contents: [{ parts }], generationConfig: { temperature: 0.2 } };
+                    const payload = {
+                        contents,
+                        generationConfig: { temperature: typeof opts.temperature === 'number' ? opts.temperature : (jsonMode ? 0.15 : 0.65) }
+                    };
+                    if (opts.systemPrompt) payload.systemInstruction = { parts: [{ text: String(opts.systemPrompt) }] };
                     if (useSearch) payload.tools = [{ google_search: {} }];
                     else if (jsonMode) payload.generationConfig.responseMimeType = 'application/json';
 
@@ -11019,9 +11038,9 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
             try {
                 let answerText = '';
                 let answerHtml = '';
+                let apiFallbackErr = '';
                 if (hasAnyAiKey()) {
-                    const historyTxt = (window._aiChatHistory || []).slice(-4).map(h => `User: ${h.q}\nAI: ${h.a}`).join('\n');
-                    const contextStr = `Periode: ${snap.periodLabel}
+                                        const contextStr = `Periode: ${snap.periodLabel}
 Skor Kesehatan Kas: ${health.score}/100 (${health.label} — ${health.summary})
 Dompet (${snap.walletsList.length}): ${snap.walletsList.map(w => w.name + ' ' + formatRp(w.balance) + (w.showOnDashboard ? '' : ' [non-dasbor]')).join(', ') || 'Belum ada'}
 Saldo Operasional: ${formatRp(snap.opBalance)} | Total Semua Dompet: ${formatRp(snap.totalBalance)}
@@ -11045,18 +11064,37 @@ Kekayaan Bersih: ${formatRp(snap.netWorth)}
 Peringatan Prediksi Anggaran: ${(snap.paceWarnings || []).map(w => w.label + ' (' + w.status + ', proyeksi ' + formatRp(w.projected) + ' vs batas ' + formatRp(w.limit) + ')').join(', ') || 'Aman'}
 Simulasi Lunas Hutang: ${snap.debtPlan && snap.debtPlan.items.length ? snap.debtPlan.items.length + ' item total ' + formatRp(snap.debtPlan.totalDebt) + (snap.debtPlan.estMonths ? ', est ' + snap.debtPlan.estMonths + ' bulan' : '') : 'Bebas hutang'}
 ${dynCtx.extraContext}`;
-                    const prompt = `Kamu asisten keuangan pribadi untuk aplikasi KasFlow. Jawab pertanyaan pengguna dalam bahasa Indonesia yang ringkas, praktis, dan langsung merujuk pada angka nyata berikut:
-${contextStr}
-${historyTxt ? '\nRiwayat Percakapan Sebelumnya:\n' + historyTxt : ''}
+                    const systemPrompt = `Kamu adalah asisten pribadi KasFlow yang cerdas, ramah, nyambung, dan fleksibel seperti teman ngobrol yang paham keuangan.
+Aturan gaya bicara:
+1. Selalu tanggapi maksud, nada, dan konteks percakapan user secara alami terlebih dahulu. Jika user hanya basa-basi, bercanda, bereaksi ("OOh tidak bisa", "waduh", "makasih"), atau menolak saran tertentu (misal tidak mau berhenti rokok/kopi), tanggapi dengan santai, empatik, atau tawarkan kompromi realistis — JANGAN mengulang ceramah atau memuntahkan ulang daftar angka saldo/tagihan yang sudah dibahas sebelumnya!
+2. Jika user bertanya topik umum di luar keuangan, jawab dengan cerdas dan membantu tanpa memaksakan angka keuangan.
+3. Jika user bertanya tentang kondisi keuangan, anggaran, tagihan, tabungan, atau saran investasi/beli/jual/alokasi dana, gunakan data nyata KasFlow di bawah ini secara akurat, ringkas, dan mudah dibaca di layar HP (sertakan catatan keputusan akhir tetap di pengguna untuk saran investasi).
 
-Pertanyaan terbaru: "${question}"
-Instruksi tambahan: Jika pengguna meminta saran investasi, beli/jual, atau tabungan, berikan analisis praktis berbasis profil risiko, dana darurat, bobot portofolio, serta P/L nyata di atas (sertakan catatan bahwa keputusan akhir tetap di pengguna).
-Format jawaban: maksimal 5-6 poin/kalimat padat yang mudah dibaca di layar HP.`;
+Data Keuangan Pengguna Saat Ini (gunakan hanya bila relevan):
+${contextStr}`;
+
+                    const messages = [];
+                    (window._aiChatHistory || []).slice(-6).forEach(h => {
+                        messages.push({ role: 'user', content: h.q });
+                        messages.push({ role: 'assistant', content: h.a });
+                    });
+                    messages.push({ role: 'user', content: question });
+
                     const wantsLiveMarketSearch = /\b(beli|jual|hold|cut loss|take profit|prospek|berita|fundamental|ihsg|bbca|bbri|rmke|antam|bitcoin|btc)\b/i.test(question) && Boolean((appState.geminiApiKey || '').trim());
-                    const res = await callGeminiApi_([{ text: prompt }], { jsonMode: false, useSearch: wantsLiveMarketSearch, timeoutMs: 18000 });
+                    const res = await callGeminiApi_([{ text: question }], {
+                        jsonMode: false,
+                        useSearch: wantsLiveMarketSearch,
+                        timeoutMs: 18000,
+                        systemPrompt,
+                        messages,
+                        temperature: 0.65
+                    });
                     if (res.ok && res.text) {
                         answerText = res.text;
-                        answerHtml = escapeHtml(res.text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+                        const provBadge = `<div class="mt-2 pt-1.5 border-t border-white/10 text-[9.5px] text-slate-400 flex items-center justify-between"><span>✨ Dijawab oleh ${escapeHtml(res.provider || 'AI')}</span></div>`;
+                        answerHtml = escapeHtml(res.text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>') + provBadge;
+                    } else if (res.error) {
+                        apiFallbackErr = res.error;
                     }
                 }
                 if (!answerHtml) {
@@ -11065,11 +11103,13 @@ Format jawaban: maksimal 5-6 poin/kalimat padat yang mudah dibaca di layar HP.`;
                     } else {
                         answerHtml = generateLocalFinancialAdvice(question, snap, dynCtx);
                     }
+                    const fallbackNote = apiFallbackErr ? ` • API gagal: ${escapeHtml(apiFallbackErr.slice(0, 90))}` : '';
+                    answerHtml += `<div class="mt-2 pt-1.5 border-t border-white/10 text-[9.5px] text-amber-300/90">📱 Mode Analisis Lokal${fallbackNote}</div>`;
                     answerText = answerHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
                 }
                 if (loadingBubble) loadingBubble.innerHTML = answerHtml;
-                window._aiChatHistory.push({ q: question, a: answerText.slice(0, 320) });
-                if (window._aiChatHistory.length > 6) window._aiChatHistory.shift();
+                window._aiChatHistory.push({ q: question, a: answerText.slice(0, 900) });
+                if (window._aiChatHistory.length > 8) window._aiChatHistory.shift();
                 const out = document.getElementById('ai-advisor-output');
                 if (out) out.scrollTop = out.scrollHeight;
             } catch (err) {
