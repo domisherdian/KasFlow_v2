@@ -1069,18 +1069,18 @@
                     </button>
                 </div>
 
-                <!-- WAWASAN PASAR, KURS, PERGERAKAN SAHAM & BERITA -->
-                <div id="inv-market-insight-card" class="page-section-card !border-sky-500/25 space-y-2.5">
+                <!-- WAWASAN PASAR, KURS & SAHAM (MARQUEE RAPI + BERITA) -->
+                <div id="inv-market-insight-card" class="page-section-card !border-sky-500/25 !p-2.5 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 min-w-0">
-                            <i class="fa-solid fa-bolt text-amber-400 text-xs shrink-0"></i>
-                            <h3 class="text-xs font-extrabold text-white truncate">Insight Pasar, Saham &amp; Kurs</h3>
+                            <span class="w-5 h-5 rounded-md bg-sky-500/15 text-sky-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-bolt"></i></span>
+                            <h3 class="text-xs font-extrabold text-white truncate">Insight Pasar &amp; Kurs</h3>
                         </div>
                         <button type="button" onclick="loadHeroMarketInsight(true)" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[9.5px] font-semibold text-sky-300 hover:border-sky-400 transition flex items-center gap-1 shrink-0">
                             <i id="inv-insight-spin" class="fa-solid fa-rotate text-[8.5px]"></i><span>Refresh</span>
                         </button>
                     </div>
-                    <div id="inv-market-insight-body" class="space-y-2 text-[10.5px]">
+                    <div id="inv-market-insight-body" class="space-y-1.5 text-[10px]">
                         <p class="text-slate-400">Memuat kurs berjalan, pergerakan saham, &amp; berita pasar...</p>
                     </div>
                 </div>
@@ -5666,7 +5666,11 @@ function readJsonRows(ss, name) {
             const eurTxt = cache.eurIdr ? formatRp(cache.eurIdr) : '...';
             const goldTxt = cache.goldIdr ? formatRp(cache.goldIdr) + '/gr' : '...';
             const stocks = Array.isArray(cache.stocks) ? cache.stocks : [];
+            const cryptos = Array.isArray(cache.cryptos) ? cache.cryptos : [];
             const newsList = Array.isArray(cache.newsList) ? cache.newsList : [];
+            const cryptoTickerText = cryptos.length
+                ? ' <span class="text-slate-500">•</span> ' + cryptos.map(c => `<span class="font-semibold text-purple-300">${escapeHtml(c.symbol)}</span> <span class="tabular-nums text-white">${formatRp(c.price)}</span>`).join(' <span class="text-slate-500">•</span> ')
+                : '';
 
             const stockTickerText = stocks.length
                 ? stocks.map(st => {
@@ -5694,7 +5698,7 @@ function readJsonRows(ss, name) {
                     <span class="text-amber-300">Emas <strong>${formatRpShort(cache.goldIdr || 0)}/gr</strong></span>
                     <span class="text-slate-500">|</span>
                     <span class="text-sky-300 font-bold">📈 Saham:</span>
-                    ${stockTickerText}
+                    ${stockTickerText}${cryptoTickerText}
                     <span class="text-slate-500">|</span>
                     ${newsTickerHtml}
                 </span>`;
@@ -5709,36 +5713,34 @@ function readJsonRows(ss, name) {
             }
 
             if (invBody) {
-                const stockCards = stocks.length
-                    ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${stocks.map(st => {
-                        const up = st.changePct >= 0;
-                        const pStr = st.symbol === 'IHSG' ? st.price.toLocaleString('id-ID') : formatRp(st.price);
-                        return `<div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5 min-w-0">
-                            <div class="flex items-center justify-between gap-1">
-                                <span class="text-[10px] font-extrabold text-white truncate">${escapeHtml(st.symbol)}</span>
-                                <span class="text-[9.5px] font-bold tabular-nums ${up ? 'text-emerald-400' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(st.changePct).toFixed(2)}%</span>
-                            </div>
-                            <p class="text-[11px] font-bold text-slate-200 tabular-nums truncate mt-0.5">${pStr}</p>
-                        </div>`;
-                    }).join('')}</div>`
-                    : `<p class="text-[10px] text-slate-400">${cache.loading ? 'Mengambil data pergerakan IHSG & saham...' : 'Data bursa sedang tidak tersedia; tekan Refresh.'}</p>`;
-
+                const invMarquee = `
+                    <span class="inline-flex items-center gap-2 tabular-nums">
+                        <span class="text-emerald-400 font-bold">💱 Kurs:</span>
+                        <span>USD <strong class="text-white">${usdTxt}</strong></span>
+                        <span class="text-slate-500">•</span>
+                        <span>SGD <strong class="text-white">${sgdTxt}</strong></span>
+                        <span class="text-slate-500">•</span>
+                        <span>EUR <strong class="text-white">${eurTxt}</strong></span>
+                        <span class="text-slate-500">•</span>
+                        <span class="text-amber-300">Emas <strong>${goldTxt}</strong></span>
+                        <span class="text-slate-500">|</span>
+                        <span class="text-sky-300 font-bold">📈 Saham:</span>
+                        ${stockTickerText}${cryptoTickerText}
+                    </span>`;
                 const newsCards = newsList.length
-                    ? `<div class="space-y-1 pt-1 border-t border-darkborder">${newsList.slice(0, 3).map(n => `
+                    ? `<div class="space-y-1 pt-1.5 border-t border-darkborder">${newsList.slice(0, 2).map(n => `
                         <div class="flex items-start gap-1.5 text-[10px]">
-                            <span class="text-amber-300 shrink-0 mt-0.5">📰</span>
-                            ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener" class="text-sky-300 hover:underline leading-snug line-clamp-2">${escapeHtml(n.title)}</a>` : `<span class="text-slate-300 leading-snug">${escapeHtml(n.title)}</span>`}
+                            <span class="text-amber-300 shrink-0">📰</span>
+                            ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener" class="text-sky-300 hover:underline leading-snug truncate">${escapeHtml(n.title)}</a>` : `<span class="text-slate-300 leading-snug truncate">${escapeHtml(n.title)}</span>`}
                         </div>`).join('')}</div>`
                     : '';
 
                 invBody.innerHTML = `
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 tabular-nums">
-                        <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5"><span class="block text-[9px] text-slate-400">USD / IDR</span><span class="text-[11px] font-bold text-white">${usdTxt}</span></div>
-                        <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5"><span class="block text-[9px] text-slate-400">SGD / IDR</span><span class="text-[11px] font-bold text-white">${sgdTxt}</span></div>
-                        <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5"><span class="block text-[9px] text-slate-400">EUR / IDR</span><span class="text-[11px] font-bold text-white">${eurTxt}</span></div>
-                        <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5"><span class="block text-[9px] text-slate-400">Emas Spot / gr</span><span class="text-[11px] font-bold text-amber-300">${goldTxt}</span></div>
+                    <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5">
+                        <div class="kf-marquee-wrap">
+                            <div class="kf-marquee-track">${invMarquee}${invMarquee}</div>
+                        </div>
                     </div>
-                    ${stockCards}
                     ${newsCards}
                 `;
             }
@@ -5746,10 +5748,21 @@ function readJsonRows(ss, name) {
 
         async function loadHeroMarketInsight(forceRefresh = false) {
             const cache = window._heroMarketCache || (window._heroMarketCache = {});
+            const userStocks = (appState.investments || [])
+                .filter(a => a.assetType === 'Saham' && (a.symbol || a.name))
+                .map(a => resolveYahooStockSymbol(a))
+                .filter(Boolean);
+            const userCryptos = (appState.investments || [])
+                .filter(a => a.assetType === 'Kripto')
+                .map(a => String(a.symbol || a.name || '').trim().toUpperCase())
+                .filter(Boolean);
+            const assetsSig = [...userStocks, ...userCryptos].sort().join(',');
+
             const nowMs = Date.now();
-            if (!forceRefresh && cache.fetchedAt && (nowMs - cache.fetchedAt < 600000)) return;
+            if (!forceRefresh && cache.fetchedAt && cache.assetsSig === assetsSig && (nowMs - cache.fetchedAt < 600000)) return;
             if (cache.loading) return;
             cache.loading = true;
+            cache.assetsSig = assetsSig;
             renderHeroMarketInsightBox();
             try {
                 const ratesPromise = fetchPublicMarketRates().catch(() => ({ goldPerGramIdr: 0, idrRates: null }));
@@ -5758,11 +5771,8 @@ function readJsonRows(ss, name) {
                     .then(r => r.ok ? r.json() : null)
                     .catch(() => null);
 
-                const userStocks = (appState.investments || [])
-                    .filter(a => a.assetType === 'Saham' && a.symbol)
-                    .map(a => resolveYahooStockSymbol(a))
-                    .filter(Boolean);
-                const targetSyms = ['^JKSE', ...new Set([...userStocks, 'BBCA.JK', 'BBRI.JK', 'TLKM.JK'])].slice(0, 4);
+                const defaultSyms = userStocks.length > 0 ? [] : ['BBCA.JK', 'BBRI.JK', 'TLKM.JK'];
+                const targetSyms = ['^JKSE', ...new Set([...userStocks, ...defaultSyms])].slice(0, 10);
                 const stocksPromise = Promise.allSettled(targetSyms.map(sym => fetchStockSnapshotWithChange(sym)));
 
                 const [rates, newsResp, stockResults] = await Promise.all([ratesPromise, newsPromise, stocksPromise]);
@@ -5773,12 +5783,55 @@ function readJsonRows(ss, name) {
                 }
                 if (rates && rates.goldPerGramIdr > 0) cache.goldIdr = rates.goldPerGramIdr;
 
+                // Update live crypto ticker & portfolio price if user holds Kripto
+                let cryptoPortfolioUpdated = false;
+                if (rates && rates.idrRates) {
+                    const cryptoList = [];
+                    (appState.investments || []).forEach(a => {
+                        if (a.assetType === 'Kripto') {
+                            const p = resolveCryptoIdrPrice(a, rates.idrRates);
+                            if (p > 0) {
+                                cryptoList.push({ symbol: (a.symbol || a.name).toUpperCase().slice(0, 8), price: p });
+                                if (Math.round(Number(a.currentPrice) || 0) !== p) {
+                                    a.currentPrice = p;
+                                    cryptoPortfolioUpdated = true;
+                                }
+                            }
+                        }
+                    });
+                    cache.cryptos = cryptoList;
+                }
+
                 const validStocks = stockResults
                     .filter(r => r.status === 'fulfilled' && r.value)
                     .map(r => r.value);
+
+                // Sinkronkan harga saham terkini ke portofolio Investasi & Aset secara otomatis
+                let portfolioUpdated = false;
                 if (validStocks.length > 0) {
                     cache.stocks = validStocks;
-                } else {
+                    const priceBySym = {};
+                    validStocks.forEach(st => {
+                        if (st.symbol && st.symbol !== 'IHSG' && st.price > 0) {
+                            priceBySym[st.symbol.toUpperCase()] = st.price;
+                        }
+                    });
+                    (appState.investments || []).forEach(a => {
+                        if (a.assetType === 'Saham') {
+                            const yf = resolveYahooStockSymbol(a);
+                            const clean = yf ? yf.replace(/\.JK$/i, '').toUpperCase() : String(a.symbol || '').toUpperCase();
+                            const liveP = priceBySym[clean];
+                            if (liveP > 0 && Math.round(Number(a.currentPrice) || 0) !== liveP) {
+                                a.currentPrice = liveP;
+                                portfolioUpdated = true;
+                            }
+                        }
+                    });
+                }
+                if (portfolioUpdated || cryptoPortfolioUpdated) {
+                    saveState(true);
+                }
+                if (validStocks.length === 0) {
                     const localStocks = (appState.investments || []).filter(a => a.assetType === 'Saham' && a.currentPrice > 0).slice(0, 4).map(a => {
                         const pct = a.buyPrice > 0 ? (((a.currentPrice - a.buyPrice) / a.buyPrice) * 100) : 0;
                         return { symbol: (a.symbol || a.name).slice(0, 6), price: Math.round(a.currentPrice), changePct: Number(pct.toFixed(2)), currency: 'IDR' };
@@ -7112,6 +7165,8 @@ function readJsonRows(ss, name) {
                     Object.assign(existing, { name, symbol, assetType, platform, unit, unitLabel, buyPrice, currentPrice, buyDate, notes });
                 }
                 closeInvestmentModal(); saveState();
+                if (window._heroMarketCache) window._heroMarketCache.fetchedAt = 0;
+                loadHeroMarketInsight(true);
                 showToast(`Aset "${name}" diperbarui`);
                 return;
             }
@@ -7155,6 +7210,8 @@ function readJsonRows(ss, name) {
                 }]
             });
             closeInvestmentModal(); saveState();
+            if (window._heroMarketCache) window._heroMarketCache.fetchedAt = 0;
+            loadHeroMarketInsight(true);
             showToast(deduct ? `Aset "${name}" disimpan & saldo dipotong` : `Aset "${name}" ditambahkan`);
         }
 
@@ -7357,6 +7414,8 @@ function readJsonRows(ss, name) {
                 if (i === -1) return;
                 appState.investments.splice(i, 1);
                 saveState();
+                if (window._heroMarketCache) window._heroMarketCache.fetchedAt = 0;
+                loadHeroMarketInsight(true);
                 showToast(`Aset "${name}" dihapus`);
             });
         }
