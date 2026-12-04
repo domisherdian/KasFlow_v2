@@ -2240,32 +2240,43 @@
 
     <!-- MODAL ASISTEN ANALISIS KEUANGAN AI -->
     <div id="ai-advisor-modal" onclick="if(event.target === this) closeAiAdvisorModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-purple-500/30 p-4 max-h-[90vh] flex flex-col gap-3">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-purple-500/30 p-4 max-h-[90vh] flex flex-col gap-2.5">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder shrink-0">
-                <div>
+                <div class="min-w-0">
                     <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
                         <i class="fa-solid fa-wand-magic-sparkles text-purple-300 text-xs"></i>
                         <span>Asisten Analisis Keuangan</span>
                     </h3>
-                    <p id="ai-advisor-mode-note" class="text-[10px] text-slate-400 mt-0.5">Analisis langsung dari data KasFlow Anda</p>
+                    <p id="ai-advisor-mode-note" class="text-[10px] text-slate-400 mt-0.5 truncate">Analisis langsung dari data KasFlow Anda</p>
                 </div>
-                <button type="button" onclick="closeAiAdvisorModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="clearAiAdvisorChat()" class="px-2 py-1 rounded-lg bg-darkinput border border-darkborder text-[10px] font-semibold text-slate-300 hover:text-white transition" title="Bersihkan riwayat chat">Bersihkan</button>
+                    <button type="button" onclick="closeAiAdvisorModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                </div>
             </div>
-            <div class="flex flex-wrap gap-1.5 shrink-0">
-                <button type="button" onclick="askAiAdvisor('Analisis kondisi keuangan bulan ini secara ringkas')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Analisis bulan ini</button>
-                <button type="button" onclick="askAiAdvisor('Pengeluaran terbesar ke mana dan bagaimana cara hematnya?')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Pengeluaran terbesar</button>
-                <button type="button" onclick="askAiAdvisor('Tagihan atau hutang mana yang sebaiknya diprioritaskan lunas duluan?')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Prioritas hutang</button>
-                <button type="button" onclick="askAiAdvisor('Berapa sisa dana aman setelah memperhitungkan tagihan bulan ini?')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Sisa dana aman</button>
-                <button type="button" onclick="askAiAdvisor('Cek catatan harian, jadwal berulang, dan anggaran bulan ini')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Jadwal &amp; Catatan</button>
-                <button type="button" onclick="askAiAdvisor('Buat simulasi urutan pelunasan hutang dan cicilan saya')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Simulasi lunas hutang</button>
-                <button type="button" onclick="askAiAdvisor('Bagaimana kondisi tabungan, investasi, dan kekayaan bersih saya?')" class="px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Aset &amp; Tabungan</button>
+            <div id="ai-health-score-bar" class="bg-darkinput/75 border border-darkborder rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
+                <div class="min-w-0">
+                    <span class="text-[9.5px] text-slate-400 block leading-tight">Skor Kesehatan Keuangan</span>
+                    <span id="ai-health-score-sub" class="text-[10px] text-slate-300 truncate block">Menghitung kondisi kas...</span>
+                </div>
+                <span id="ai-health-score-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 tabular-nums shrink-0">--/100</span>
             </div>
-            <div id="ai-advisor-output" class="flex-1 min-h-[160px] max-h-[45vh] overflow-y-auto bg-darkinput/50 border border-darkborder rounded-xl p-3 text-xs text-slate-200 leading-relaxed space-y-2">
-                <p class="text-slate-400 text-[11px]">Pilih salah satu topik di atas atau ketik pertanyaan tentang keuangan, tagihan, maupun portofolio Anda.</p>
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap py-0.5 shrink-0">
+                <button type="button" onclick="askAiAdvisor('Analisis skor kesehatan keuangan saya bulan ini dan saran konkretnya')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-semibold text-emerald-300 hover:border-emerald-400 transition">Skor Kesehatan</button>
+                <button type="button" onclick="askAiAdvisor('Pengeluaran terbesar ke mana dan bagaimana cara hematnya?')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Pengeluaran terbesar</button>
+                <button type="button" onclick="askAiAdvisor('Tagihan atau hutang mana yang sebaiknya diprioritaskan lunas duluan?')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Prioritas hutang</button>
+                <button type="button" onclick="askAiAdvisor('Buat simulasi urutan pelunasan hutang dan cicilan saya')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Simulasi lunas</button>
+                <button type="button" onclick="askAiAdvisor('Cek catatan harian, jadwal berulang, dan anggaran bulan ini')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Jadwal &amp; Catatan</button>
+                <button type="button" onclick="askAiAdvisor('Evaluasi portofolio investasi saya: mana yang layak hold, take profit, atau perlu rebalancing?')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-[10px] font-semibold text-amber-300 hover:border-amber-400 transition">Saran Investasi</button>
+                <button type="button" onclick="askAiAdvisor('Berapa dana darurat ideal saya dan bagaimana strategi menabung dari sisa kas?')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Strategi Tabungan</button>
+                <button type="button" onclick="prepareBulkMutationHint()" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/35 text-[10px] font-semibold text-sky-300 hover:border-sky-400 transition">Impor Mutasi</button>
             </div>
-            <form onsubmit="event.preventDefault(); askAiAdvisor(document.getElementById('ai-advisor-input').value);" class="flex gap-1.5 shrink-0">
-                <input type="text" id="ai-advisor-input" placeholder="Tanya kondisi keuangan Anda..." class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none">
-                <button type="submit" id="btn-ai-advisor-send" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition">Kirim</button>
+            <div id="ai-advisor-output" class="flex-1 min-h-[150px] max-h-[42vh] overflow-y-auto bg-darkinput/50 border border-darkborder rounded-xl p-2.5 text-xs text-slate-200 leading-relaxed space-y-2.5">
+                <p class="text-slate-400 text-[11px]">Tanya apa saja, beri perintah (mis. <em>"catat kopi 25rb"</em>, <em>"set anggaran Makanan 1jt"</em>), atau tempel teks mutasi rekening beberapa baris sekaligus.</p>
+            </div>
+            <form onsubmit="event.preventDefault(); askAiAdvisor(document.getElementById('ai-advisor-input').value);" class="flex gap-1.5 items-end shrink-0">
+                <textarea id="ai-advisor-input" rows="1" placeholder="Tanya, perintah aksi, atau tempel mutasi..." class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none resize-none max-h-20" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAiAdvisor(this.value);}"></textarea>
+                <button type="submit" id="btn-ai-advisor-send" class="h-9 px-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition">Kirim</button>
             </form>
         </div>
     </div>
@@ -6286,6 +6297,24 @@ function readJsonRows(ss, name) {
             const todayExp = (appState.transactions || [])
                 .filter(t => t.type === 'expense' && t.paid && (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === todayIso)
                 .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const dailyBreakdown = [];
+            for (let offset = 0; offset < 14; offset++) {
+                const d = new Date(now);
+                d.setDate(now.getDate() - offset);
+                const dIso = localIso(d);
+                const dayTxs = (appState.transactions || []).filter(t => t.paid && (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === dIso);
+                const dExp = dayTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                const dInc = dayTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                const titles = dayTxs.filter(t => t.type === 'expense').slice(0, 3).map(t => t.title).filter(Boolean);
+                dailyBreakdown.push({ iso: dIso, exp: dExp, inc: dInc, titles });
+            }
+            const last2DaysExp = dailyBreakdown.slice(0, 2).reduce((s, d) => s + d.exp, 0);
+            const last7DaysExp = dailyBreakdown.slice(0, 7).reduce((s, d) => s + d.exp, 0);
+            const recentTxSummary = [...(appState.transactions || [])]
+                .filter(t => t.paid && t.type !== 'transfer')
+                .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
+                .slice(0, 12)
+                .map(t => `${normalizeIsoDate(t.date) || t.date}: ${t.title} (${t.type === 'income' ? '+' : '-'}${formatRp(t.amount)}, ${t.category || 'Lainnya'})`);
 
             const shortDebts = (appState.debts || []).filter(d => !d.paid && d.category === 'short');
             const shortTotal = shortDebts.reduce((s, d) => s + (Number(d.amount) || 0), 0);
@@ -10425,12 +10454,29 @@ function readJsonRows(ss, name) {
 
             const invList = (appState.investments || []).map(a => {
                 const unit = Number(a.unit) || 0;
-                const val = unit * (Number(a.currentPrice) || 0);
-                const cost = unit * (Number(a.buyPrice) || 0);
-                return { name: a.name, symbol: a.symbol || '', type: a.assetType || 'Aset', val, pnl: val - cost };
+                const buyPrice = Number(a.buyPrice) || 0;
+                const curPrice = Number(a.currentPrice) || 0;
+                const val = unit * curPrice;
+                const cost = unit * buyPrice;
+                const pnl = val - cost;
+                const pnlPct = cost > 0 ? Number(((pnl / cost) * 100).toFixed(1)) : 0;
+                return { name: a.name, symbol: a.symbol || '', type: a.assetType || 'Aset', unit, buyPrice, curPrice, val, cost, pnl, pnlPct };
             });
             const invVal = invList.reduce((s, a) => s + a.val, 0);
-            const invCost = (appState.investments || []).reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.buyPrice) || 0)), 0);
+            const invCost = invList.reduce((s, a) => s + a.cost, 0);
+            const invByType = {};
+            invList.forEach(a => {
+                a.weightPct = invVal > 0 ? Number(((a.val / invVal) * 100).toFixed(1)) : 0;
+                invByType[a.type] = (invByType[a.type] || 0) + a.val;
+            });
+            const invAllocPct = Object.entries(invByType).map(([k, v]) => `${k} ${invVal > 0 ? Math.round((v / invVal) * 100) : 0}%`);
+            const mkt = window._heroMarketCache || {};
+            const marketSnap = {
+                goldPerGram: mkt.goldIdr || 0,
+                usdIdr: mkt.usdIdr || 0,
+                stocks: Array.isArray(mkt.stocks) ? mkt.stocks.slice(0, 6).map(s => `${s.symbol} ${formatRp(s.price)}${s.changePct !== null && s.changePct !== undefined ? ' (' + (s.changePct >= 0 ? '+' : '') + s.changePct + '%)' : ''}`) : [],
+                news: Array.isArray(mkt.newsList) ? mkt.newsList.slice(0, 2).map(n => n.title) : []
+            };
 
             const activeRecurring = (appState.recurring || []).filter(r => r.active).map(r => ({
                 title: r.title,
@@ -10458,14 +10504,14 @@ function readJsonRows(ss, name) {
             const totalLiabilities = monthlyBills + pinjolDebts;
             return {
                 periodLabel: formatDashboardPeriodLabel(),
-                walletsList, totalBalance, opBalance, dailyAllowance, remainingDays, todayExp,
+                todayIso, walletsList, totalBalance, opBalance, dailyAllowance, remainingDays, todayExp, dailyBreakdown, last2DaysExp, last7DaysExp, recentTxSummary,
                 monthInc, monthExp, unpaidTxCount: unpaidTx.length,
                 monthlyBudget,
                 monthlyBudgetPct: monthlyBudget > 0 ? Math.round((monthExp / monthlyBudget) * 100) : 0,
                 netCashflow: monthInc - monthExp,
                 topCats, budgetStatus, monthlyBills, shortBills, pinjolDebts, receivableTotal,
                 activeDebtCount: activeDebts.length,
-                nearestDebt, savingsList, totalSavings, invList, invVal,
+                nearestDebt, savingsList, totalSavings, invList, invVal, invAllocPct, marketSnap,
                 invPnl: invVal - invCost,
                 activeRecurring, activeNotes, notesEstTotal,
                 netWorth: totalBalance + totalSavings + invVal - totalLiabilities,
@@ -10475,11 +10521,22 @@ function readJsonRows(ss, name) {
             };
         }
 
-        function generateLocalFinancialAdvice(question, snap) {
+        function generateLocalFinancialAdvice(question, snap, dynCtx = null) {
             const q = String(question || '').toLowerCase();
             const lines = [];
             lines.push(`<p class="font-bold text-purple-300">Ringkasan ${escapeHtml(snap.periodLabel)} (Analisis Lokal)</p>`);
-            if (/catatan|agenda|rencana|jadwal|berulang|tahunan|pajak|anggaran|budget/.test(q)) {
+            const dayMatch = q.match(/(\d+)\s*hari\s*(?:ini|terakhir|belakangan|kemarin)?/);
+            if (dayMatch || /\b(kemarin|hari ini|minggu ini)\b/.test(q)) {
+                let nDays = dayMatch ? Math.max(1, Math.min(14, parseInt(dayMatch[1], 10))) : (/minggu ini/.test(q) ? 7 : (/kemarin/.test(q) ? 2 : 1));
+                const slice = (snap.dailyBreakdown || []).slice(0, nDays);
+                const sumExp = slice.reduce((s, d) => s + d.exp, 0);
+                const sumInc = slice.reduce((s, d) => s + d.inc, 0);
+                const activeDays = slice.filter(d => d.exp > 0 || d.inc > 0);
+                lines.push(`<p>Total pengeluaran <strong>${nDays} hari terakhir</strong>: <strong class="text-rose-400">${formatRp(sumExp)}</strong>${sumInc > 0 ? ` • Pemasukan: <strong class="text-sky-300">${formatRp(sumInc)}</strong>` : ''}.</p>`);
+                if (activeDays.length) {
+                    lines.push(`<p>Rincian per hari: ${activeDays.map(d => `<strong>${formatDateId(d.iso)}</strong>: ${formatRp(d.exp)}${d.titles.length ? ' (' + escapeHtml(d.titles.join(', ')) + ')' : ''}`).join(' • ')}.</p>`);
+                }
+            } else if (/catatan|agenda|rencana|jadwal|berulang|tahunan|pajak|anggaran|budget/.test(q)) {
                 if (snap.monthlyBudget > 0) {
                     lines.push(`<p>Anggaran bulanan: <strong>${formatRp(snap.monthExp)} / ${formatRp(snap.monthlyBudget)} (${snap.monthlyBudgetPct}%)</strong>.</p>`);
                 } else {
@@ -10487,13 +10544,46 @@ function readJsonRows(ss, name) {
                 }
                 lines.push(`<p>Jadwal berulang aktif: <strong>${snap.activeRecurring.length} aturan</strong>${snap.activeRecurring.length ? ' (' + snap.activeRecurring.slice(0, 3).map(r => `${escapeHtml(r.title)} ${r.freq} ${formatRpShort(r.amount)}`).join(', ') + ')' : ''}.</p>`);
                 lines.push(`<p>Catatan harian aktif: <strong>${snap.activeNotes.length} catatan</strong>${snap.notesEstTotal > 0 ? ` dengan estimasi rencana ${formatRp(snap.notesEstTotal)}` : ''}${snap.activeNotes.length ? ' — terdekat: ' + escapeHtml(snap.activeNotes[0].title) : ''}.</p>`);
-            } else if (/aset|tabung|invest|saham|emas|kripto|kekayaan|portofolio/.test(q)) {
-                lines.push(`<p>Total Tabungan: <strong class="text-emerald-400">${formatRp(snap.totalSavings)}</strong> (${snap.savingsList.length} target) • Portofolio Investasi: <strong class="text-sky-300">${formatRp(snap.invVal)}</strong> (P/L ${snap.invPnl >= 0 ? '+' : '-'}${formatRp(Math.abs(snap.invPnl))}).</p>`);
-                lines.push(`<p>Estimasi Kekayaan Bersih (Dompet + Tabungan + Aset − Hutang): <strong class="text-white">${formatRp(snap.netWorth)}</strong>.</p>`);
-                if (snap.invList.length) {
-                    const topInv = [...snap.invList].sort((a, b) => b.val - a.val)[0];
-                    lines.push(`<p>Aset terbesar: <strong>${escapeHtml(topInv.symbol || topInv.name)}</strong> (${formatRp(topInv.val)}).</p>`);
+            } else if (/beli|jual|hold|take profit|cut loss|rebalanc|aset|tabung|invest|saham|emas|kripto|kekayaan|portofolio|dana darurat/.test(q)) {
+                const baseMonthlyExp = snap.monthExp > 0 ? snap.monthExp : (snap.monthlyBudget > 0 ? snap.monthlyBudget : 1500000);
+                const idealEmergency = baseMonthlyExp * 3;
+                const liquidCash = (snap.opBalance || 0) + (snap.totalSavings || 0);
+                lines.push(`<p>Total Tabungan: <strong class="text-emerald-400">${formatRp(snap.totalSavings)}</strong> • Portofolio Aset: <strong class="text-sky-300">${formatRp(snap.invVal)}</strong> (P/L ${snap.invPnl >= 0 ? '+' : '-'}${formatRp(Math.abs(snap.invPnl))}) • Kekayaan Bersih: <strong class="text-white">${formatRp(snap.netWorth)}</strong>.</p>`);
+                if (/tabung|dana darurat/.test(q)) {
+                    const gap = Math.max(0, idealEmergency - liquidCash);
+                    lines.push(`<p>Target Dana Darurat ideal (3× pengeluaran): <strong>${formatRp(idealEmergency)}</strong> • Dana likuid saat ini (Operasional + Tabungan): <strong>${formatRp(liquidCash)}</strong>${gap > 0 ? ` — kurang <strong class="text-amber-300">${formatRp(gap)}</strong>, prioritaskan menabung dulu sebelum menambah aset berisiko.` : ' — sudah aman, surplus kas bisa dialokasikan ke investasi.'}</p>`);
                 }
+                if (snap.invList.length) {
+                    const winners = snap.invList.filter(a => a.pnlPct >= 20).sort((a, b) => b.pnlPct - a.pnlPct);
+                    const losers = snap.invList.filter(a => a.pnlPct <= -15).sort((a, b) => a.pnlPct - b.pnlPct);
+                    const concentrated = snap.invList.filter(a => a.weightPct >= 35).sort((a, b) => b.weightPct - a.weightPct);
+                    if (winners.length) {
+                        lines.push(`<p>Kandidat <em>Take Profit</em> bertahap (untung ≥20%): ${winners.slice(0, 2).map(a => `<strong>${escapeHtml(a.symbol || a.name)}</strong> (+${a.pnlPct}%, bobot ${a.weightPct}%)`).join(', ')}.</p>`);
+                    }
+                    if (losers.length) {
+                        lines.push(`<p>Perlu evaluasi (minus ≥15%): ${losers.slice(0, 2).map(a => `<strong>${escapeHtml(a.symbol || a.name)}</strong> (${a.pnlPct}%)`).join(', ')} — cek fundamental sebelum tambah posisi atau pasang batas rugi.</p>`);
+                    }
+                    if (concentrated.length) {
+                        lines.push(`<p>Catatan diversifikasi: <strong>${escapeHtml(concentrated[0].symbol || concentrated[0].name)}</strong> mendominasi <strong>${concentrated[0].weightPct}%</strong> portofolio.</p>`);
+                    }
+                }
+                if (/sisa|kemana|ke mana|alokasi|rekomendasi|bagus/.test(q)) {
+                    const freeCash = Math.max(0, snap.safeCashAfterBills || 0);
+                    if (freeCash <= 0) {
+                        lines.push(`<p>Saat ini sisa dana setelah tagihan masih <strong class="text-rose-400">${snap.safeCashAfterBills < 0 ? '-' : ''}${formatRp(Math.abs(snap.safeCashAfterBills))}</strong> — fokus amankan kas &amp; tutup tagihan dulu sebelum menambah investasi.</p>`);
+                    } else if (liquidCash < idealEmergency) {
+                        const toSave = Math.round(freeCash * 0.7);
+                        const toInv = freeCash - toSave;
+                        lines.push(`<p>Dari sisa dana aman <strong>${formatRp(freeCash)}</strong>: alokasikan sekitar <strong>70% (${formatRp(toSave)})</strong> ke Tabungan/Dana Darurat terlebih dahulu, dan <strong>30% (${formatRp(toInv)})</strong> ke aset defensif seperti Emas atau Reksa Dana Pasar Uang.</p>`);
+                    } else {
+                        const toSafe = Math.round(freeCash * 0.4);
+                        const toGrowth = freeCash - toSafe;
+                        lines.push(`<p>Dana darurat Anda sudah terjaga. Dari sisa dana aman <strong>${formatRp(freeCash)}</strong>: pertimbangkan <strong>40% (${formatRp(toSafe)})</strong> ke Emas/RDPU dan <strong>60% (${formatRp(toGrowth)})</strong> ke aset bertumbuh (Saham/Reksa Dana) untuk menyeimbangkan porsi portofolio (${escapeHtml((snap.invAllocPct || []).join(', ') || 'baru')}).</p>`);
+                    }
+                }
+            } else if (/sisa|aman|dana/.test(q)) {
+                lines.push(`<p>Saldo operasional: <strong>${formatRp(snap.opBalance)}</strong> • Tagihan bulanan belum lunas: <strong>${formatRp(snap.monthlyBills)}</strong>.</p>`);
+                lines.push(`<p>Sisa dana aman setelah dikurangi tagihan bulanan: <strong class="${snap.safeCashAfterBills >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${snap.safeCashAfterBills < 0 ? '-' : ''}${formatRp(Math.abs(snap.safeCashAfterBills))}</strong>.</p>`);
             } else if (/dompet|jatah|harian|saldo/.test(q)) {
                 lines.push(`<p>Saldo operasional: <strong class="text-emerald-400">${formatRp(snap.opBalance)}</strong> (total semua dompet: ${formatRp(snap.totalBalance)}).</p>`);
                 lines.push(`<p>Jatah aman hari ini: <strong>${formatRp(snap.dailyAllowance)}/hr</strong> (keluar hari ini: ${formatRp(snap.todayExp)}).</p>`);
@@ -10526,9 +10616,11 @@ function readJsonRows(ss, name) {
                 } else {
                     lines.push(`<p>Belum ada pengeluaran lunas yang tercatat pada ${escapeHtml(snap.periodLabel)}.</p>`);
                 }
-            } else if (/sisa|aman|dana/.test(q)) {
-                lines.push(`<p>Saldo operasional: <strong>${formatRp(snap.opBalance)}</strong> • Tagihan bulanan belum lunas: <strong>${formatRp(snap.monthlyBills)}</strong>.</p>`);
-                lines.push(`<p>Sisa dana aman setelah dikurangi tagihan bulanan: <strong class="${snap.safeCashAfterBills >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${snap.safeCashAfterBills < 0 ? '-' : ''}${formatRp(Math.abs(snap.safeCashAfterBills))}</strong>.</p>`);
+
+            } else if (dynCtx && dynCtx.keywordMatchSummary) {
+                const km = dynCtx.keywordMatchSummary;
+                lines.push(`<p>Ditemukan <strong>${km.count} transaksi</strong> terkait "<strong>${escapeHtml(km.tokens.join(', '))}</strong>": total keluar <strong class="text-rose-400">${formatRp(km.exp)}</strong>${km.inc > 0 ? `, masuk <strong class="text-sky-300">${formatRp(km.inc)}</strong>` : ''}.</p>`);
+                lines.push(`<p>Terbaru: ${km.sample.slice(0, 3).map(t => `${escapeHtml(t.title)} (${formatRp(t.amount)}, ${formatDateId(t.date)})`).join(' • ')}.</p>`);
             } else {
                 lines.push(`<p>Pemasukan: <strong class="text-sky-300">${formatRp(snap.monthInc)}</strong> • Pengeluaran: <strong class="text-rose-400">${formatRp(snap.monthExp)}</strong> • Jatah harian: <strong>${formatRp(snap.dailyAllowance)}/hr</strong>.</p>`);
                 lines.push(`<p>Dompet: <strong>${formatRp(snap.totalBalance)}</strong> • Tabungan: <strong>${formatRp(snap.totalSavings)}</strong> • Aset: <strong>${formatRp(snap.invVal)}</strong> • Kekayaan Bersih: <strong class="text-emerald-400">${formatRp(snap.netWorth)}</strong>.</p>`);
@@ -10537,15 +10629,235 @@ function readJsonRows(ss, name) {
             return lines.join('');
         }
 
+        window._aiChatHistory = [];
+        window._aiPendingActions = {};
+
+        function computeFinancialHealthScore(snap) {
+            let score = 55;
+            const reasons = [];
+            if (snap.monthInc > 0) {
+                const expRatio = snap.monthExp / snap.monthInc;
+                if (expRatio <= 0.65) { score += 20; reasons.push('Arus kas surplus sehat'); }
+                else if (expRatio <= 0.9) { score += 10; reasons.push('Arus kas cukup terjaga'); }
+                else { score -= 12; reasons.push('Pengeluaran mendekati/melebihi pemasukan'); }
+            }
+            const totalDebt = (snap.monthlyBills || 0) + (snap.pinjolDebts || 0);
+            if (totalDebt === 0) { score += 15; reasons.push('Bebas hutang aktif'); }
+            else if (snap.opBalance >= snap.monthlyBills) { score += 8; reasons.push('Saldo cukup menutup tagihan bulanan'); }
+            else { score -= 12; reasons.push('Saldo operasional di bawah tagihan bulanan'); }
+
+            if (snap.monthlyBudget > 0) {
+                if (snap.monthlyBudgetPct <= 85) score += 5;
+                else if (snap.monthlyBudgetPct > 100) { score -= 10; reasons.push('Anggaran bulanan terlewati'); }
+            }
+            if ((snap.totalSavings || 0) + (snap.invVal || 0) > 0) { score += 5; reasons.push('Memiliki cadangan tabungan/aset'); }
+            score = Math.max(10, Math.min(100, Math.round(score)));
+            const label = score >= 80 ? 'Sehat' : score >= 60 ? 'Cukup Baik' : 'Perlu Perhatian';
+            return { score, label, summary: reasons.slice(0, 2).join(' • ') || 'Pantau rutin arus kas Anda' };
+        }
+
+        function refreshAiHealthScoreBar() {
+            const snap = buildFinancialSnapshotSummary();
+            const h = computeFinancialHealthScore(snap);
+            const badge = document.getElementById('ai-health-score-badge');
+            const sub = document.getElementById('ai-health-score-sub');
+            if (badge) {
+                badge.textContent = `${h.score}/100 • ${h.label}`;
+                badge.className = `text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full border tabular-nums shrink-0 ${h.score >= 80 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35' : h.score >= 60 ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-rose-500/20 text-rose-300 border-rose-500/35'}`;
+            }
+            if (sub) sub.textContent = h.summary;
+        }
+
+        function clearAiAdvisorChat() {
+            window._aiChatHistory = [];
+            window._aiPendingActions = {};
+            const out = document.getElementById('ai-advisor-output');
+            if (out) {
+                out.innerHTML = '<p class="text-slate-400 text-[11px]">Riwayat chat dibersihkan. Silakan tanya, beri perintah aksi, atau tempel mutasi rekening.</p>';
+            }
+        }
+
+        function prepareBulkMutationHint() {
+            const inp = document.getElementById('ai-advisor-input');
+            if (inp) {
+                inp.placeholder = 'Tempel mutasi beberapa baris di sini (mis:\nKopi Kenangan -25000\nGaji Masuk +5000000)';
+                inp.rows = 3;
+                inp.focus();
+            }
+            showToast('Tempel beberapa baris mutasi di kolom bawah lalu tekan Kirim');
+        }
+
+        function parseAiChatAction(raw) {
+            const text = String(raw || '').trim();
+            const lower = text.toLowerCase();
+            const budM = lower.match(/^(?:set|atur|ubah)\s+(?:batas\s+)?anggaran\s+(.+?)\s+(?:jadi\s+|sebesar\s+)?(?:rp\.?\s*)?(\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)?|\d{4,})$/i);
+            if (budM) {
+                const target = budM[1].trim();
+                const amt = parseNaturalAmount(budM[2]);
+                if (amt > 0) {
+                    const matchedCat = /bulanan|global|semua/.test(target) ? '__BULANAN__' : (appState.categories || []).find(c => c.toLowerCase().includes(target));
+                    if (matchedCat) {
+                        return {
+                            kind: 'budget', target: matchedCat, amount: amt,
+                            label: matchedCat === '__BULANAN__' ? `Atur Anggaran Bulanan jadi ${formatRp(amt)}` : `Atur Anggaran ${matchedCat} jadi ${formatRp(amt)}`
+                        };
+                    }
+                }
+            }
+            const payM = lower.match(/^(?:lunasi|bayar lunas|tandai lunas)\s+(.+)$/i);
+            if (payM) {
+                const qName = payM[1].trim();
+                const debt = (appState.debts || []).find(d => !d.paid && String(d.name || '').toLowerCase().includes(qName));
+                if (debt) return { kind: 'pay_debt', debtId: debt.id, label: `Tandai Tagihan "${debt.name}" (${formatRp(debt.amount)}) Lunas` };
+            }
+            if (/^(?:buat(?:kan)? catatan|tulis catatan|catat agenda|ingatkan)\b/i.test(lower)) {
+                const amt = parseNaturalAmount(text);
+                let title = text.replace(/^(?:buat(?:kan)? catatan|tulis catatan|catat agenda|ingatkan)\s*/i, '')
+                    .replace(/rp\.?\s?\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)?/gi, '')
+                    .replace(/\b\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)\b/gi, '')
+                    .replace(/\s+/g, ' ').trim();
+                if (title) {
+                    title = title.charAt(0).toUpperCase() + title.slice(1);
+                    let dIso = localIso(new Date());
+                    if (/\bbesok\b/.test(lower)) { const d = new Date(); d.setDate(d.getDate() + 1); dIso = localIso(d); }
+                    const tglM = lower.match(/\b(?:tgl|tanggal)\s+(\d{1,2})\b/);
+                    if (tglM) {
+                        const now = new Date(); const dayNum = Math.max(1, Math.min(31, parseInt(tglM[1], 10)));
+                        let y = now.getFullYear(), m = now.getMonth() + 1;
+                        if (dayNum < now.getDate()) { m++; if (m > 12) { m = 1; y++; } }
+                        dIso = `${y}-${String(m).padStart(2, '0')}-${String(Math.min(dayNum, new Date(y, m, 0).getDate())).padStart(2, '0')}`;
+                    }
+                    return { kind: 'note', title, date: dIso, amount: amt, label: `Simpan Catatan: "${title}" (${formatDateId(dIso)})` };
+                }
+            }
+            if (/^(?:catat|tambah|input|beli|bayar|terima|gaji|pemasukan|pengeluaran)\b/i.test(lower)) {
+                const amt = parseNaturalAmount(text);
+                if (amt > 0) {
+                    const isInc = /\b(gaji|masuk|terima|bonus|pemasukan|pendapatan)\b/i.test(lower);
+                    let title = text
+                        .replace(/^(?:catat|tambah|input)\s*(?:pengeluaran|pemasukan|transaksi)?\s*/i, '')
+                        .replace(/rp\.?\s?\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)?/gi, '')
+                        .replace(/\b\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)\b/gi, '')
+                        .replace(/\b(pakai|via|dari|ke)\s+\S+/gi, ' ')
+                        .replace(/\s+/g, ' ').trim();
+                    if (!title) title = isInc ? 'Pemasukan' : 'Pengeluaran';
+                    title = title.charAt(0).toUpperCase() + title.slice(1);
+                    const cat = matchCategoryByText(lower, isInc);
+                    const walletId = matchWalletIdByText(lower);
+                    const wName = (appState.wallets.find(w => w.id === walletId) || {}).name || 'Dompet';
+                    return {
+                        kind: 'tx', title, amount: amt, type: isInc ? 'income' : 'expense', category: cat, walletId, date: localIso(new Date()),
+                        label: `Catat ${isInc ? 'Pemasukan' : 'Pengeluaran'}: ${title} ${formatRp(amt)} (${cat} • ${wName})`
+                    };
+                }
+            }
+            return null;
+        }
+
+        function executeAiPendingAction(actId, btnEl) {
+            const act = window._aiPendingActions?.[actId];
+            if (!act || act.done) return;
+            if (act.kind === 'tx') {
+                const walletId = ensureWalletExists(act.walletId);
+                appState.transactions.unshift({
+                    id: uidKF('tx_ai_'), title: act.title, amount: act.amount, type: act.type,
+                    category: act.category, date: act.date, walletId, paid: true
+                });
+                adjustWalletBalance(walletId, act.type === 'income' ? act.amount : -act.amount);
+                saveState();
+                showToast(`✓ ${act.title} (${formatRp(act.amount)}) dicatat!`);
+            } else if (act.kind === 'note') {
+                if (!Array.isArray(appState.dailyNotes)) appState.dailyNotes = [];
+                appState.dailyNotes.unshift({
+                    id: uidKF('dn_ai_'), title: act.title, detail: '', date: act.date,
+                    tag: act.amount > 0 ? 'plan' : 'casual', estimatedAmount: act.amount || 0,
+                    pinned: false, done: false, createdAt: new Date().toISOString()
+                });
+                saveState();
+                showToast(`✓ Catatan "${act.title}" disimpan!`);
+            } else if (act.kind === 'budget') {
+                if (act.target === '__BULANAN__') appState.monthlyBudget = act.amount;
+                else {
+                    if (!appState.categoryBudgets) appState.categoryBudgets = {};
+                    appState.categoryBudgets[act.target] = act.amount;
+                }
+                saveState();
+                showToast('✓ Batas anggaran diperbarui!');
+            } else if (act.kind === 'pay_debt') {
+                const d = (appState.debts || []).find(x => x.id === act.debtId);
+                if (d && !d.paid) {
+                    d.paid = true;
+                    saveState();
+                    showToast(`✓ "${d.name}" ditandai lunas!`);
+                }
+            } else if (act.kind === 'bulk_tx' && Array.isArray(act.items)) {
+                act.items.forEach(it => {
+                    const walletId = ensureWalletExists(it.walletId);
+                    appState.transactions.unshift({
+                        id: uidKF('tx_mut_'), title: it.title, amount: it.amount, type: it.type,
+                        category: it.category, date: it.date, walletId, paid: true
+                    });
+                    adjustWalletBalance(walletId, it.type === 'income' ? it.amount : -it.amount);
+                });
+                saveState();
+                showToast(`✓ ${act.items.length} transaksi mutasi berhasil diimpor!`);
+            }
+            act.done = true;
+            if (btnEl) {
+                btnEl.disabled = true;
+                btnEl.textContent = '✓ Dijalankan';
+                btnEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+            }
+            refreshAiHealthScoreBar();
+        }
+
+        function parseBulkMutationLinesLocally(rawText) {
+            const lines = String(rawText || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            const out = [];
+            const today = localIso(new Date());
+            lines.forEach(line => {
+                const amt = parseNaturalAmount(line);
+                if (!(amt > 0)) return;
+                const lower = line.toLowerCase();
+                const isInc = /\+|\b(cr|masuk|terima|gaji|transfer masuk|refund|cashback)\b/i.test(lower);
+                const cleanTitle = line
+                    .replace(/[+-]?\s*(?:rp\.?\s*)?\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)?/gi, ' ')
+                    .replace(/\b(db|cr|idr|rp)\b/gi, ' ')
+                    .replace(/\s+/g, ' ').trim() || (isInc ? 'Mutasi Masuk' : 'Mutasi Keluar');
+                out.push({
+                    title: cleanTitle.slice(0, 48), amount: amt, type: isInc ? 'income' : 'expense',
+                    category: matchCategoryByText(lower, isInc), walletId: matchWalletIdByText(lower), date: today
+                });
+            });
+            return out;
+        }
+
+        function appendAiChatBubble(role, innerHtml) {
+            const out = document.getElementById('ai-advisor-output');
+            if (!out) return null;
+            if (out.children.length === 1 && out.firstElementChild?.tagName === 'P' && /Pilih salah satu|Tanya apa saja|Riwayat chat/.test(out.firstElementChild.textContent || '')) {
+                out.innerHTML = '';
+            }
+            const div = document.createElement('div');
+            div.className = role === 'user'
+                ? 'ml-6 bg-purple-600/20 border border-purple-500/35 rounded-xl px-3 py-2 text-[11px] text-purple-200 font-medium'
+                : 'mr-2 bg-darkbg/75 border border-darkborder rounded-xl px-3 py-2 text-[11.5px] text-slate-200 leading-relaxed space-y-1.5';
+            div.innerHTML = innerHtml;
+            out.appendChild(div);
+            out.scrollTop = out.scrollHeight;
+            return div;
+        }
+
         function openAiAdvisorModal() {
             const m = document.getElementById('ai-advisor-modal');
             if (!m) return;
             const note = document.getElementById('ai-advisor-mode-note');
             if (note) {
                 note.textContent = hasAnyAiKey()
-                    ? 'Mode AI Aktif (Multi-Provider) • tersinkron ke seluruh fitur KasFlow'
-                    : 'Mode Analisis Lokal • tersinkron ke seluruh fitur KasFlow';
+                    ? 'Mode AI Aktif (Multi-Provider) • aksi & riwayat chat aktif'
+                    : 'Mode Analisis Lokal • aksi & riwayat chat aktif';
             }
+            refreshAiHealthScoreBar();
             openMoveModalShell('ai-advisor-modal');
         }
 
@@ -10553,24 +10865,157 @@ function readJsonRows(ss, name) {
             closeModalShell('ai-advisor-modal');
         }
 
+        function buildDynamicAiQueryContext(question, snap) {
+            const q = String(question || '').toLowerCase();
+            const allTx = Array.isArray(appState.transactions) ? appState.transactions : [];
+            const paidTx = allTx.filter(t => t.paid && t.type !== 'transfer');
+
+            // 1. Rekap 6 bulan terakhir agar pertanyaan lintas bulan (bulan lalu, Nov, dll.) selalu terjawab
+            const byMonth = {};
+            paidTx.forEach(t => {
+                const iso = normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10);
+                const ym = iso.slice(0, 7);
+                if (!/^\d{4}-\d{2}$/.test(ym)) return;
+                if (!byMonth[ym]) byMonth[ym] = { inc: 0, exp: 0, count: 0 };
+                if (t.type === 'income') byMonth[ym].inc += Number(t.amount) || 0;
+                else if (t.type === 'expense') byMonth[ym].exp += Number(t.amount) || 0;
+                byMonth[ym].count++;
+            });
+            const monthlyLines = Object.keys(byMonth).sort().reverse().slice(0, 6).map(ym => {
+                const m = byMonth[ym];
+                return `${ym}: Masuk ${formatRp(m.inc)}, Keluar ${formatRp(m.exp)} (${m.count} tx)`;
+            });
+
+            // 2. Top 5 transaksi pengeluaran terbesar bulan ini & sepanjang waktu
+            const periodExp = allTx.filter(t => isTxInDashboardPeriod(t) && t.paid && t.type === 'expense')
+                .sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0))
+                .slice(0, 5)
+                .map(t => `${t.title} ${formatRp(t.amount)} (${normalizeIsoDate(t.date) || t.date}, ${t.category || 'Lainnya'})`);
+
+            // 3. Pencarian dinamis kata kunci dari pertanyaan user ke seluruh transaksi
+            const stop = new Set(['berapa', 'brp', 'brap', 'apa', 'mana', 'siapa', 'kapan', 'bagaimana', 'gimana', 'kenapa', 'kok', 'saya', 'aku', 'kamu', 'yang', 'untuk', 'dari', 'atau', 'dan', 'ini', 'itu', 'habis', 'keluar', 'pengeluaran', 'pemasukan', 'total', 'jumlah', 'transaksi', 'bulan', 'hari', 'minggu', 'tahun', 'kemarin', 'terakhir', 'selama', 'rata', 'paling', 'besar', 'kecil', 'cek', 'tolong', 'dong', 'aja', 'ya']);
+            const tokens = q.replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !/^\d+$/.test(w) && !stop.has(w));
+            let keywordMatchLine = '';
+            let keywordMatchSummary = null;
+            if (tokens.length > 0) {
+                const matched = paidTx.filter(t => {
+                    const wName = ((appState.wallets || []).find(w => w.id === t.walletId) || {}).name || '';
+                    const hay = `${t.title || ''} ${t.category || ''} ${wName}`.toLowerCase();
+                    return tokens.some(tok => hay.includes(tok));
+                });
+                if (matched.length > 0) {
+                    const mExp = matched.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                    const mInc = matched.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                    keywordMatchSummary = { tokens, count: matched.length, exp: mExp, inc: mInc, sample: matched.slice(0, 5) };
+                    keywordMatchLine = `Pencarian Kata Kunci "${tokens.join(', ')}": ${matched.length} transaksi cocok (Total Keluar ${formatRp(mExp)}, Masuk ${formatRp(mInc)}) — Contoh: ${matched.slice(0, 5).map(t => `${t.title} ${formatRp(t.amount)} [${normalizeIsoDate(t.date) || t.date}]`).join('; ')}`;
+                }
+            }
+
+            // 4. Rekap 30 hari terakhir per tanggal yang ada transaksi
+            const now = new Date();
+            const days30 = [];
+            let sum30Exp = 0;
+            for (let i = 0; i < 30; i++) {
+                const d = new Date(now);
+                d.setDate(now.getDate() - i);
+                const iso = localIso(d);
+                const dExp = paidTx.filter(t => t.type === 'expense' && (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === iso).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                if (dExp > 0) {
+                    sum30Exp += dExp;
+                    days30.push(`${iso}=${formatRp(dExp)}`);
+                }
+            }
+
+            return {
+                extraContext: [
+                    `Rekap 6 Bulan Terakhir: ${monthlyLines.join(' | ') || 'Belum ada'}`,
+                    `5 Pengeluaran Terbesar Periode Ini: ${periodExp.join(' | ') || 'Belum ada'}`,
+                    `30 Hari Terakhir (Total Keluar ${formatRp(sum30Exp)}): ${days30.slice(0, 15).join(', ') || 'Belum ada'}`,
+                    keywordMatchLine
+                ].filter(Boolean).join('\n'),
+                keywordMatchSummary
+            };
+        }
+
         async function askAiAdvisor(rawQuestion) {
             const question = String(rawQuestion || '').trim();
             if (!question) return;
             const inp = document.getElementById('ai-advisor-input');
-            const out = document.getElementById('ai-advisor-output');
             const btn = document.getElementById('btn-ai-advisor-send');
-            if (inp) inp.value = '';
-            const snap = buildFinancialSnapshotSummary();
+            if (inp) { inp.value = ''; inp.rows = 1; }
 
-            out.innerHTML = `<p class="text-[11px] text-purple-300 font-semibold">Pertanyaan: ${escapeHtml(question)}</p><p class="text-slate-400 text-[11px]"><i class="fa-solid fa-rotate fa-spin mr-1"></i>Menganalisis data keuangan Anda...</p>`;
+            appendAiChatBubble('user', escapeHtml(question).replace(/\n/g, '<br>'));
+
+            const lines = question.split(/\r?\n/).filter(l => l.trim());
+            if (lines.length >= 2) {
+                const loadingBubble = appendAiChatBubble('ai', '<span class="text-slate-400"><i class="fa-solid fa-rotate fa-spin mr-1"></i>Membaca baris mutasi...</span>');
+                let items = [];
+                if (hasAnyAiKey()) {
+                    try {
+                        const cats = (appState.categories || []).join(', ');
+                        const wallets = (appState.wallets || []).map(w => w.name).join(', ');
+                        const mPrompt = `Ekstrak semua baris mutasi rekening berikut menjadi JSON array transaksi.
+Daftar kategori wajib pilih persis: ${cats}
+Daftar dompet: ${wallets}
+Tanggal hari ini: ${localIso(new Date())}
+Teks mutasi:
+${question}
+Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","category":"...","walletName":"...","date":"YYYY-MM-DD"}]`;
+                        const r = await callGeminiApi_([{ text: mPrompt }], { jsonMode: true, timeoutMs: 14000 });
+                        if (r.ok && Array.isArray(r.parsedJson)) {
+                            items = r.parsedJson.map(it => ({
+                                title: String(it.title || 'Mutasi').trim(),
+                                amount: parseAiPriceNumber(it.amount),
+                                type: it.type === 'income' ? 'income' : 'expense',
+                                category: matchCategoryByText(it.category || it.title, it.type === 'income'),
+                                walletId: matchWalletIdByText(it.walletName || question),
+                                date: normalizeIsoDate(it.date) || localIso(new Date())
+                            })).filter(it => it.amount > 0);
+                        }
+                    } catch (_) {}
+                }
+                if (!items.length) items = parseBulkMutationLinesLocally(question);
+                if (items.length >= 2) {
+                    const actId = 'act_' + Date.now();
+                    window._aiPendingActions[actId] = { kind: 'bulk_tx', items, done: false };
+                    const previewList = items.slice(0, 6).map(it => `<div class="flex justify-between text-[10px]"><span>${escapeHtml(it.title)} (${escapeHtml(it.category)})</span><span class="font-bold ${it.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">${it.type === 'income' ? '+' : '-'}${formatRp(it.amount)}</span></div>`).join('');
+                    if (loadingBubble) {
+                        loadingBubble.innerHTML = `<p class="font-bold text-sky-300">Terdeteksi ${items.length} transaksi mutasi:</p><div class="space-y-0.5 py-1 border-y border-darkborder">${previewList}${items.length > 6 ? `<p class="text-[9.5px] text-slate-400">...dan ${items.length - 6} lainnya</p>` : ''}</div><button type="button" onclick="executeAiPendingAction('${actId}', this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-bold transition">✓ Simpan Semua (${items.length})</button>`;
+                    }
+                    return;
+                }
+                if (loadingBubble) loadingBubble.remove();
+            }
+
+            const detectedAct = parseAiChatAction(question);
+            if (detectedAct) {
+                const actId = 'act_' + Date.now();
+                window._aiPendingActions[actId] = { ...detectedAct, done: false };
+                appendAiChatBubble('ai', `<p class="text-emerald-300 font-semibold">Siap dijalankan:</p><p>${escapeHtml(detectedAct.label)}</p><button type="button" onclick="executeAiPendingAction('${actId}', this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-bold transition">✓ Konfirmasi &amp; Jalankan</button>`);
+                window._aiChatHistory.push({ q: question, a: detectedAct.label });
+                if (window._aiChatHistory.length > 6) window._aiChatHistory.shift();
+                return;
+            }
+
+            const snap = buildFinancialSnapshotSummary();
+            const dynCtx = buildDynamicAiQueryContext(question, snap);
+            const health = computeFinancialHealthScore(snap);
+            const loadingBubble = appendAiChatBubble('ai', '<span class="text-slate-400"><i class="fa-solid fa-rotate fa-spin mr-1"></i>Menganalisis data keuangan Anda...</span>');
             if (btn) btn.disabled = true;
 
             try {
+                let answerText = '';
+                let answerHtml = '';
                 if (hasAnyAiKey()) {
+                    const historyTxt = (window._aiChatHistory || []).slice(-4).map(h => `User: ${h.q}\nAI: ${h.a}`).join('\n');
                     const contextStr = `Periode: ${snap.periodLabel}
+Skor Kesehatan Kas: ${health.score}/100 (${health.label} — ${health.summary})
 Dompet (${snap.walletsList.length}): ${snap.walletsList.map(w => w.name + ' ' + formatRp(w.balance) + (w.showOnDashboard ? '' : ' [non-dasbor]')).join(', ') || 'Belum ada'}
 Saldo Operasional: ${formatRp(snap.opBalance)} | Total Semua Dompet: ${formatRp(snap.totalBalance)}
-Jatah Aman Harian: ${formatRp(snap.dailyAllowance)}/hr (${snap.remainingDays} hari tersisa) | Keluar Hari Ini: ${formatRp(snap.todayExp)}
+Tanggal Hari Ini: ${snap.todayIso}
+Jatah Aman Harian: ${formatRp(snap.dailyAllowance)}/hr (${snap.remainingDays} hari tersisa) | Keluar Hari Ini: ${formatRp(snap.todayExp)} | 2 Hari Terakhir: ${formatRp(snap.last2DaysExp)} | 7 Hari Terakhir: ${formatRp(snap.last7DaysExp)}
+Pengeluaran 7 Hari Terakhir per Tanggal: ${(snap.dailyBreakdown || []).slice(0, 7).map(d => d.iso + '=' + formatRp(d.exp) + (d.titles.length ? ' [' + d.titles.join(', ') + ']' : '')).join('; ')}
+Transaksi Terbaru: ${(snap.recentTxSummary || []).join(' | ') || 'Belum ada'}
 Pemasukan Bulan Ini: ${formatRp(snap.monthInc)} | Pengeluaran Bulan Ini: ${formatRp(snap.monthExp)} (Belum lunas: ${snap.unpaidTxCount} tx)
 Top Kategori Keluar: ${snap.topCats.map(([k, v]) => k + ' ' + formatRp(v)).join(', ') || 'Belum ada'}
 Anggaran Bulanan Global: ${snap.monthlyBudget > 0 ? formatRp(snap.monthExp) + ' / ' + formatRp(snap.monthlyBudget) + ' (' + snap.monthlyBudgetPct + '%)' : 'Belum diatur'}
@@ -10580,24 +11025,40 @@ Tagihan Terdekat: ${snap.nearestDebt ? snap.nearestDebt.name + ' ' + formatRp(sn
 Transaksi Berulang Aktif (${snap.activeRecurring.length}): ${snap.activeRecurring.slice(0, 6).map(r => r.title + ' [' + r.freq + '] ' + formatRp(r.amount) + ' tgl ' + r.nextDate).join(', ') || 'Tidak ada'}
 Catatan Harian Aktif (${snap.activeNotes.length}, Est. ${formatRp(snap.notesEstTotal)}): ${snap.activeNotes.slice(0, 6).map(n => n.title + (n.date ? ' (' + n.date + ')' : '') + (n.estimatedAmount > 0 ? ' Est ' + formatRp(n.estimatedAmount) : '')).join(', ') || 'Tidak ada'}
 Tabungan (${snap.savingsList.length}): Total ${formatRp(snap.totalSavings)} (${snap.savingsList.map(s => s.name + ' ' + formatRp(s.saved) + (s.target > 0 ? '/' + formatRp(s.target) : '')).join(', ') || 'Belum ada'})
-Investasi & Aset (${snap.invList.length}): Total ${formatRp(snap.invVal)} (P/L ${formatRp(snap.invPnl)}) — ${snap.invList.slice(0, 6).map(a => (a.symbol || a.name) + ' ' + formatRp(a.val)).join(', ') || 'Belum ada'}
+Investasi & Aset (${snap.invList.length}): Total ${formatRp(snap.invVal)} (P/L ${formatRp(snap.invPnl)}), Alokasi: ${(snap.invAllocPct || []).join(', ') || '-'}
+Rincian Aset: ${snap.invList.slice(0, 8).map(a => `${a.symbol || a.name} [${a.type}] Nilai ${formatRp(a.val)} (Bobot ${a.weightPct}%, Beli ${formatRp(a.buyPrice)}, Kini ${formatRp(a.curPrice)}, P/L ${a.pnlPct >= 0 ? '+' : ''}${a.pnlPct}%)`).join(' | ') || 'Belum ada'}
+Data Pasar Terkini (Insight): Emas ${formatRp(snap.marketSnap?.goldPerGram || 0)}/gr, USD ${formatRp(snap.marketSnap?.usdIdr || 0)} | Saham: ${(snap.marketSnap?.stocks || []).join(', ') || '-'}${snap.marketSnap?.news?.length ? ' | Berita: ' + snap.marketSnap.news.join('; ') : ''}
 Kekayaan Bersih: ${formatRp(snap.netWorth)}
 Peringatan Prediksi Anggaran: ${(snap.paceWarnings || []).map(w => w.label + ' (' + w.status + ', proyeksi ' + formatRp(w.projected) + ' vs batas ' + formatRp(w.limit) + ')').join(', ') || 'Aman'}
-Simulasi Lunas Hutang: ${snap.debtPlan && snap.debtPlan.items.length ? snap.debtPlan.items.length + ' item total ' + formatRp(snap.debtPlan.totalDebt) + (snap.debtPlan.estMonths ? ', est ' + snap.debtPlan.estMonths + ' bulan' : '') : 'Bebas hutang'}`;
+Simulasi Lunas Hutang: ${snap.debtPlan && snap.debtPlan.items.length ? snap.debtPlan.items.length + ' item total ' + formatRp(snap.debtPlan.totalDebt) + (snap.debtPlan.estMonths ? ', est ' + snap.debtPlan.estMonths + ' bulan' : '') : 'Bebas hutang'}
+${dynCtx.extraContext}`;
                     const prompt = `Kamu asisten keuangan pribadi untuk aplikasi KasFlow. Jawab pertanyaan pengguna dalam bahasa Indonesia yang ringkas, praktis, dan langsung merujuk pada angka nyata berikut:
 ${contextStr}
+${historyTxt ? '\nRiwayat Percakapan Sebelumnya:\n' + historyTxt : ''}
 
-Pertanyaan: "${question}"
-Format jawaban: maksimal 4-5 kalimat atau poin singkat yang mudah dibaca di layar HP.`;
-                    const res = await callGeminiApi_([{ text: prompt }], { jsonMode: false, timeoutMs: 18000 });
+Pertanyaan terbaru: "${question}"
+Instruksi tambahan: Jika pengguna meminta saran investasi, beli/jual, atau tabungan, berikan analisis praktis berbasis profil risiko, dana darurat, bobot portofolio, serta P/L nyata di atas (sertakan catatan bahwa keputusan akhir tetap di pengguna).
+Format jawaban: maksimal 5-6 poin/kalimat padat yang mudah dibaca di layar HP.`;
+                    const wantsLiveMarketSearch = /\b(beli|jual|hold|cut loss|take profit|prospek|berita|fundamental|ihsg|bbca|bbri|rmke|antam|bitcoin|btc)\b/i.test(question) && Boolean((appState.geminiApiKey || '').trim());
+                    const res = await callGeminiApi_([{ text: prompt }], { jsonMode: false, useSearch: wantsLiveMarketSearch, timeoutMs: 18000 });
                     if (res.ok && res.text) {
-                        const formatted = escapeHtml(res.text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
-                        out.innerHTML = `<p class="text-[11px] text-purple-300 font-semibold mb-1.5">Pertanyaan: ${escapeHtml(question)}</p><div class="text-slate-200 leading-relaxed">${formatted}</div>`;
-                        return;
+                        answerText = res.text;
+                        answerHtml = escapeHtml(res.text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
                     }
                 }
-                const localHtml = generateLocalFinancialAdvice(question, snap);
-                out.innerHTML = `<p class="text-[11px] text-purple-300 font-semibold mb-1.5">Pertanyaan: ${escapeHtml(question)}</p>${localHtml}`;
+                if (!answerHtml) {
+                    if (/skor|kesehatan/i.test(question)) {
+                        answerHtml = `<p class="font-bold text-emerald-300">Skor Kesehatan Keuangan: ${health.score}/100 (${health.label})</p><p>${escapeHtml(health.summary)}. Pemasukan: ${formatRp(snap.monthInc)}, Pengeluaran: ${formatRp(snap.monthExp)}, Sisa aman setelah tagihan: ${formatRp(snap.safeCashAfterBills)}.</p>`;
+                    } else {
+                        answerHtml = generateLocalFinancialAdvice(question, snap, dynCtx);
+                    }
+                    answerText = answerHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+                }
+                if (loadingBubble) loadingBubble.innerHTML = answerHtml;
+                window._aiChatHistory.push({ q: question, a: answerText.slice(0, 320) });
+                if (window._aiChatHistory.length > 6) window._aiChatHistory.shift();
+                const out = document.getElementById('ai-advisor-output');
+                if (out) out.scrollTop = out.scrollHeight;
             } finally {
                 if (btn) btn.disabled = false;
             }
