@@ -679,7 +679,7 @@
                                 <span class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">Jatah Aman Hari Ini</span>
                                 <span id="hero-daily-status-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Hemat</span>
                             </div>
-                            <p id="hero-daily-allowance" class="text-lg sm:text-xl font-extrabold text-white tracking-tight tabular-nums mt-0.5 leading-tight">Rp 0</p>
+                            <p id="hero-daily-allowance" class="text-sm sm:text-base font-extrabold text-white tracking-tight tabular-nums mt-0.5 leading-tight">Rp 0</p>
                             <p id="hero-daily-sub" class="text-[10px] text-slate-300 mt-0.5 truncate">Sisa aman dibagi sisa hari bulan ini</p>
                         </div>
                         <button type="button" onclick="openWalletModal()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-darkbg/65 border border-emerald-500/30 text-right hover:border-emerald-400 transition">
@@ -5486,7 +5486,7 @@ function readJsonRows(ss, name) {
 
             if (allowEl) {
                 allowEl.textContent = formatRp(dailyAllowance) + '/hr';
-                allowEl.className = `text-lg sm:text-xl font-extrabold tracking-tight tabular-nums mt-0.5 leading-tight ${opBalance > 0 ? 'text-white' : 'text-rose-400'}`;
+                allowEl.className = `text-sm sm:text-base font-extrabold tracking-tight tabular-nums mt-0.5 leading-tight ${opBalance > 0 ? 'text-white' : 'text-rose-400'}`;
             }
             if (subEl) {
                 subEl.textContent = isCurrentPeriod
