@@ -7590,21 +7590,24 @@ function readJsonRows(ss, name) {
             const now = new Date();
             const dayOfMonth = now.getDate();
             const totalDays = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-            if (dayOfMonth < 2) return [];
             const periodTx = (appState.transactions || []).filter(isTxInDashboardPeriod);
-            const monthExp = periodTx.filter(t => t.type === 'expense' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const expTx = periodTx.filter(t => t.type === 'expense' && t.paid);
+            const monthExp = expTx.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const uniqueExpDays = new Set(expTx.map(t => normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)).filter(Boolean)).size;
+            const hasEnoughPattern = dayOfMonth >= 7 && expTx.length >= 4 && uniqueExpDays >= 3;
+
             const catMap = {};
-            periodTx.filter(t => t.type === 'expense' && t.paid).forEach(t => {
+            expTx.forEach(t => {
                 const k = String(t.category || 'Lainnya').trim();
                 catMap[k] = (catMap[k] || 0) + (Number(t.amount) || 0);
             });
             const warnings = [];
             const mb = Number(appState.monthlyBudget) || 0;
             if (mb > 0 && monthExp > 0) {
-                const proj = Math.round((monthExp / dayOfMonth) * totalDays);
+                const proj = Math.round((monthExp / Math.max(1, dayOfMonth)) * totalDays);
                 if (monthExp > mb) {
                     warnings.push({ label: 'Anggaran Bulanan', spent: monthExp, limit: mb, projected: proj, status: 'over' });
-                } else if (dayOfMonth >= 3 && proj > mb * 1.05) {
+                } else if (hasEnoughPattern && proj > mb * 1.05) {
                     warnings.push({ label: 'Anggaran Bulanan', spent: monthExp, limit: mb, projected: proj, status: 'pace' });
                 }
             }
@@ -7613,10 +7616,10 @@ function readJsonRows(ss, name) {
                 const lim = Number(cb[cat]) || 0;
                 const sp = catMap[cat] || 0;
                 if (lim <= 0 || sp <= 0) return;
-                const proj = Math.round((sp / dayOfMonth) * totalDays);
+                const proj = Math.round((sp / Math.max(1, dayOfMonth)) * totalDays);
                 if (sp > lim) {
                     warnings.push({ label: cat, spent: sp, limit: lim, projected: proj, status: 'over' });
-                } else if (dayOfMonth >= 3 && proj > lim * 1.08) {
+                } else if (hasEnoughPattern && proj > lim * 1.08) {
                     warnings.push({ label: cat, spent: sp, limit: lim, projected: proj, status: 'pace' });
                 }
             });
@@ -7655,33 +7658,57 @@ function readJsonRows(ss, name) {
                     monthIncTotals[ym] = (monthIncTotals[ym] || 0) + (Number(t.amount) || 0);
                 }
             });
-            const round50k = (n) => n > 0 ? Math.max(50000, Math.ceil(n / 50000) * 50000) : 0;
-            const recByCat = {};
-            let sumCatRec = 0;
-            (appState.categories || []).forEach(cat => {
-                const perMonth = monthExpByCat[cat] ? Object.values(monthExpByCat[cat]) : [];
-                if (perMonth.length > 0) {
-                    const avg = perMonth.reduce((s, v) => s + v, 0) / perMonth.length;
-                    const rec = round50k(avg * 1.05);
-                    if (rec > 0) { recByCat[cat] = rec; sumCatRec += rec; }
+
+            // Hitung juga komitmen tagihan bulanan & transaksi berulang aktif
+            const recurringByCat = {};
+            (appState.recurring || []).forEach(r => {
+                if (r.active && r.type === 'expense' && r.freq !== 'yearly') {
+                    const c = String(r.category || 'Tagihan').trim();
+                    recurringByCat[c] = (recurringByCat[c] || 0) + (Number(r.amount) || 0);
                 }
             });
+            const activeBillsTotal = (appState.debts || [])
+                .filter(d => !d.paid && (d.category === 'running' || d.category === 'short'))
+                .reduce((s, d) => s + (Number(d.amount) || 0), 0);
+
+            const round50k = (n) => n > 0 ? Math.max(50000, Math.ceil(n / 50000) * 50000) : 0;
+            const cats = Array.isArray(appState.categories) ? appState.categories : [];
+            const recByCat = {};
+            let sumCatRec = 0;
+
+            cats.forEach(cat => {
+                const perMonth = monthExpByCat[cat] ? Object.values(monthExpByCat[cat]) : [];
+                const avgHist = perMonth.length > 0 ? (perMonth.reduce((s, v) => s + v, 0) / perMonth.length) : 0;
+                const recCommit = recurringByCat[cat] || 0;
+                const billAdd = (/tagihan/i.test(cat) && activeBillsTotal > 0) ? activeBillsTotal : 0;
+                const baseVal = Math.max(avgHist * 1.05, recCommit + billAdd);
+                if (baseVal > 0) {
+                    const rec = round50k(baseVal);
+                    recByCat[cat] = rec;
+                    sumCatRec += rec;
+                }
+            });
+
             const incMonths = Object.values(monthIncTotals);
             const avgInc = incMonths.length ? (incMonths.reduce((s, v) => s + v, 0) / incMonths.length) : 0;
             const recGlobal = avgInc > 0 ? round50k(avgInc * 0.8) : sumCatRec;
             if (!recGlobal && sumCatRec === 0) {
-                showToast('Catat beberapa transaksi dulu agar AI bisa menghitung rekomendasi anggaran');
+                showToast('Belum ada pola pengeluaran/tagihan untuk dihitung. Catat beberapa transaksi dulu.');
                 return;
             }
             openBudgetModal();
             const mInp = document.getElementById('budget-modal-monthly-inp');
             if (mInp && recGlobal > 0) mInp.value = recGlobal;
+            let filledCount = 0;
             document.querySelectorAll('.cat-budget-inp').forEach(el => {
                 const c = el.dataset.cat;
-                if (c && recByCat[c]) el.value = recByCat[c];
+                if (c && recByCat[c] > 0) {
+                    el.value = recByCat[c];
+                    filledCount++;
+                }
             });
             updateBudgetModalTotal();
-            showToast('Rekomendasi AI diisi ke form! Silakan cek & klik Simpan Anggaran');
+            showToast(`Rekomendasi AI mengisi ${filledCount} kategori & batas bulanan! Cek lalu Simpan`);
         }
 
         function computeDebtPayoffPlan() {
