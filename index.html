@@ -10347,6 +10347,7 @@ function readJsonRows(ss, name) {
                     temperature: typeof opts.temperature === 'number' ? opts.temperature : (jsonMode ? 0.15 : 0.65),
                     messages: msgs
                 };
+                if (typeof opts.maxTokens === 'number') body.max_tokens = opts.maxTokens;
                 if (jsonMode) body.response_format = { type: 'json_object' };
                 const res = await fetchWithTimeout(endpoint, {
                     method: 'POST',
@@ -11112,11 +11113,25 @@ function readJsonRows(ss, name) {
         }
 
         function formatAiMarkdownHtml(rawText) {
-            return escapeHtml(String(rawText || ''))
+            const lines = String(rawText || '').replace(/\r/g, '').split('\n').filter(line => {
+                const t = line.trim();
+                if (/^-{3,}$/.test(t)) return false;
+                if (/^\|?[\s:-]+\|[\s|:-]*$/.test(t)) return false;
+                return true;
+            }).map(line => {
+                const t = line.trim();
+                if (t.startsWith('|') && t.endsWith('|')) {
+                    const cells = t.slice(1, -1).split('|').map(c => c.trim()).filter(Boolean);
+                    return cells.length ? '• ' + cells.join(' — ') : '';
+                }
+                return line.replace(/^\s*>\s?/, '');
+            });
+            return escapeHtml(lines.join('\n'))
                 .replace(/^#{1,3}\s+(.+)$/gm, '<strong class="text-sky-300">$1</strong>')
                 .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
                 .replace(/^\s*[*-]\s+/gm, '<span class="text-emerald-400 font-bold">• </span>')
                 .replace(/(^|[^\w*])\*([^\s*][^*]*?)\*(?!\w)/g, '$1<em>$2</em>')
+                .replace(/(\n<br>|\n){3,}/g, '\n\n')
                 .replace(/\n/g, '<br>');
         }
 
@@ -11215,11 +11230,14 @@ Kekayaan Bersih: ${formatRp(snap.netWorth)}
 Peringatan Prediksi Anggaran: ${(snap.paceWarnings || []).map(w => w.label + ' (' + w.status + ', proyeksi ' + formatRp(w.projected) + ' vs batas ' + formatRp(w.limit) + ')').join(', ') || 'Aman'}
 Simulasi Lunas Hutang: ${snap.debtPlan && snap.debtPlan.items.length ? snap.debtPlan.items.length + ' item total ' + formatRp(snap.debtPlan.totalDebt) + (snap.debtPlan.estMonths ? ', est ' + snap.debtPlan.estMonths + ' bulan' : '') : 'Bebas hutang'}
 ${dynCtx.extraContext}`;
-                    const systemPrompt = `Kamu adalah asisten pribadi KasFlow yang cerdas, ramah, nyambung, dan fleksibel seperti teman ngobrol yang paham keuangan.
-Aturan gaya bicara:
-1. Selalu tanggapi maksud, nada, dan konteks percakapan user secara alami terlebih dahulu. Jika user hanya basa-basi, bercanda, bereaksi ("OOh tidak bisa", "waduh", "makasih"), atau menolak saran tertentu (misal tidak mau berhenti rokok/kopi), tanggapi dengan santai, empatik, atau tawarkan kompromi realistis — JANGAN mengulang ceramah atau memuntahkan ulang daftar angka saldo/tagihan yang sudah dibahas sebelumnya!
-2. Jika user bertanya topik umum di luar keuangan, jawab dengan cerdas dan membantu tanpa memaksakan angka keuangan.
-3. Jika user bertanya tentang kondisi keuangan, anggaran, tagihan, tabungan, atau saran investasi/beli/jual/alokasi dana, gunakan data nyata KasFlow di bawah ini secara akurat, ringkas, dan mudah dibaca di layar HP (sertakan catatan keputusan akhir tetap di pengguna untuk saran investasi).
+                    const systemPrompt = `Kamu adalah asisten pribadi KasFlow yang ramah, santai, cerdas, dan nyambung seperti teman ngobrol di WhatsApp yang paham keuangan.
+Aturan gaya bicara & format (WAJIB DIPATUHI):
+1. DILARANG membuat tabel Markdown (|...|), garis pemisah (---), atau laporan panjang bertele-tele. Tulis ringkas untuk layar HP: maksimal 2–3 paragraf pendek atau maksimal 4 poin singkat saja, langsung ke inti!
+2. Gunakan bahasa Indonesia yang natural, hangat, tidak kaku (boleh pakai "kamu", sapaan santai, dan kalimat mengalir seperti manusia).
+3. Selalu tanggapi maksud & nada user terlebih dahulu. Jika user hanya basa-basi, bercanda, atau menolak saran tertentu, tanggapi dengan santai/empatik atau ajak kompromi — JANGAN mengulang ceramah atau memuntahkan ulang daftar saldo/tagihan yang sudah dibahas!
+4. Jika user bertanya topik umum di luar keuangan, jawab langsung tanpa memaksakan angka keuangan.
+5. Jika user bertanya data keuangan, anggaran, tagihan, tabungan, atau saran investasi/beli/jual, gunakan angka nyata KasFlow di bawah ini secara akurat & padat (tambahkan 1 kalimat singkat bahwa keputusan akhir tetap di tangan pengguna untuk saran investasi).
+Contoh gaya balasan santai yang diharapkan: "Wah, pengeluaran tgl 1 kemarin lumayan bikin dompet sesak napas ya. Sisanya tinggal Rp 1,17 jt buat 10 hari ke depan—mau kita rem bagian mana dulu nih?"
 
 Data Keuangan Pengguna Saat Ini (gunakan hanya bila relevan):
 ${contextStr}`;
@@ -11239,7 +11257,8 @@ ${contextStr}`;
                         timeoutMs: 18000,
                         systemPrompt,
                         messages,
-                        temperature: 0.65,
+                        temperature: 0.78,
+                        maxTokens: 450,
                         thinkingBudget: isHeavyAnalysis ? 512 : 0
                     });
                     if (res.ok && res.text) {
