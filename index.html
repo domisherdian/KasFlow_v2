@@ -80,6 +80,11 @@
         .fa-arrow-trend-up{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 7l-8.5 8.5-5-5L2 17M16 7h6v6'/%3E%3C/svg%3E")}
         .fa-arrow-trend-down{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 17l-8.5-8.5-5 5L2 7M16 17h6v-6'/%3E%3C/svg%3E")}
         .fa-camera-retro{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 4h-5L7 7H4a2 2 0 00-2 2v9a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2h-3zM15 13a3 3 0 11-6 0 3 3 0 016 0'/%3E%3C/svg%3E")}
+        .fa-pencil{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 3a2.83 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5zM15 5l4 4'/%3E%3C/svg%3E")}
+        .fa-note-sticky{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 3H5a2 2 0 00-2 2v14a2 2 0 002 2h10l6-6V5a2 2 0 00-2-2zM15 21v-5a1 1 0 011-1h5'/%3E%3C/svg%3E")}
+        .fa-thumbtack{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16a1 1 0 001 1h12a1 1 0 001-1v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V7a1 1 0 011-1 2 2 0 000-4H8a2 2 0 000 4 1 1 0 011 1z'/%3E%3C/svg%3E")}
+        .fa-check{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E")}
+        .fa-rotate-left{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8M3 3v5h5'/%3E%3C/svg%3E")}
         html { font-size: 17px; }
         body {
             background-color: #090d16;
@@ -588,6 +593,10 @@
                             <button onclick="switchTab('budgets'); closeSidebarMobile();" id="side-budgets" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <i class="fa-solid fa-chart-simple w-3.5 text-center"></i><span>Kategori & Anggaran</span>
                             </button>
+                            <button onclick="switchTab('notes'); closeSidebarMobile();" id="side-notes" class="side-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
+                                <span class="flex items-center gap-2.5"><i class="fa-solid fa-note-sticky w-3.5 text-center"></i><span>Catatan Harian</span></span>
+                                <span id="side-notes-badge" class="hidden text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 tabular-nums">0</span>
+                            </button>
                         </nav>
                     </div>
                     <div>
@@ -687,7 +696,7 @@
                                 <span id="hero-daily-status-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Hemat</span>
                             </div>
                             <p id="hero-daily-allowance" class="text-sm sm:text-base font-extrabold text-white tracking-tight tabular-nums mt-0.5 leading-tight">Rp 0</p>
-                            <p id="hero-daily-sub" class="text-[10px] text-slate-300 mt-0.5 truncate">Sisa aman dibagi sisa hari bulan ini</p>
+                            <p id="hero-daily-sub" onclick="handleHeroNoteClick()" style="touch-action:none" class="text-[10px] text-slate-300 mt-3 truncate cursor-pointer hover:text-emerald-300 transition select-none" title="Geser untuk ganti catatan, ketuk untuk buka"><i class="fa-solid fa-note-sticky text-[9px] text-emerald-400 mr-1.5"></i>Catatan Harian • Tulis rencana →</p>
                         </div>
                         <button type="button" onclick="openWalletModal()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-darkbg/65 border border-emerald-500/30 text-right hover:border-emerald-400 transition">
                             <span class="block text-[9px] font-medium text-slate-400">Saldo Operasional</span>
@@ -1211,6 +1220,55 @@
                 </div>
             </div>
 
+            <!-- VIEW: CATATAN HARIAN & AGENDA -->
+            <div id="view-notes" class="hidden space-y-2">
+                <div class="grid grid-cols-2 gap-2 items-stretch">
+                    <div class="page-summary-card !border-amber-500/25 !min-h-[60px] !py-2 !px-2.5">
+                        <span class="text-[9.5px] font-semibold text-amber-400 uppercase tracking-wide">Catatan Aktif</span>
+                        <p id="notes-page-active-count" class="text-xs sm:text-sm font-bold text-white leading-tight mt-0.5 truncate tabular-nums">0 catatan</p>
+                        <span id="notes-page-today-sub" class="text-[9.5px] text-slate-400 truncate mt-0.5">0 hari ini • 0 mendatang</span>
+                    </div>
+                    <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5">
+                        <span class="text-[9.5px] font-semibold text-sky-400 uppercase tracking-wide">Estimasi Rencana</span>
+                        <p id="notes-page-est-total" class="text-xs sm:text-sm font-bold text-sky-300 leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
+                        <span id="notes-page-est-sub" class="text-[9.5px] text-slate-400 truncate mt-0.5">Dari catatan berbiaya</span>
+                    </div>
+                </div>
+
+                <!-- Tulis Catatan Cepat -->
+                <div class="page-section-card !border-emerald-500/25 !p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-xs font-extrabold text-white">Catatan Harian &amp; Rencana</h3>
+                            <p class="text-[9.5px] text-slate-400 mt-0.5">Agenda, rencana bayar (SPP/konser), atau catatan santai harian</p>
+                        </div>
+                        <button type="button" onclick="openNoteModal()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold shrink-0 transition">+ Buat</button>
+                    </div>
+                    <form onsubmit="quickAddDailyNote(event)" class="space-y-1.5 sm:space-y-0 sm:flex sm:items-center sm:gap-1.5">
+                        <input type="text" id="quick-note-title" required placeholder="Misal: Mlm ini jalan ke mall / Tgl 25 konser..." class="w-full sm:flex-1 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <input type="date" id="quick-note-date" class="flex-1 sm:w-[122px] px-2 py-1.5 text-[10.5px] rounded-lg bg-darkinput border border-darkborder text-slate-200 focus:border-emerald-500 outline-none">
+                            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold shrink-0 transition">Simpan</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Filter & Daftar Catatan -->
+                <div class="page-section-card !p-3 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar">
+                            <button type="button" onclick="setNotesFilter('active')" id="nfilter-active" class="nfilter-btn px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white transition">Aktif</button>
+                            <button type="button" onclick="setNotesFilter('today')" id="nfilter-today" class="nfilter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-darkinput text-slate-400 hover:text-white transition">Hari Ini</button>
+                            <button type="button" onclick="setNotesFilter('upcoming')" id="nfilter-upcoming" class="nfilter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-darkinput text-slate-400 hover:text-white transition">Mendatang</button>
+                            <button type="button" onclick="setNotesFilter('done')" id="nfilter-done" class="nfilter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-darkinput text-slate-400 hover:text-white transition">Selesai</button>
+                            <button type="button" onclick="setNotesFilter('all')" id="nfilter-all" class="nfilter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-darkinput text-slate-400 hover:text-white transition">Semua</button>
+                        </div>
+                        <input type="text" id="notes-search-input" oninput="renderDailyNotesPage()" placeholder="Cari catatan..." class="w-full sm:w-44 px-2.5 py-1 text-[10.5px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                    </div>
+                    <div id="notes-list" class="space-y-1.5"></div>
+                </div>
+            </div>
+
             <div id="view-settings" class="hidden space-y-2">
                 <div class="page-section-card !border-sky-500/25 !p-3 flex items-center justify-between gap-2">
                     <div class="min-w-0">
@@ -1639,6 +1697,63 @@
         </form>
     </div>
 
+    <!-- MODAL TAMBAH / EDIT CATATAN HARIAN -->
+    <div id="note-modal" onclick="if(event.target === this) closeNoteModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="saveDailyNoteModal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
+            <div class="w-10 h-1 rounded-full bg-slate-600/60 mx-auto sm:hidden"></div>
+            <div class="flex items-center justify-between pb-2 border-b border-darkborder">
+                <div>
+                    <h3 id="note-modal-title" class="text-sm font-bold text-white">Tambah Catatan Harian</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Agenda, rencana bayar, atau pengingat santai</p>
+                </div>
+                <button type="button" onclick="closeNoteModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="hidden" id="edit-note-id" value="">
+            <div class="space-y-1">
+                <label class="text-[10px] font-semibold text-slate-300">Judul Catatan</label>
+                <input type="text" id="note-inp-title" required placeholder="Misal: Konser di GBK, Bayar SPP Sekolah, Jalan ke mall..." class="w-full bg-darkinput border border-darkborder rounded-xl px-3 py-2 text-xs font-semibold text-white focus:border-emerald-500 outline-none">
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+                <button type="button" onclick="selectNoteTag('casual')" id="ntag-casual" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10.5px] font-bold transition bg-emerald-500/20 border-emerald-500/50 text-emerald-300">📝 Santai</button>
+                <button type="button" onclick="selectNoteTag('event')" id="ntag-event" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10.5px] font-semibold transition bg-darkinput border-darkborder text-slate-400">📅 Agenda</button>
+                <button type="button" onclick="selectNoteTag('plan')" id="ntag-plan" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10.5px] font-semibold transition bg-darkinput border-darkborder text-slate-400">💳 Rencana</button>
+            </div>
+            <input type="hidden" id="note-inp-tag" value="casual">
+            <div class="grid grid-cols-2 gap-2">
+                <div class="space-y-1">
+                    <label class="text-[10px] font-semibold text-slate-300">Tanggal Target</label>
+                    <input type="date" id="note-inp-date" class="w-full bg-darkinput border border-darkborder rounded-xl px-2.5 py-1.5 text-xs text-white focus:border-emerald-500 outline-none">
+                </div>
+                <div class="space-y-1">
+                    <label class="text-[10px] font-semibold text-slate-300">Estimasi Biaya (Opsional)</label>
+                    <div class="relative">
+                        <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">Rp</span>
+                        <input type="number" inputmode="numeric" min="0" id="note-inp-amount" placeholder="0" class="w-full bg-darkinput border border-darkborder rounded-xl pl-7 pr-2.5 py-1.5 text-xs font-bold text-white focus:border-emerald-500 outline-none">
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap text-[9.5px]">
+                <button type="button" onclick="setNoteQuickDate(0)" class="px-2 py-0.5 rounded-md bg-darkinput border border-darkborder text-slate-300 hover:text-emerald-300">Hari Ini</button>
+                <button type="button" onclick="setNoteQuickDate(1)" class="px-2 py-0.5 rounded-md bg-darkinput border border-darkborder text-slate-300 hover:text-emerald-300">Besok</button>
+                <button type="button" onclick="setNoteQuickDate(7)" class="px-2 py-0.5 rounded-md bg-darkinput border border-darkborder text-slate-300 hover:text-emerald-300">+7 Hari</button>
+                <button type="button" onclick="setNoteQuickDate('nextmonth')" class="px-2 py-0.5 rounded-md bg-darkinput border border-darkborder text-slate-300 hover:text-emerald-300">Bulan Depan</button>
+                <button type="button" onclick="setNoteQuickDate('')" class="px-2 py-0.5 rounded-md bg-darkinput border border-darkborder text-slate-400 hover:text-rose-300">Tanpa Tgl</button>
+            </div>
+            <div class="space-y-1">
+                <label class="text-[10px] font-semibold text-slate-300">Detail / Catatan Tambahan (Opsional)</label>
+                <textarea id="note-inp-detail" rows="2" placeholder="Lokasi, jam, atau pengingat tambahan..." class="w-full bg-darkinput border border-darkborder rounded-xl px-3 py-2 text-xs text-white focus:border-emerald-500 outline-none resize-none"></textarea>
+            </div>
+            <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
+                <input type="checkbox" id="note-inp-pinned" class="rounded border-darkborder bg-darkinput text-emerald-500 focus:ring-0">
+                <span>📌 Pin ke bagian atas &amp; prioritaskan tampil di Dasbor</span>
+            </label>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" onclick="closeNoteModal()" class="py-2 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white text-xs font-semibold transition">Batal</button>
+                <button type="submit" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow transition">Simpan Catatan</button>
+            </div>
+        </form>
+    </div>
+
     <!-- MODAL ATUR BATAS ANGGARAN (BULANAN & PER KATEGORI) -->
     <div id="budget-modal" onclick="if(event.target === this) closeBudgetModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
         <form onsubmit="saveCategoryBudgets(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
@@ -1781,7 +1896,7 @@
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="recurring-modal-title" class="text-sm font-bold text-white">Transaksi Berulang</h3>
-                    <p id="recurring-modal-sub" class="text-[10px] text-slate-400 mt-0.5">Dicatat otomatis tiap bulan</p>
+                    <p id="recurring-modal-sub" class="text-[10px] text-slate-400 mt-0.5">Dicatat otomatis tiap bulan atau tahun</p>
                 </div>
                 <button type="button" onclick="closeRecurringModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -1799,7 +1914,25 @@
                 <select id="rc-type" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none"><option value="expense">Pengeluaran</option><option value="income">Pemasukan</option></select>
             </div>
             <div>
-                <label class="block text-[10px] font-semibold text-slate-300 mb-1">Tanggal Tiap Bulan</label>
+                <label class="block text-[10px] font-semibold text-slate-300 mb-1">Frekuensi</label>
+                <select id="rc-freq" onchange="toggleRecurringFreqFields()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                    <option value="monthly">Tiap Bulan</option>
+                    <option value="yearly">Tiap Tahun (Tahunan)</option>
+                </select>
+            </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+            <div id="rc-month-wrap" class="hidden">
+                <label class="block text-[10px] font-semibold text-slate-300 mb-1">Bulan Pembayaran</label>
+                <select id="rc-month" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                    <option value="1">Januari</option><option value="2">Februari</option><option value="3">Maret</option>
+                    <option value="4">April</option><option value="5">Mei</option><option value="6">Juni</option>
+                    <option value="7">Juli</option><option value="8">Agustus</option><option value="9">September</option>
+                    <option value="10">Oktober</option><option value="11">November</option><option value="12">Desember</option>
+                </select>
+            </div>
+            <div id="rc-day-wrap" class="col-span-2">
+                <label id="rc-day-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Tanggal Tiap Bulan</label>
                 <input type="number" inputmode="numeric" id="rc-day" required min="1" max="31" placeholder="1-31" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
             </div>
@@ -2124,6 +2257,7 @@
             transactions: [],
             savings: [],
             recurring: [],
+            dailyNotes: [],
             investments: [],
             debts: [
                 { id: 'd_r1', category: 'running', name: 'Bank Mandiri (Cicilan)', amount: 441670, dueDate: getRelativeDate(10), remainingMonths: 1, paid: false },
@@ -2200,6 +2334,7 @@
                     parsed.notifLeadDays = Math.max(1, Math.min(365, Number(parsed.notifLeadDays) || 7));
                     if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) parsed.categories = [...DEFAULT_CATEGORIES];
                     parsed.monthlyBudget = Math.max(0, Math.round(Number(parsed.monthlyBudget) || 0));
+                    if (!Array.isArray(parsed.dailyNotes)) parsed.dailyNotes = [];
                     const rawBudgets = (parsed.categoryBudgets && typeof parsed.categoryBudgets === 'object' && !Array.isArray(parsed.categoryBudgets)) ? parsed.categoryBudgets : {};
                     const cleanBudgets = {};
                     Object.keys(rawBudgets).forEach(k => {
@@ -2485,10 +2620,11 @@
         }
 
         function isOverlayOpen() {
-            return isVisibleOverlay('budget-modal') || isVisibleOverlay('reconcile-modal') || isVisibleOverlay('quick-presets-modal') || isVisibleOverlay('ai-advisor-modal') || isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('savings-modal') || isVisibleOverlay('savings-move-modal') || isVisibleOverlay('recurring-modal') || isVisibleOverlay('inv-modal') || isVisibleOverlay('inv-action-modal') || isVisibleOverlay('inv-history-modal') || isVisibleOverlay('confirm-action-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
+            return isVisibleOverlay('note-modal') || isVisibleOverlay('budget-modal') || isVisibleOverlay('reconcile-modal') || isVisibleOverlay('quick-presets-modal') || isVisibleOverlay('ai-advisor-modal') || isVisibleOverlay('wallet-modal') || isVisibleOverlay('input-modal') || isVisibleOverlay('pay-debt-modal') || isVisibleOverlay('savings-modal') || isVisibleOverlay('savings-move-modal') || isVisibleOverlay('recurring-modal') || isVisibleOverlay('inv-modal') || isVisibleOverlay('inv-action-modal') || isVisibleOverlay('inv-history-modal') || isVisibleOverlay('confirm-action-modal') || isVisibleOverlay('notif-drawer') || isSidebarOpenMobile();
         }
 
         function closeTopOverlay() {
+            if (isVisibleOverlay('note-modal')) { closeNoteModal(); return true; }
             if (isVisibleOverlay('budget-modal')) { closeBudgetModal(); return true; }
             if (isVisibleOverlay('reconcile-modal')) { closeReconcileModal(); return true; }
             if (isVisibleOverlay('quick-presets-modal')) { closeQuickPresetsModal(); return true; }
@@ -2629,7 +2765,7 @@
 
         function switchTab(tabName, skipStack = false, swipeDir = 0) {
             currentActiveTab = tabName;
-            ['dashboard', 'cfmonthly', 'debts', 'transactions', 'savings', 'recurring', 'investments', 'wallets', 'budgets', 'settings'].forEach(v => {
+            ['dashboard', 'cfmonthly', 'debts', 'transactions', 'savings', 'recurring', 'investments', 'wallets', 'budgets', 'notes', 'settings'].forEach(v => {
                 const el = document.getElementById('view-' + v);
                 if (el) {
                     el.classList.add('hidden');
@@ -4151,6 +4287,7 @@ Balas HANYA JSON object: {"merchant":"Nama toko/transaksi","total":12345,"date":
                 categoryBudgets: appState.categoryBudgets || {},
                 savings: appState.savings || [],
                 recurring: appState.recurring || [],
+                dailyNotes: appState.dailyNotes || [],
                 investments: appState.investments || []
             };
         }
@@ -4845,6 +4982,7 @@ function readJsonRows(ss, name) {
                 }
                 if (Array.isArray(data.categories) && data.categories.length > 0) appState.categories = data.categories;
                 if (data.monthlyBudget !== undefined) appState.monthlyBudget = Math.max(0, Math.round(Number(data.monthlyBudget) || 0));
+                if (Array.isArray(data.dailyNotes)) appState.dailyNotes = data.dailyNotes;
                 if (data.categoryBudgets && typeof data.categoryBudgets === 'object' && !Array.isArray(data.categoryBudgets)) {
                     const cb = {};
                     Object.keys(data.categoryBudgets).forEach(k => {
@@ -5108,7 +5246,7 @@ function readJsonRows(ss, name) {
 
         function renderAll() {
             renderSidebarBackupStatus();
-            try { renderSavings(); renderRecurring(); renderInvestments(); } catch (e) { console.error(e); }
+            try { renderSavings(); renderRecurring(); renderInvestments(); renderDailyNotesPage(); } catch (e) { console.error(e); }
             const totalBalance = appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
             const dashWallets = appState.wallets.filter(w => w.showOnDashboard !== false);
             const dashBalance = dashWallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
@@ -5239,16 +5377,29 @@ function readJsonRows(ss, name) {
             const notifUpcomingDebts = allActiveDatedDebts
                 .filter(d => Boolean(d.dueDate) && d.daysLeft <= notifLeadDays);
 
+            const currentYm = localIso(new Date()).slice(0, 7);
+            const notifUpcomingNotes = (appState.dailyNotes || [])
+                .filter(n => !n.done && n.date)
+                .map(n => ({ ...n, daysLeft: getDaysUntil(n.date), isPaymentMonth: Boolean(n.repeatYearly && String(n.date).slice(0, 7) === currentYm) }))
+                .filter(n => n.daysLeft <= 3 || n.isPaymentMonth)
+                .sort((a, b) => a.daysLeft - b.daysLeft);
+            const notifYearlyRecurring = (appState.recurring || [])
+                .filter(r => r.active && r.freq === 'yearly' && r.nextDate && String(r.nextDate).slice(0, 7) === currentYm)
+                .map(r => ({ ...r, daysLeft: getDaysUntil(r.nextDate) }))
+                .sort((a, b) => a.daysLeft - b.daysLeft);
+
+            const totalNotifCount = notifUpcomingDebts.length + notifUpcomingNotes.length + notifYearlyRecurring.length;
+
             const badge = document.getElementById('notif-badge');
             const bottomBadge = document.getElementById('bottom-notif-badge');
-            if (notifUpcomingDebts.length > 0) {
-                badge.textContent = notifUpcomingDebts.length; badge.classList.remove('hidden');
-                if (bottomBadge) { bottomBadge.textContent = notifUpcomingDebts.length; bottomBadge.classList.remove('hidden'); }
+            if (totalNotifCount > 0) {
+                badge.textContent = totalNotifCount; badge.classList.remove('hidden');
+                if (bottomBadge) { bottomBadge.textContent = totalNotifCount; bottomBadge.classList.remove('hidden'); }
             } else {
                 badge.classList.add('hidden');
                 if (bottomBadge) bottomBadge.classList.add('hidden');
             }
-            syncHomeScreenBadge(notifUpcomingDebts.length);
+            syncHomeScreenBadge(totalNotifCount);
 
             const renderUpcomingItem = (d, idx = 0, isDashboard = false) => {
                 const labelName = escapeHtml(d.displayName || d.name || d.title || 'Item Tanpa Nama');
@@ -5310,9 +5461,39 @@ function readJsonRows(ss, name) {
 
 
 
-            document.getElementById('notif-full-list').innerHTML = notifUpcomingDebts.length
-                ? notifUpcomingDebts.map((d, i) => renderUpcomingItem(d, i)).join('')
-                : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada tagihan dalam ${notifLeadDays} hari ke depan.</p>`;
+            const noteNotifHtml = notifUpcomingNotes.map(n => {
+                const when = n.daysLeft < 0 ? `Terlewat ${Math.abs(n.daysLeft)} hr` : n.daysLeft === 0 ? 'Hari ini' : (n.isPaymentMonth ? `Bulan Pembayaran • ${n.daysLeft} hr lagi` : `${n.daysLeft} hari lagi`);
+                const estTxt = Number(n.estimatedAmount) > 0 ? ` • Est. ${formatRp(n.estimatedAmount)}` : '';
+                const yrTag = n.repeatYearly ? '<span class="ml-1 text-[9px] px-1 py-0.5 rounded bg-purple-500/20 text-purple-300 font-semibold">Tahunan</span>' : '';
+                return `
+                    <div class="py-1.5 flex items-center justify-between gap-2 border-b border-darkborder">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-semibold text-amber-300 truncate">${n.repeatYearly ? '🔁' : '📝'} ${escapeHtml(n.title)}${yrTag}</p>
+                            <span class="text-[10px] text-slate-400">${formatDateId(n.date)} (${when})${estTxt}</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="toggleDailyNoteDone('${n.id}')" class="px-2 py-1 rounded-md bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white text-[10px] font-semibold transition">Selesai</button>
+                            <button onclick="closeNotifDrawer(); switchTab('notes');" class="px-2 py-1 rounded-md bg-darkbg border border-darkborder text-slate-300 hover:text-white text-[10px]">Buka</button>
+                        </div>
+                    </div>`;
+            }).join('');
+            const yearlyRecNotifHtml = notifYearlyRecurring.map(r => {
+                const when = r.daysLeft < 0 ? `Lewat ${Math.abs(r.daysLeft)} hr` : r.daysLeft === 0 ? 'Hari ini' : `${r.daysLeft} hari lagi`;
+                return `
+                    <div class="py-1.5 flex items-center justify-between gap-2 border-b border-darkborder">
+                        <div class="min-w-0 flex-1">
+                            <p class="text-xs font-semibold text-purple-300 truncate">🔁 ${escapeHtml(r.title)} <span class="ml-1 text-[9px] px-1 py-0.5 rounded bg-purple-500/20 text-purple-200 font-semibold">Tahunan • Bulan Pembayaran</span></p>
+                            <span class="text-[10px] text-slate-400">${formatDateId(r.nextDate)} (${when}) • ${formatRp(r.amount)}</span>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="triggerRecurringNow('${r.id}'); closeNotifDrawer();" class="px-2 py-1 rounded-md bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white text-[10px] font-semibold transition">Catat</button>
+                            <button onclick="closeNotifDrawer(); switchTab('recurring');" class="px-2 py-1 rounded-md bg-darkbg border border-darkborder text-slate-300 hover:text-white text-[10px]">Buka</button>
+                        </div>
+                    </div>`;
+            }).join('');
+            document.getElementById('notif-full-list').innerHTML = (yearlyRecNotifHtml || noteNotifHtml || notifUpcomingDebts.length)
+                ? yearlyRecNotifHtml + noteNotifHtml + notifUpcomingDebts.map((d, i) => renderUpcomingItem(d, i)).join('')
+                : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada tagihan atau jadwal dalam ${notifLeadDays} hari ke depan.</p>`;
 
             const renderTxRow = (t, idx = 0, compact = false) => {
                 const isTrf = t.type === 'transfer' || t.isTransfer;
@@ -5667,9 +5848,26 @@ function readJsonRows(ss, name) {
                 allowEl.className = `text-sm sm:text-base font-extrabold tracking-tight tabular-nums mt-0.5 leading-tight ${opBalance > 0 ? 'text-white' : 'text-rose-400'}`;
             }
             if (subEl) {
-                subEl.textContent = isCurrentPeriod
-                    ? `Untuk ${remainingDays} hari tersisa bulan ini`
-                    : `Untuk ${remainingDays} hari pada ${formatDashboardPeriodLabel()}`;
+                bindHeroNoteSwipe(subEl);
+                const sorted = getSortedActiveHeroNotes(todayIso);
+                if (sorted.length > 0) {
+                    const idx = ((window._heroNoteIndex || 0) % sorted.length + sorted.length) % sorted.length;
+                    window._heroNoteIndex = idx;
+                    const top = sorted[idx];
+                    const counterTxt = sorted.length > 1 ? `(${idx + 1}/${sorted.length}) • ` : '';
+                    const iconHtml = top.pinned
+                        ? '<i class="fa-solid fa-thumbtack text-[9px] text-amber-300 mr-1.5"></i>'
+                        : '<i class="fa-solid fa-note-sticky text-[9px] text-emerald-400 mr-1.5"></i>';
+                    let whenTxt = '';
+                    if (top.date === todayIso) whenTxt = 'Hari ini: ';
+                    else if (top.date) whenTxt = `${formatDateId(top.date).replace(/\s+\d{4}$/, '')}: `;
+                    subEl.innerHTML = `${iconHtml}${escapeHtml(counterTxt + whenTxt + top.title)}`;
+                    subEl.className = `text-[10px] mt-3 truncate cursor-pointer hover:text-emerald-300 transition select-none ${top.date === todayIso ? 'text-amber-300 font-semibold' : 'text-slate-300'}`;
+                } else {
+                    window._heroNoteIndex = 0;
+                    subEl.innerHTML = '<i class="fa-solid fa-note-sticky text-[9px] text-emerald-400 mr-1.5"></i>Catatan Harian • Tulis rencana →';
+                    subEl.className = 'text-[10px] text-slate-300 mt-3 truncate cursor-pointer hover:text-emerald-300 transition select-none';
+                }
             }
             if (opEl) opEl.textContent = formatRp(opBalance);
             if (safeEl) {
@@ -5820,7 +6018,8 @@ function readJsonRows(ss, name) {
         }
 
         async function fetchStockSnapshotWithChange(yfSym) {
-            const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=2d`;
+            const cleanSym = yfSym === '^JKSE' ? 'IHSG' : yfSym.replace(/\.JK$/i, '').toUpperCase();
+            const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=5d`;
             const proxies = [
                 { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false },
                 { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl)}`, wrapped: true },
@@ -5832,31 +6031,69 @@ function readJsonRows(ss, name) {
                     if (!res.ok) continue;
                     let data = await res.json();
                     if (item.wrapped && data && typeof data.contents === 'string') data = JSON.parse(data.contents);
-                    const meta = data?.chart?.result?.[0]?.meta;
+                    const result0 = data?.chart?.result?.[0];
+                    const meta = result0?.meta;
                     if (!meta) continue;
                     const price = Number(meta.regularMarketPrice || 0);
-                    const prev = Number(meta.chartPreviousClose || meta.previousClose || price);
+                    const closes = (result0?.indicators?.quote?.[0]?.close || []).filter(v => typeof v === 'number' && !Number.isNaN(v) && v > 0);
+                    const prevFromCloses = closes.length >= 2 ? closes[closes.length - 2] : 0;
+                    const prev = Number(meta.previousClose || meta.chartPreviousClose || prevFromCloses || price);
                     if (price > 0) {
                         const pct = prev > 0 ? ((price - prev) / prev) * 100 : 0;
                         return {
-                            symbol: yfSym === '^JKSE' ? 'IHSG' : yfSym.replace(/\.JK$/i, ''),
-                            price: yfSym === '^JKSE' ? Math.round(price) : Math.round(price),
+                            symbol: cleanSym,
+                            price: Math.round(price),
                             changePct: Number(pct.toFixed(2)),
                             currency: meta.currency || 'IDR'
                         };
                     }
                 } catch (e) {}
             }
+            // Google Finance fallback for IDX (.JK) tickers so daily % matches Google Finance
+            if (/\.JK$/i.test(yfSym)) {
+                const gfUrl = `https://www.google.com/finance/quote/${encodeURIComponent(cleanSym)}:IDX`;
+                const gfProxies = [
+                    { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(gfUrl)}`, wrapped: false },
+                    { url: `https://api.allorigins.win/get?url=${encodeURIComponent(gfUrl)}`, wrapped: true }
+                ];
+                for (const item of gfProxies) {
+                    try {
+                        const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 6000);
+                        if (!res.ok) continue;
+                        let htmlText = item.wrapped ? (await res.json())?.contents : await res.text();
+                        if (!htmlText || typeof htmlText !== 'string') continue;
+                        const lastM = htmlText.match(/data-last-price="([0-9.,]+)"/);
+                        const prevM = htmlText.match(/data-previous-close="([0-9.,]+)"/);
+                        const pctM = htmlText.match(/data-percent-change="(-?[0-9.,]+)"/);
+                        const price = lastM ? Number(lastM[1].replace(/,/g, '')) : 0;
+                        const prev = prevM ? Number(prevM[1].replace(/,/g, '')) : 0;
+                        if (price > 0) {
+                            let pctVal = null;
+                            if (pctM) {
+                                pctVal = Number(pctM[1].replace(/,/g, ''));
+                            } else if (prev > 0) {
+                                pctVal = ((price - prev) / prev) * 100;
+                            }
+                            return {
+                                symbol: cleanSym,
+                                price: Math.round(price),
+                                changePct: (pctVal !== null && !Number.isNaN(pctVal)) ? Number(pctVal.toFixed(2)) : null,
+                                currency: 'IDR'
+                            };
+                        }
+                    } catch (e) {}
+                }
+            }
             const sheetUrl = (appState.sheetUrl || '').trim();
             if (sheetUrl && yfSym !== '^JKSE') {
                 try {
-                    const cleanSym = yfSym.replace(/\.JK$/i, '');
                     const sep = sheetUrl.includes('?') ? '&' : '?';
                     const res = await fetchWithTimeout(`${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(cleanSym)}`, { cache: 'no-store' }, 8000);
                     if (res.ok) {
                         const d = await res.json();
                         const pr = Math.round(Number(d.googleFinancePrice || d.price || 0));
-                        if (pr > 0) return { symbol: cleanSym.toUpperCase(), price: pr, changePct: 0, currency: d.currency || 'IDR' };
+                        const hasPct = d.changePct !== undefined && d.changePct !== null && !Number.isNaN(Number(d.changePct));
+                        if (pr > 0) return { symbol: cleanSym, price: pr, changePct: hasPct ? Number(Number(d.changePct).toFixed(2)) : null, currency: d.currency || 'IDR' };
                     }
                 } catch (e) {}
             }
@@ -5883,11 +6120,16 @@ function readJsonRows(ss, name) {
 
             const stockTickerText = stocks.length
                 ? stocks.map(st => {
-                    const up = st.changePct >= 0;
+                    const pStr = st.symbol === 'IHSG' ? st.price.toLocaleString('id-ID') : formatRp(st.price);
+                    const hasPct = st.changePct !== null && st.changePct !== undefined && !Number.isNaN(Number(st.changePct));
+                    if (!hasPct) {
+                        return `<span class="font-semibold text-white">${escapeHtml(st.symbol)}</span> <span class="tabular-nums">${pStr}</span>`;
+                    }
+                    const pctNum = Number(st.changePct);
+                    const up = pctNum >= 0;
                     const arrow = up ? '▲' : '▼';
                     const col = up ? 'text-emerald-400' : 'text-rose-400';
-                    const pStr = st.symbol === 'IHSG' ? st.price.toLocaleString('id-ID') : formatRp(st.price);
-                    return `<span class="font-semibold text-white">${escapeHtml(st.symbol)}</span> <span class="tabular-nums">${pStr}</span> <span class="${col} font-bold tabular-nums">${arrow}${Math.abs(st.changePct).toFixed(2)}%</span>`;
+                    return `<span class="font-semibold text-white">${escapeHtml(st.symbol)}</span> <span class="tabular-nums">${pStr}</span> <span class="${col} font-bold tabular-nums">${arrow}${Math.abs(pctNum).toFixed(2)}%</span>`;
                 }).join(' <span class="text-slate-500">•</span> ')
                 : `<span class="text-slate-400">${cache.loading ? 'Memuat pergerakan saham...' : 'IHSG & Saham IDX'}</span>`;
 
@@ -6047,8 +6289,7 @@ function readJsonRows(ss, name) {
                             if (!seenSym.has(clean)) { mergedList.push(liveSt); seenSym.add(clean); }
                         } else if (!seenSym.has(clean) && (Number(a.currentPrice) || Number(a.buyPrice)) > 0) {
                             const pVal = Math.round(Number(a.currentPrice) || Number(a.buyPrice));
-                            const pct = a.buyPrice > 0 ? (((pVal - a.buyPrice) / a.buyPrice) * 100) : 0;
-                            mergedList.push({ symbol: clean, price: pVal, changePct: Number(pct.toFixed(2)), currency: 'IDR' });
+                            mergedList.push({ symbol: clean, price: pVal, changePct: null, currency: 'IDR' });
                             seenSym.add(clean);
                         }
                     }
@@ -6445,6 +6686,408 @@ function readJsonRows(ss, name) {
                 }
             }
             return '';
+        }
+
+        let currentNotesFilter = 'active';
+
+        function getSortedActiveHeroNotes(todayIso = localIso(new Date())) {
+            const activeNotes = (appState.dailyNotes || []).filter(n => !n.done);
+            const todayYm = todayIso.slice(0, 7);
+            return [...activeNotes].sort((a, b) => {
+                const aToday = a.date === todayIso ? 0 : 1;
+                const bToday = b.date === todayIso ? 0 : 1;
+                if (aToday !== bToday) return aToday - bToday;
+                const aPayMo = (a.repeatYearly && String(a.date || '').slice(0, 7) === todayYm) ? 0 : 1;
+                const bPayMo = (b.repeatYearly && String(b.date || '').slice(0, 7) === todayYm) ? 0 : 1;
+                if (aPayMo !== bPayMo) return aPayMo - bPayMo;
+                if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+                if (a.date && b.date) return a.date.localeCompare(b.date);
+                if (a.date) return -1;
+                if (b.date) return 1;
+                return 0;
+            });
+        }
+
+        function cycleHeroNote(step = 1) {
+            const sorted = getSortedActiveHeroNotes();
+            if (sorted.length <= 1) return;
+            window._heroNoteIndex = (((window._heroNoteIndex || 0) + step) % sorted.length + sorted.length) % sorted.length;
+            const subEl = document.getElementById('hero-daily-sub');
+            if (subEl) {
+                subEl.style.transition = 'transform 0.14s ease, opacity 0.14s ease';
+                subEl.style.transform = `translateY(${step > 0 ? 6 : -6}px)`;
+                subEl.style.opacity = '0.25';
+                setTimeout(() => {
+                    renderHeroAndQuickActions();
+                    const el = document.getElementById('hero-daily-sub');
+                    if (el) {
+                        el.style.transform = 'translateY(0)';
+                        el.style.opacity = '1';
+                    }
+                }, 110);
+            } else {
+                renderHeroAndQuickActions();
+            }
+        }
+
+        function bindHeroNoteSwipe(el) {
+            if (!el || el._swipeBound) return;
+            el._swipeBound = true;
+            let sx = 0, sy = 0;
+            el.addEventListener('touchstart', (e) => {
+                if (!e.touches || !e.touches[0]) return;
+                sx = e.touches[0].clientX;
+                sy = e.touches[0].clientY;
+            }, { passive: true });
+            el.addEventListener('touchmove', (e) => {
+                if (!e.touches || !e.touches[0]) return;
+                const dx = e.touches[0].clientX - sx;
+                const dy = e.touches[0].clientY - sy;
+                if (Math.abs(dy) > 6 || Math.abs(dx) > 6) e.stopPropagation();
+            }, { passive: true });
+            el.addEventListener('touchend', (e) => {
+                if (!e.changedTouches || !e.changedTouches[0]) return;
+                const dx = e.changedTouches[0].clientX - sx;
+                const dy = e.changedTouches[0].clientY - sy;
+                if (Math.abs(dy) >= 14 || Math.abs(dx) >= 20) {
+                    e.stopPropagation();
+                    window._heroNoteSwipedAt = Date.now();
+                    const step = Math.abs(dy) >= Math.abs(dx) ? (dy > 0 ? 1 : -1) : (dx < 0 ? 1 : -1);
+                    cycleHeroNote(step);
+                }
+            }, { passive: true });
+        }
+
+        function handleHeroNoteClick() {
+            if (window._heroNoteSwipedAt && (Date.now() - window._heroNoteSwipedAt < 350)) return;
+            const activeNotes = (appState.dailyNotes || []).filter(n => !n.done);
+            if (activeNotes.length > 0) {
+                switchTab('notes');
+            } else {
+                openNoteModal();
+            }
+        }
+
+        function setNotesFilter(f) {
+            currentNotesFilter = f;
+            document.querySelectorAll('.nfilter-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'font-bold');
+                btn.classList.add('bg-darkinput', 'text-slate-400', 'font-semibold');
+            });
+            const activeBtn = document.getElementById('nfilter-' + f);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-darkinput', 'text-slate-400', 'font-semibold');
+                activeBtn.classList.add('bg-emerald-600', 'text-white', 'font-bold');
+            }
+            renderDailyNotesPage();
+        }
+
+        function quickAddDailyNote(e) {
+            e.preventDefault();
+            const titleEl = document.getElementById('quick-note-title');
+            const dateEl = document.getElementById('quick-note-date');
+            const title = (titleEl?.value || '').trim();
+            if (!title) return;
+            if (!Array.isArray(appState.dailyNotes)) appState.dailyNotes = [];
+            appState.dailyNotes.unshift({
+                id: 'dn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                title,
+                detail: '',
+                date: (dateEl?.value || '').trim() || localIso(new Date()),
+                tag: 'casual',
+                estimatedAmount: 0,
+                pinned: false,
+                done: false,
+                createdAt: new Date().toISOString()
+            });
+            if (titleEl) titleEl.value = '';
+            saveState();
+            renderAll();
+            showToast('Catatan harian tersimpan');
+        }
+
+        function selectNoteTag(tag) {
+            const inp = document.getElementById('note-inp-tag');
+            if (inp) inp.value = tag;
+            const styles = {
+                casual: 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300 font-bold',
+                event: 'bg-sky-500/20 border-sky-500/50 text-sky-300 font-bold',
+                plan: 'bg-amber-500/20 border-amber-500/50 text-amber-300 font-bold'
+            };
+            ['casual', 'event', 'plan'].forEach(k => {
+                const btn = document.getElementById('ntag-' + k);
+                if (!btn) return;
+                btn.className = 'ntag-btn py-1.5 px-2 rounded-xl border text-[10.5px] transition ' +
+                    (k === tag ? styles[k] : 'bg-darkinput border-darkborder text-slate-400 font-semibold');
+            });
+        }
+
+        function setNoteQuickDate(offset) {
+            const el = document.getElementById('note-inp-date');
+            if (!el) return;
+            if (offset === '') { el.value = ''; return; }
+            const d = new Date();
+            if (offset === 'nextmonth') {
+                d.setMonth(d.getMonth() + 1);
+            } else {
+                d.setDate(d.getDate() + Number(offset));
+            }
+            el.value = localIso(d);
+        }
+
+        function openNoteModal(noteId = '') {
+            const modalTitle = document.getElementById('note-modal-title');
+            const editIdEl = document.getElementById('edit-note-id');
+            const titleEl = document.getElementById('note-inp-title');
+            const dateEl = document.getElementById('note-inp-date');
+            const amtEl = document.getElementById('note-inp-amount');
+            const detailEl = document.getElementById('note-inp-detail');
+            const pinEl = document.getElementById('note-inp-pinned');
+
+            const existing = noteId ? (appState.dailyNotes || []).find(n => n.id === noteId) : null;
+            if (existing) {
+                if (modalTitle) modalTitle.textContent = 'Edit Catatan Harian';
+                if (editIdEl) editIdEl.value = existing.id;
+                if (titleEl) titleEl.value = existing.title || '';
+                if (dateEl) dateEl.value = existing.date || '';
+                if (amtEl) amtEl.value = Number(existing.estimatedAmount) > 0 ? Number(existing.estimatedAmount) : '';
+                if (detailEl) detailEl.value = existing.detail || '';
+                if (pinEl) pinEl.checked = Boolean(existing.pinned);
+                selectNoteTag(existing.tag || 'casual');
+            } else {
+                if (modalTitle) modalTitle.textContent = 'Tambah Catatan Harian';
+                if (editIdEl) editIdEl.value = '';
+                if (titleEl) titleEl.value = '';
+                if (dateEl) dateEl.value = localIso(new Date());
+                if (amtEl) amtEl.value = '';
+                if (detailEl) detailEl.value = '';
+                if (pinEl) pinEl.checked = false;
+                selectNoteTag('casual');
+            }
+            openMoveModalShell('note-modal');
+            setTimeout(() => { if (titleEl) titleEl.focus(); }, 160);
+        }
+
+        function closeNoteModal() { closeModalShell('note-modal'); }
+
+        function saveDailyNoteModal(e) {
+            e.preventDefault();
+            if (!Array.isArray(appState.dailyNotes)) appState.dailyNotes = [];
+            const editId = (document.getElementById('edit-note-id')?.value || '').trim();
+            const title = (document.getElementById('note-inp-title')?.value || '').trim();
+            if (!title) return;
+            const tag = (document.getElementById('note-inp-tag')?.value || 'casual').trim();
+            const date = (document.getElementById('note-inp-date')?.value || '').trim();
+            const estimatedAmount = Math.max(0, Math.round(Number(document.getElementById('note-inp-amount')?.value) || 0));
+            const detail = (document.getElementById('note-inp-detail')?.value || '').trim();
+            const pinned = Boolean(document.getElementById('note-inp-pinned')?.checked);
+
+            if (editId) {
+                const idx = appState.dailyNotes.findIndex(n => n.id === editId);
+                if (idx >= 0) {
+                    appState.dailyNotes[idx] = { ...appState.dailyNotes[idx], title, tag, date, estimatedAmount, detail, pinned };
+                }
+            } else {
+                appState.dailyNotes.unshift({
+                    id: 'dn_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                    title, tag, date, estimatedAmount, detail, pinned, done: false,
+                    createdAt: new Date().toISOString()
+                });
+            }
+            closeNoteModal();
+            saveState();
+            renderAll();
+            showToast(editId ? 'Catatan diperbarui' : 'Catatan harian ditambahkan');
+        }
+
+        function advanceDateByOneYear(isoStr) {
+            const m = String(isoStr || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (!m) return isoStr;
+            const y = Number(m[1]) + 1;
+            const mo = Number(m[2]);
+            const d = Number(m[3]);
+            const maxDay = new Date(y, mo, 0).getDate();
+            return `${y}-${String(mo).padStart(2, '0')}-${String(Math.min(d, maxDay)).padStart(2, '0')}`;
+        }
+
+        function toggleDailyNoteDone(id) {
+            const note = (appState.dailyNotes || []).find(n => n.id === id);
+            if (!note) return;
+            if (note.repeatYearly && !note.done && note.date) {
+                const nextDate = advanceDateByOneYear(note.date);
+                openConfirmModal(
+                    'Selesaikan Jadwal Tahun Ini?',
+                    `Jadwal tahunan "${note.title}" akan otomatis digeser ke tahun depan (${formatDateId(nextDate)}).`,
+                    () => {
+                        note.date = nextDate;
+                        note.done = false;
+                        saveState();
+                        renderAll();
+                        showToast(`Selesai • Jadwal berikutnya ${formatDateId(nextDate)}`);
+                    }
+                );
+                return;
+            }
+            const willDone = !note.done;
+            openConfirmModal(
+                willDone ? 'Tandai Catatan Selesai?' : 'Buka Kembali Catatan?',
+                willDone
+                    ? `Catatan "${note.title}" akan dipindahkan ke tab Selesai.`
+                    : `Catatan "${note.title}" akan dikembalikan ke daftar Aktif.`,
+                () => {
+                    note.done = willDone;
+                    saveState();
+                    renderAll();
+                    showToast(willDone ? 'Catatan ditandai selesai' : 'Catatan dibuka kembali');
+                }
+            );
+        }
+
+        function toggleDailyNotePin(id) {
+            const note = (appState.dailyNotes || []).find(n => n.id === id);
+            if (!note) return;
+            note.pinned = !note.pinned;
+            saveState();
+            renderAll();
+            showToast(note.pinned ? 'Catatan dipin ke atas' : 'Pin dilepas');
+        }
+
+        function deleteDailyNote(id) {
+            const note = (appState.dailyNotes || []).find(n => n.id === id);
+            if (!note) return;
+            openConfirmModal(
+                'Hapus Catatan?',
+                `Catatan "${note.title}" akan dihapus secara permanen.`,
+                () => {
+                    appState.dailyNotes = (appState.dailyNotes || []).filter(n => n.id !== id);
+                    saveState();
+                    renderAll();
+                    showToast('Catatan dihapus');
+                }
+            );
+        }
+
+        function convertNoteToTransaction(id) {
+            const note = (appState.dailyNotes || []).find(n => n.id === id);
+            if (!note) return;
+            openInputModal('tx');
+            const titleEl = document.getElementById('tx-title');
+            const amtEl = document.getElementById('tx-amount');
+            const dateEl = document.getElementById('tx-date');
+            if (titleEl) titleEl.value = note.title || '';
+            if (amtEl && Number(note.estimatedAmount) > 0) amtEl.value = Number(note.estimatedAmount);
+            if (dateEl && note.date) dateEl.value = note.date;
+        }
+
+        function renderDailyNotesPage() {
+            const listEl = document.getElementById('notes-list');
+            const activeCountEl = document.getElementById('notes-page-active-count');
+            const todaySubEl = document.getElementById('notes-page-today-sub');
+            const estTotalEl = document.getElementById('notes-page-est-total');
+            const estSubEl = document.getElementById('notes-page-est-sub');
+            const sideBadge = document.getElementById('side-notes-badge');
+            const quickDateEl = document.getElementById('quick-note-date');
+
+            const todayIso = localIso(new Date());
+            if (quickDateEl && !quickDateEl.value) quickDateEl.value = todayIso;
+
+            const allNotes = Array.isArray(appState.dailyNotes) ? appState.dailyNotes : [];
+            const activeNotes = allNotes.filter(n => !n.done);
+            const todayNotes = activeNotes.filter(n => n.date === todayIso);
+            const upcomingNotes = activeNotes.filter(n => n.date && n.date > todayIso);
+            const estNotes = activeNotes.filter(n => Number(n.estimatedAmount) > 0);
+            const estTotal = estNotes.reduce((s, n) => s + (Number(n.estimatedAmount) || 0), 0);
+
+            if (activeCountEl) activeCountEl.textContent = `${activeNotes.length} catatan`;
+            if (todaySubEl) todaySubEl.textContent = `${todayNotes.length} hari ini • ${upcomingNotes.length} mendatang`;
+            if (estTotalEl) estTotalEl.textContent = formatRp(estTotal);
+            if (estSubEl) estSubEl.textContent = `${estNotes.length} catatan berbiaya`;
+            if (sideBadge) {
+                if (activeNotes.length > 0) {
+                    sideBadge.textContent = activeNotes.length;
+                    sideBadge.classList.remove('hidden');
+                } else {
+                    sideBadge.classList.add('hidden');
+                }
+            }
+
+            if (!listEl) return;
+            const q = (document.getElementById('notes-search-input')?.value || '').trim().toLowerCase();
+            let filtered = allNotes.filter(n => {
+                if (currentNotesFilter === 'active' && n.done) return false;
+                if (currentNotesFilter === 'today' && (n.done || n.date !== todayIso)) return false;
+                if (currentNotesFilter === 'upcoming' && (n.done || !n.date || n.date <= todayIso)) return false;
+                if (currentNotesFilter === 'done' && !n.done) return false;
+                if (q && !`${n.title || ''} ${n.detail || ''}`.toLowerCase().includes(q)) return false;
+                return true;
+            });
+
+            filtered.sort((a, b) => {
+                if (Boolean(a.done) !== Boolean(b.done)) return a.done ? 1 : -1;
+                if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+                if (a.date && b.date) return a.date.localeCompare(b.date);
+                if (a.date) return -1;
+                if (b.date) return 1;
+                return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<p class="text-[11px] text-slate-400 py-6 text-center">Belum ada catatan pada filter ini. Tulis rencana atau pengingat di atas.</p>`;
+                return;
+            }
+
+            const tagMeta = {
+                casual: { label: '📝 Santai', cls: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' },
+                event: { label: '📅 Agenda', cls: 'bg-sky-500/15 text-sky-300 border-sky-500/30' },
+                plan: { label: '💳 Rencana', cls: 'bg-amber-500/15 text-amber-300 border-amber-500/30' }
+            };
+
+            listEl.innerHTML = filtered.map(n => {
+                const tm = tagMeta[n.tag] || tagMeta.casual;
+                const dl = n.date ? getDaysUntil(n.date) : null;
+                let dateBadge = '';
+                if (n.date) {
+                    const dlTxt = dl < 0 ? `Lewat ${Math.abs(dl)} hr` : dl === 0 ? 'Hari ini' : dl === 1 ? 'Besok' : `${dl} hr lagi`;
+                    const dCls = dl < 0 && !n.done ? 'bg-rose-500/15 text-rose-300 border-rose-500/30' : dl === 0 && !n.done ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-darkbg text-slate-300 border-darkborder';
+                    dateBadge = `<span class="text-[9px] px-1.5 py-0.5 rounded border ${dCls} font-semibold">${formatDateId(n.date)} • ${dlTxt}</span>`;
+                }
+                const estBadge = Number(n.estimatedAmount) > 0
+                    ? `<span class="text-[9px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold tabular-nums">Est. ${formatRp(n.estimatedAmount)}</span>`
+                    : '';
+                const showConvert = !n.done && (n.tag === 'plan' || Number(n.estimatedAmount) > 0);
+                const convertBtn = showConvert
+                    ? `<button type="button" onclick="convertNoteToTransaction('${n.id}')" class="px-2.5 py-1 rounded-lg bg-sky-600/20 border border-sky-500/35 text-sky-300 hover:bg-sky-600 hover:text-white text-[10px] font-semibold transition">+ Transaksi</button>`
+                    : '';
+                const doneBtn = n.done
+                    ? `<button type="button" onclick="toggleDailyNoteDone('${n.id}')" class="px-2.5 py-1 rounded-lg bg-darkbg border border-darkborder text-slate-300 hover:text-white text-[10px] font-semibold transition"><i class="fa-solid fa-rotate-left mr-1"></i>Buka Lagi</button>`
+                    : `<button type="button" onclick="toggleDailyNoteDone('${n.id}')" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-semibold transition"><i class="fa-solid fa-check mr-1"></i>Selesai</button>`;
+                return `
+                    <div class="p-2.5 rounded-xl bg-darkinput/65 border ${n.pinned && !n.done ? 'border-amber-500/40' : 'border-darkborder'} space-y-2 transition">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-bold leading-snug ${n.done ? 'line-through text-slate-500' : 'text-white'}">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</p>
+                                ${n.detail ? `<p class="text-[10.5px] text-slate-400 mt-0.5 leading-snug ${n.done ? 'line-through opacity-70' : ''}">${escapeHtml(n.detail)}</p>` : ''}
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="toggleDailyNotePin('${n.id}')" class="icon-btn rounded-lg bg-darkbg border border-darkborder ${n.pinned ? 'text-amber-300' : 'text-slate-400 hover:text-amber-300'} text-[10px]" title="Pin"><i class="fa-solid fa-thumbtack"></i></button>
+                                <button type="button" onclick="openNoteModal('${n.id}')" class="icon-btn rounded-lg bg-darkbg border border-darkborder text-slate-300 hover:text-sky-300 text-[10px]" title="Edit"><i class="fa-solid fa-pen"></i></button>
+                                <button type="button" onclick="deleteDailyNote('${n.id}')" class="icon-btn rounded-lg bg-darkbg border border-darkborder text-slate-400 hover:text-rose-400 text-[10px]" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-darkborder/60">
+                            <div class="flex items-center gap-1 flex-wrap">
+                                <span class="text-[9px] px-1.5 py-0.5 rounded border font-semibold ${tm.cls}">${tm.label}</span>
+                                ${n.repeatYearly ? '<span class="text-[9px] px-1.5 py-0.5 rounded border font-semibold bg-purple-500/15 text-purple-300 border-purple-500/30">🔁 Tahunan</span>' : ''}
+                                ${dateBadge}
+                                ${estBadge}
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                ${convertBtn}
+                                ${doneBtn}
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
         }
 
         function renderBudgetsPage() {
@@ -7379,6 +8022,48 @@ function readJsonRows(ss, name) {
             return localIso(new Date(ny, nm, clampDayOfMonth(ny, nm, day)));
         }
 
+        const MONTH_NAMES_ID = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+        function nextYearlyOccurrence(month, day, fromIso) {
+            const base = fromIso ? new Date(fromIso + 'T00:00:00') : new Date();
+            let y = base.getFullYear();
+            const m = Math.max(1, Math.min(12, Number(month) || (base.getMonth() + 1)));
+            const makeIso = (yr) => {
+                const maxD = new Date(yr, m, 0).getDate();
+                const d = Math.min(Math.max(1, Number(day) || 1), maxD);
+                return `${yr}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+            };
+            let cand = makeIso(y);
+            if (cand <= (fromIso || localIso(base))) cand = makeIso(y + 1);
+            return cand;
+        }
+
+        function addYearKeepDay(isoStr, desiredDay) {
+            const parts = String(isoStr || '').split('-');
+            if (parts.length !== 3) return isoStr;
+            const y = Number(parts[0]) + 1;
+            const m = Number(parts[1]);
+            const maxD = new Date(y, m, 0).getDate();
+            const d = Math.min(Math.max(1, Number(desiredDay) || Number(parts[2]) || 1), maxD);
+            return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        }
+
+        function toggleRecurringFreqFields() {
+            const freq = document.getElementById('rc-freq')?.value || 'monthly';
+            const mWrap = document.getElementById('rc-month-wrap');
+            const dWrap = document.getElementById('rc-day-wrap');
+            const dLbl = document.getElementById('rc-day-label');
+            if (freq === 'yearly') {
+                if (mWrap) mWrap.classList.remove('hidden');
+                if (dWrap) { dWrap.classList.remove('col-span-2'); }
+                if (dLbl) dLbl.textContent = 'Tanggal Jatuh Tempo';
+            } else {
+                if (mWrap) mWrap.classList.add('hidden');
+                if (dWrap) { dWrap.classList.add('col-span-2'); }
+                if (dLbl) dLbl.textContent = 'Tanggal Tiap Bulan';
+            }
+        }
+
         function processRecurring() {
             const rules = appState.recurring || [];
             if (!rules.length) return 0;
@@ -7397,7 +8082,7 @@ function readJsonRows(ss, name) {
                         if (paid) adjustWalletBalance(walletId, r.type === 'income' ? r.amount : -r.amount);
                         created++;
                     }
-                    r.nextDate = addMonthKeepDay(date, r.day);
+                    r.nextDate = r.freq === 'yearly' ? addYearKeepDay(date, r.day) : addMonthKeepDay(date, r.day);
                     changed = true;
                 }
             });
@@ -7413,13 +8098,15 @@ function readJsonRows(ss, name) {
             if (!list) return;
             const rules = appState.recurring || [];
             const active = rules.filter(r => r.active);
-            const net = active.reduce((s, r) => s + (r.type === 'income' ? r.amount : -r.amount), 0);
-            document.getElementById('recurring-count').textContent = active.length + ' aturan aktif • per bulan';
+            const activeMonthly = active.filter(r => r.freq !== 'yearly');
+            const activeYearlyCount = active.filter(r => r.freq === 'yearly').length;
+            const net = activeMonthly.reduce((s, r) => s + (r.type === 'income' ? r.amount : -r.amount), 0);
+            document.getElementById('recurring-count').textContent = active.length + ' aturan aktif' + (activeYearlyCount > 0 ? ` (${activeYearlyCount} tahunan)` : ' • per bulan');
             const netEl = document.getElementById('recurring-net');
             netEl.textContent = (net < 0 ? '-' : '') + formatRp(Math.abs(net));
             netEl.className = 'text-xs font-bold tabular-nums ' + (net < 0 ? 'text-rose-400' : 'text-emerald-400');
             if (!rules.length) {
-                list.innerHTML = '<div class="page-section-card text-center text-[11px] text-slate-400 py-6">Belum ada transaksi berulang. Contoh: gaji tanggal 25, listrik tanggal 10, langganan bulanan.</div>';
+                list.innerHTML = '<div class="page-section-card text-center text-[11px] text-slate-400 py-6">Belum ada transaksi berulang. Contoh: gaji tanggal 25, listrik bulanan, atau pajak motor tahunan.</div>';
                 return;
             }
             const sortedRules = rules.slice().sort((a, b) => {
@@ -7428,19 +8115,29 @@ function readJsonRows(ss, name) {
             });
             list.innerHTML = sortedRules.map(r => {
                 const inc = r.type === 'income';
+                const isYearly = r.freq === 'yearly';
                 const w = appState.wallets.find(x => x.id === r.walletId);
+                const schedTxt = isYearly
+                    ? `Tiap ${r.day} ${MONTH_NAMES_ID[(Number(r.month) || 1) - 1] || ''} (Tahunan)`
+                    : `Tiap tgl ${r.day}`;
+                const yearlyBadge = isYearly
+                    ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30 shrink-0">🔁 Tahunan</span>`
+                    : '';
                 return `<div class="page-section-card ${r.active ? '' : 'opacity-60'} space-y-2">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                            <p class="text-xs font-bold text-white truncate">${escapeHtml(r.title)}</p>
-                            <p class="text-[10px] text-slate-400 mt-0.5">Tiap tgl ${r.day} • ${escapeHtml(r.category)} • ${escapeHtml(w ? w.name : 'Dompet')}</p>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <p class="text-xs font-bold text-white truncate">${escapeHtml(r.title)}</p>
+                                ${yearlyBadge}
+                            </div>
+                            <p class="text-[10px] text-slate-400 mt-0.5">${schedTxt} • ${escapeHtml(r.category)} • ${escapeHtml(w ? w.name : 'Dompet')}</p>
                         </div>
                         <p class="text-sm font-bold tabular-nums shrink-0 ${inc ? 'text-emerald-400' : 'text-rose-400'}">${inc ? '+' : '-'}${formatRp(r.amount)}</p>
                     </div>
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 min-w-0">
                             ${r.active && r.nextDate ? (() => { const dl = getDaysUntil(r.nextDate); const lbl = dl <= 0 ? 'Hari ini' : dl === 1 ? 'Besok' : dl + ' hari lagi'; return `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${dl <= 3 ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' : 'bg-sky-500/15 text-sky-300 border border-sky-500/30'} shrink-0">${lbl}</span>`; })() : ''}
-                            <span class="text-[10px] ${r.active ? 'text-sky-300' : 'text-amber-400'} truncate">${r.active ? escapeHtml(r.nextDate) : 'Dijeda'} • ${r.autoPaid !== false ? 'Lunas otomatis' : 'Belum lunas'}</span>
+                            <span class="text-[10px] ${r.active ? 'text-sky-300' : 'text-amber-400'} truncate">${r.active ? formatDateId(r.nextDate) : 'Dijeda'} • ${r.autoPaid !== false ? 'Lunas otomatis' : 'Belum lunas'}</span>
                         </div>
                         <div class="flex gap-1.5 shrink-0">
                             <button onclick="triggerRecurringNow('${r.id}')" class="px-2 py-1 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-semibold transition" title="Catat transaksi sekarang">Catat</button>
@@ -7458,9 +8155,12 @@ function readJsonRows(ss, name) {
             document.getElementById('rc-id').value = r ? r.id : '';
             document.getElementById('rc-title').value = r ? r.title : '';
             document.getElementById('rc-type').value = r ? r.type : 'expense';
+            document.getElementById('rc-freq').value = (r && r.freq === 'yearly') ? 'yearly' : 'monthly';
+            document.getElementById('rc-month').value = (r && r.month) ? String(r.month) : String(new Date().getMonth() + 1);
             document.getElementById('rc-day').value = r ? r.day : '';
             document.getElementById('rc-amount').value = r ? r.amount : '';
             document.getElementById('rc-paid').value = r && r.autoPaid === false ? 'false' : 'true';
+            toggleRecurringFreqFields();
             const cats = appState.categories.slice();
             if (r && !cats.includes(r.category)) cats.push(r.category);
             const selCat = r ? r.category : (cats.includes('Tagihan') ? 'Tagihan' : cats[0]);
@@ -7477,24 +8177,28 @@ function readJsonRows(ss, name) {
             const id = document.getElementById('rc-id').value;
             const title = document.getElementById('rc-title').value.trim();
             const amount = Math.round(Number(document.getElementById('rc-amount').value) || 0);
+            const freq = document.getElementById('rc-freq')?.value === 'yearly' ? 'yearly' : 'monthly';
+            const month = Math.max(1, Math.min(12, Math.round(Number(document.getElementById('rc-month')?.value) || (new Date().getMonth() + 1))));
             const day = Math.max(1, Math.min(31, Math.round(Number(document.getElementById('rc-day').value) || 0)));
             if (!title || amount <= 0 || !day) return;
             const data = {
-                title, amount, day, type: document.getElementById('rc-type').value === 'income' ? 'income' : 'expense',
+                title, amount, freq, month: freq === 'yearly' ? month : undefined, day,
+                type: document.getElementById('rc-type').value === 'income' ? 'income' : 'expense',
                 category: document.getElementById('rc-category').value, walletId: ensureWalletExists(document.getElementById('rc-wallet').value),
                 autoPaid: document.getElementById('rc-paid').value !== 'false'
             };
             if (!Array.isArray(appState.recurring)) appState.recurring = [];
             const today = localIso(new Date());
+            const calcNext = () => freq === 'yearly' ? nextYearlyOccurrence(month, day, today) : nextOccurrence(day, today);
             if (id) {
                 const r = appState.recurring.find(x => x.id === id);
                 if (r) {
-                    const dayChanged = r.day !== day;
+                    const schedChanged = r.day !== day || r.freq !== freq || r.month !== data.month;
                     Object.assign(r, data);
-                    if (dayChanged || !r.nextDate) r.nextDate = nextOccurrence(day, today);
+                    if (schedChanged || !r.nextDate) r.nextDate = calcNext();
                 }
             } else {
-                appState.recurring.unshift({ id: 'rc_' + Date.now(), ...data, active: true, nextDate: nextOccurrence(day, today) });
+                appState.recurring.unshift({ id: 'rc_' + Date.now(), ...data, active: true, nextDate: calcNext() });
             }
             closeRecurringModal(); saveState();
             showToast(id ? 'Transaksi berulang diperbarui' : 'Transaksi berulang dibuat');
