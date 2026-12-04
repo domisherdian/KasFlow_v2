@@ -12,8 +12,10 @@
     <link rel="apple-touch-icon" href="./logo.png">
     <link rel="icon" type="image/png" href="./logo.png">
     <title>KasFlow — Keuangan & Tagihan Pribadi</title>
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
-    <script id="tesseract-script" src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -2445,7 +2447,9 @@
                 appState.updatedAt = new Date().toISOString();
             }
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) { console.error(e); }
+            window._deferHiddenTabsOnBoot = true;
             renderAll();
+            window._deferHiddenTabsOnBoot = false;
             updateBottomNavActive(currentActiveTab);
             setupDebtAndEmptyAreaSwipe();
             if (!skipAutoSync && appState.sheetUrl && appState.autoSync !== false) scheduleAutoPushToSheet();
@@ -5605,7 +5609,13 @@ function readJsonRows(ss, name) {
 
         function renderAll() {
             renderSidebarBackupStatus();
-            try { renderSavings(); renderRecurring(); renderInvestments(); renderDailyNotesPage(); } catch (e) { console.error(e); }
+            if (window._deferHiddenTabsOnBoot) {
+                setTimeout(() => {
+                    try { renderSavings(); renderRecurring(); renderInvestments(); renderDailyNotesPage(); renderBudgetsPage(); renderDebtOverviewChart(); } catch (e) { console.error(e); }
+                }, 60);
+            } else {
+                try { renderSavings(); renderRecurring(); renderInvestments(); renderDailyNotesPage(); } catch (e) { console.error(e); }
+            }
             const totalBalance = appState.wallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
             const dashWallets = appState.wallets.filter(w => w.showOnDashboard !== false);
             const dashBalance = dashWallets.reduce((sum, w) => sum + (Number(w.balance) || 0), 0);
@@ -6111,8 +6121,10 @@ function readJsonRows(ss, name) {
             });
 
             renderCategoryMatrix();
-            renderBudgetsPage();
-            renderDebtOverviewChart();
+            if (!window._deferHiddenTabsOnBoot) {
+                renderBudgetsPage();
+                renderDebtOverviewChart();
+            }
             renderHeroAndQuickActions();
             if (isVisibleOverlay('wallet-modal')) renderWalletModalContent();
         }
@@ -6370,8 +6382,18 @@ function readJsonRows(ss, name) {
             if (todaySpendEl) {
                 todaySpendEl.textContent = `Keluar hari ini: ${formatRp(todayExp)}`;
             }
+            if (!window._heroMarketCache) {
+                try {
+                    const savedMkt = localStorage.getItem('kasflow_market_cache_v1');
+                    if (savedMkt) window._heroMarketCache = JSON.parse(savedMkt);
+                } catch (_) {}
+            }
             renderHeroMarketInsightBox();
-            loadHeroMarketInsight(false);
+            if (window._deferHiddenTabsOnBoot) {
+                setTimeout(() => { try { loadHeroMarketInsight(false); } catch (_) {} }, 750);
+            } else {
+                loadHeroMarketInsight(false);
+            }
 
             if (miniCalEl) {
                 const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -6736,6 +6758,10 @@ function readJsonRows(ss, name) {
                     } catch (e) {}
                 }
                 cache.fetchedAt = Date.now();
+                try {
+                    const toSave = { ...cache, loading: false };
+                    localStorage.setItem('kasflow_market_cache_v1', JSON.stringify(toSave));
+                } catch (_) {}
             } catch (e) {
             } finally {
                 cache.loading = false;
