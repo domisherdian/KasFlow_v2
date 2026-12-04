@@ -379,8 +379,12 @@
         body.theme-light .text-emerald-400 { color: #047857 !important; }
         body.theme-light .text-amber-300,
         body.theme-light .text-amber-400 { color: #b45309 !important; }
+        body.theme-light .text-rose-200,
         body.theme-light .text-rose-300,
-        body.theme-light .text-rose-400 { color: #be123c !important; }
+        body.theme-light .text-rose-400 { color: #9f1239 !important; }
+        body.theme-light .text-amber-200 { color: #92400e !important; }
+        body.theme-light .text-sky-200 { color: #075985 !important; }
+        body.theme-light .text-emerald-200 { color: #065f46 !important; }
         body.theme-light .bg-darkinput\/50,
         body.theme-light .bg-darkinput\/60,
         body.theme-light .bg-darkinput\/75,
@@ -1361,23 +1365,44 @@
                     </div>
                 </div>
 
-                <div class="page-section-card !border-purple-500/25 !p-3 space-y-2">
-                    <div>
-                        <h3 class="text-xs font-extrabold text-white">AI Harga Saham & Emas (Opsional)</h3>
-                        <p class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Emas dunia & Kripto otomatis tanpa key. Untuk <strong>Saham (IDX/US)</strong> & <strong>Emas Antam</strong> via AI, masukkan Gemini API Key (disimpan lokal).</p>
+                <div class="page-section-card !border-purple-500/25 !p-3 space-y-2.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-xs font-extrabold text-white">Pengaturan API AI (Multi-Provider)</h3>
+                            <p class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Tambahkan <strong>Groq</strong> (super cepat) atau <strong>OpenRouter</strong> sebagai cadangan otomatis bila Gemini lambat atau limit kuota.</p>
+                        </div>
+                        <select id="setting-ai-provider" onchange="saveAltAiSettings(true)" class="px-2 py-1 text-[10px] font-semibold rounded-lg bg-darkinput border border-darkborder text-sky-300 outline-none shrink-0">
+                            <option value="auto">Otomatis (Groq → Gemini → OR)</option>
+                            <option value="groq">Prioritas Groq</option>
+                            <option value="gemini">Prioritas Gemini</option>
+                            <option value="openrouter">Prioritas OpenRouter</option>
+                        </select>
                     </div>
-                    <div class="space-y-1.5 sm:space-y-0 sm:flex sm:gap-1.5">
-                        <input type="password" id="setting-gemini-key" placeholder="AIzaSy... (opsional)" class="w-full sm:flex-1 min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none">
-                        <div class="grid grid-cols-3 sm:flex gap-1.5 shrink-0">
-                            <button type="button" onclick="saveGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold transition">Simpan</button>
-                            <button type="button" onclick="copyGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-darkinput hover:bg-slate-800 border border-darkborder text-slate-200 text-[11px] font-semibold transition" title="Salin API Key"><i class="fa-regular fa-copy mr-1 text-[10px]"></i>Salin</button>
-                            <button type="button" onclick="clearGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition" title="Hapus API Key"><i class="fa-solid fa-trash-can mr-1 text-[10px]"></i>Hapus</button>
+                    <div class="space-y-1">
+                        <label class="text-[9.5px] font-semibold text-slate-300">Gemini API Key (untuk Input AI, Tanya AI, &amp; Scan Struk)</label>
+                        <div class="space-y-1.5 sm:space-y-0 sm:flex sm:gap-1.5">
+                            <input type="password" id="setting-gemini-key" placeholder="AIzaSy... (opsional)" class="w-full sm:flex-1 min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none">
+                            <div class="grid grid-cols-3 sm:flex gap-1.5 shrink-0">
+                                <button type="button" onclick="saveGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-semibold transition">Simpan</button>
+                                <button type="button" onclick="copyGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-darkinput hover:bg-slate-800 border border-darkborder text-slate-200 text-[11px] font-semibold transition" title="Salin API Key"><i class="fa-regular fa-copy mr-1 text-[10px]"></i>Salin</button>
+                                <button type="button" onclick="clearGeminiApiKey()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-semibold transition" title="Hapus API Key"><i class="fa-solid fa-trash-can mr-1 text-[10px]"></i>Hapus</button>
+                            </div>
                         </div>
                     </div>
-                    <p class="text-[9.5px] text-amber-300/90 bg-amber-500/10 border border-amber-500/20 rounded-lg px-2.5 py-1.5 leading-snug">
-                        <i class="fa-solid fa-triangle-exclamation mr-1"></i>
-                        <strong>Catatan:</strong> Harga dari Gemini AI bersifat estimasi/referensi, bukan feed pasar real-time resmi.
-                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        <div class="space-y-1">
+                            <label class="text-[9.5px] font-semibold text-emerald-300">Groq API Key (Gratis &amp; Ultra Cepat)</label>
+                            <input type="password" id="setting-groq-key" placeholder="gsk_... (opsional)" class="w-full px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[9.5px] font-semibold text-sky-300">OpenRouter API Key (Cadangan)</label>
+                            <input type="password" id="setting-openrouter-key" placeholder="sk-or-... (opsional)" class="w-full px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-sky-500 outline-none">
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[9px] text-slate-400">Disimpan lokal di perangkat Anda.</span>
+                        <button type="button" onclick="saveAltAiSettings(false)" class="px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[10.5px] font-bold transition shrink-0">Simpan API Cadangan</button>
+                    </div>
                 </div>
 
                 <div class="page-section-card !border-sky-500/25 !p-3 space-y-2">
@@ -2306,6 +2331,9 @@
             notifLeadDays: 7,
             sheetUrl: '',
             geminiApiKey: '',
+            groqApiKey: '',
+            openrouterApiKey: '',
+            aiProvider: 'auto',
             lastSheetSyncAt: '',
             lastSheetSyncStatus: '',
             lastBackupAt: '',
@@ -2401,6 +2429,9 @@
                     if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) parsed.categories = [...DEFAULT_CATEGORIES];
                     parsed.monthlyBudget = Math.max(0, Math.round(Number(parsed.monthlyBudget) || 0));
                     if (!Array.isArray(parsed.dailyNotes)) parsed.dailyNotes = [];
+                    if (typeof parsed.groqApiKey !== 'string') parsed.groqApiKey = '';
+                    if (typeof parsed.openrouterApiKey !== 'string') parsed.openrouterApiKey = '';
+                    if (!['auto', 'gemini', 'groq', 'openrouter'].includes(parsed.aiProvider)) parsed.aiProvider = 'auto';
                     const rawBudgets = (parsed.categoryBudgets && typeof parsed.categoryBudgets === 'object' && !Array.isArray(parsed.categoryBudgets)) ? parsed.categoryBudgets : {};
                     const cleanBudgets = {};
                     Object.keys(rawBudgets).forEach(k => {
@@ -3815,7 +3846,7 @@
             const amountHits = rawInput.match(/\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)|\b\d{4,}\b/gi) || [];
             const looksComplex = !findAmountExpression(rawInput) && (amountHits.length >= 2 || /,|\bdan\b|\bterus\b|\blalu\b/i.test(rawInput));
 
-            if (!looksComplex || !appState.geminiApiKey) {
+            if (!looksComplex || !hasAnyAiKey()) {
                 processAiLocalFallback(rawInput);
                 return;
             }
@@ -5721,6 +5752,12 @@ function readJsonRows(ss, name) {
 
             const gemInp = document.getElementById('setting-gemini-key');
             if (gemInp && !gemInp.value) gemInp.value = appState.geminiApiKey || '';
+            const groqInp = document.getElementById('setting-groq-key');
+            if (groqInp && !groqInp.value) groqInp.value = appState.groqApiKey || '';
+            const orInp = document.getElementById('setting-openrouter-key');
+            if (orInp && !orInp.value) orInp.value = appState.openrouterApiKey || '';
+            const provSel = document.getElementById('setting-ai-provider');
+            if (provSel) provSel.value = appState.aiProvider || 'auto';
             const sheetInp = document.getElementById('setting-sheet-url');
             if (sheetInp && !sheetInp.value) sheetInp.value = appState.sheetUrl || '';
             const autoSyncCb = document.getElementById('setting-auto-sync');
@@ -6463,30 +6500,30 @@ function readJsonRows(ss, name) {
                 { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl)}`, wrapped: true },
                 { url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false }
             ];
-            for (const item of proxies) {
-                try {
-                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 5500);
-                    if (!res.ok) continue;
+            try {
+                const fastWin = await Promise.any(proxies.map(async (item) => {
+                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 3800);
+                    if (!res.ok) throw new Error('bad status');
                     let data = await res.json();
                     if (item.wrapped && data && typeof data.contents === 'string') data = JSON.parse(data.contents);
                     const result0 = data?.chart?.result?.[0];
                     const meta = result0?.meta;
-                    if (!meta) continue;
+                    if (!meta) throw new Error('no meta');
                     const price = Number(meta.regularMarketPrice || 0);
+                    if (price <= 0) throw new Error('zero price');
                     const closes = (result0?.indicators?.quote?.[0]?.close || []).filter(v => typeof v === 'number' && !Number.isNaN(v) && v > 0);
                     const prevFromCloses = closes.length >= 2 ? closes[closes.length - 2] : 0;
                     const prev = Number(meta.previousClose || meta.chartPreviousClose || prevFromCloses || price);
-                    if (price > 0) {
-                        const pct = prev > 0 ? ((price - prev) / prev) * 100 : 0;
-                        return {
-                            symbol: cleanSym,
-                            price: Math.round(price),
-                            changePct: Number(pct.toFixed(2)),
-                            currency: meta.currency || 'IDR'
-                        };
-                    }
-                } catch (e) {}
-            }
+                    const pct = prev > 0 ? ((price - prev) / prev) * 100 : 0;
+                    return {
+                        symbol: cleanSym,
+                        price: Math.round(price),
+                        changePct: Number(pct.toFixed(2)),
+                        currency: meta.currency || 'IDR'
+                    };
+                }));
+                if (fastWin) return fastWin;
+            } catch (e) {}
             // Google Finance fallback for IDX (.JK) tickers so daily % matches Google Finance
             if (/\.JK$/i.test(yfSym)) {
                 const gfUrl = `https://www.google.com/finance/quote/${encodeURIComponent(cleanSym)}:IDX`;
@@ -7580,8 +7617,8 @@ function readJsonRows(ss, name) {
             }
             const top = warnings[0];
             txt.textContent = top.status === 'over'
-                ? `${top.label} sudah lewat batas (${formatRpShort(top.spent)} / ${formatRpShort(top.limit)})`
-                : `AI Prediksi: ${top.label} berpotensi tembus ${formatRpShort(top.projected)} akhir bulan (batas ${formatRpShort(top.limit)})`;
+                ? `${top.label} lewat batas (${formatRpShort(top.spent)}/${formatRpShort(top.limit)})`
+                : `AI Prediksi: ${top.label} tembus ${formatRpShort(top.projected)} (batas ${formatRpShort(top.limit)})`;
             pill.classList.remove('hidden');
         }
 
@@ -9844,7 +9881,7 @@ function readJsonRows(ss, name) {
                             if (!Array.isArray(a.history)) a.history = [];
                             a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: p, totalAmount: Math.round(a.unit * p), note: 'Update harga kripto otomatis' });
                             updatedCount++;
-                        } else if (appState.geminiApiKey) {
+                        } else if (hasAnyAiKey()) {
                             needAi.push(a);
                         }
                     } else if (a.assetType === 'Saham') {
@@ -10113,8 +10150,104 @@ function readJsonRows(ss, name) {
             reader.readAsText(file);
         }
 
+        function saveAltAiSettings(silent = false) {
+            const gInp = document.getElementById('setting-groq-key');
+            const oInp = document.getElementById('setting-openrouter-key');
+            const pSel = document.getElementById('setting-ai-provider');
+            if (gInp) appState.groqApiKey = gInp.value.trim();
+            if (oInp) appState.openrouterApiKey = oInp.value.trim();
+            if (pSel) appState.aiProvider = pSel.value || 'auto';
+            saveState();
+            if (!silent) showToast('Pengaturan API AI cadangan disimpan');
+        }
+
+        function hasAnyAiKey() {
+            return Boolean((appState.geminiApiKey || '').trim() || (appState.groqApiKey || '').trim() || (appState.openrouterApiKey || '').trim());
+        }
+
+        async function callOpenAiCompatApi_(endpoint, apiKey, model, promptText, jsonMode, timeoutMs, extraHeaders = {}) {
+            try {
+                const body = {
+                    model,
+                    temperature: 0.2,
+                    messages: [{ role: 'user', content: promptText }]
+                };
+                if (jsonMode) body.response_format = { type: 'json_object' };
+                const res = await fetchWithTimeout(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + apiKey, ...extraHeaders },
+                    body: JSON.stringify(body)
+                }, timeoutMs);
+                if (!res.ok) {
+                    let detail = `HTTP ${res.status}`;
+                    try { const ej = await res.json(); if (ej?.error?.message) detail = `${res.status}: ${ej.error.message}`; } catch (_) {}
+                    return { ok: false, error: detail, isQuota: res.status === 429 || /quota|rate/i.test(detail) };
+                }
+                const data = await res.json();
+                const text = String(data?.choices?.[0]?.message?.content || '').trim();
+                if (!text) return { ok: false, error: 'Respons AI kosong', isQuota: false };
+                let parsedJson = null;
+                if (jsonMode) {
+                    const jm = text.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
+                    if (jm) { try { parsedJson = JSON.parse(jm[1]); } catch (_) {} }
+                }
+                return { ok: true, text, parsedJson };
+            } catch (e) {
+                return { ok: false, error: e?.message || 'Koneksi gagal', isQuota: false };
+            }
+        }
+
         let _cachedGeminiDynModels = null;
         async function callGeminiApi_(parts, opts = {}) {
+            const hasImage = Array.isArray(parts) && parts.some(p => p && p.inlineData);
+            const promptText = Array.isArray(parts) ? parts.map(p => p?.text || '').filter(Boolean).join('\n') : String(parts || '');
+            const jsonMode = Boolean(opts.jsonMode);
+            const timeoutMs = opts.timeoutMs || 15000;
+            const groqKey = (appState.groqApiKey || '').trim();
+            const orKey = (appState.openrouterApiKey || '').trim();
+            const gemKey = (appState.geminiApiKey || '').trim();
+            const pref = appState.aiProvider || 'auto';
+
+            if (!hasImage && !opts.useSearch) {
+                const order = pref === 'gemini'
+                    ? ['gemini', 'groq', 'openrouter']
+                    : pref === 'openrouter'
+                        ? ['openrouter', 'groq', 'gemini']
+                        : ['groq', 'gemini', 'openrouter'];
+                let lastAltErr = '';
+                for (const prov of order) {
+                    if (prov === 'groq' && groqKey) {
+                        const r = await callOpenAiCompatApi_('https://api.groq.com/openai/v1/chat/completions', groqKey, 'llama-3.3-70b-versatile', promptText, false, Math.min(timeoutMs, 10000));
+                        if (r.ok) {
+                            if (jsonMode && !r.parsedJson) {
+                                const jm = r.text.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
+                                if (jm) { try { r.parsedJson = JSON.parse(jm[1]); } catch (_) {} }
+                            }
+                            return r;
+                        }
+                        lastAltErr = 'Groq: ' + r.error;
+                    } else if (prov === 'openrouter' && orKey) {
+                        const r = await callOpenAiCompatApi_('https://openrouter.ai/api/v1/chat/completions', orKey, 'meta-llama/llama-3.3-70b-instruct:free', promptText, false, Math.min(timeoutMs, 12000), { 'X-Title': 'KasFlow' });
+                        if (r.ok) {
+                            if (jsonMode && !r.parsedJson) {
+                                const jm = r.text.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
+                                if (jm) { try { r.parsedJson = JSON.parse(jm[1]); } catch (_) {} }
+                            }
+                            return r;
+                        }
+                        lastAltErr = 'OpenRouter: ' + r.error;
+                    } else if (prov === 'gemini' && gemKey) {
+                        const gr = await callGeminiDirect_(parts, opts);
+                        if (gr.ok) return gr;
+                        lastAltErr = 'Gemini: ' + gr.error;
+                    }
+                }
+                return { ok: false, error: lastAltErr || 'API Key AI belum diisi', isQuota: /429|quota/i.test(lastAltErr) };
+            }
+            return callGeminiDirect_(parts, opts);
+        }
+
+        async function callGeminiDirect_(parts, opts = {}) {
             const key = (appState.geminiApiKey || '').trim();
             if (!key) return { ok: false, error: 'Gemini API Key belum diisi', isQuota: false };
             const useSearch = Boolean(opts.useSearch);
@@ -10338,8 +10471,8 @@ function readJsonRows(ss, name) {
             if (!m) return;
             const note = document.getElementById('ai-advisor-mode-note');
             if (note) {
-                note.textContent = appState.geminiApiKey
-                    ? 'Mode Gemini AI aktif • tersinkron ke seluruh fitur KasFlow'
+                note.textContent = hasAnyAiKey()
+                    ? 'Mode AI Aktif (Multi-Provider) • tersinkron ke seluruh fitur KasFlow'
                     : 'Mode Analisis Lokal • tersinkron ke seluruh fitur KasFlow';
             }
             openMoveModalShell('ai-advisor-modal');
