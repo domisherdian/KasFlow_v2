@@ -10311,9 +10311,9 @@ function readJsonRows(ss, name) {
 
             try {
                 const results = await Promise.all([
-                    runOne('Groq', groqKey, () => callOpenAiCompatApi_('https://api.groq.com/openai/v1/chat/completions', groqKey, 'llama-3.3-70b-versatile', 'Balas satu kata: OK', false, 9000, {}, { temperature: 0 })),
+                    runOne('Groq', groqKey, () => callGroqWithFallback_('Balas satu kata: OK', false, 9000, { temperature: 0 })),
                     runOne('Gemini', gemKey, () => callGeminiDirect_([{ text: 'Balas satu kata: OK' }], { timeoutMs: 10000, temperature: 0, thinkingBudget: 0 })),
-                    runOne('OpenRouter', orKey, () => callOpenAiCompatApi_('https://openrouter.ai/api/v1/chat/completions', orKey, 'meta-llama/llama-3.3-70b-instruct:free', 'Balas satu kata: OK', false, 11000, { 'X-Title': 'KasFlow' }, { temperature: 0 }))
+                    runOne('OpenRouter', orKey, () => callOpenAiCompatApi_('https://openrouter.ai/api/v1/chat/completions', orKey, 'openrouter/free', 'Balas satu kata: OK', false, 11000, { 'X-Title': 'KasFlow' }, { temperature: 0 }))
                 ]);
                 if (box) {
                     box.innerHTML = results.map(r => {
@@ -10372,6 +10372,45 @@ function readJsonRows(ss, name) {
             }
         }
 
+        let _cachedGroqDynModels = null;
+        async function callGroqWithFallback_(promptText, jsonMode, timeoutMs, opts = {}) {
+            const groqKey = (appState.groqApiKey || '').trim();
+            if (!groqKey) return { ok: false, error: 'Groq API Key belum diisi', isQuota: false };
+            const models = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
+            if (Array.isArray(_cachedGroqDynModels)) {
+                _cachedGroqDynModels.forEach(m => { if (!models.includes(m)) models.unshift(m); });
+            }
+            let lastErr = '';
+            let saw404 = false;
+            for (const m of models) {
+                const r = await callOpenAiCompatApi_('https://api.groq.com/openai/v1/chat/completions', groqKey, m, promptText, jsonMode, timeoutMs, {}, opts);
+                if (r.ok) return r;
+                if (/^404\b/.test(String(r.error || ''))) saw404 = true;
+                lastErr = r.error;
+            }
+            if (saw404 && !_cachedGroqDynModels) {
+                try {
+                    const lr = await fetchWithTimeout('https://api.groq.com/openai/v1/models', {
+                        headers: { 'Authorization': 'Bearer ' + groqKey }
+                    }, 5000);
+                    if (lr.ok) {
+                        const lj = await lr.json();
+                        _cachedGroqDynModels = (lj.data || [])
+                            .map(x => String(x.id || ''))
+                            .filter(id => id && !/whisper|guard|tts|orpheus|safeguard|embed/i.test(id))
+                            .slice(0, 3);
+                        for (const dm of _cachedGroqDynModels) {
+                            if (models.includes(dm)) continue;
+                            const r2 = await callOpenAiCompatApi_('https://api.groq.com/openai/v1/chat/completions', groqKey, dm, promptText, jsonMode, timeoutMs, {}, opts);
+                            if (r2.ok) return r2;
+                            lastErr = r2.error;
+                        }
+                    }
+                } catch (_) {}
+            }
+            return { ok: false, error: lastErr || 'Groq gagal', isQuota: /429|quota|rate/i.test(lastErr) };
+        }
+
         let _cachedGeminiDynModels = null;
         async function callGeminiApi_(parts, opts = {}) {
             const hasImage = Array.isArray(parts) && parts.some(p => p && p.inlineData);
@@ -10392,7 +10431,7 @@ function readJsonRows(ss, name) {
                 const errors = [];
                 for (const prov of order) {
                     if (prov === 'groq' && groqKey) {
-                        const r = await callOpenAiCompatApi_('https://api.groq.com/openai/v1/chat/completions', groqKey, 'llama-3.3-70b-versatile', promptText, false, Math.min(timeoutMs, 10000), {}, opts);
+                        const r = await callGroqWithFallback_(promptText, false, Math.min(timeoutMs, 10000), opts);
                         if (r.ok) {
                             if (jsonMode && !r.parsedJson) {
                                 const jm = r.text.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
@@ -10402,7 +10441,7 @@ function readJsonRows(ss, name) {
                         }
                         errors.push('Groq: ' + r.error);
                     } else if (prov === 'openrouter' && orKey) {
-                        const r = await callOpenAiCompatApi_('https://openrouter.ai/api/v1/chat/completions', orKey, 'meta-llama/llama-3.3-70b-instruct:free', promptText, false, Math.min(timeoutMs, 12000), { 'X-Title': 'KasFlow' }, opts);
+                        const r = await callOpenAiCompatApi_('https://openrouter.ai/api/v1/chat/completions', orKey, 'openrouter/free', promptText, false, Math.min(timeoutMs, 12000), { 'X-Title': 'KasFlow' }, opts);
                         if (r.ok) {
                             if (jsonMode && !r.parsedJson) {
                                 const jm = r.text.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
