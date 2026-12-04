@@ -782,7 +782,7 @@
                         <div class="flex items-center justify-between gap-1.5 mb-2">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span class="w-5 h-5 rounded-md bg-rose-500/15 text-rose-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-chart-simple"></i></span>
-                                <h2 class="text-xs font-extrabold text-white truncate">Pengeluaran/Bulan</h2>
+                                <h2 class="text-xs font-extrabold text-white truncate">Pengeluaran/Bln</h2>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button type="button" onclick="openBudgetModal()" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[9.5px] font-semibold text-emerald-400 hover:border-emerald-500/40 transition shrink-0">Atur Anggaran</button>
@@ -985,20 +985,30 @@
                             </select>
                         </div>
                         <div id="tx-period-summary" class="hidden grid grid-cols-2 gap-1.5 pt-1 border-t border-darkborder text-[10px]">
-                            <div class="flex items-center justify-between bg-darkinput/60 rounded-xl px-2.5 py-1">
+                            <div class="flex items-center justify-between bg-darkinput/60 rounded-xl px-2.5 py-1.5">
                                 <span class="text-slate-400">Masuk:</span>
                                 <span id="tx-period-inc" class="font-bold text-emerald-400 tabular-nums">Rp 0</span>
                             </div>
-                            <div class="flex items-center justify-between bg-darkinput/60 rounded-xl px-2.5 py-1">
+                            <div class="flex items-center justify-between bg-darkinput/60 rounded-xl px-2.5 py-1.5">
                                 <span class="text-slate-400">Keluar:</span>
                                 <span id="tx-period-exp" class="font-bold text-rose-400 tabular-nums">Rp 0</span>
                             </div>
+                        </div>
+                        <div id="tx-cat-breakdown-card" class="hidden pt-2 border-t border-darkborder space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="w-4 h-4 rounded bg-rose-500/15 text-rose-400 flex items-center justify-center text-[9px] shrink-0"><i class="fa-solid fa-chart-simple"></i></span>
+                                    <h3 id="tx-cat-breakdown-title" class="text-[11px] font-extrabold text-white truncate">Pengeluaran per Kategori</h3>
+                                </div>
+                                <button type="button" id="tx-cat-clear-btn" onclick="selectTxCategoryFilter('')" class="hidden text-[9px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/35 hover:bg-rose-500 hover:text-white transition shrink-0">Semua Kategori ✕</button>
+                            </div>
+                            <div id="tx-cat-breakdown-list" class="space-y-1"></div>
                         </div>
                     </div>
                 </div>
                 <div class="page-section-card !border-teal-500/25">
                     <div class="flex items-center justify-between mb-2">
-                        <h2 class="text-xs font-extrabold text-white">Transaksi Lengkap</h2>
+                        <h2 id="tx-full-list-title" class="text-xs font-extrabold text-white">Transaksi Lengkap</h2>
                         <span id="tx-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-darkinput text-slate-300 border border-darkborder tabular-nums">0 transaksi</span>
                     </div>
                     <div id="full-tx-list" class="divide-y divide-darkborder"></div>
@@ -2820,9 +2830,30 @@
             window.scrollTo(0, 0);
         }
 
+        window._txSelectedCategory = '';
+
+        function selectTxCategoryFilter(catName) {
+            window._txSelectedCategory = (window._txSelectedCategory === catName) ? '' : (catName || '');
+            renderAll();
+        }
+
+        function openExpenseCategoryDetail(catName) {
+            const selectEl = document.getElementById('filter-tx-type');
+            if (selectEl) selectEl.value = 'expense';
+            txPeriodMode = 'monthly';
+            const mInp = document.getElementById('filter-tx-month');
+            if (mInp && typeof dashSelectedYear !== 'undefined' && typeof dashSelectedMonth !== 'undefined') {
+                mInp.value = `${dashSelectedYear}-${String(dashSelectedMonth).padStart(2, '0')}`;
+            }
+            window._txSelectedCategory = '';
+            switchTab('transactions');
+            renderAll();
+        }
+
         function openTransactionsWithFilter(typeFilter) {
             const selectEl = document.getElementById('filter-tx-type');
             if (selectEl) selectEl.value = typeFilter;
+            window._txSelectedCategory = '';
             switchTab('transactions');
             renderAll();
         }
@@ -5557,6 +5588,60 @@ function readJsonRows(ss, name) {
                 }
                 return true;
             });
+
+            // Render Pengeluaran per Kategori / Bulan di halaman Pengeluaran / Transaksi Lengkap
+            const txCatCard = document.getElementById('tx-cat-breakdown-card');
+            const txCatList = document.getElementById('tx-cat-breakdown-list');
+            const txCatTitle = document.getElementById('tx-cat-breakdown-title');
+            const txCatClearBtn = document.getElementById('tx-cat-clear-btn');
+            const txFullTitle = document.getElementById('tx-full-list-title');
+            const activeCatFilter = (window._txSelectedCategory || '').trim();
+            if (txCatClearBtn) txCatClearBtn.classList.toggle('hidden', !activeCatFilter);
+            if (txFullTitle) txFullTitle.textContent = activeCatFilter ? `Transaksi • ${activeCatFilter}` : 'Transaksi Lengkap';
+
+            if (txCatCard && txCatList) {
+                const expInPeriod = filteredTx.filter(t => t.type === 'expense' && t.paid);
+                if ((filterType === 'expense' || filterType === 'all') && expInPeriod.length > 0) {
+                    const catMap = {};
+                    let totalPeriodExp = 0;
+                    expInPeriod.forEach(t => {
+                        const cName = String(t.category || 'Lainnya').trim() || 'Lainnya';
+                        if (!catMap[cName]) catMap[cName] = { name: cName, total: 0, count: 0 };
+                        catMap[cName].total += Number(t.amount) || 0;
+                        catMap[cName].count += 1;
+                        totalPeriodExp += Number(t.amount) || 0;
+                    });
+                    const catRows = Object.values(catMap).sort((a, b) => b.total - a.total);
+                    const catColors = ['#fb7185', '#fbbf24', '#38bdf8', '#34d399', '#c084fc', '#fb923c'];
+                    if (txCatTitle) {
+                        const periodTxt = txPeriodMode === 'monthly' && monthInp?.value
+                            ? formatDateId(monthInp.value + '-01').replace(/^\d+\s+/, '')
+                            : (txPeriodMode === 'daily' && dayInp?.value ? formatDateId(dayInp.value) : 'Semua Periode');
+                        txCatTitle.textContent = `Pengeluaran per Kategori (${periodTxt})`;
+                    }
+                    txCatList.innerHTML = catRows.map((c, idx) => {
+                        const share = totalPeriodExp > 0 ? Math.round((c.total / totalPeriodExp) * 100) : 0;
+                        const col = catColors[idx % catColors.length];
+                        const isSel = activeCatFilter && activeCatFilter.toLowerCase() === c.name.toLowerCase();
+                        return `
+                            <button type="button" onclick="selectTxCategoryFilter('${escapeHtml(c.name)}')" class="w-full flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[10.5px] transition ${isSel ? 'bg-rose-500/15 ring-1 ring-rose-400/50' : 'bg-darkinput/45 hover:bg-darkinput/80'}">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${col};"></span>
+                                    <span class="font-semibold text-slate-200 truncate">${escapeHtml(c.name)}</span>
+                                    <span class="text-[9.5px] text-slate-400 tabular-nums shrink-0">${c.count}x • ${share}%</span>
+                                </div>
+                                <span class="font-bold text-rose-300 tabular-nums shrink-0">${formatRp(c.total)}</span>
+                            </button>`;
+                    }).join('');
+                    txCatCard.classList.remove('hidden');
+                } else {
+                    txCatCard.classList.add('hidden');
+                }
+            }
+
+            const displayTxList = activeCatFilter
+                ? filteredTx.filter(t => String(t.category || 'Lainnya').trim().toLowerCase() === activeCatFilter.toLowerCase())
+                : filteredTx;
             const periodSumBox = document.getElementById('tx-period-summary');
             if (periodSumBox) {
                 if (txPeriodMode === 'all') {
@@ -5593,9 +5678,9 @@ function readJsonRows(ss, name) {
             if (closeSubEl) closeSubEl.textContent = dashWallets.length === appState.wallets.length
                 ? `${appState.wallets.length} dompet aktif`
                 : `${dashWallets.length} dari ${appState.wallets.length} dompet`;
-            if (txBadgeEl) txBadgeEl.textContent = `${filteredTx.length} transaksi`;
-            document.getElementById('full-tx-list').innerHTML = filteredTx.length
-                ? renderGroupedTxList(filteredTx, renderTxRow)
+            if (txBadgeEl) txBadgeEl.textContent = `${displayTxList.length} transaksi`;
+            document.getElementById('full-tx-list').innerHTML = displayTxList.length
+                ? renderGroupedTxList(displayTxList, renderTxRow)
                 : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada transaksi untuk filter ini.</p>`;
 
             const renderDebtRow = (d, showCategoryBadge = false, idx = 0) => {
@@ -7306,9 +7391,28 @@ function readJsonRows(ss, name) {
                 { hex: '#fb923c', grad: 'linear-gradient(90deg, #f97316, #fb7185)' }
             ];
 
+            const size = 86;
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = 31;
+            const strokeWidth = 11;
+            const circumference = 2 * Math.PI * radius;
+            let cumulativePct = 0;
+
+            const donutSegments = spentRows.map((r, idx) => {
+                const pct = totalExpense > 0 ? (r.expense / totalExpense) : 0;
+                const segLen = Math.max(0, pct * circumference);
+                const gap = spentRows.length > 1 ? Math.min(2.2, segLen * 0.25) : 0;
+                const dashArray = `${Math.max(1, segLen - gap).toFixed(2)} ${(circumference - Math.max(1, segLen - gap)).toFixed(2)}`;
+                const dashOffset = (-cumulativePct * circumference).toFixed(2);
+                cumulativePct += pct;
+                const color = palette[idx % palette.length].hex;
+                return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="${color}" stroke-width="${strokeWidth}" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" stroke-linecap="butt"></circle>`;
+            }).join('');
+
             const donutBlock = `
-                <div class="py-0.5">
-                    <div class="w-full min-w-0 space-y-1">
+                <div class="py-1 flex items-center gap-3">
+                    <div class="flex-1 min-w-0 space-y-1">
                         ${rows.map((r, idx) => {
                             const hasBudget = r.limit > 0;
                             const sharePct = totalExpense > 0 ? Math.round((r.expense / totalExpense) * 100) : 0;
@@ -7337,7 +7441,7 @@ function readJsonRows(ss, name) {
                                 amtText = `<span class="font-bold ${isOver ? 'text-rose-400' : 'text-white'} tabular-nums shrink-0">${formatRpShort(r.expense)}<span class="text-[9px] font-normal text-slate-400">/${formatRpShort(r.limit)}</span></span>`;
                             }
                             return `
-                                <button type="button" onclick="openBudgetModal('${escapeHtml(r.name)}')" class="block w-full text-left space-y-0.5 hover:opacity-90 transition" title="Ketuk untuk atur batas anggaran">
+                                <button type="button" onclick="openExpenseCategoryDetail('${escapeHtml(r.name)}')" class="block w-full text-left space-y-0.5 hover:opacity-90 transition" title="Ketuk untuk lihat rincian pengeluaran">
                                     <div class="flex items-center justify-between gap-2 text-[10.5px]">
                                         <div class="flex items-center gap-1.5 min-w-0">
                                             <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color:${p.hex};"></span>
@@ -7352,6 +7456,16 @@ function readJsonRows(ss, name) {
                                 </button>
                             `;
                         }).join('')}
+                    </div>
+                    <div class="relative shrink-0" style="width:${size}px;height:${size}px;">
+                        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
+                            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${strokeWidth}"></circle>
+                            ${donutSegments}
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
+                            <span class="text-[8px] text-slate-400 leading-tight">Total</span>
+                            <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalExpense)}</span>
+                        </div>
                     </div>
                 </div>
             `;
