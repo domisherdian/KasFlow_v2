@@ -1403,9 +1403,8 @@
     </button>
 
     <!-- MODAL INPUT / EDIT TRANSAKSI & HUTANG (REDESIGNED) -->
-    <div id="input-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-3 pt-2 max-h-[92vh] overflow-y-auto space-y-2">
-            <div class="kf-sheet-handle sm:hidden"></div>
+    <div id="input-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-darkborder p-3.5 max-h-[90vh] overflow-y-auto space-y-2.5">
             <div class="flex items-center justify-between pb-1.5 border-b border-darkborder">
                 <div class="flex items-center gap-2 min-w-0">
                     <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-[11px] shrink-0"><i class="fa-solid fa-plus"></i></span>
@@ -1424,29 +1423,29 @@
                 <button type="button" onclick="toggleCameraScanner()" id="btn-toggle-cam" class="py-1.5 px-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[10.5px] font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-500/20 transition">
                     <i class="fa-solid fa-camera"></i><span>Scan Struk</span>
                 </button>
-                <button type="button" onclick="toggleAiInputBox()" id="btn-toggle-ai" class="py-1.5 px-2.5 rounded-xl bg-purple-500/10 border border-purple-500/35 text-purple-300 text-[10.5px] font-bold flex items-center justify-center gap-1.5 hover:bg-purple-500/20 transition">
+                <button type="button" onclick="toggleAiInputBox()" id="btn-toggle-ai" class="py-1.5 px-2.5 rounded-xl bg-sky-500/10 border border-sky-500/35 text-sky-300 text-[10.5px] font-bold flex items-center justify-center gap-1.5 hover:bg-sky-500/20 transition">
                     <i class="fa-solid fa-wand-magic-sparkles"></i><span>Input AI</span>
                 </button>
             </div>
 
             <!-- Panel Input AI Kompak -->
-            <div id="ai-input-panel" class="bg-darkinput/80 border border-purple-500/35 rounded-xl p-2 space-y-1.5">
+            <div id="ai-input-panel" class="bg-darkinput/80 border border-sky-500/35 rounded-xl p-2 space-y-1.5">
                 <div class="flex items-center justify-between">
-                    <span class="text-[9.5px] font-bold text-purple-300 uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-bolt text-[8.5px]"></i>Ketik / Ucapkan Otomatis</span>
+                    <span class="text-[9.5px] font-bold text-sky-300 uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-bolt text-[8.5px]"></i>Ketik / Ucapkan Otomatis</span>
                     <button type="button" onclick="toggleAiInputBox()" class="text-[9.5px] text-slate-400 hover:text-white">Tutup</button>
                 </div>
                 <div class="flex gap-1.5">
-                    <input type="text" id="ai-prompt-text" oninput="updateAiCalcPreview()" placeholder='Misal: "kopi 25rb", "hendra minjem 250rb"' class="flex-1 min-w-0 px-2.5 py-1.5 text-[11.5px] rounded-lg bg-darkbg border border-darkborder text-white focus:border-purple-500 outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();processAiTextInput();}">
-                    <button type="button" id="btn-ai-voice" onclick="startAiVoiceInput()" class="w-8 rounded-lg bg-darkbg border border-darkborder text-purple-300 hover:text-white text-[11px] flex items-center justify-center shrink-0" title="Input Suara">
+                    <input type="text" id="ai-prompt-text" oninput="updateAiCalcPreview()" placeholder='Misal: "kopi 25rb", "hendra minjem 250rb"' class="flex-1 min-w-0 px-2.5 py-1.5 text-[11.5px] rounded-lg bg-darkbg border border-darkborder text-white focus:border-sky-500 outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();processAiTextInput();}">
+                    <button type="button" id="btn-ai-voice" onclick="startAiVoiceInput()" class="w-8 rounded-lg bg-darkbg border border-darkborder text-sky-300 hover:text-white text-[11px] flex items-center justify-center shrink-0" title="Input Suara">
                         <i class="fa-solid fa-microphone"></i>
                     </button>
-                    <button type="button" id="btn-ai-process" onclick="processAiTextInput()" class="px-2.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold shrink-0 transition" title="Proses Otomatis">
+                    <button type="button" id="btn-ai-process" onclick="processAiTextInput()" class="px-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold shrink-0 transition" title="Proses Otomatis">
                         Isi
                     </button>
                 </div>
                 <p id="ai-input-hint" class="text-[9px] text-slate-400 leading-tight">Otomatis mengenali transaksi, hutang, piutang, tabungan, berulang, &amp; aset.</p>
                 <p id="ai-calc-preview" class="hidden text-[11px] font-bold text-emerald-400 tabular-nums"></p>
-                <div id="ai-multi-preview" class="hidden bg-darkbg/80 border border-purple-500/30 rounded-lg p-1.5 space-y-1"></div>
+                <div id="ai-multi-preview" class="hidden bg-darkbg/80 border border-sky-500/30 rounded-lg p-1.5 space-y-1"></div>
             </div>
 
             <div id="tx-manual-divider" class="flex items-center gap-2">
@@ -1520,11 +1519,19 @@
                 </select>
 
                 <!-- Hero Nominal Input -->
-                <div class="bg-darkinput/90 border border-emerald-500/30 rounded-xl px-3 py-1.5">
+                <div class="bg-darkinput/90 border border-emerald-500/30 rounded-xl px-3 py-1.5 space-y-1.5">
                     <label class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">Nominal</label>
                     <div class="flex items-center gap-1.5">
                         <span class="text-sm font-extrabold text-slate-400">Rp</span>
                         <input type="number" inputmode="numeric" id="tx-amount" required min="1" placeholder="0" class="w-full bg-transparent text-lg font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
+                    </div>
+                    <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-darkborder/60">
+                        <button type="button" onclick="applyTxNominalHelper('mul', 100)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-bold text-sky-300 hover:border-sky-400 transition tabular-nums">+00</button>
+                        <button type="button" onclick="applyTxNominalHelper('mul', 1000)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-bold text-emerald-300 hover:border-emerald-400 transition tabular-nums">+000</button>
+                        <button type="button" onclick="applyTxNominalHelper('add', 10000)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-semibold text-slate-300 hover:text-white transition tabular-nums">+10rb</button>
+                        <button type="button" onclick="applyTxNominalHelper('add', 50000)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-semibold text-slate-300 hover:text-white transition tabular-nums">+50rb</button>
+                        <button type="button" onclick="applyTxNominalHelper('add', 100000)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-semibold text-slate-300 hover:text-white transition tabular-nums">+100rb</button>
+                        <button type="button" onclick="applyTxNominalHelper('clear', 0)" class="ml-auto shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-semibold text-rose-400 hover:border-rose-400 transition" title="Kosongkan nominal">C</button>
                     </div>
                 </div>
 
@@ -1533,31 +1540,37 @@
                     <input type="text" id="tx-title" required placeholder="Contoh: Makan Siang, Gaji, Listrik" class="kf-form-input">
                 </div>
 
-                <div class="grid grid-cols-2 gap-1.5">
+                <div class="space-y-1.5">
                     <div>
-                        <div class="flex items-center justify-between mb-0.5">
+                        <div class="flex items-center justify-between mb-1">
                             <label class="text-[9.5px] font-bold text-slate-400">Kategori</label>
                             <button type="button" onclick="closeInputModal(); switchTab('budgets');" class="text-[9px] font-semibold text-emerald-400 hover:underline">+ Kelola</button>
                         </div>
-                        <select id="tx-category" class="kf-form-input"></select>
+                        <select id="tx-category" class="hidden"></select>
+                        <div id="tx-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap py-0.5"></div>
                     </div>
                     <div>
-                        <label class="kf-form-label">Dompet</label>
-                        <select id="tx-wallet" class="kf-form-input"></select>
+                        <label class="kf-form-label mb-1">Dompet</label>
+                        <select id="tx-wallet" class="hidden"></select>
+                        <div id="tx-wallet-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap py-0.5"></div>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-1.5">
+                <div class="grid grid-cols-2 gap-2 items-end">
                     <div>
                         <label class="kf-form-label">Tanggal</label>
-                        <input type="date" id="tx-date" required class="kf-form-input">
+                        <input type="date" id="tx-date" required class="kf-form-input !h-9 !py-0">
                     </div>
                     <div>
                         <label class="kf-form-label">Status</label>
-                        <select id="tx-paid" class="kf-form-input">
+                        <select id="tx-paid" class="hidden">
                             <option value="true">Lunas (Potong Saldo)</option>
                             <option value="false">Belum Lunas (Tertunda)</option>
                         </select>
+                        <div class="h-9 grid grid-cols-2 gap-1 bg-darkinput p-0.5 rounded-xl border border-darkborder">
+                            <button type="button" id="tx-paid-pill-true" onclick="selectTxPaidPill('true')" class="h-full rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white transition">Lunas</button>
+                            <button type="button" id="tx-paid-pill-false" onclick="selectTxPaidPill('false')" class="h-full rounded-lg text-[10.5px] font-semibold text-slate-400 hover:text-white transition">Belum Lunas</button>
+                        </div>
                     </div>
                 </div>
                 <button type="submit" id="btn-submit-tx" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/25 transition">Simpan Transaksi</button>
@@ -1624,8 +1637,8 @@
     </div>
 
     <!-- MODAL SALDO DOMPET & TRANSFER ANTAR SALDO -->
-    <div id="wallet-modal" onclick="if(event.target === this) closeWalletModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-emerald-500/25 p-4 max-h-[90vh] overflow-y-auto space-y-3.5">
+    <div id="wallet-modal" onclick="if(event.target === this) closeWalletModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-emerald-500/25 p-4 max-h-[90vh] overflow-y-auto space-y-3.5">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 class="text-sm font-bold text-white">Saldo Dompet</h3>
@@ -1673,8 +1686,8 @@
     </div>
 
     <!-- MODAL SESUAIKAN SALDO ASLI (QUICK RECONCILE) -->
-    <div id="reconcile-modal" onclick="if(event.target === this) closeReconcileModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="submitReconcileBalance(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-emerald-500/30 p-4 space-y-3">
+    <div id="reconcile-modal" onclick="if(event.target === this) closeReconcileModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="submitReconcileBalance(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-3xl border border-emerald-500/30 p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 class="text-sm font-bold text-white">Sesuaikan Saldo Asli</h3>
@@ -1708,9 +1721,8 @@
     </div>
 
     <!-- MODAL TAMBAH / EDIT CATATAN HARIAN -->
-    <div id="note-modal" onclick="if(event.target === this) closeNoteModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveDailyNoteModal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
-            <div class="w-10 h-1 rounded-full bg-slate-600/60 mx-auto sm:hidden"></div>
+    <div id="note-modal" onclick="if(event.target === this) closeNoteModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="saveDailyNoteModal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="note-modal-title" class="text-sm font-bold text-white">Tambah Catatan Harian</h3>
@@ -1765,8 +1777,8 @@
     </div>
 
     <!-- MODAL ATUR BATAS ANGGARAN (BULANAN & PER KATEGORI) -->
-    <div id="budget-modal" onclick="if(event.target === this) closeBudgetModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveCategoryBudgets(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
+    <div id="budget-modal" onclick="if(event.target === this) closeBudgetModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="saveCategoryBudgets(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 class="text-sm font-bold text-white">Batas Anggaran Bulanan & Kategori</h3>
@@ -1800,8 +1812,8 @@
     </div>
 
     <!-- MODAL ATUR PRESET CATAT CEPAT 1-TAP -->
-    <div id="quick-presets-modal" onclick="if(event.target === this) closeQuickPresetsModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveQuickPresets(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
+    <div id="quick-presets-modal" onclick="if(event.target === this) closeQuickPresetsModal()" class="fixed inset-0 z-[65] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="saveQuickPresets(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-darkborder p-4 space-y-3 max-h-[88vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 class="text-sm font-bold text-white">Atur Preset Catat Cepat 1-Tap</h3>
@@ -1818,8 +1830,8 @@
     </div>
 
     <!-- MODAL KONFIRMASI DOMPET PELUNASAN CEPAT -->
-    <div id="pay-debt-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3">
+    <div id="pay-debt-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-3xl border border-darkborder p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="pay-debt-modal-title" class="text-sm font-bold text-white">Konfirmasi Pelunasan</h3>
@@ -1843,8 +1855,8 @@
         </div>
     </div>
 
-    <div id="savings-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveSavingsGoal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+    <div id="savings-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="saveSavingsGoal(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="savings-modal-title" class="text-sm font-bold text-white">Target Tabungan Baru</h3>
@@ -1872,8 +1884,8 @@
         </form>
     </div>
 
-    <div id="savings-move-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="confirmSavingsMove(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+    <div id="savings-move-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="confirmSavingsMove(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="savings-move-modal-title" class="text-sm font-bold text-white">Setor ke Tabungan</h3>
@@ -1901,8 +1913,8 @@
         </form>
     </div>
 
-    <div id="recurring-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveRecurring(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+    <div id="recurring-modal" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="saveRecurring(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="recurring-modal-title" class="text-sm font-bold text-white">Transaksi Berulang</h3>
@@ -1971,8 +1983,8 @@
     </div>
 
     <!-- MODAL TAMBAH / EDIT INVESTASI & ASET -->
-    <div id="inv-modal" onclick="if(event.target === this) closeInvestmentModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="saveInvestment(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-2.5 max-h-[92vh] overflow-y-auto">
+    <div id="inv-modal" onclick="if(event.target === this) closeInvestmentModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="saveInvestment(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-darkborder p-4 space-y-2.5 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="inv-modal-title" class="text-sm font-bold text-white">Tambah Investasi / Aset</h3>
@@ -2069,8 +2081,8 @@
     </div>
 
     <!-- MODAL AKSI ASET (BELI LAGI / JUAL / UPDATE HARGA / DIVIDEN) -->
-    <div id="inv-action-modal" onclick="if(event.target === this) closeInvActionModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <form onsubmit="submitInvAction(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
+    <div id="inv-action-modal" onclick="if(event.target === this) closeInvActionModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <form onsubmit="submitInvAction(event)" class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-3xl border border-darkborder p-4 space-y-3 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="inv-act-title" class="text-sm font-bold text-white">Aksi Aset</h3>
@@ -2118,8 +2130,8 @@
     </div>
 
     <!-- MODAL RIWAYAT ASET -->
-    <div id="inv-history-modal" onclick="if(event.target === this) closeInvHistoryModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3 max-h-[85vh] overflow-y-auto">
+    <div id="inv-history-modal" onclick="if(event.target === this) closeInvHistoryModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-darkborder p-4 space-y-3 max-h-[85vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 id="inv-hist-title" class="text-sm font-bold text-white">Riwayat Aset</h3>
@@ -2132,8 +2144,8 @@
     </div>
 
     <!-- MODAL KONFIRMASI HAPUS -->
-    <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-t-3xl sm:rounded-3xl border border-darkborder p-4 space-y-3">
+    <div id="confirm-action-modal" onclick="if(event.target === this) closeConfirmModal()" class="fixed inset-0 z-[70] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-sm rounded-3xl border border-darkborder p-4 space-y-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <h3 id="confirm-action-title" class="text-sm font-bold text-white">Konfirmasi Hapus</h3>
                 <button type="button" onclick="closeConfirmModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
@@ -2161,8 +2173,8 @@
     </div>
 
     <!-- MODAL ASISTEN ANALISIS KEUANGAN AI -->
-    <div id="ai-advisor-modal" onclick="if(event.target === this) closeAiAdvisorModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-end sm:items-center justify-center p-0 sm:p-4 transition-opacity duration-200">
-        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl border border-purple-500/30 p-4 max-h-[90vh] flex flex-col gap-3">
+    <div id="ai-advisor-modal" onclick="if(event.target === this) closeAiAdvisorModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
+        <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-purple-500/30 p-4 max-h-[90vh] flex flex-col gap-3">
             <div class="flex items-center justify-between pb-2 border-b border-darkborder shrink-0">
                 <div>
                     <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
@@ -2540,9 +2552,14 @@
         function formatRp(num) { return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID'); }
 
         const animatedNumbers = {};
+        const animatedRafIds = {};
         function animateNumber(elId, targetVal) {
             const el = document.getElementById(elId);
             if (!el) return;
+            if (animatedRafIds[elId]) {
+                cancelAnimationFrame(animatedRafIds[elId]);
+                delete animatedRafIds[elId];
+            }
             const target = Math.round(Number(targetVal) || 0);
             const start = animatedNumbers[elId] !== undefined ? animatedNumbers[elId] : target;
             if (start === target) { el.textContent = formatRp(target); animatedNumbers[elId] = target; return; }
@@ -2551,11 +2568,13 @@
             function tick(now) {
                 const progress = Math.min((now - startTime) / duration, 1);
                 const easeOut = 1 - Math.pow(1 - progress, 3);
-                el.textContent = formatRp(Math.round(start + (target - start) * easeOut));
-                if (progress < 1) requestAnimationFrame(tick);
-                else { animatedNumbers[elId] = target; el.textContent = formatRp(target); }
+                const cur = Math.round(start + (target - start) * easeOut);
+                animatedNumbers[elId] = cur;
+                el.textContent = formatRp(cur);
+                if (progress < 1) animatedRafIds[elId] = requestAnimationFrame(tick);
+                else { delete animatedRafIds[elId]; animatedNumbers[elId] = target; el.textContent = formatRp(target); }
             }
-            requestAnimationFrame(tick);
+            animatedRafIds[elId] = requestAnimationFrame(tick);
         }
 
         function getDaysUntil(dateStr) {
@@ -3021,10 +3040,159 @@
                 : `Kategori "${removed}" dihapus`);
         }
 
+        function startCategoryDrag(e, startIdx) {
+            if (e.button !== undefined && e.button !== 0) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const listEl = document.getElementById('settings-category-list');
+            if (!listEl || !Array.isArray(appState.categories)) return;
+
+            let dragIdx = startIdx;
+            const handle = e.currentTarget;
+            if (handle && handle.setPointerCapture && e.pointerId !== undefined) {
+                try { handle.setPointerCapture(e.pointerId); } catch (_) {}
+            }
+
+            const getRows = () => Array.from(listEl.querySelectorAll('[data-cat-idx]'));
+            const highlightDragRow = () => {
+                getRows().forEach(r => {
+                    const isMe = Number(r.dataset.catIdx) === dragIdx;
+                    r.classList.toggle('bg-emerald-500/15', isMe);
+                    r.classList.toggle('ring-1', isMe);
+                    r.classList.toggle('ring-emerald-400/60', isMe);
+                    r.classList.toggle('rounded-lg', isMe);
+                });
+            };
+            highlightDragRow();
+
+            const onMove = (ev) => {
+                ev.preventDefault();
+                ev.stopPropagation();
+                const clientY = ev.clientY !== undefined ? ev.clientY : (ev.touches && ev.touches[0] ? ev.touches[0].clientY : null);
+                if (clientY === null) return;
+                const rows = getRows();
+                for (let i = 0; i < rows.length; i++) {
+                    const rect = rows[i].getBoundingClientRect();
+                    if (clientY >= rect.top && clientY <= rect.bottom) {
+                        const targetIdx = Number(rows[i].dataset.catIdx);
+                        if (targetIdx !== dragIdx && targetIdx >= 0 && targetIdx < appState.categories.length) {
+                            const [moved] = appState.categories.splice(dragIdx, 1);
+                            appState.categories.splice(targetIdx, 0, moved);
+                            const draggedNode = rows.find(r => Number(r.dataset.catIdx) === dragIdx);
+                            const targetNode = rows[i];
+                            if (draggedNode && targetNode && draggedNode !== targetNode) {
+                                if (dragIdx < targetIdx) {
+                                    targetNode.after(draggedNode);
+                                } else {
+                                    targetNode.before(draggedNode);
+                                }
+                            }
+                            dragIdx = targetIdx;
+                            getRows().forEach((r, newI) => { r.dataset.catIdx = String(newI); });
+                            highlightDragRow();
+                        }
+                        break;
+                    }
+                }
+            };
+
+            const onEnd = (ev) => {
+                if (ev) ev.stopPropagation();
+                window.removeEventListener('pointermove', onMove);
+                window.removeEventListener('pointerup', onEnd);
+                window.removeEventListener('pointercancel', onEnd);
+                saveState();
+                showToast('Urutan kategori disimpan');
+            };
+
+            window.addEventListener('pointermove', onMove, { passive: false });
+            window.addEventListener('pointerup', onEnd);
+            window.addEventListener('pointercancel', onEnd);
+        }
+
+        function syncTxPickerPills() {
+            const catSel = document.getElementById('tx-category');
+            const catPills = document.getElementById('tx-category-pills');
+            if (catSel && catPills) {
+                const curCat = catSel.value || (appState.categories[0] || '');
+                catPills.innerHTML = Array.from(catSel.options).map(opt => {
+                    const active = opt.value === curCat;
+                    return `<button type="button" onclick="selectTxCategoryPill('${escapeHtml(opt.value)}')" class="shrink-0 px-2.5 py-1 rounded-full text-[10px] border transition ${active ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300 font-bold' : 'bg-darkinput border-darkborder text-slate-300 hover:border-emerald-500/40 font-medium'}">${escapeHtml(opt.textContent)}</button>`;
+                }).join('');
+            }
+            const walSel = document.getElementById('tx-wallet');
+            const walPills = document.getElementById('tx-wallet-pills');
+            if (walSel && walPills) {
+                const curWal = walSel.value || (appState.wallets[0]?.id || '');
+                const inferWalletType = (name) => {
+                    const low = String(name || '').toLowerCase();
+                    if (/gopay|ovo|dana|shopeepay|spay|linkaja|isaku|qris/.test(low)) return '📱 E-Wallet';
+                    if (/bca|bri|bni|mandiri|bsi|cimb|jago|seabank|blu|permata|danamon|jenius|rekening|bank|tabungan/.test(low)) return '🏦 Bank';
+                    if (/tunai|cash|dompet|saku/.test(low)) return '💵 Tunai';
+                    return '💳 Kartu';
+                };
+                walPills.innerHTML = Array.from(walSel.options).map(opt => {
+                    const wObj = (appState.wallets || []).find(x => x.id === opt.value) || { name: opt.textContent, balance: 0 };
+                    const active = opt.value === curWal;
+                    const bal = Number(wObj.balance) || 0;
+                    const wType = inferWalletType(wObj.name);
+                    const balCls = bal < 0 ? 'text-rose-400' : (active ? 'text-sky-300' : 'text-emerald-400');
+                    return `<button type="button" onclick="selectTxWalletPill('${escapeHtml(opt.value)}')" class="shrink-0 min-w-[116px] max-w-[168px] rounded-xl px-2.5 py-1.5 text-left border transition ${active ? 'bg-sky-500/15 border-sky-400 ring-1 ring-sky-400/40' : 'bg-darkinput border-darkborder hover:border-sky-500/40'}">
+                        <div class="flex items-center justify-between gap-1.5">
+                            <span class="text-[8.5px] font-semibold text-slate-400 shrink-0">${wType}</span>
+                        </div>
+                        <p class="text-[10.5px] font-bold ${active ? 'text-white' : 'text-slate-200'} truncate leading-tight mt-0.5">${escapeHtml(wObj.name)}</p>
+                        <p class="text-[10px] font-extrabold ${balCls} tabular-nums leading-tight mt-0.5">${formatRp(bal)}</p>
+                    </button>`;
+                }).join('');
+            }
+            const paidSel = document.getElementById('tx-paid');
+            const pTrue = document.getElementById('tx-paid-pill-true');
+            const pFalse = document.getElementById('tx-paid-pill-false');
+            if (paidSel && pTrue && pFalse) {
+                const isPaid = paidSel.value !== 'false';
+                pTrue.className = 'h-full rounded-lg text-[10.5px] transition ' + (isPaid ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white font-semibold');
+                pFalse.className = 'h-full rounded-lg text-[10.5px] transition ' + (!isPaid ? 'bg-amber-600 text-white font-bold' : 'text-slate-400 hover:text-white font-semibold');
+            }
+        }
+
+        function selectTxCategoryPill(val) {
+            const sel = document.getElementById('tx-category');
+            if (sel) sel.value = val;
+            syncTxPickerPills();
+        }
+
+        function selectTxWalletPill(val) {
+            const sel = document.getElementById('tx-wallet');
+            if (sel) sel.value = val;
+            syncTxPickerPills();
+        }
+
+        function selectTxPaidPill(val) {
+            const sel = document.getElementById('tx-paid');
+            if (sel) sel.value = val === 'false' ? 'false' : 'true';
+            syncTxPickerPills();
+        }
+
+        function applyTxNominalHelper(mode, val) {
+            const inp = document.getElementById('tx-amount');
+            if (!inp) return;
+            const cur = Math.max(0, Math.round(Number(inp.value) || 0));
+            if (mode === 'clear') {
+                inp.value = '';
+            } else if (mode === 'mul') {
+                inp.value = cur > 0 ? String(cur * val) : String(val);
+            } else if (mode === 'add') {
+                inp.value = String(cur + val);
+            }
+            try { inp.focus({ preventScroll: true }); } catch (_) {}
+        }
+
         function renderCategorySelectOptions(selectedVal) {
             const sel = document.getElementById('tx-category');
             if (!sel) return;
             sel.innerHTML = appState.categories.map(c => `<option value="${escapeHtml(c)}" ${c === selectedVal ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('');
+            syncTxPickerPills();
         }
 
         function openFabModal() {
@@ -3045,7 +3213,7 @@
             }
         }
 
-        function openInputModal(mode = 'tx', debtSubCategory = 'running') {
+        function openInputModal(mode = 'tx', debtSubCategory = 'running', autoFocusAi = (mode === 'tx')) {
             document.getElementById('edit-tx-id').value = '';
             document.getElementById('edit-debt-id').value = '';
             const isReceivable = mode === 'debt' && debtSubCategory === 'receivable';
@@ -3075,12 +3243,21 @@
             switchModalMode(mode);
             toggleDebtFields();
             openMoveModalShell('input-modal');
+            if (mode === 'tx' && autoFocusAi && aiInp) {
+                try { aiInp.focus({ preventScroll: true }); } catch (e) { try { aiInp.focus(); } catch (e2) {} }
+                setTimeout(() => {
+                    const m = document.getElementById('input-modal');
+                    if (m && !m.classList.contains('hidden')) {
+                        try { aiInp.focus({ preventScroll: true }); } catch (e) {}
+                    }
+                }, 120);
+            }
         }
 
         function openEditTxModal(txId) {
             const tx = appState.transactions.find(t => t.id === txId);
             if (!tx) return;
-            openInputModal('tx');
+            openInputModal('tx', 'running', false);
             document.getElementById('ai-input-panel').classList.add('hidden');
             document.getElementById('modal-main-title').textContent = 'Edit Transaksi';
             document.getElementById('modal-mode-switcher').classList.add('hidden');
@@ -3088,7 +3265,7 @@
             document.getElementById('edit-tx-id').value = tx.id;
             document.getElementById('tx-type').value = tx.type;
             syncTxTypePills();
-            document.getElementById('tx-paid').value = tx.paid ? 'true' : 'false';
+            document.getElementById('tx-paid').value = tx.paid ? 'true' : 'false'; syncTxPickerPills();
             document.getElementById('tx-title').value = tx.title;
             document.getElementById('tx-amount').value = tx.amount;
             document.getElementById('tx-date').value = normalizeIsoDate(tx.date) || tx.date;
@@ -3422,7 +3599,7 @@
                 document.getElementById('tx-title').value = cleanTitle;
                 if (amount > 0) document.getElementById('tx-amount').value = amount;
                 document.getElementById('tx-category').value = matchCategoryByText(lower, isIncome);
-                document.getElementById('tx-wallet').value = matchWalletIdByText(lower);
+                document.getElementById('tx-wallet').value = matchWalletIdByText(lower); syncTxPickerPills();
             }
             document.getElementById('ai-input-panel').classList.add('hidden');
             showToast(_calc ? `Total dihitung: ${formatRp(_calc.total)}. Silakan cek & simpan` : (isReceivableText ? 'Dialihkan ke form Piutang!' : 'Form diisi otomatis! Silakan cek & simpan'));
@@ -3532,7 +3709,7 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
                         document.getElementById('tx-title').value = it.title;
                         document.getElementById('tx-amount').value = it.amount;
                         document.getElementById('tx-category').value = it.category;
-                        document.getElementById('tx-wallet').value = it.walletId;
+                        document.getElementById('tx-wallet').value = it.walletId; syncTxPickerPills();
                         document.getElementById('tx-date').value = it.date;
                         document.getElementById('ai-input-panel').classList.add('hidden');
                         showToast('AI mengisi form beserta dompet!');
@@ -3876,7 +4053,7 @@ Balas HANYA JSON object: {"merchant":"Nama toko/transaksi","total":12345,"date":
             document.getElementById('tx-amount').value = total;
             if (d.date && normalizeIsoDate(d.date)) document.getElementById('tx-date').value = normalizeIsoDate(d.date);
             document.getElementById('tx-category').value = matchCategoryByText(d.category || d.merchant || '', false);
-            if (d.walletName) document.getElementById('tx-wallet').value = matchWalletIdByText(d.walletName);
+            if (d.walletName) document.getElementById('tx-wallet').value = matchWalletIdByText(d.walletName); syncTxPickerPills();
             showToast(`Scan AI Vision: ${d.merchant || 'Struk'} (${formatRp(total)})`);
             return true;
         }
@@ -5297,10 +5474,11 @@ function readJsonRows(ss, name) {
 
             const paidExpenses = periodTx.filter(t => t.type === 'expense' && t.paid);
             const unpaidExpenses = periodTx.filter(t => t.type === 'expense' && !t.paid);
-            animateNumber('stat-expense', paidExpenses.reduce((sum, t) => sum + t.amount, 0));
-
             const paidIncomes = periodTx.filter(t => t.type === 'income' && t.paid);
-            animateNumber('stat-income', paidIncomes.reduce((sum, t) => sum + t.amount, 0));
+            if (!window._selectedHeroDayIso) {
+                animateNumber('stat-expense', paidExpenses.reduce((sum, t) => sum + t.amount, 0));
+                animateNumber('stat-income', paidIncomes.reduce((sum, t) => sum + t.amount, 0));
+            }
 
             const activeRunning = appState.debts.filter(d => d.category === 'running' && !d.paid);
             const activeShort = appState.debts.filter(d => d.category === 'short' && !d.paid);
@@ -5363,8 +5541,9 @@ function readJsonRows(ss, name) {
                         ? `<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded border tabular-nums shrink-0 ${isOver ? 'bg-rose-500/20 text-rose-300 border-rose-500/35' : isWarn ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-sky-500/15 text-sky-300 border-sky-500/25'}">${formatRpShort(spent)} / ${formatRpShort(limit)} (${pct}%)</span>`
                         : `<span class="text-[9.5px] text-slate-500 shrink-0">Tanpa batas</span>`;
                     return `
-                    <div id="cat-row-${idx}" class="py-2 flex items-center justify-between gap-2">
+                    <div id="cat-row-${idx}" data-cat-idx="${idx}" class="py-2 flex items-center justify-between gap-2 transition">
                         <div class="flex items-center gap-2 min-w-0">
+                            <button type="button" onpointerdown="startCategoryDrag(event, ${idx})" style="touch-action:none;cursor:grab" class="px-1 py-1 text-slate-500 hover:text-emerald-400 active:text-emerald-300 shrink-0 select-none" title="Tahan & geser untuk urutkan"><i class="fa-solid fa-bars text-[10px]"></i></button>
                             <span class="w-2 h-2 rounded-full ${isOver ? 'bg-rose-400' : isWarn ? 'bg-amber-400' : limit > 0 ? 'bg-sky-400' : 'bg-emerald-400'} shrink-0"></span>
                             <span class="text-xs font-medium text-white truncate">${escapeHtml(cat)}</span>
                             ${limitBadge}
