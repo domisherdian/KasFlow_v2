@@ -9600,26 +9600,23 @@ function readJsonRows(ss, name) {
         async function fetchStockQuoteBySymbol(yfSym, sheetSym, idrRates) {
             const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=1d`;
             const yfUrl2 = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=1d`;
-            const candidates = [];
-            const sheetUrl = (appState.sheetUrl || '').trim();
-            if (sheetUrl) {
-                const sep = sheetUrl.includes('?') ? '&' : '?';
-                candidates.push({ url: `${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(sheetSym)}`, wrapped: false, timeout: 20000 });
-            }
-            candidates.push({ url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false, timeout: 7000 });
-            candidates.push({ url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl2)}`, wrapped: true, timeout: 7000 });
-            candidates.push({ url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false, timeout: 7000 });
-
-            for (const item of candidates) {
-                try {
+            const candidates = [
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false, timeout: 4000 },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl2)}`, wrapped: true, timeout: 4000 },
+                { url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false, timeout: 4000 }
+            ];
+            try {
+                const fastPrice = await Promise.any(candidates.map(async (item) => {
                     const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, item.timeout);
-                    if (!res.ok) continue;
+                    if (!res.ok) throw new Error('bad');
                     let data = await res.json();
                     if (item.wrapped && data && typeof data.contents === 'string') data = JSON.parse(data.contents);
                     const p = parseStockQuoteToIdr(data, idrRates);
                     if (p > 0) return p;
-                } catch (e) {}
-            }
+                    throw new Error('zero');
+                }));
+                if (fastPrice > 0) return fastPrice;
+            } catch (e) {}
 
             if (/\.JK$/i.test(yfSym)) {
                 const clean = yfSym.replace(/\.JK$/i, '');
@@ -9671,7 +9668,7 @@ function readJsonRows(ss, name) {
             if (url) {
                 try {
                     const sep = url.includes('?') ? '&' : '?';
-                    const res = await fetchWithTimeout(`${url}${sep}action=gold&_t=${Date.now()}`, { cache: 'no-store' }, 15000);
+                    const res = await fetchWithTimeout(`${url}${sep}action=gold&_t=${Date.now()}`, { cache: 'no-store' }, 8000);
                     if (res.ok) {
                         const d = await res.json();
                         const val = isPegadaian ? (Number(d.pegadaian1g) || Number(d.antam1g) || 0) : (Number(d.antam1g) || 0);
@@ -9683,10 +9680,10 @@ function readJsonRows(ss, name) {
                 { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent('https://harga-emas.org/')}`, wrapped: false },
                 { url: `https://api.allorigins.win/get?url=${encodeURIComponent('https://harga-emas.org/')}`, wrapped: true }
             ];
-            for (const item of proxies) {
-                try {
-                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 7000);
-                    if (!res.ok) continue;
+            try {
+                const fastGold = await Promise.any(proxies.map(async (item) => {
+                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 4500);
+                    if (!res.ok) throw new Error('bad');
                     let htmlText = '';
                     if (item.wrapped) { const j = await res.json(); htmlText = (j && j.contents) ? j.contents : ''; }
                     else { htmlText = await res.text(); }
@@ -9696,8 +9693,10 @@ function readJsonRows(ss, name) {
                         const p = Number(String(raw).replace(/[^0-9]/g, ''));
                         if (p >= 100000 && p <= 20000000) return p;
                     }
-                } catch (e) {}
-            }
+                    throw new Error('no match');
+                }));
+                if (fastGold > 0) return fastGold;
+            } catch (e) {}
             return 0;
         }
 
@@ -9719,7 +9718,7 @@ function readJsonRows(ss, name) {
             const syms = [...new Set(plans.map(x => x.plan.sheetSym))].slice(0, 20);
             try {
                 const sep = url.includes('?') ? '&' : '?';
-                const res = await fetchWithTimeout(`${url}${sep}action=stocks&symbols=${encodeURIComponent(syms.join(','))}&_t=${Date.now()}`, { cache: 'no-store' }, 30000);
+                const res = await fetchWithTimeout(`${url}${sep}action=stocks&symbols=${encodeURIComponent(syms.join(','))}&_t=${Date.now()}`, { cache: 'no-store' }, 10000);
                 if (!res.ok) return out;
                 const data = await res.json();
                 if (!data || !data.quotes) return out;
@@ -9732,9 +9731,8 @@ function readJsonRows(ss, name) {
         }
 
         async function fetchPricesViaGeminiAI(items, opts = {}) {
-            const key = (appState.geminiApiKey || '').trim();
-            if (!key) {
-                if (!opts.silent) showToast('Isi Gemini API Key di Pengaturan & Sheet untuk cek harga saham');
+            if (!hasAnyAiKey()) {
+                if (!opts.silent) showToast('Isi API Key AI (Groq / Gemini / OpenRouter) di Pengaturan');
                 return {};
             }
             if (!items.length) return {};
@@ -9860,15 +9858,23 @@ function readJsonRows(ss, name) {
             const today = localIso(new Date());
 
             try {
-                const { goldPerGramIdr, idrRates } = await fetchPublicMarketRates();
-                const stockAssets = [];
-                const antamAssets = [];
+                const stockAssets = assets.filter(a => a.assetType === 'Saham');
+                const antamAssets = assets.filter(a => a.assetType === 'Emas' && /antam|ubs|galeri|pegadaian/i.test(`${a.name} ${a.platform}`));
+                const needPegadaian = antamAssets.some(a => /pegadaian/i.test(`${a.name} ${a.platform}`));
+                const needAntam = antamAssets.some(a => !/pegadaian/i.test(`${a.name} ${a.platform}`));
+
+                const [ratesRes, antamP, pegP] = await Promise.all([
+                    fetchPublicMarketRates(),
+                    needAntam ? fetchAntamGoldPriceIdr(false) : Promise.resolve(0),
+                    needPegadaian ? fetchAntamGoldPriceIdr(true) : Promise.resolve(0)
+                ]);
+                const { goldPerGramIdr, idrRates } = ratesRes;
+
+                const stockBatchPromise = stockAssets.length > 0 ? fetchStockPricesViaSheetBatch(stockAssets, idrRates) : Promise.resolve({});
+
                 assets.forEach(a => {
-                    if (a.assetType === 'Emas') {
-                        const isAntam = /antam|ubs|galeri|pegadaian/i.test(`${a.name} ${a.platform}`);
-                        if (isAntam) {
-                            antamAssets.push(a);
-                        } else if (goldPerGramIdr > 0) {
+                    if (a.assetType === 'Emas' && !/antam|ubs|galeri|pegadaian/i.test(`${a.name} ${a.platform}`)) {
+                        if (goldPerGramIdr > 0) {
                             a.currentPrice = goldPerGramIdr;
                             if (!Array.isArray(a.history)) a.history = [];
                             a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: goldPerGramIdr, totalAmount: Math.round(a.unit * goldPerGramIdr), note: 'Update harga emas spot otomatis' });
@@ -9884,15 +9890,13 @@ function readJsonRows(ss, name) {
                         } else if (hasAnyAiKey()) {
                             needAi.push(a);
                         }
-                    } else if (a.assetType === 'Saham') {
-                        stockAssets.push(a);
                     } else if (a.assetType === 'Reksa Dana' || a.assetType === 'Obligasi / SBN') {
                         needAi.push(a);
                     }
                 });
 
                 if (stockAssets.length > 0) {
-                    const priceById = await fetchStockPricesViaSheetBatch(stockAssets, idrRates);
+                    const priceById = await stockBatchPromise;
                     const restAssets = stockAssets.filter(a => !(priceById[a.id] > 0));
                     const restResults = await Promise.allSettled(restAssets.map(a => fetchPublicStockPriceIdr(a, idrRates)));
                     restAssets.forEach((a, idx) => {
@@ -9913,12 +9917,6 @@ function readJsonRows(ss, name) {
                 }
 
                 if (antamAssets.length > 0) {
-                    const needPegadaian = antamAssets.some(a => /pegadaian/i.test(`${a.name} ${a.platform}`));
-                    const needAntam = antamAssets.some(a => !/pegadaian/i.test(`${a.name} ${a.platform}`));
-                    const [antamP, pegP] = await Promise.all([
-                        needAntam ? fetchAntamGoldPriceIdr(false) : 0,
-                        needPegadaian ? fetchAntamGoldPriceIdr(true) : 0
-                    ]);
                     antamAssets.forEach(a => {
                         const isPeg = /pegadaian/i.test(`${a.name} ${a.platform}`);
                         const p = isPeg ? (pegP || antamP) : antamP;
@@ -9933,7 +9931,7 @@ function readJsonRows(ss, name) {
                     });
                 }
 
-                if (needAi.length > 0 && appState.geminiApiKey) {
+                if (needAi.length > 0 && hasAnyAiKey()) {
                     const aiPrices = await fetchPricesViaGeminiAI(needAi);
                     needAi.forEach(a => {
                         if (aiPrices[a.id] > 0) {
@@ -9960,8 +9958,8 @@ function readJsonRows(ss, name) {
                 if (updatedCount > 0) {
                     saveState();
                     showToast(`${updatedCount} aset berhasil diperbarui ke harga terkini`);
-                } else if (needAi.length > 0 && !appState.geminiApiKey) {
-                    showToast('Untuk harga Saham otomatis oleh AI, isi Gemini API Key di Pengaturan');
+                } else if (needAi.length > 0 && !hasAnyAiKey()) {
+                    showToast('Untuk harga aset otomatis oleh AI, isi API Key AI di Pengaturan');
                 } else {
                     showToast('Tidak ada harga baru yang ditemukan');
                 }
@@ -9994,7 +9992,7 @@ function readJsonRows(ss, name) {
 
             let aiAttempted = false;
             let priceSource = 'Bursa';
-            if (foundPrice === 0 && appState.geminiApiKey) {
+            if (foundPrice === 0 && hasAnyAiKey()) {
                 aiAttempted = true;
                 const aiRes = await fetchPricesViaGeminiAI([{ id: 'single', name, symbol, assetType }]);
                 foundPrice = aiRes.single || 0;
@@ -10495,7 +10493,7 @@ function readJsonRows(ss, name) {
             if (btn) btn.disabled = true;
 
             try {
-                if (appState.geminiApiKey) {
+                if (hasAnyAiKey()) {
                     const contextStr = `Periode: ${snap.periodLabel}
 Dompet (${snap.walletsList.length}): ${snap.walletsList.map(w => w.name + ' ' + formatRp(w.balance) + (w.showOnDashboard ? '' : ' [non-dasbor]')).join(', ') || 'Belum ada'}
 Saldo Operasional: ${formatRp(snap.opBalance)} | Total Semua Dompet: ${formatRp(snap.totalBalance)}
