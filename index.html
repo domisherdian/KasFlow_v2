@@ -802,7 +802,7 @@
             </div>
 
             <!-- VIEW 2: TAGIHAN BULANAN -->
-            <div id="view-cfmonthly" class="hidden space-y-3">
+            <div id="view-cfmonthly" class="hidden space-y-2">
                 <div class="pin-top space-y-2">
                     <div class="page-summary-card !border-sky-500/25 !min-h-0 space-y-2.5">
                         <div class="flex items-center justify-between gap-2 px-2.5">
@@ -836,7 +836,7 @@
                 </div>
                 <div class="page-section-card !border-cyan-500/25">
                     <div class="flex items-center justify-between mb-2">
-                        <h3 class="text-xs font-bold text-white">Rincian Tagihan Bulanan</h3>
+                        <h3 class="text-xs font-extrabold text-white">Rincian Tagihan Bulanan</h3>
                         <button onclick="openInputModal('debt', 'running')" class="text-[10px] font-semibold text-emerald-400">+ Tambah Cicilan</button>
                     </div>
                     <p class="text-[10px] text-slate-400 mb-2 pb-2 border-b border-darkborder">
@@ -849,7 +849,7 @@
             </div>
 
             <!-- VIEW 3: HUTANG / PIUTANG -->
-            <div id="view-debts" class="hidden space-y-3">
+            <div id="view-debts" class="hidden space-y-2">
                 <div class="pin-top">
                     <div class="grid grid-cols-4 gap-1 bg-darkcard p-1.5 rounded-xl border border-indigo-500/25 text-[9.5px] sm:text-[10px] font-semibold">
                         <button onclick="filterDebtSubTab('running')" id="dtab-running" class="dtab-btn py-1.5 px-1 rounded-lg bg-sky-600 text-white transition text-center leading-tight flex items-center justify-center">Tagihan Berjalan</button>
@@ -870,7 +870,7 @@
                         <div class="flex items-center justify-between mb-1.5">
                             <div class="flex items-center gap-1.5">
                                 <i class="fa-solid fa-chart-pie text-sky-400 text-xs"></i>
-                                <h3 class="text-xs font-bold text-white">Komposisi Hutang &amp; Piutang</h3>
+                                <h3 class="text-xs font-extrabold text-white">Komposisi Hutang &amp; Piutang</h3>
                             </div>
                             <span id="debt-chart-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 tabular-nums">0 aktif</span>
                         </div>
@@ -881,7 +881,7 @@
                 <div id="panel-debt-running" class="page-section-card !border-sky-500/25">
                     <div class="flex items-center justify-between mb-2">
                         <div>
-                            <h3 class="text-[11px] font-bold text-sky-400">1. Tagihan Berjalan (Masuk Tagihan Bulanan)</h3>
+                            <h3 class="text-xs font-extrabold text-sky-400">1. Tagihan Berjalan (Masuk Tagihan Bulanan)</h3>
                             <p class="text-[10px] text-slate-400">Cicilan rutin bulanan (Paylater, Koperasi, KKB, dll)</p>
                         </div>
                         <button onclick="openInputModal('debt', 'running')" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[10px] font-semibold">+ Tambah</button>
@@ -892,7 +892,7 @@
                 <div id="panel-debt-short" class="hidden page-section-card !border-amber-500/25">
                     <div class="flex items-center justify-between mb-2">
                         <div>
-                            <h3 class="text-[11px] font-bold text-amber-400">2. Tagihan Jangka Pendek (Masuk Tagihan Bulanan)</h3>
+                            <h3 class="text-xs font-extrabold text-amber-400">2. Tagihan Jangka Pendek (Masuk Tagihan Bulanan)</h3>
                             <p class="text-[10px] text-slate-400">Pinjaman tempo singkat dengan tanggal kembali pasti</p>
                         </div>
                         <button onclick="openInputModal('debt', 'short')" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-semibold">+ Tambah</button>
@@ -903,7 +903,7 @@
                 <div id="panel-debt-deferred" class="hidden page-section-card !border-rose-500/25">
                     <div class="flex items-center justify-between mb-2">
                         <div>
-                            <h3 class="text-[11px] font-bold text-rose-400">3. Hutang Tertunda / Pinjol (Terpisah dari Tagihan)</h3>
+                            <h3 class="text-xs font-extrabold text-rose-400">3. Hutang Tertunda / Pinjol (Terpisah dari Tagihan)</h3>
                             <p class="text-[10px] text-slate-400">Daftar pinjol yang belum ditentukan tanggal bayarnya</p>
                         </div>
                         <button onclick="openInputModal('debt', 'deferred')" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-semibold">+ Tambah Pinjol</button>
@@ -914,7 +914,7 @@
                 <div id="panel-debt-receivable" class="hidden page-section-card !border-emerald-500/25">
                     <div class="flex items-center justify-between mb-2">
                         <div>
-                            <h3 class="text-[11px] font-bold text-emerald-400">4. Piutang (Uang Dipinjamkan)</h3>
+                            <h3 class="text-xs font-extrabold text-emerald-400">4. Piutang (Uang Dipinjamkan)</h3>
                             <p class="text-[10px] text-slate-400">Catatan orang yang meminjam uang; pelunasan masuk ke dompet</p>
                         </div>
                         <button onclick="openInputModal('debt', 'receivable')" class="px-2 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">+ Tambah Piutang</button>
@@ -927,50 +927,50 @@
 
             <!-- VIEW 4: TRANSAKSI LENGKAP -->
             <div id="view-transactions" class="hidden space-y-2">
-                <div class="pin-top space-y-1.5">
+                <div class="space-y-2">
                     <div class="grid grid-cols-2 gap-2 items-stretch">
-                        <div class="page-summary-card !border-sky-500/25 !min-h-0 !py-2 !px-2.5">
+                        <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[9px] font-semibold text-sky-400 uppercase tracking-wide">Saldo Awal</span>
-                            <p id="tx-opening-balance" class="text-xs sm:text-sm font-bold text-white leading-tight truncate tabular-nums">Rp 0</p>
+                            <p id="tx-opening-balance" class="text-xs sm:text-sm font-extrabold text-white leading-tight truncate tabular-nums">Rp 0</p>
                             <span id="tx-opening-sub" class="text-[9px] text-slate-400 truncate">Sebelum mutasi filter</span>
                         </div>
-                        <div class="page-summary-card !border-emerald-500/25 !min-h-0 !py-2 !px-2.5">
+                        <div class="page-summary-card !border-emerald-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[9px] font-semibold text-emerald-400 uppercase tracking-wide">Saldo Akhir</span>
-                            <p id="tx-closing-balance" class="text-xs sm:text-sm font-bold text-emerald-400 leading-tight truncate tabular-nums">Rp 0</p>
+                            <p id="tx-closing-balance" class="text-xs sm:text-sm font-extrabold text-emerald-400 leading-tight truncate tabular-nums">Rp 0</p>
                             <span id="tx-closing-sub" class="text-[9px] text-slate-400 truncate">Saldo dompet saat ini</span>
                         </div>
                     </div>
-                    <div class="page-section-card !border-violet-500/25 !p-2 space-y-1.5">
-                        <div class="grid grid-cols-3 gap-1 bg-darkinput p-0.5 rounded-lg text-[10px] font-semibold">
-                            <button type="button" onclick="setTxPeriodMode('monthly')" id="tx-mode-monthly" class="py-1 rounded-md bg-brand-600 text-white transition">Bulanan</button>
-                            <button type="button" onclick="setTxPeriodMode('daily')" id="tx-mode-daily" class="py-1 rounded-md text-slate-400 hover:text-white transition">Harian</button>
-                            <button type="button" onclick="setTxPeriodMode('all')" id="tx-mode-all" class="py-1 rounded-md text-slate-400 hover:text-white transition">Semua</button>
+                    <div class="page-section-card !border-violet-500/25 !p-2.5 space-y-1.5">
+                        <div class="grid grid-cols-3 gap-1 bg-darkinput p-0.5 rounded-xl border border-darkborder text-[10px] font-bold">
+                            <button type="button" onclick="setTxPeriodMode('monthly')" id="tx-mode-monthly" class="py-1 rounded-lg bg-brand-600 text-white transition">Bulanan</button>
+                            <button type="button" onclick="setTxPeriodMode('daily')" id="tx-mode-daily" class="py-1 rounded-lg text-slate-400 hover:text-white transition">Harian</button>
+                            <button type="button" onclick="setTxPeriodMode('all')" id="tx-mode-all" class="py-1 rounded-lg text-slate-400 hover:text-white transition">Semua</button>
                         </div>
                         <div id="tx-month-picker-wrap" class="flex items-center gap-1.5">
-                            <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-8 h-8 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Sebelumnya"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
-                            <input type="month" id="filter-tx-month" onchange="renderAll()" class="flex-1 h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
-                            <button type="button" onclick="stepTxFilterPeriod(1)" class="w-8 h-8 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Berikutnya"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
+                            <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Sebelumnya"><i class="fa-solid fa-chevron-left text-[9.5px]"></i></button>
+                            <input type="month" id="filter-tx-month" onchange="renderAll()" class="flex-1 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-[11px] font-semibold text-white outline-none focus:border-emerald-500">
+                            <button type="button" onclick="stepTxFilterPeriod(1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Berikutnya"><i class="fa-solid fa-chevron-right text-[9.5px]"></i></button>
                         </div>
                         <div id="tx-day-picker-wrap" class="hidden flex items-center gap-1.5">
-                            <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-8 h-8 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Sebelumnya"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
-                            <input type="date" id="filter-tx-day" onchange="renderAll()" class="flex-1 h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
-                            <button type="button" onclick="stepTxFilterPeriod(1)" class="w-8 h-8 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Berikutnya"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
+                            <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Sebelumnya"><i class="fa-solid fa-chevron-left text-[9.5px]"></i></button>
+                            <input type="date" id="filter-tx-day" onchange="renderAll()" class="flex-1 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-[11px] font-semibold text-white outline-none focus:border-emerald-500">
+                            <button type="button" onclick="stepTxFilterPeriod(1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Berikutnya"><i class="fa-solid fa-chevron-right text-[9.5px]"></i></button>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                            <input type="text" id="filter-tx-search" oninput="renderAll()" placeholder="Cari nama transaksi atau kategori..." class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
-                            <select id="filter-tx-type" onchange="renderAll()" class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
-                            <option value="all">Semua Tipe</option>
-                            <option value="expense">Pengeluaran Saja</option>
-                            <option value="income">Pemasukan Saja</option>
-                            <option value="transfer">Transfer Antar Dompet</option>
-                        </select>
+                        <div class="grid grid-cols-[1.3fr_1fr] gap-1.5">
+                            <input type="text" id="filter-tx-search" oninput="renderAll()" placeholder="Cari transaksi..." class="w-full min-w-0 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-[10.5px] text-white outline-none focus:border-emerald-500">
+                            <select id="filter-tx-type" onchange="renderAll()" class="w-full min-w-0 h-7 bg-darkinput border border-darkborder rounded-xl px-2 text-[10.5px] text-white outline-none focus:border-emerald-500">
+                                <option value="all">Semua Tipe</option>
+                                <option value="expense">Pengeluaran</option>
+                                <option value="income">Pemasukan</option>
+                                <option value="transfer">Transfer</option>
+                            </select>
                         </div>
                         <div id="tx-period-summary" class="hidden grid grid-cols-2 gap-1.5 pt-1 border-t border-darkborder text-[10px]">
-                            <div class="flex items-center justify-between bg-darkinput/60 rounded-lg px-2 py-1">
+                            <div class="flex items-center justify-between bg-darkinput/60 rounded-xl px-2.5 py-1">
                                 <span class="text-slate-400">Masuk:</span>
                                 <span id="tx-period-inc" class="font-bold text-emerald-400 tabular-nums">Rp 0</span>
                             </div>
-                            <div class="flex items-center justify-between bg-darkinput/60 rounded-lg px-2 py-1">
+                            <div class="flex items-center justify-between bg-darkinput/60 rounded-xl px-2.5 py-1">
                                 <span class="text-slate-400">Keluar:</span>
                                 <span id="tx-period-exp" class="font-bold text-rose-400 tabular-nums">Rp 0</span>
                             </div>
@@ -979,7 +979,7 @@
                 </div>
                 <div class="page-section-card !border-teal-500/25">
                     <div class="flex items-center justify-between mb-2">
-                        <h2 class="text-xs font-bold text-white">Transaksi Lengkap</h2>
+                        <h2 class="text-xs font-extrabold text-white">Transaksi Lengkap</h2>
                         <span id="tx-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-darkinput text-slate-300 border border-darkborder tabular-nums">0 transaksi</span>
                     </div>
                     <div id="full-tx-list" class="divide-y divide-darkborder"></div>
@@ -987,11 +987,11 @@
             </div>
 
             <!-- VIEW 5: PENGATURAN & GOOGLE SHEETS -->
-            <div id="view-savings" class="hidden space-y-3">
+            <div id="view-savings" class="hidden space-y-2">
                 <div class="page-section-card !border-emerald-500/25 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <h3 class="text-sm font-bold text-white">Tabungan</h3>
+                            <h3 class="text-xs font-extrabold text-white">Tabungan</h3>
                             <p class="text-[10px] text-slate-400 mt-0.5">Setor ke tabungan akan memotong saldo dompet. Tarik untuk mengembalikan.</p>
                         </div>
                         <button onclick="openSavingsModal()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition shrink-0"><i class="fa-solid fa-plus mr-1"></i>Target Baru</button>
@@ -1004,11 +1004,11 @@
                 <div id="savings-list" class="space-y-2"></div>
             </div>
 
-            <div id="view-recurring" class="hidden space-y-3">
+            <div id="view-recurring" class="hidden space-y-2">
                 <div class="page-section-card !border-sky-500/25 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <h3 class="text-sm font-bold text-white">Transaksi Berulang</h3>
+                            <h3 class="text-xs font-extrabold text-white">Transaksi Berulang</h3>
                             <p class="text-[10px] text-slate-400 mt-0.5">Dicatat otomatis tiap bulan pada tanggal yang dipilih, saat aplikasi dibuka.</p>
                         </div>
                         <button onclick="openRecurringModal()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition shrink-0"><i class="fa-solid fa-plus mr-1"></i>Tambah</button>
@@ -1022,27 +1022,27 @@
             </div>
 
             <!-- VIEW: INVESTASI & ASET -->
-            <div id="view-investments" class="hidden space-y-3">
+            <div id="view-investments" class="hidden space-y-2">
                 <div class="pin-top space-y-1.5">
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2 items-stretch">
-                        <div class="page-summary-card !border-emerald-500/25 !min-h-[70px] !py-2.5 !px-3">
+                        <div class="page-summary-card !border-emerald-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[10px] font-medium text-emerald-400 truncate">Nilai Portofolio</span>
-                            <p id="inv-total-value" class="text-[13px] sm:text-sm font-bold text-white leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
+                            <p id="inv-total-value" class="text-xs sm:text-sm font-extrabold text-white leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
                             <span id="inv-count-sub" class="text-[9.5px] text-slate-400 truncate">0 aset aktif</span>
                         </div>
-                        <div class="page-summary-card !border-sky-500/25 !min-h-[70px] !py-2.5 !px-3">
+                        <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[10px] font-medium text-sky-400 truncate">Total Modal</span>
-                            <p id="inv-total-cost" class="text-[13px] sm:text-sm font-bold text-white leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
+                            <p id="inv-total-cost" class="text-xs sm:text-sm font-extrabold text-white leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
                             <span id="inv-realized-sub" class="text-[9.5px] text-slate-400 truncate">Realisasi: Rp 0</span>
                         </div>
-                        <div class="page-summary-card !border-amber-500/25 !min-h-[70px] !py-2.5 !px-3">
+                        <div class="page-summary-card !border-amber-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[10px] font-medium text-amber-400 truncate">Untung / Rugi</span>
-                            <p id="inv-total-pnl" class="text-[13px] sm:text-sm font-bold text-emerald-400 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
+                            <p id="inv-total-pnl" class="text-xs sm:text-sm font-extrabold text-emerald-400 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
                             <span id="inv-pnl-pct" class="text-[9.5px] text-slate-400 truncate">0% dari modal</span>
                         </div>
-                        <div class="page-summary-card !border-purple-500/25 !min-h-[70px] !py-2.5 !px-3">
+                        <div class="page-summary-card !border-purple-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[10px] font-medium text-purple-300 truncate">Kekayaan Bersih</span>
-                            <p id="inv-net-worth" class="text-[13px] sm:text-sm font-bold text-purple-300 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
+                            <p id="inv-net-worth" class="text-xs sm:text-sm font-extrabold text-purple-300 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
                             <span class="text-[9.5px] text-slate-400 truncate">Dompet + Tabungan + Aset - Hutang</span>
                         </div>
                     </div>
@@ -1090,7 +1090,7 @@
                     <div class="flex items-center justify-between mb-2">
                         <div class="flex items-center gap-1.5">
                             <i class="fa-solid fa-chart-pie text-emerald-400 text-xs"></i>
-                            <h3 class="text-xs font-bold text-white">Alokasi Portofolio & Aset</h3>
+                            <h3 class="text-xs font-extrabold text-white">Alokasi Portofolio & Aset</h3>
                         </div>
                         <span id="inv-alloc-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">0 kategori</span>
                     </div>
@@ -1102,14 +1102,14 @@
             </div>
 
             <!-- VIEW: DOMPET & SALDO -->
-            <div id="view-wallets" class="hidden space-y-3">
+            <div id="view-wallets" class="hidden space-y-2">
                 <div class="grid grid-cols-2 gap-2 items-stretch">
-                    <div class="page-summary-card !border-emerald-500/25 !min-h-0 !py-2.5 !px-3">
+                    <div class="page-summary-card !border-emerald-500/25 !min-h-[60px] !py-2 !px-2.5">
                         <span class="text-[9.5px] font-semibold text-emerald-400 uppercase tracking-wide">Total Semua Dompet</span>
                         <p id="wallets-page-total" class="text-xs sm:text-sm font-bold text-white leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
                         <span id="wallets-page-count" class="text-[9.5px] text-slate-400 truncate mt-0.5">0 dompet aktif</span>
                     </div>
-                    <div class="page-summary-card !border-sky-500/25 !min-h-0 !py-2.5 !px-3">
+                    <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5">
                         <span class="text-[9.5px] font-semibold text-sky-400 uppercase tracking-wide">Tampil di Dasbor</span>
                         <p id="wallets-page-dash-total" class="text-xs sm:text-sm font-bold text-sky-300 leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
                         <span id="wallets-page-dash-count" class="text-[9.5px] text-slate-400 truncate mt-0.5">0 dari 0 dipilih</span>
@@ -1118,7 +1118,7 @@
                 <div class="page-section-card !border-emerald-500/25 !p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <h3 class="text-xs font-bold text-white">Kelola Dompet & Tampilan Dasbor</h3>
+                            <h3 class="text-xs font-extrabold text-white">Kelola Dompet & Tampilan Dasbor</h3>
                             <p class="text-[9.5px] text-slate-400 mt-0.5">Atur nama, saldo, tambah dompet baru, atau pilih dompet yang dihitung di Dasbor.</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
@@ -1138,10 +1138,10 @@
                 </div>
             </div>
 
-            <div id="view-settings" class="hidden space-y-2.5">
+            <div id="view-settings" class="hidden space-y-2">
                 <div class="page-section-card !border-sky-500/25 !p-3 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <h3 class="text-xs font-bold text-white">Tema Tampilan</h3>
+                        <h3 class="text-xs font-extrabold text-white">Tema Tampilan</h3>
                         <p class="text-[9.5px] text-slate-400 mt-0.5">Pilih mode gelap atau terang sesuai kenyamanan mata.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-1 bg-darkinput p-0.5 rounded-lg border border-darkborder text-[11px] font-semibold shrink-0">
@@ -1152,7 +1152,7 @@
                 <div class="page-section-card !border-amber-500/25 !p-3 space-y-2">
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
-                            <h3 class="text-xs font-bold text-white">Batas Notifikasi Tagihan</h3>
+                            <h3 class="text-xs font-extrabold text-white">Batas Notifikasi Tagihan</h3>
                             <p class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Pengingat H-berapa hari sebelum jatuh tempo (default 7 hari). Badge ikon layar utama dikontrol oleh launcher/OS HP.</p>
                         </div>
                         <span id="notif-lead-badge" class="text-[9.5px] font-semibold px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 shrink-0">H-7 Hari</span>
@@ -1168,7 +1168,7 @@
                 <div class="page-section-card !border-purple-500/25 !p-3 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
-                            <h3 class="text-xs font-bold text-white">Kategori Transaksi</h3>
+                            <h3 class="text-xs font-extrabold text-white">Kategori Transaksi</h3>
                             <p class="text-[9.5px] text-slate-400 mt-0.5">Tambah, edit, atau hapus kategori pengeluaran & pemasukan.</p>
                         </div>
                         <span id="category-count-badge" class="text-[9.5px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">0 Kategori</span>
@@ -1182,7 +1182,7 @@
 
                 <div class="page-section-card !border-teal-500/25 !p-3 space-y-2">
                     <div>
-                        <h3 class="text-xs font-bold text-white">Backup & Restore Lokal (.json)</h3>
+                        <h3 class="text-xs font-extrabold text-white">Backup & Restore Lokal (.json)</h3>
                         <p class="text-[9.5px] text-slate-400 mt-0.5">Simpan cadangan seluruh data ke file JSON atau pulihkan di perangkat lain.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">
@@ -1198,7 +1198,7 @@
 
                 <div class="page-section-card !border-purple-500/25 !p-3 space-y-2">
                     <div>
-                        <h3 class="text-xs font-bold text-white">AI Harga Saham & Emas (Opsional)</h3>
+                        <h3 class="text-xs font-extrabold text-white">AI Harga Saham & Emas (Opsional)</h3>
                         <p class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Emas dunia & Kripto otomatis tanpa key. Untuk <strong>Saham (IDX/US)</strong> & <strong>Emas Antam</strong> via AI, masukkan Gemini API Key (disimpan lokal).</p>
                     </div>
                     <div class="space-y-1.5 sm:space-y-0 sm:flex sm:gap-1.5">
@@ -1217,7 +1217,7 @@
 
                 <div class="page-section-card !border-sky-500/25 !p-3 space-y-2">
                     <div>
-                        <h3 class="text-xs font-bold text-white">Integrasi Google Sheets (Auto-Sync)</h3>
+                        <h3 class="text-xs font-extrabold text-white">Integrasi Google Sheets (Auto-Sync)</h3>
                         <p class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Tempel URL Web App Google Apps Script. Perubahan otomatis di-upload; tarik data dilakukan manual.</p>
                     </div>
                     <div class="flex items-center justify-between gap-2 bg-darkinput/70 border border-darkborder rounded-lg px-2.5 py-1.5">
@@ -5137,7 +5137,7 @@ function readJsonRows(ss, name) {
                 ? notifUpcomingDebts.map((d, i) => renderUpcomingItem(d, i)).join('')
                 : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada tagihan dalam ${notifLeadDays} hari ke depan.</p>`;
 
-            const renderTxRow = (t, idx = 0) => {
+            const renderTxRow = (t, idx = 0, compact = false) => {
                 const isTrf = t.type === 'transfer' || t.isTransfer;
                 const isInc = !isTrf && t.type === 'income';
                 const walletName = (appState.wallets.find(w => w.id === t.walletId) || {}).name || 'Dompet';
@@ -5155,13 +5155,13 @@ function readJsonRows(ss, name) {
                                 <i class="fa-solid ${iconCls}"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[11px] font-bold text-white truncate leading-tight">${escapeHtml(t.title)}</p>
-                                <p class="text-[9.5px] text-slate-400 truncate leading-tight mt-0.5">${escapeHtml(t.category)} • ${escapeHtml(walletName)} • ${formatDateId(t.date)}</p>
+                                <p class="${compact ? 'text-[11px] font-bold' : 'text-xs font-semibold'} text-white truncate leading-tight">${escapeHtml(t.title)}</p>
+                                <p class="${compact ? 'text-[9.5px]' : 'text-[10px]'} text-slate-400 truncate leading-tight mt-0.5">${escapeHtml(t.category)} • ${escapeHtml(walletName)} • ${formatDateId(t.date)}</p>
                             </div>
                         </div>
                         <div class="text-right shrink-0 flex items-center gap-1.5">
                             <div>
-                                <p class="text-[10.5px] font-bold ${amtColor} tabular-nums">${amtPrefix}${formatRp(t.amount)}</p>
+                                <p class="${compact ? 'text-[10.5px]' : 'text-xs'} font-bold ${amtColor} tabular-nums">${amtPrefix}${formatRp(t.amount)}</p>
                                 ${statusPill}
                             </div>
                             <div class="flex flex-col gap-1 shrink-0">
@@ -5174,7 +5174,7 @@ function readJsonRows(ss, name) {
             };
 
             document.getElementById('dashboard-tx-list').innerHTML = periodTx.length
-                ? periodTx.slice(0, 4).map((t, i) => renderTxRow(t, i)).join('')
+                ? periodTx.slice(0, 4).map((t, i) => renderTxRow(t, i, true)).join('')
                 : `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada transaksi pada ${escapeHtml(periodLabel)}.</p>`;
 
             const filterType = document.getElementById('filter-tx-type').value;
@@ -5651,6 +5651,19 @@ function readJsonRows(ss, name) {
                     }
                 } catch (e) {}
             }
+            const sheetUrl = (appState.sheetUrl || '').trim();
+            if (sheetUrl && yfSym !== '^JKSE') {
+                try {
+                    const cleanSym = yfSym.replace(/\.JK$/i, '');
+                    const sep = sheetUrl.includes('?') ? '&' : '?';
+                    const res = await fetchWithTimeout(`${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(cleanSym)}`, { cache: 'no-store' }, 8000);
+                    if (res.ok) {
+                        const d = await res.json();
+                        const pr = Math.round(Number(d.googleFinancePrice || d.price || 0));
+                        if (pr > 0) return { symbol: cleanSym.toUpperCase(), price: pr, changePct: 0, currency: d.currency || 'IDR' };
+                    }
+                } catch (e) {}
+            }
             return null;
         }
 
@@ -5813,37 +5826,49 @@ function readJsonRows(ss, name) {
                     .filter(r => r.status === 'fulfilled' && r.value)
                     .map(r => r.value);
 
+                const liveBySym = {};
+                validStocks.forEach(st => {
+                    if (st.symbol) liveBySym[st.symbol.toUpperCase()] = st;
+                });
+
                 // Sinkronkan harga saham terkini ke portofolio Investasi & Aset secara otomatis
                 let portfolioUpdated = false;
-                if (validStocks.length > 0) {
-                    cache.stocks = validStocks;
-                    const priceBySym = {};
-                    validStocks.forEach(st => {
-                        if (st.symbol && st.symbol !== 'IHSG' && st.price > 0) {
-                            priceBySym[st.symbol.toUpperCase()] = st.price;
-                        }
-                    });
-                    (appState.investments || []).forEach(a => {
-                        if (a.assetType === 'Saham') {
-                            const yf = resolveYahooStockSymbol(a);
-                            const clean = yf ? yf.replace(/\.JK$/i, '').toUpperCase() : String(a.symbol || '').toUpperCase();
-                            const liveP = priceBySym[clean];
-                            if (liveP > 0 && Math.round(Number(a.currentPrice) || 0) !== liveP) {
-                                a.currentPrice = liveP;
+                const mergedList = [];
+                if (liveBySym['IHSG']) mergedList.push(liveBySym['IHSG']);
+                const seenSym = new Set(['IHSG']);
+
+                (appState.investments || []).forEach(a => {
+                    if (a.assetType === 'Saham') {
+                        const yf = resolveYahooStockSymbol(a);
+                        const clean = (yf ? yf.replace(/\.JK$/i, '') : String(a.symbol || a.name || '')).toUpperCase().trim();
+                        if (!clean) return;
+                        const liveSt = liveBySym[clean];
+                        if (liveSt && liveSt.price > 0) {
+                            if (Math.round(Number(a.currentPrice) || 0) !== liveSt.price) {
+                                a.currentPrice = liveSt.price;
                                 portfolioUpdated = true;
                             }
+                            if (!seenSym.has(clean)) { mergedList.push(liveSt); seenSym.add(clean); }
+                        } else if (!seenSym.has(clean) && (Number(a.currentPrice) || Number(a.buyPrice)) > 0) {
+                            const pVal = Math.round(Number(a.currentPrice) || Number(a.buyPrice));
+                            const pct = a.buyPrice > 0 ? (((pVal - a.buyPrice) / a.buyPrice) * 100) : 0;
+                            mergedList.push({ symbol: clean, price: pVal, changePct: Number(pct.toFixed(2)), currency: 'IDR' });
+                            seenSym.add(clean);
                         }
-                    });
-                }
+                    }
+                });
+
+                validStocks.forEach(st => {
+                    const symUp = String(st.symbol || '').toUpperCase();
+                    if (symUp && !seenSym.has(symUp)) {
+                        mergedList.push(st);
+                        seenSym.add(symUp);
+                    }
+                });
+
+                if (mergedList.length > 0) cache.stocks = mergedList;
                 if (portfolioUpdated || cryptoPortfolioUpdated) {
                     saveState(true);
-                }
-                if (validStocks.length === 0) {
-                    const localStocks = (appState.investments || []).filter(a => a.assetType === 'Saham' && a.currentPrice > 0).slice(0, 4).map(a => {
-                        const pct = a.buyPrice > 0 ? (((a.currentPrice - a.buyPrice) / a.buyPrice) * 100) : 0;
-                        return { symbol: (a.symbol || a.name).slice(0, 6), price: Math.round(a.currentPrice), changePct: Number(pct.toFixed(2)), currency: 'IDR' };
-                    });
-                    if (localStocks.length > 0) cache.stocks = localStocks;
                 }
 
                 if (newsResp && typeof newsResp.contents === 'string') {
@@ -7467,12 +7492,12 @@ function readJsonRows(ss, name) {
             const pnlEl = document.getElementById('inv-total-pnl');
             const sign = totalUnrealized >= 0 ? '+' : '-';
             pnlEl.textContent = `${sign}${formatRp(Math.abs(totalUnrealized))}`;
-            pnlEl.className = `text-[13px] sm:text-sm font-bold leading-tight my-0.5 truncate tabular-nums ${totalUnrealized >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+            pnlEl.className = `text-xs sm:text-sm font-extrabold leading-tight my-0.5 truncate tabular-nums ${totalUnrealized >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
             document.getElementById('inv-pnl-pct').textContent = `${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(2)}% dari modal`;
 
             const nwEl = document.getElementById('inv-net-worth');
             nwEl.textContent = (netWorth < 0 ? '-' : '') + formatRp(Math.abs(netWorth));
-            nwEl.className = `text-[13px] sm:text-sm font-bold leading-tight my-0.5 truncate tabular-nums ${netWorth >= 0 ? 'text-purple-300' : 'text-rose-400'}`;
+            nwEl.className = `text-xs sm:text-sm font-extrabold leading-tight my-0.5 truncate tabular-nums ${netWorth >= 0 ? 'text-purple-300' : 'text-rose-400'}`;
 
             // Allocation Donut + Bars
             const allocBody = document.getElementById('inv-allocation-body');
