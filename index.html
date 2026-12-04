@@ -507,6 +507,17 @@
             border-color: var(--kf-primary);
             box-shadow: 0 0 0 2px rgba(var(--kf-primary-rgb), 0.15);
         }
+        @keyframes kfMarquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .kf-marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
+        .kf-marquee-track {
+            display: inline-flex; align-items: center; gap: 2rem; width: max-content;
+            animation: kfMarquee 28s linear infinite;
+        }
+        .kf-marquee-wrap:hover .kf-marquee-track,
+        .kf-marquee-wrap:active .kf-marquee-track { animation-play-state: paused; }
     </style>
 </head>
 <body class="font-sans antialiased h-full flex flex-col overflow-hidden">
@@ -713,7 +724,7 @@
                             <span id="hero-today-spend" class="text-slate-300 truncate tabular-nums">Keluar hari ini: Rp 0</span>
                         </div>
                         <div id="hero-mini-calendar" class="grid grid-cols-7 gap-1"></div>
-                        <p id="hero-minical-detail" class="hidden text-[9.5px] text-slate-300 bg-darkbg/50 border border-darkborder rounded-lg px-2 py-1 truncate"></p>
+                        <div id="hero-minical-detail" class="text-[9.5px] text-slate-300 bg-darkbg/50 border border-darkborder rounded-lg px-2 py-1 flex items-center gap-1.5 min-w-0"></div>
                     </div>
                 </div>
 
@@ -1052,6 +1063,22 @@
                     <button onclick="openInvestmentModal()" class="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 shrink-0">
                         <i class="fa-solid fa-plus"></i><span>Tambah Aset</span>
                     </button>
+                </div>
+
+                <!-- WAWASAN PASAR, KURS, PERGERAKAN SAHAM & BERITA -->
+                <div id="inv-market-insight-card" class="page-section-card !border-sky-500/25 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <i class="fa-solid fa-bolt text-amber-400 text-xs shrink-0"></i>
+                            <h3 class="text-xs font-extrabold text-white truncate">Insight Pasar, Saham &amp; Kurs</h3>
+                        </div>
+                        <button type="button" onclick="loadHeroMarketInsight(true)" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[9.5px] font-semibold text-sky-300 hover:border-sky-400 transition flex items-center gap-1 shrink-0">
+                            <i id="inv-insight-spin" class="fa-solid fa-rotate text-[8.5px]"></i><span>Refresh</span>
+                        </button>
+                    </div>
+                    <div id="inv-market-insight-body" class="space-y-2 text-[10.5px]">
+                        <p class="text-slate-400">Memuat kurs berjalan, pergerakan saham, &amp; berita pasar...</p>
+                    </div>
                 </div>
 
                 <!-- Alokasi Portofolio -->
@@ -5393,7 +5420,7 @@ function readJsonRows(ss, name) {
             const isCurrentPeriod = dashSelectedYear === now.getFullYear() && dashSelectedMonth === String(now.getMonth() + 1).padStart(2, '0');
             const totalDaysInPeriod = new Date(dashSelectedYear, parseInt(dashSelectedMonth, 10), 0).getDate();
             const remainingDays = isCurrentPeriod ? Math.max(1, totalDaysInPeriod - now.getDate() + 1) : Math.max(1, totalDaysInPeriod);
-            const dailyAllowance = safeBalance > 0 ? Math.floor(safeBalance / remainingDays) : 0;
+            const dailyAllowance = opBalance > 0 ? Math.floor(opBalance / remainingDays) : 0;
 
             const periodTx = (appState.transactions || []).filter(isTxInDashboardPeriod);
             const monthExp = periodTx.filter(t => t.type === 'expense' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
@@ -5426,7 +5453,7 @@ function readJsonRows(ss, name) {
 
             if (allowEl) {
                 allowEl.textContent = formatRp(dailyAllowance) + '/hr';
-                allowEl.className = `text-lg sm:text-xl font-extrabold tracking-tight tabular-nums mt-0.5 leading-tight ${safeBalance > 0 ? 'text-white' : 'text-rose-400'}`;
+                allowEl.className = `text-lg sm:text-xl font-extrabold tracking-tight tabular-nums mt-0.5 leading-tight ${opBalance > 0 ? 'text-white' : 'text-rose-400'}`;
             }
             if (subEl) {
                 subEl.textContent = isCurrentPeriod
@@ -5498,20 +5525,11 @@ function readJsonRows(ss, name) {
                     ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10px] font-bold shrink-0'
                     : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-darkbg/60 border border-darkborder text-slate-300 text-[10px] font-semibold shrink-0';
             }
-            const activeCalIso = window._selectedHeroDayIso || todayIso;
-            const selDayTx = (appState.transactions || []).filter(t => (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === activeCalIso);
-            const selDayInc = selDayTx.filter(t => t.type === 'income' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
-            const selDayExp = selDayTx.filter(t => t.type === 'expense' && t.paid).reduce((s, t) => s + (Number(t.amount) || 0), 0);
             if (todaySpendEl) {
                 todaySpendEl.textContent = `Keluar hari ini: ${formatRp(todayExp)}`;
             }
-
-            const detailEl = document.getElementById('hero-minical-detail');
-            if (detailEl) {
-                const lbl = activeCalIso === todayIso ? 'Hari Ini' : formatDateId(activeCalIso);
-                detailEl.innerHTML = `<span class="text-slate-400 font-semibold">${escapeHtml(lbl)}:</span> <span class="text-sky-300 font-bold tabular-nums">Masuk ${formatRp(selDayInc)}</span> <span class="text-slate-500">•</span> <span class="text-rose-400 font-bold tabular-nums">Keluar ${formatRp(selDayExp)}</span>`;
-                detailEl.classList.remove('hidden');
-            }
+            renderHeroMarketInsightBox();
+            loadHeroMarketInsight(false);
 
             if (miniCalEl) {
                 const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
@@ -5570,6 +5588,188 @@ function readJsonRows(ss, name) {
             }
 
             renderQuickCatatRow();
+        }
+
+        async function fetchStockSnapshotWithChange(yfSym) {
+            const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=2d`;
+            const proxies = [
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl)}`, wrapped: true },
+                { url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false }
+            ];
+            for (const item of proxies) {
+                try {
+                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 5500);
+                    if (!res.ok) continue;
+                    let data = await res.json();
+                    if (item.wrapped && data && typeof data.contents === 'string') data = JSON.parse(data.contents);
+                    const meta = data?.chart?.result?.[0]?.meta;
+                    if (!meta) continue;
+                    const price = Number(meta.regularMarketPrice || 0);
+                    const prev = Number(meta.chartPreviousClose || meta.previousClose || price);
+                    if (price > 0) {
+                        const pct = prev > 0 ? ((price - prev) / prev) * 100 : 0;
+                        return {
+                            symbol: yfSym === '^JKSE' ? 'IHSG' : yfSym.replace(/\.JK$/i, ''),
+                            price: yfSym === '^JKSE' ? Math.round(price) : Math.round(price),
+                            changePct: Number(pct.toFixed(2)),
+                            currency: meta.currency || 'IDR'
+                        };
+                    }
+                } catch (e) {}
+            }
+            return null;
+        }
+
+        function renderHeroMarketInsightBox() {
+            const box = document.getElementById('hero-minical-detail');
+            const invBody = document.getElementById('inv-market-insight-body');
+            const invSpin = document.getElementById('inv-insight-spin');
+            const cache = window._heroMarketCache || {};
+            if (invSpin) invSpin.classList.toggle('fa-spin', Boolean(cache.loading));
+
+            const usdTxt = cache.usdIdr ? formatRp(cache.usdIdr) : '...';
+            const sgdTxt = cache.sgdIdr ? formatRp(cache.sgdIdr) : '...';
+            const eurTxt = cache.eurIdr ? formatRp(cache.eurIdr) : '...';
+            const goldTxt = cache.goldIdr ? formatRp(cache.goldIdr) + '/gr' : '...';
+            const stocks = Array.isArray(cache.stocks) ? cache.stocks : [];
+            const newsList = Array.isArray(cache.newsList) ? cache.newsList : [];
+
+            const stockTickerText = stocks.length
+                ? stocks.map(st => {
+                    const up = st.changePct >= 0;
+                    const arrow = up ? '▲' : '▼';
+                    const col = up ? 'text-emerald-400' : 'text-rose-400';
+                    const pStr = st.symbol === 'IHSG' ? st.price.toLocaleString('id-ID') : formatRp(st.price);
+                    return `<span class="font-semibold text-white">${escapeHtml(st.symbol)}</span> <span class="tabular-nums">${pStr}</span> <span class="${col} font-bold tabular-nums">${arrow}${Math.abs(st.changePct).toFixed(2)}%</span>`;
+                }).join(' <span class="text-slate-500">•</span> ')
+                : `<span class="text-slate-400">${cache.loading ? 'Memuat pergerakan saham...' : 'IHSG & Saham IDX'}</span>`;
+
+            const newsTickerHtml = newsList.length
+                ? newsList.slice(0, 2).map(n => n.link
+                    ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener" class="text-sky-300 hover:underline font-medium">📰 ${escapeHtml(n.title)}</a>`
+                    : `<span>📰 ${escapeHtml(n.title)}</span>`).join(' <span class="text-slate-500">•</span> ')
+                : `<span class="text-slate-300">📰 ${cache.loading ? 'Memuat berita saham...' : 'Pantau pergerakan saham & kurs terkini'}</span>`;
+
+            const marqueeSegment = `
+                <span class="inline-flex items-center gap-2 tabular-nums">
+                    <span class="text-emerald-400 font-bold">💱 Kurs:</span>
+                    <span>USD <strong class="text-white">${usdTxt}</strong></span>
+                    <span class="text-slate-500">•</span>
+                    <span>SGD <strong class="text-white">${sgdTxt}</strong></span>
+                    <span class="text-slate-500">•</span>
+                    <span class="text-amber-300">Emas <strong>${formatRpShort(cache.goldIdr || 0)}/gr</strong></span>
+                    <span class="text-slate-500">|</span>
+                    <span class="text-sky-300 font-bold">📈 Saham:</span>
+                    ${stockTickerText}
+                    <span class="text-slate-500">|</span>
+                    ${newsTickerHtml}
+                </span>`;
+
+            if (box) {
+                box.innerHTML = `
+                    <div class="kf-marquee-wrap flex-1 min-w-0">
+                        <div class="kf-marquee-track">${marqueeSegment}${marqueeSegment}</div>
+                    </div>
+                    <button type="button" onclick="loadHeroMarketInsight(true)" class="text-slate-400 hover:text-emerald-400 shrink-0 p-0.5" title="Muat ulang pasar"><i class="fa-solid fa-rotate ${cache.loading ? 'fa-spin' : ''} text-[9px]"></i></button>
+                `;
+            }
+
+            if (invBody) {
+                const stockCards = stocks.length
+                    ? `<div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">${stocks.map(st => {
+                        const up = st.changePct >= 0;
+                        const pStr = st.symbol === 'IHSG' ? st.price.toLocaleString('id-ID') : formatRp(st.price);
+                        return `<div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5 min-w-0">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="text-[10px] font-extrabold text-white truncate">${escapeHtml(st.symbol)}</span>
+                                <span class="text-[9.5px] font-bold tabular-nums ${up ? 'text-emerald-400' : 'text-rose-400'}">${up ? '▲' : '▼'} ${Math.abs(st.changePct).toFixed(2)}%</span>
+                            </div>
+                            <p class="text-[11px] font-bold text-slate-200 tabular-nums truncate mt-0.5">${pStr}</p>
+                        </div>`;
+                    }).join('')}</div>`
+                    : `<p class="text-[10px] text-slate-400">${cache.loading ? 'Mengambil data pergerakan IHSG & saham...' : 'Data bursa sedang tidak tersedia; tekan Refresh.'}</p>`;
+
+                const newsCards = newsList.length
+                    ? `<div class="space-y-1 pt-1 border-t border-darkborder">${newsList.slice(0, 3).map(n => `
+                        <div class="flex items-start gap-1.5 text-[10px]">
+                            <span class="text-amber-300 shrink-0 mt-0.5">📰</span>
+                            ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener" class="text-sky-300 hover:underline leading-snug line-clamp-2">${escapeHtml(n.title)}</a>` : `<span class="text-slate-300 leading-snug">${escapeHtml(n.title)}</span>`}
+                        </div>`).join('')}</div>`
+                    : '';
+
+                invBody.innerHTML = `
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 tabular-nums">
+                        <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5"><span class="block text-[9px] text-slate-400">USD / IDR</span><span class="text-[11px] font-bold text-white">${usdTxt}</span></div>
+                        <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5"><span class="block text-[9px] text-slate-400">SGD / IDR</span><span class="text-[11px] font-bold text-white">${sgdTxt}</span></div>
+                        <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5"><span class="block text-[9px] text-slate-400">EUR / IDR</span><span class="text-[11px] font-bold text-white">${eurTxt}</span></div>
+                        <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5"><span class="block text-[9px] text-slate-400">Emas Spot / gr</span><span class="text-[11px] font-bold text-amber-300">${goldTxt}</span></div>
+                    </div>
+                    ${stockCards}
+                    ${newsCards}
+                `;
+            }
+        }
+
+        async function loadHeroMarketInsight(forceRefresh = false) {
+            const cache = window._heroMarketCache || (window._heroMarketCache = {});
+            const nowMs = Date.now();
+            if (!forceRefresh && cache.fetchedAt && (nowMs - cache.fetchedAt < 600000)) return;
+            if (cache.loading) return;
+            cache.loading = true;
+            renderHeroMarketInsightBox();
+            try {
+                const ratesPromise = fetchPublicMarketRates().catch(() => ({ goldPerGramIdr: 0, idrRates: null }));
+                const rssUrl = 'https://news.google.com/rss/search?q=IHSG+saham+Indonesia&hl=id&gl=ID&ceid=ID:id';
+                const newsPromise = fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`, { cache: 'no-store' }, 6500)
+                    .then(r => r.ok ? r.json() : null)
+                    .catch(() => null);
+
+                const userStocks = (appState.investments || [])
+                    .filter(a => a.assetType === 'Saham' && a.symbol)
+                    .map(a => resolveYahooStockSymbol(a))
+                    .filter(Boolean);
+                const targetSyms = ['^JKSE', ...new Set([...userStocks, 'BBCA.JK', 'BBRI.JK', 'TLKM.JK'])].slice(0, 4);
+                const stocksPromise = Promise.allSettled(targetSyms.map(sym => fetchStockSnapshotWithChange(sym)));
+
+                const [rates, newsResp, stockResults] = await Promise.all([ratesPromise, newsPromise, stocksPromise]);
+                if (rates && rates.idrRates) {
+                    if (rates.idrRates.usd > 0) cache.usdIdr = Math.round(1 / rates.idrRates.usd);
+                    if (rates.idrRates.sgd > 0) cache.sgdIdr = Math.round(1 / rates.idrRates.sgd);
+                    if (rates.idrRates.eur > 0) cache.eurIdr = Math.round(1 / rates.idrRates.eur);
+                }
+                if (rates && rates.goldPerGramIdr > 0) cache.goldIdr = rates.goldPerGramIdr;
+
+                const validStocks = stockResults
+                    .filter(r => r.status === 'fulfilled' && r.value)
+                    .map(r => r.value);
+                if (validStocks.length > 0) {
+                    cache.stocks = validStocks;
+                } else {
+                    const localStocks = (appState.investments || []).filter(a => a.assetType === 'Saham' && a.currentPrice > 0).slice(0, 4).map(a => {
+                        const pct = a.buyPrice > 0 ? (((a.currentPrice - a.buyPrice) / a.buyPrice) * 100) : 0;
+                        return { symbol: (a.symbol || a.name).slice(0, 6), price: Math.round(a.currentPrice), changePct: Number(pct.toFixed(2)), currency: 'IDR' };
+                    });
+                    if (localStocks.length > 0) cache.stocks = localStocks;
+                }
+
+                if (newsResp && typeof newsResp.contents === 'string') {
+                    try {
+                        const doc = new DOMParser().parseFromString(newsResp.contents, 'text/xml');
+                        const items = Array.from(doc.querySelectorAll('item')).slice(0, 4);
+                        const parsedNews = items.map(it => ({
+                            title: it.querySelector('title')?.textContent?.trim() || '',
+                            link: it.querySelector('link')?.textContent?.trim() || ''
+                        })).filter(n => n.title);
+                        if (parsedNews.length > 0) cache.newsList = parsedNews;
+                    } catch (e) {}
+                }
+                cache.fetchedAt = Date.now();
+            } catch (e) {
+            } finally {
+                cache.loading = false;
+                renderHeroMarketInsightBox();
+            }
         }
 
         function selectHeroMiniCalDay(isoDate) {
@@ -7130,6 +7330,8 @@ function readJsonRows(ss, name) {
 
         function renderInvestments() {
             const assets = appState.investments || [];
+            renderHeroMarketInsightBox();
+            loadHeroMarketInsight(false);
             const totalValue = assets.reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)), 0);
             const totalCost = assets.reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.buyPrice) || 0)), 0);
             const totalUnrealized = totalValue - totalCost;
