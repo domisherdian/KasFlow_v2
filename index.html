@@ -742,7 +742,7 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 min-w-0">
                             <span class="w-5 h-5 rounded-md bg-amber-500/15 text-amber-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-bolt"></i></span>
-                            <h2 class="text-[11px] font-bold text-white truncate">Catat Cepat 1-Tap</h2>
+                            <h2 class="text-xs font-extrabold text-white truncate">Catat Cepat 1-Tap</h2>
                         </div>
                         <button type="button" onclick="openQuickPresetsModal()" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[9.5px] font-semibold text-emerald-400 hover:border-emerald-500/40 transition shrink-0">Atur</button>
                     </div>
@@ -751,21 +751,24 @@
 
                 <!-- BENTO GRID 2 KOLOM: TRANSAKSI TERBARU + MATRIKS KATEGORI -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-start">
-                    <div class="page-section-card">
+                    <div class="page-section-card !p-2.5">
                         <div class="flex items-center justify-between mb-2">
-                            <h2 class="text-[11px] font-bold text-white">Transaksi Terbaru</h2>
-                            <button onclick="openTransactionsWithFilter('all')" class="text-[10px] font-bold text-emerald-400 hover:underline">Semua →</button>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-5 h-5 rounded-md bg-teal-500/15 text-teal-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-receipt"></i></span>
+                                <h2 class="text-xs font-extrabold text-white truncate">Transaksi Terbaru</h2>
+                            </div>
+                            <button onclick="openTransactionsWithFilter('all')" class="text-[10px] font-bold text-emerald-400 hover:underline shrink-0">Semua →</button>
                         </div>
                         <div id="dashboard-tx-list" class="divide-y divide-darkborder"></div>
                     </div>
 
-                    <div class="page-section-card">
+                    <div class="page-section-card !p-2.5">
                         <div class="flex items-center justify-between mb-2">
-                            <div class="flex items-center gap-1.5">
-                                <i class="fa-solid fa-chart-simple text-rose-400 text-xs"></i>
-                                <h2 class="text-[11px] font-bold text-white">Pengeluaran Kategori</h2>
+                            <div class="flex items-center gap-1.5 min-w-0">
+                                <span class="w-5 h-5 rounded-md bg-rose-500/15 text-rose-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-chart-simple"></i></span>
+                                <h2 class="text-xs font-extrabold text-white truncate">Pengeluaran Kategori</h2>
                             </div>
-                            <span id="cat-matrix-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">0 kategori</span>
+                            <span id="cat-matrix-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0">0 kategori</span>
                         </div>
                         <div id="cat-matrix-body" class="divide-y divide-darkborder"></div>
                     </div>
@@ -774,9 +777,9 @@
                 <!-- RINGKASAN INVESTASI & ASET + CHART -->
                 <div onclick="switchTab('investments')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchTab('investments');}" class="page-section-card hover:border-emerald-400/50 cursor-pointer transition space-y-1.5">
                     <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-arrow-trend-up text-emerald-400 text-xs"></i>
-                            <h2 class="text-[11px] font-extrabold text-white">Investasi &amp; Aset</h2>
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <span class="w-5 h-5 rounded-md bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-arrow-trend-up"></i></span>
+                            <h2 class="text-xs font-extrabold text-white truncate">Investasi &amp; Aset</h2>
                         </div>
                         <span class="text-[10px] font-bold text-emerald-400 flex items-center gap-1">Portofolio <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
                     </div>
@@ -5152,13 +5155,13 @@ function readJsonRows(ss, name) {
                                 <i class="fa-solid ${iconCls}"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-xs font-semibold text-white truncate">${escapeHtml(t.title)}</p>
-                                <p class="text-[10px] text-slate-400 truncate">${escapeHtml(t.category)} • ${escapeHtml(walletName)} • ${formatDateId(t.date)}</p>
+                                <p class="text-[10px] font-bold text-white truncate leading-tight">${escapeHtml(t.title)}</p>
+                                <p class="text-[9px] text-slate-400 truncate leading-tight mt-0.5">${escapeHtml(t.category)} • ${escapeHtml(walletName)} • ${formatDateId(t.date)}</p>
                             </div>
                         </div>
                         <div class="text-right shrink-0 flex items-center gap-1.5">
                             <div>
-                                <p class="text-xs font-bold ${amtColor}">${amtPrefix}${formatRp(t.amount)}</p>
+                                <p class="text-[10.5px] font-bold ${amtColor} tabular-nums">${amtPrefix}${formatRp(t.amount)}</p>
                                 ${statusPill}
                             </div>
                             <div class="flex flex-col gap-1 shrink-0">
