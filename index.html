@@ -6692,7 +6692,24 @@ function readJsonRows(ss, name) {
             const assetsSig = [...userStocks, ...userCryptos].sort().join(',');
 
             const nowMs = Date.now();
-            if (!forceRefresh && cache.fetchedAt && cache.assetsSig === assetsSig && (nowMs - cache.fetchedAt < 600000)) return;
+            if (!forceRefresh && cache.fetchedAt && cache.assetsSig === assetsSig && (nowMs - cache.fetchedAt < 600000)) {
+                if (Array.isArray(cache.stocks) && cache.stocks.length) {
+                    let synced = false;
+                    (appState.investments || []).forEach(a => {
+                        if (a.assetType === 'Saham') {
+                            const yf = resolveYahooStockSymbol(a);
+                            const clean = (yf ? yf.replace(/\.JK$/i, '') : String(a.symbol || a.name || '')).toUpperCase().trim();
+                            const hit = cache.stocks.find(s => String(s.symbol || '').toUpperCase() === clean);
+                            if (hit && hit.price > 0 && Math.round(Number(a.currentPrice) || 0) !== hit.price) {
+                                a.currentPrice = hit.price;
+                                synced = true;
+                            }
+                        }
+                    });
+                    if (synced) saveState(true);
+                }
+                return;
+            }
             if (cache.loading) return;
             cache.loading = true;
             cache.assetsSig = assetsSig;
@@ -9736,6 +9753,7 @@ function readJsonRows(ss, name) {
                 return {};
             }
             if (!items.length) return {};
+            const key = (appState.geminiApiKey || '').trim();
 
             const listDesc = items.map(i => {
                 const cleanSym = String(i.symbol || '').replace(/^(IDX|BEI):/i, '').replace(/\.JK$/i, '').trim();
@@ -9749,6 +9767,20 @@ function readJsonRows(ss, name) {
                 { model: 'gemini-3.6-flash', useSearch: true },
                 { model: 'gemini-3.5-flash-lite', useSearch: true }
             ];
+            if (!key) {
+                try {
+                    const altRes = await callGeminiApi_([{ text: prompt }], { jsonMode: true, timeoutMs: 12000 });
+                    if (altRes.ok && altRes.parsedJson && typeof altRes.parsedJson === 'object') {
+                        const out = {};
+                        Object.keys(altRes.parsedJson).forEach(k => {
+                            const num = parseAiPriceNumber(altRes.parsedJson[k]);
+                            if (num > 0) out[k] = num;
+                        });
+                        if (Object.keys(out).length > 0) return out;
+                    }
+                } catch (_) {}
+                return {};
+            }
             try {
                 const listRes = await fetchWithTimeout(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {}, 6000);
                 if (listRes.ok) {
@@ -9903,9 +9935,19 @@ function readJsonRows(ss, name) {
                         const r = restResults[idx];
                         if (r.status === 'fulfilled' && r.value > 0) priceById[a.id] = r.value;
                     });
+                    const mktCache = window._heroMarketCache || (window._heroMarketCache = {});
+                    const mktStocks = Array.isArray(mktCache.stocks) ? mktCache.stocks : [];
                     stockAssets.forEach((a) => {
-                        const p = priceById[a.id] || 0;
+                        const yf = resolveYahooStockSymbol(a);
+                        const clean = (yf ? yf.replace(/\.JK$/i, '') : String(a.symbol || a.name || '')).toUpperCase().trim();
+                        let p = priceById[a.id] || 0;
+                        if (!(p > 0) && clean) {
+                            const hit = mktStocks.find(s => String(s.symbol || '').toUpperCase() === clean);
+                            if (hit && hit.price > 0) p = hit.price;
+                        }
                         if (p > 0) {
+                            const mHit = mktStocks.find(s => String(s.symbol || '').toUpperCase() === clean);
+                            if (mHit) mHit.price = p;
                             a.currentPrice = p;
                             if (!Array.isArray(a.history)) a.history = [];
                             a.history.unshift({ id: uidKF('ih_'), date: today, action: 'revalue', unit: a.unit, pricePerUnit: p, totalAmount: Math.round(a.unit * p), note: 'Update harga saham otomatis' });
@@ -9956,6 +9998,10 @@ function readJsonRows(ss, name) {
                 });
 
                 if (updatedCount > 0) {
+                    if (window._heroMarketCache) {
+                        try { localStorage.setItem('kasflow_market_cache_v1', JSON.stringify({ ...window._heroMarketCache, loading: false })); } catch (_) {}
+                    }
+                    renderHeroMarketInsightBox();
                     saveState();
                     showToast(`${updatedCount} aset berhasil diperbarui ke harga terkini`);
                 } else if (needAi.length > 0 && !hasAnyAiKey()) {
