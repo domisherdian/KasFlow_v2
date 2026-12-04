@@ -7306,28 +7306,9 @@ function readJsonRows(ss, name) {
                 { hex: '#fb923c', grad: 'linear-gradient(90deg, #f97316, #fb7185)' }
             ];
 
-            const size = 86;
-            const cx = size / 2;
-            const cy = size / 2;
-            const radius = 31;
-            const strokeWidth = 11;
-            const circumference = 2 * Math.PI * radius;
-            let cumulativePct = 0;
-
-            const donutSegments = spentRows.map((r, idx) => {
-                const pct = totalExpense > 0 ? (r.expense / totalExpense) : 0;
-                const segLen = Math.max(0, pct * circumference);
-                const gap = spentRows.length > 1 ? Math.min(2.2, segLen * 0.25) : 0;
-                const dashArray = `${Math.max(1, segLen - gap).toFixed(2)} ${(circumference - Math.max(1, segLen - gap)).toFixed(2)}`;
-                const dashOffset = (-cumulativePct * circumference).toFixed(2);
-                cumulativePct += pct;
-                const color = palette[idx % palette.length].hex;
-                return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="${color}" stroke-width="${strokeWidth}" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" stroke-linecap="butt"></circle>`;
-            }).join('');
-
             const donutBlock = `
-                <div class="py-2 flex items-center gap-3">
-                    <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="py-1.5">
+                    <div class="w-full min-w-0 space-y-2">
                         ${rows.map((r, idx) => {
                             const hasBudget = r.limit > 0;
                             const sharePct = totalExpense > 0 ? Math.round((r.expense / totalExpense) * 100) : 0;
@@ -7371,16 +7352,6 @@ function readJsonRows(ss, name) {
                                 </button>
                             `;
                         }).join('')}
-                    </div>
-                    <div class="relative shrink-0" style="width:${size}px;height:${size}px;">
-                        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
-                            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${strokeWidth}"></circle>
-                            ${donutSegments}
-                        </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
-                            <span class="text-[8px] text-slate-400 leading-tight">Total</span>
-                            <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalExpense)}</span>
-                        </div>
                     </div>
                 </div>
             `;
