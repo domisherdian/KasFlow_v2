@@ -6297,24 +6297,6 @@ function readJsonRows(ss, name) {
             const todayExp = (appState.transactions || [])
                 .filter(t => t.type === 'expense' && t.paid && (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === todayIso)
                 .reduce((s, t) => s + (Number(t.amount) || 0), 0);
-            const dailyBreakdown = [];
-            for (let offset = 0; offset < 14; offset++) {
-                const d = new Date(now);
-                d.setDate(now.getDate() - offset);
-                const dIso = localIso(d);
-                const dayTxs = (appState.transactions || []).filter(t => t.paid && (normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10)) === dIso);
-                const dExp = dayTxs.filter(t => t.type === 'expense').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-                const dInc = dayTxs.filter(t => t.type === 'income').reduce((s, t) => s + (Number(t.amount) || 0), 0);
-                const titles = dayTxs.filter(t => t.type === 'expense').slice(0, 3).map(t => t.title).filter(Boolean);
-                dailyBreakdown.push({ iso: dIso, exp: dExp, inc: dInc, titles });
-            }
-            const last2DaysExp = dailyBreakdown.slice(0, 2).reduce((s, d) => s + d.exp, 0);
-            const last7DaysExp = dailyBreakdown.slice(0, 7).reduce((s, d) => s + d.exp, 0);
-            const recentTxSummary = [...(appState.transactions || [])]
-                .filter(t => t.paid && t.type !== 'transfer')
-                .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))
-                .slice(0, 12)
-                .map(t => `${normalizeIsoDate(t.date) || t.date}: ${t.title} (${t.type === 'income' ? '+' : '-'}${formatRp(t.amount)}, ${t.category || 'Lainnya'})`);
 
             const shortDebts = (appState.debts || []).filter(d => !d.paid && d.category === 'short');
             const shortTotal = shortDebts.reduce((s, d) => s + (Number(d.amount) || 0), 0);
@@ -6541,8 +6523,14 @@ function readJsonRows(ss, name) {
                     const price = Number(meta.regularMarketPrice || 0);
                     if (price <= 0) throw new Error('zero price');
                     const closes = (result0?.indicators?.quote?.[0]?.close || []).filter(v => typeof v === 'number' && !Number.isNaN(v) && v > 0);
-                    const prevFromCloses = closes.length >= 2 ? closes[closes.length - 2] : 0;
-                    const prev = Number(meta.previousClose || meta.chartPreviousClose || prevFromCloses || price);
+                    let prevFromCloses = 0;
+                    if (closes.length >= 2) {
+                        const lastC = closes[closes.length - 1];
+                        prevFromCloses = Math.abs(lastC - price) / price < 0.002 ? closes[closes.length - 2] : lastC;
+                    } else if (closes.length === 1) {
+                        prevFromCloses = closes[0];
+                    }
+                    const prev = Number(meta.regularMarketPreviousClose || meta.previousClose || prevFromCloses || meta.chartPreviousClose || price);
                     const pct = prev > 0 ? ((price - prev) / prev) * 100 : 0;
                     return {
                         symbol: cleanSym,
@@ -6553,9 +6541,10 @@ function readJsonRows(ss, name) {
                 }));
                 if (fastWin) return fastWin;
             } catch (e) {}
-            // Google Finance fallback for IDX (.JK) tickers so daily % matches Google Finance
-            if (/\.JK$/i.test(yfSym)) {
-                const gfUrl = `https://www.google.com/finance/quote/${encodeURIComponent(cleanSym)}:IDX`;
+            // Google Finance fallback for IHSG (^JKSE) and IDX (.JK) tickers so daily % matches Google Finance
+            if (yfSym === '^JKSE' || /\.JK$/i.test(yfSym)) {
+                const gfSym = yfSym === '^JKSE' ? 'COMPOSITE:IDX' : `${encodeURIComponent(cleanSym)}:IDX`;
+                const gfUrl = `https://www.google.com/finance/quote/${gfSym}`;
                 const gfProxies = [
                     { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(gfUrl)}`, wrapped: false },
                     { url: `https://api.allorigins.win/get?url=${encodeURIComponent(gfUrl)}`, wrapped: true }
@@ -6721,7 +6710,7 @@ function readJsonRows(ss, name) {
             const assetsSig = [...userStocks, ...userCryptos].sort().join(',');
 
             const nowMs = Date.now();
-            if (!forceRefresh && cache.fetchedAt && cache.assetsSig === assetsSig && (nowMs - cache.fetchedAt < 600000)) {
+            if (!forceRefresh && cache.fetchedAt && cache.assetsSig === assetsSig && (nowMs - cache.fetchedAt < 180000)) {
                 if (Array.isArray(cache.stocks) && cache.stocks.length) {
                     let synced = false;
                     (appState.investments || []).forEach(a => {
@@ -10869,14 +10858,20 @@ function readJsonRows(ss, name) {
         function openAiAdvisorModal() {
             const m = document.getElementById('ai-advisor-modal');
             if (!m) return;
+            openMoveModalShell('ai-advisor-modal');
             const note = document.getElementById('ai-advisor-mode-note');
             if (note) {
                 note.textContent = hasAnyAiKey()
                     ? 'Mode AI Aktif (Multi-Provider) • aksi & riwayat chat aktif'
                     : 'Mode Analisis Lokal • aksi & riwayat chat aktif';
             }
-            refreshAiHealthScoreBar();
-            openMoveModalShell('ai-advisor-modal');
+            try {
+                refreshAiHealthScoreBar();
+            } catch (err) {
+                console.error('AI health bar error:', err);
+                const sub = document.getElementById('ai-health-score-sub');
+                if (sub) sub.textContent = 'Gagal hitung skor: ' + (err?.message || err);
+            }
         }
 
         function closeAiAdvisorModal() {
@@ -11077,6 +11072,11 @@ Format jawaban: maksimal 5-6 poin/kalimat padat yang mudah dibaca di layar HP.`;
                 if (window._aiChatHistory.length > 6) window._aiChatHistory.shift();
                 const out = document.getElementById('ai-advisor-output');
                 if (out) out.scrollTop = out.scrollHeight;
+            } catch (err) {
+                console.error('askAiAdvisor error:', err);
+                if (loadingBubble) {
+                    loadingBubble.innerHTML = `<p class="text-rose-400 font-semibold">Gagal memproses pertanyaan: ${escapeHtml(err?.message || String(err))}</p>`;
+                }
             } finally {
                 if (btn) btn.disabled = false;
             }
