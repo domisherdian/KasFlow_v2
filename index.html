@@ -7307,8 +7307,8 @@ function readJsonRows(ss, name) {
             ];
 
             const donutBlock = `
-                <div class="py-1.5">
-                    <div class="w-full min-w-0 space-y-2">
+                <div class="py-0.5">
+                    <div class="w-full min-w-0 space-y-1">
                         ${rows.map((r, idx) => {
                             const hasBudget = r.limit > 0;
                             const sharePct = totalExpense > 0 ? Math.round((r.expense / totalExpense) * 100) : 0;
@@ -7337,7 +7337,7 @@ function readJsonRows(ss, name) {
                                 amtText = `<span class="font-bold ${isOver ? 'text-rose-400' : 'text-white'} tabular-nums shrink-0">${formatRpShort(r.expense)}<span class="text-[9px] font-normal text-slate-400">/${formatRpShort(r.limit)}</span></span>`;
                             }
                             return `
-                                <button type="button" onclick="openBudgetModal('${escapeHtml(r.name)}')" class="w-full text-left space-y-0.5 hover:opacity-90 transition" title="Ketuk untuk atur batas anggaran">
+                                <button type="button" onclick="openBudgetModal('${escapeHtml(r.name)}')" class="block w-full text-left space-y-0.5 hover:opacity-90 transition" title="Ketuk untuk atur batas anggaran">
                                     <div class="flex items-center justify-between gap-2 text-[10.5px]">
                                         <div class="flex items-center gap-1.5 min-w-0">
                                             <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color:${p.hex};"></span>
