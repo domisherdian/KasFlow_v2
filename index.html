@@ -132,8 +132,8 @@
             position: sticky; top: 0; z-index: 20;
             background-color: var(--kf-bg);
             border-radius: 0 0 1rem 1rem;
-            padding: 8px 0.35rem 8px;
-            margin: -8px -0.35rem 0;
+            padding: 2px 0.35rem 6px;
+            margin: 0 -0.35rem 0;
         }
         @media (min-width: 640px) {
             .pin-top {
@@ -420,6 +420,9 @@
         body.theme-light #bnav-transactions.is-active { color: #0369a1 !important; background-color: rgba(2, 132, 199, 0.13) !important; }
         body.theme-light #bnav-cfmonthly.is-active { color: #b45309 !important; background-color: rgba(217, 119, 6, 0.13) !important; }
         body.theme-light .fa-bell { color: #d97706 !important; }
+        .fa-moon { color: #818cf8 !important; }
+        body.theme-light .fa-moon { color: #4f46e5 !important; }
+        .fa-sun { color: #fbbf24 !important; }
         /* === TOTAL REDESIGN: NEO-FINTECH VISUAL SYSTEM === */
         :root {
             --kf-bg: #050811;
@@ -522,32 +525,29 @@
 </head>
 <body class="font-sans antialiased h-full flex flex-col overflow-hidden">
     <!-- Header Atas Kompak -->
-    <header class="shrink-0 z-30 px-3 sm:px-4 py-2.5">
+    <header class="shrink-0 z-30 px-3 sm:px-4 py-2">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0">
-                <button onclick="toggleSidebar()" class="lg:hidden w-9 h-9 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white active:scale-95 transition flex items-center justify-center shrink-0" aria-label="Menu">
-                    <i class="fa-solid fa-bars text-sm"></i>
+            <div class="flex items-center gap-2 min-w-0">
+                <button onclick="toggleSidebar()" class="lg:hidden w-8 h-8 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white active:scale-95 transition flex items-center justify-center shrink-0" aria-label="Menu">
+                    <i class="fa-solid fa-bars text-xs"></i>
                 </button>
-                <div class="hidden sm:flex w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-xs items-center justify-center shadow-md shadow-emerald-600/25 shrink-0">KF</div>
+                <div class="hidden sm:flex w-7 h-7 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white font-extrabold text-[11px] items-center justify-center shadow-md shadow-emerald-600/25 shrink-0">KF</div>
                 <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white">KasFlow</h1>
-                        <span id="header-greeting-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 truncate">Hari Ini</span>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <h1 class="text-sm font-extrabold tracking-tight text-white shrink-0 leading-none">KasFlow</h1>
+                        <span id="header-greeting-pill" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 truncate">Hari Ini</span>
                     </div>
-                    <p id="header-sync-status" class="text-[10px] text-emerald-400/80 mt-0.5 flex items-center gap-1.5 truncate">
-                        <span id="header-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse shrink-0"></span>
-                        <span id="header-sync-text" class="truncate">Tagihan Bulanan & Hutang Tersinkron</span>
-                    </p>
+                    <p class="text-[9px] text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openAiAdvisorModal()" class="px-3 py-1.5 rounded-full bg-gradient-to-r from-sky-500/20 to-emerald-500/20 border border-sky-400/40 text-sky-300 hover:from-sky-600 hover:to-emerald-600 hover:text-white text-[11px] font-bold transition flex items-center gap-1.5 whitespace-nowrap shrink-0" title="Asisten Keuangan AI">
-                    <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i><span>Tanya AI</span>
+                <button onclick="openAiAdvisorModal()" class="h-8 px-2.5 rounded-xl bg-gradient-to-r from-sky-500/20 to-emerald-500/20 border border-sky-400/40 text-sky-300 hover:from-sky-600 hover:to-emerald-600 hover:text-white text-[10.5px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0" title="Asisten Keuangan AI">
+                    <i class="fa-solid fa-wand-magic-sparkles text-[9.5px]"></i><span>Tanya AI</span>
                 </button>
-                <button id="btn-theme-toggle" onclick="toggleAppTheme()" class="w-8 h-8 rounded-full bg-darkinput border border-darkborder text-amber-300 hover:text-white transition flex items-center justify-center" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
+                <button id="btn-theme-toggle" onclick="toggleAppTheme()" class="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 transition flex items-center justify-center" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
                     <i id="theme-toggle-icon" class="fa-solid fa-sun text-xs"></i>
                 </button>
-                <button onclick="openNotifDrawer()" class="relative w-8 h-8 rounded-full bg-darkinput border border-darkborder text-slate-300 hover:text-white transition flex items-center justify-center" title="Pengingat Tagihan">
+                <button onclick="openNotifDrawer()" class="relative w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 transition flex items-center justify-center" title="Pengingat Tagihan">
                     <i class="fa-solid fa-bell text-xs"></i>
                     <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
                 </button>
@@ -623,6 +623,10 @@
                         <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Status Cadangan & Sync</span>
                         <span id="sb-backup-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                     </div>
+                    <p id="header-sync-status" class="text-[9.5px] text-emerald-400/90 flex items-center gap-1.5 truncate">
+                        <span id="header-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse shrink-0"></span>
+                        <span id="header-sync-text" class="truncate">Tagihan Bulanan & Hutang Tersinkron</span>
+                    </p>
                     <div class="space-y-1.5 text-[10px]">
                         <div class="flex items-center justify-between gap-2 bg-darkbg/70 rounded-lg px-2 py-1.5">
                             <span class="text-slate-400 shrink-0">Google Sheets</span>
@@ -8571,8 +8575,8 @@ Format jawaban: maksimal 4-5 kalimat atau poin singkat yang mudah dibaca di laya
             if (icon) icon.className = `fa-solid ${isLight ? 'fa-moon' : 'fa-sun'} text-xs`;
             if (btn) {
                 btn.className = isLight
-                    ? 'p-2 rounded-lg bg-darkinput border border-darkborder text-sky-400 hover:text-white transition'
-                    : 'p-2 rounded-lg bg-darkinput border border-darkborder text-amber-300 hover:text-white transition';
+                    ? 'w-8 h-8 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-500 hover:bg-indigo-500/20 transition flex items-center justify-center'
+                    : 'w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 transition flex items-center justify-center';
             }
             const bDark = document.getElementById('theme-btn-dark');
             const bLight = document.getElementById('theme-btn-light');
