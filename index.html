@@ -514,7 +514,7 @@
         .kf-marquee-wrap { overflow: hidden; white-space: nowrap; position: relative; }
         .kf-marquee-track {
             display: inline-flex; align-items: center; gap: 2rem; width: max-content;
-            animation: kfMarquee 28s linear infinite;
+            animation: kfMarquee 55s linear infinite;
         }
         .kf-marquee-wrap:hover .kf-marquee-track,
         .kf-marquee-wrap:active .kf-marquee-track { animation-play-state: paused; }
@@ -753,7 +753,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-2 items-start">
                     <div class="page-section-card">
                         <div class="flex items-center justify-between mb-2">
-                            <h2 class="text-xs font-extrabold text-white">Transaksi Terbaru</h2>
+                            <h2 class="text-[11px] font-bold text-white">Transaksi Terbaru</h2>
                             <button onclick="openTransactionsWithFilter('all')" class="text-[10px] font-bold text-emerald-400 hover:underline">Semua →</button>
                         </div>
                         <div id="dashboard-tx-list" class="divide-y divide-darkborder"></div>
@@ -763,7 +763,7 @@
                         <div class="flex items-center justify-between mb-2">
                             <div class="flex items-center gap-1.5">
                                 <i class="fa-solid fa-chart-simple text-rose-400 text-xs"></i>
-                                <h2 class="text-xs font-extrabold text-white">Pengeluaran Kategori</h2>
+                                <h2 class="text-[11px] font-bold text-white">Pengeluaran Kategori</h2>
                             </div>
                             <span id="cat-matrix-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30">0 kategori</span>
                         </div>
@@ -959,6 +959,7 @@
                             <option value="all">Semua Tipe</option>
                             <option value="expense">Pengeluaran Saja</option>
                             <option value="income">Pemasukan Saja</option>
+                            <option value="transfer">Transfer Antar Dompet</option>
                         </select>
                         </div>
                         <div id="tx-period-summary" class="hidden grid grid-cols-2 gap-1.5 pt-1 border-t border-darkborder text-[10px]">
@@ -2105,7 +2106,10 @@
                     parsed.transactions = Array.isArray(parsed.transactions) ? parsed.transactions.map(t => ({
                         ...t, amount: Math.max(0, Number(t.amount) || 0), paid: Boolean(t.paid),
                         date: normalizeIsoDate(t.date) || String(t.date || ''),
-                        type: t.type === 'income' ? 'income' : 'expense', isDebtPayment: Boolean(t.isDebtPayment),
+                        type: (t.type === 'transfer' || t.isTransfer || String(t.id || '').startsWith('tx_trf_')) ? 'transfer' : (t.type === 'income' ? 'income' : 'expense'),
+                        isTransfer: Boolean(t.isTransfer || t.type === 'transfer' || String(t.id || '').startsWith('tx_trf_')),
+                        toWalletId: t.toWalletId ? String(t.toWalletId) : '',
+                        isDebtPayment: Boolean(t.isDebtPayment),
                         linkedDebtId: t.linkedDebtId ? String(t.linkedDebtId) : ''
                     })) : [];
                     parsed.debts = Array.isArray(parsed.debts) ? parsed.debts.map(d => ({
@@ -3798,8 +3802,17 @@ Balas HANYA JSON object: {"merchant":"Nama toko/transaksi","total":12345,"date":
             if (idx === -1) return;
             const tx = appState.transactions[idx];
             if (tx.paid) {
-                const wallet = appState.wallets.find(w => w.id === tx.walletId);
-                if (wallet) wallet.balance += (tx.type === 'income' ? -tx.amount : tx.amount);
+                if (tx.type === 'transfer' || tx.isTransfer) {
+                    const fromW = appState.wallets.find(w => w.id === tx.walletId);
+                    if (fromW) fromW.balance = (Number(fromW.balance) || 0) + (Number(tx.amount) || 0);
+                    if (tx.toWalletId) {
+                        const toW = appState.wallets.find(w => w.id === tx.toWalletId);
+                        if (toW) toW.balance = (Number(toW.balance) || 0) - (Number(tx.amount) || 0);
+                    }
+                } else {
+                    const wallet = appState.wallets.find(w => w.id === tx.walletId);
+                    if (wallet) wallet.balance += (tx.type === 'income' ? -tx.amount : tx.amount);
+                }
             }
             if (tx.isDebtPayment) {
                 const linkedDebt = appState.debts.find(d => (tx.linkedDebtId && d.id === tx.linkedDebtId) || d.linkedTxId === tx.id);
@@ -4656,7 +4669,9 @@ function readJsonRows(ss, name) {
                         id: String(t.id || ('tx_' + (idx + 1))),
                         amount: Math.max(0, Number(t.amount) || 0),
                         paid: Boolean(t.paid),
-                        type: t.type === 'income' ? 'income' : 'expense',
+                        type: (t.type === 'transfer' || t.isTransfer || String(t.id || '').startsWith('tx_trf_')) ? 'transfer' : (t.type === 'income' ? 'income' : 'expense'),
+                        isTransfer: Boolean(t.isTransfer || t.type === 'transfer' || String(t.id || '').startsWith('tx_trf_')),
+                        toWalletId: t.toWalletId ? String(t.toWalletId) : '',
                         date: normalizeIsoDate(t.date) || String(t.date || '')
                     }));
                 }
@@ -5120,13 +5135,21 @@ function readJsonRows(ss, name) {
                 : `<p class="text-xs text-slate-400 py-4 text-center">Tidak ada tagihan dalam ${notifLeadDays} hari ke depan.</p>`;
 
             const renderTxRow = (t, idx = 0) => {
-                const isInc = t.type === 'income';
+                const isTrf = t.type === 'transfer' || t.isTransfer;
+                const isInc = !isTrf && t.type === 'income';
                 const walletName = (appState.wallets.find(w => w.id === t.walletId) || {}).name || 'Dompet';
+                const iconBg = isTrf ? 'bg-sky-500/15 text-sky-400' : (isInc ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400');
+                const iconCls = isTrf ? 'fa-right-left' : (isInc ? 'fa-arrow-down' : 'fa-arrow-up');
+                const amtColor = isTrf ? 'text-sky-300' : (isInc ? 'text-emerald-400' : 'text-rose-400');
+                const amtPrefix = isTrf ? '⇄ ' : (isInc ? '+' : '-');
+                const statusPill = isTrf
+                    ? `<span class="status-btn inline-block text-[9px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold">Transfer</span>`
+                    : `<button onclick="${t.paid ? `toggleTxPaid('${t.id}')` : `openEditTxModal('${t.id}')`}" class="status-btn text-[9px] px-1.5 py-0.5 rounded transition ${t.paid ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20' : 'bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-semibold'}">${t.paid ? 'Lunas' : 'Belum Lunas'}</button>`;
                 return `
                     <div style="animation-delay: ${Math.min(idx * 40, 280)}ms" class="animate-list-item py-1.5 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2.5 min-w-0">
-                            <div class="w-7 h-7 rounded-lg ${isInc ? 'bg-emerald-500/15 text-emerald-400' : 'bg-rose-500/15 text-rose-400'} flex items-center justify-center text-xs shrink-0">
-                                <i class="fa-solid ${isInc ? 'fa-arrow-down' : 'fa-arrow-up'}"></i>
+                            <div class="w-7 h-7 rounded-lg ${iconBg} flex items-center justify-center text-xs shrink-0">
+                                <i class="fa-solid ${iconCls}"></i>
                             </div>
                             <div class="min-w-0">
                                 <p class="text-xs font-semibold text-white truncate">${escapeHtml(t.title)}</p>
@@ -5135,8 +5158,8 @@ function readJsonRows(ss, name) {
                         </div>
                         <div class="text-right shrink-0 flex items-center gap-1.5">
                             <div>
-                                <p class="text-xs font-bold ${isInc ? 'text-emerald-400' : 'text-rose-400'}">${isInc ? '+' : '-'}${formatRp(t.amount)}</p>
-                                <button onclick="${t.paid ? `toggleTxPaid('${t.id}')` : `openEditTxModal('${t.id}')`}" class="status-btn text-[9px] px-1.5 py-0.5 rounded transition ${t.paid ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20' : 'bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 font-semibold'}">${t.paid ? 'Lunas' : 'Belum Lunas'}</button>
+                                <p class="text-xs font-bold ${amtColor}">${amtPrefix}${formatRp(t.amount)}</p>
+                                ${statusPill}
                             </div>
                             <div class="flex flex-col gap-1 shrink-0">
                                 <button onclick="openEditTxModal('${t.id}')" class="icon-btn rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-amber-300 text-[10px] transition" title="Edit Transaksi"><i class="fa-solid fa-pen"></i></button>
@@ -5187,7 +5210,14 @@ function readJsonRows(ss, name) {
             }
             const dashWalletIdSet = new Set(dashWallets.map(w => w.id));
             const filteredNetDelta = filteredTx.reduce((sum, t) => {
-                if (!t.paid || !dashWalletIdSet.has(t.walletId)) return sum;
+                if (!t.paid) return sum;
+                if (t.type === 'transfer' || t.isTransfer) {
+                    const fromIn = dashWalletIdSet.has(t.walletId);
+                    const toIn = t.toWalletId ? dashWalletIdSet.has(t.toWalletId) : true;
+                    if (fromIn === toIn) return sum;
+                    return sum + (toIn ? (Number(t.amount) || 0) : -(Number(t.amount) || 0));
+                }
+                if (!dashWalletIdSet.has(t.walletId)) return sum;
                 return sum + (t.type === 'income' ? (Number(t.amount) || 0) : -(Number(t.amount) || 0));
             }, 0);
             const openingBalance = dashBalance - filteredNetDelta;
@@ -5352,7 +5382,7 @@ function readJsonRows(ss, name) {
                 map[key].items.push(t);
                 if (t.paid) {
                     if (t.type === 'expense') map[key].exp += Number(t.amount) || 0;
-                    else map[key].inc += Number(t.amount) || 0;
+                    else if (t.type === 'income') map[key].inc += Number(t.amount) || 0;
                 }
             });
             let idxCounter = 0;
@@ -6061,16 +6091,16 @@ function readJsonRows(ss, name) {
             toWallet.balance = (Number(toWallet.balance) || 0) + amount;
 
             const todayStr = localIso(new Date());
-            const catName = appState.categories.includes('Lainnya') ? 'Lainnya' : (appState.categories[0] || 'Lainnya');
             const suffixNote = note ? ` (${note})` : '';
             appState.transactions.unshift({
                 id: 'tx_trf_' + Date.now(),
                 title: `Transfer ke ${toWallet.name}${suffixNote}`,
                 amount: amount,
-                type: 'expense',
-                category: catName,
+                type: 'transfer',
+                category: 'Transfer',
                 date: todayStr,
                 walletId: fromWallet.id,
+                toWalletId: toWallet.id,
                 paid: true,
                 isTransfer: true
             });
