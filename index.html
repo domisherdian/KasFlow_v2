@@ -786,15 +786,15 @@
                     <div class="grid grid-cols-3 gap-1.5">
                         <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2 py-1 min-w-0">
                             <p class="text-[8.5px] text-slate-400 truncate">Nilai Aset</p>
-                            <p id="dash-inv-value" class="text-[11px] font-bold text-white tabular-nums truncate">Rp 0</p>
+                            <p id="dash-inv-value" class="text-[10px] sm:text-[11px] font-bold text-white tabular-nums truncate">Rp 0</p>
                         </div>
                         <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2 py-1 min-w-0">
                             <p class="text-[8.5px] text-slate-400 truncate">Untung / Rugi</p>
-                            <p id="dash-inv-pnl" class="text-[11px] font-bold text-emerald-400 tabular-nums truncate">Rp 0 (0%)</p>
+                            <p id="dash-inv-pnl" class="text-[10px] sm:text-[11px] font-bold text-emerald-400 tabular-nums truncate">Rp 0 (0%)</p>
                         </div>
                         <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2 py-1 min-w-0">
                             <p class="text-[8.5px] text-slate-400 truncate">Kekayaan Bersih</p>
-                            <p id="dash-net-worth" class="text-[11px] font-bold text-sky-300 tabular-nums truncate">Rp 0</p>
+                            <p id="dash-net-worth" class="text-[10px] sm:text-[11px] font-bold text-sky-300 tabular-nums truncate">Rp 0</p>
                         </div>
                     </div>
                     <div id="dash-inv-chart" class="pt-1.5 border-t border-darkborder"></div>
@@ -5155,8 +5155,8 @@ function readJsonRows(ss, name) {
                                 <i class="fa-solid ${iconCls}"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="text-[10px] font-bold text-white truncate leading-tight">${escapeHtml(t.title)}</p>
-                                <p class="text-[9px] text-slate-400 truncate leading-tight mt-0.5">${escapeHtml(t.category)} • ${escapeHtml(walletName)} • ${formatDateId(t.date)}</p>
+                                <p class="text-[11px] font-bold text-white truncate leading-tight">${escapeHtml(t.title)}</p>
+                                <p class="text-[9.5px] text-slate-400 truncate leading-tight mt-0.5">${escapeHtml(t.category)} • ${escapeHtml(walletName)} • ${formatDateId(t.date)}</p>
                             </div>
                         </div>
                         <div class="text-right shrink-0 flex items-center gap-1.5">
@@ -5713,9 +5713,8 @@ function readJsonRows(ss, name) {
             }
 
             if (invBody) {
-                const invMarquee = `
+                const kursSegment = `
                     <span class="inline-flex items-center gap-2 tabular-nums">
-                        <span class="text-emerald-400 font-bold">💱 Kurs:</span>
                         <span>USD <strong class="text-white">${usdTxt}</strong></span>
                         <span class="text-slate-500">•</span>
                         <span>SGD <strong class="text-white">${sgdTxt}</strong></span>
@@ -5723,8 +5722,9 @@ function readJsonRows(ss, name) {
                         <span>EUR <strong class="text-white">${eurTxt}</strong></span>
                         <span class="text-slate-500">•</span>
                         <span class="text-amber-300">Emas <strong>${goldTxt}</strong></span>
-                        <span class="text-slate-500">|</span>
-                        <span class="text-sky-300 font-bold">📈 Saham:</span>
+                    </span>`;
+                const sahamSegment = `
+                    <span class="inline-flex items-center gap-2 tabular-nums">
                         ${stockTickerText}${cryptoTickerText}
                     </span>`;
                 const newsCards = newsList.length
@@ -5736,9 +5736,16 @@ function readJsonRows(ss, name) {
                     : '';
 
                 invBody.innerHTML = `
-                    <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5">
-                        <div class="kf-marquee-wrap">
-                            <div class="kf-marquee-track">${invMarquee}${invMarquee}</div>
+                    <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5 flex items-center gap-2 min-w-0">
+                        <span class="text-[9.5px] font-bold text-emerald-400 shrink-0">💱 Kurs</span>
+                        <div class="kf-marquee-wrap flex-1 min-w-0">
+                            <div class="kf-marquee-track" style="animation-duration:36s">${kursSegment}${kursSegment}</div>
+                        </div>
+                    </div>
+                    <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5 flex items-center gap-2 min-w-0">
+                        <span class="text-[9.5px] font-bold text-sky-300 shrink-0">📈 Saham</span>
+                        <div class="kf-marquee-wrap flex-1 min-w-0">
+                            <div class="kf-marquee-track" style="animation-duration:42s">${sahamSegment}${sahamSegment}</div>
                         </div>
                     </div>
                     ${newsCards}
@@ -5894,8 +5901,8 @@ function readJsonRows(ss, name) {
                     <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-xs leading-none shrink-0">${escapeHtml(p.icon || '⚡')}</span>
                         <div class="min-w-0">
-                            <p class="text-[10px] font-bold text-white truncate leading-tight">${escapeHtml(p.title)}</p>
-                            <p class="text-[8.5px] font-semibold text-emerald-400 tabular-nums leading-tight">${formatRpShort(p.amount)}</p>
+                            <p class="text-[11px] font-bold text-white truncate leading-tight">${escapeHtml(p.title)}</p>
+                            <p class="text-[9.5px] font-semibold text-emerald-400 tabular-nums leading-tight">${formatRpShort(p.amount)}</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-plus text-[8px] text-slate-400 shrink-0"></i>
@@ -7443,11 +7450,11 @@ function readJsonRows(ss, name) {
             if (dPnl) {
                 const sign = totalUnrealized >= 0 ? '+' : '-';
                 dPnl.textContent = `${sign}${formatRpShort(Math.abs(totalUnrealized))} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%)`;
-                dPnl.className = `text-xs font-bold tabular-nums truncate ${totalUnrealized >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+                dPnl.className = `text-[10px] sm:text-[11px] font-bold tabular-nums truncate ${totalUnrealized >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
             }
             if (dNet) {
                 dNet.textContent = (netWorth < 0 ? '-' : '') + formatRpShort(Math.abs(netWorth));
-                dNet.className = `text-xs font-bold tabular-nums truncate ${netWorth >= 0 ? 'text-sky-300' : 'text-rose-400'}`;
+                dNet.className = `text-[10px] sm:text-[11px] font-bold tabular-nums truncate ${netWorth >= 0 ? 'text-sky-300' : 'text-rose-400'}`;
             }
 
             const vEl = document.getElementById('inv-total-value');
