@@ -7999,10 +7999,10 @@ function readJsonRows(ss, name) {
             const pctCol = isLightTheme ? '#0f172a' : '#e2e8f0';
             const lblCol = isLightTheme ? '#334155' : '#cbd5e1';
             const subCol = isLightTheme ? '#64748b' : '#94a3b8';
-            const W = 330, H = 114, topPad = 18, baseH = 82, padX = 10;
+            const W = 340, H = 114, topPad = 18, baseH = 82, padX = 4;
             const plotH = baseH - topPad;
             const slotW = (W - padX * 2) / Math.max(1, topCatCols.length);
-            const barW = Math.min(30, Math.max(16, slotW * 0.52));
+            const barW = Math.min(34, Math.max(18, slotW * 0.56));
             const grads = topCatCols.map((r, i) => {
                 const p = palette[i % palette.length];
                 const isOver = r.limit > 0 && r.expense > r.limit;
@@ -8027,12 +8027,12 @@ function readJsonRows(ss, name) {
                 </g>`;
             }).join('');
             const donutBlock = `
-                <div class="rounded-xl bg-darkbg/45 border border-darkborder/60 px-2 pt-2 pb-1.5">
+                <div class="pt-1">
                     <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
                         <defs>${grads}</defs>
-                        <line x1="6" y1="${topPad}" x2="${W - 6}" y2="${topPad}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3" stroke-width="1"/>
-                        <line x1="6" y1="${Math.round((topPad + baseH) / 2)}" x2="${W - 6}" y2="${Math.round((topPad + baseH) / 2)}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3" stroke-width="1"/>
-                        <line x1="6" y1="${baseH}" x2="${W - 6}" y2="${baseH}" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+                        <line x1="0" y1="${topPad}" x2="${W}" y2="${topPad}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3" stroke-width="1"/>
+                        <line x1="0" y1="${Math.round((topPad + baseH) / 2)}" x2="${W}" y2="${Math.round((topPad + baseH) / 2)}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3" stroke-width="1"/>
+                        <line x1="0" y1="${baseH}" x2="${W}" y2="${baseH}" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
                         ${colsSvg}
                     </svg>
                 </div>
