@@ -552,6 +552,45 @@
         }
         .kf-marquee-wrap:hover .kf-marquee-track,
         .kf-marquee-wrap:active .kf-marquee-track { animation-play-state: paused; }
+        @keyframes kfColGrow {
+            from { transform: scaleY(0); opacity: 0.35; }
+            to { transform: scaleY(1); opacity: 1; }
+        }
+        @keyframes kfFadePop {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes kfDonutSpinIn {
+            from { opacity: 0; transform: rotate(-140deg) scale(0.84); }
+            to { opacity: 1; transform: rotate(-90deg) scale(1); }
+        }
+        @keyframes kfHorzGrow {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+        .kf-bar-col {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: kfColGrow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .kf-bar-lbl {
+            animation: kfFadePop 0.4s ease-out both;
+        }
+        .kf-donut-anim {
+            transform-origin: center center;
+            animation: kfDonutSpinIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .kf-horz-bar {
+            transform-origin: left center;
+            animation: kfHorzGrow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @keyframes kfSoftPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.28); }
+            50% { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.04); }
+        }
+        .kf-streak-pulse {
+            animation: kfSoftPulse 2.4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="font-sans antialiased h-full flex flex-col overflow-hidden">
@@ -724,7 +763,7 @@
                             <p id="hero-daily-allowance" class="text-sm sm:text-base font-extrabold text-white tracking-tight tabular-nums mt-0.5 leading-tight">Rp 0</p>
                             <p id="hero-daily-sub" onclick="handleHeroNoteClick()" style="touch-action:none" class="text-[10px] text-slate-300 mt-3 truncate cursor-pointer hover:text-emerald-300 transition select-none" title="Geser untuk ganti catatan, ketuk untuk buka"><i class="fa-solid fa-note-sticky text-[9px] text-emerald-400 mr-1.5"></i>Catatan Harian • Tulis rencana →</p>
                         </div>
-                        <button type="button" onclick="openWalletModal()" class="shrink-0 px-2.5 py-1.5 rounded-xl bg-darkbg/65 border border-emerald-500/30 text-right hover:border-emerald-400 transition">
+                        <button type="button" onclick="openWalletModal()" style="animation-delay:40ms;" class="kf-bar-lbl shrink-0 px-2.5 py-1.5 rounded-xl bg-darkbg/65 border border-emerald-500/30 text-right hover:border-emerald-400 active:scale-[0.97] transition">
                             <span class="block text-[9px] font-medium text-slate-400">Saldo Operasional</span>
                             <span id="hero-op-balance" class="block text-xs font-extrabold text-emerald-300 tabular-nums">Rp 0</span>
                         </button>
@@ -732,17 +771,17 @@
 
                     <!-- Pemasukan, Pengeluaran & Tagihan Jatuh Tempo (1 Baris Seragam) -->
                     <div class="grid grid-cols-3 gap-1.5 items-stretch">
-                        <button type="button" onclick="openHeroFilteredTransactions('income')" class="min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-sky-400/50 rounded-xl p-2 text-left transition min-w-0">
+                        <button type="button" onclick="openHeroFilteredTransactions('income')" style="animation-delay:80ms;" class="kf-bar-lbl min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-sky-400/50 rounded-xl p-2 text-left active:scale-[0.97] transition min-w-0">
                             <span id="hero-inc-label" class="block text-[9px] text-slate-400 truncate">Pemasukan</span>
                             <span id="stat-income" class="block text-[11.5px] sm:text-xs font-extrabold text-sky-300 tabular-nums truncate">Rp 0</span>
                             <span id="hero-inc-sub" class="block text-[8.5px] text-slate-400 truncate">Rincian →</span>
                         </button>
-                        <button type="button" onclick="openHeroFilteredTransactions('expense')" class="min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-rose-400/50 rounded-xl p-2 text-left transition min-w-0">
+                        <button type="button" onclick="openHeroFilteredTransactions('expense')" style="animation-delay:140ms;" class="kf-bar-lbl min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-rose-400/50 rounded-xl p-2 text-left active:scale-[0.97] transition min-w-0">
                             <span id="hero-exp-label" class="block text-[9px] text-slate-400 truncate">Pengeluaran</span>
                             <span id="stat-expense" class="block text-[11.5px] sm:text-xs font-extrabold text-rose-400 tabular-nums truncate">Rp 0</span>
                             <span id="hero-exp-sub" class="block text-[8.5px] text-slate-400 truncate">Rincian →</span>
                         </button>
-                        <button type="button" onclick="switchTab('cfmonthly')" class="min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-amber-400/50 rounded-xl p-2 text-left transition min-w-0">
+                        <button type="button" onclick="switchTab('cfmonthly')" style="animation-delay:200ms;" class="kf-bar-lbl min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-amber-400/50 rounded-xl p-2 text-left active:scale-[0.97] transition min-w-0">
                             <span class="block text-[9px] text-slate-400 truncate">Tagihan</span>
                             <span id="hero-upcoming-bills" class="block text-[11.5px] sm:text-xs font-extrabold text-amber-300 tabular-nums truncate">Rp 0</span>
                             <span id="hero-short-sub" class="block text-[8.5px] text-amber-300/85 truncate">JP: Rp 0</span>
@@ -6401,7 +6440,7 @@ function readJsonRows(ss, name) {
                 }
                 if (barEl) {
                     barEl.style.width = barWidth + '%';
-                    barEl.className = `h-full rounded-full transition-all duration-500 ${isOver ? 'bg-rose-400' : rawPct >= 80 ? 'bg-gradient-to-r from-emerald-400 to-sky-400' : 'bg-emerald-400'}`;
+                    barEl.className = `kf-horz-bar h-full rounded-full transition-all duration-500 ${isOver ? 'bg-rose-400' : rawPct >= 80 ? 'bg-gradient-to-r from-emerald-400 to-sky-400' : 'bg-emerald-400'}`;
                 }
             } else {
                 if (heroBudgetLbl) heroBudgetLbl.textContent = 'Pengeluaran vs Pemasukan Bulan Ini';
@@ -6414,7 +6453,7 @@ function readJsonRows(ss, name) {
                 }
                 if (barEl) {
                     barEl.style.width = barWidth + '%';
-                    barEl.className = `h-full rounded-full transition-all duration-500 ${rawPct > 90 ? 'bg-rose-400' : rawPct > 70 ? 'bg-gradient-to-r from-emerald-400 to-sky-400' : 'bg-emerald-400'}`;
+                    barEl.className = `kf-horz-bar h-full rounded-full transition-all duration-500 ${rawPct > 90 ? 'bg-rose-400' : rawPct > 70 ? 'bg-gradient-to-r from-emerald-400 to-sky-400' : 'bg-emerald-400'}`;
                 }
             }
 
@@ -6424,7 +6463,7 @@ function readJsonRows(ss, name) {
                     ? `🔥 ${streak} hari catat beruntun`
                     : '🔥 Mulai streak hari ini';
                 streakEl.className = recordedToday
-                    ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10px] font-bold shrink-0'
+                    ? 'kf-streak-pulse inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10px] font-bold shrink-0'
                     : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-darkbg/60 border border-darkborder text-slate-300 text-[10px] font-semibold shrink-0';
             }
             if (todaySpendEl) {
@@ -8019,9 +8058,10 @@ function readJsonRows(ss, name) {
                 const y = baseH - h;
                 const cxMid = (x + barW / 2).toFixed(1);
                 const shortCat = r.name.length > 7 ? r.name.slice(0, 6) + '.' : r.name;
+                const delayMs = idx * 55;
                 return `<g onclick="openExpenseCategoryDetail('${escapeHtml(r.name)}')" style="cursor:pointer;">
-                    <text x="${cxMid}" y="${Math.max(11, y - 4)}" text-anchor="middle" fill="${pctCol}" font-size="9.5" font-weight="800">${share}%</text>
-                    <rect x="${x.toFixed(1)}" y="${y}" width="${barW.toFixed(1)}" height="${h}" rx="5" fill="url(#catBarGrad${idx})"></rect>
+                    <text class="kf-bar-lbl" style="animation-delay:${delayMs + 140}ms;" x="${cxMid}" y="${Math.max(11, y - 4)}" text-anchor="middle" fill="${pctCol}" font-size="9.5" font-weight="800">${share}%</text>
+                    <rect class="kf-bar-col" style="animation-delay:${delayMs}ms;" x="${x.toFixed(1)}" y="${y}" width="${barW.toFixed(1)}" height="${h}" rx="5" fill="url(#catBarGrad${idx})"></rect>
                     <text x="${cxMid}" y="${baseH + 13}" text-anchor="middle" fill="${lblCol}" font-size="9" font-weight="700">${escapeHtml(shortCat)}</text>
                     <text x="${cxMid}" y="${baseH + 24}" text-anchor="middle" fill="${subCol}" font-size="8" font-weight="600">${formatRpShort(r.expense)}</text>
                 </g>`;
@@ -9335,7 +9375,7 @@ function readJsonRows(ss, name) {
                         <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-slate-300 shrink-0">${totalValue > 0 ? `Rasio Aset: Berisiko ${riskyPct}% • Defensif ${safePct}%` : 'Belum ada aset'}</span>
                     </div>
                     <div class="w-full h-1.5 rounded-full bg-darkinput overflow-hidden">
-                        <div class="h-full rounded-full transition-all duration-500 ${emSafe ? 'bg-emerald-500' : 'bg-amber-400'}" style="width:${emPct}%"></div>
+                        <div class="kf-horz-bar h-full rounded-full transition-all duration-500 ${emSafe ? 'bg-emerald-500' : 'bg-amber-400'}" style="width:${emPct}%"></div>
                     </div>
                     <p class="text-[9.5px] text-slate-400 leading-snug">${emSafe ? 'Dana likuid (Dompet + Tabungan) sudah memenuhi batas aman 3× pengeluaran. Surplus kas lebih leluasa dialokasikan ke aset bertumbuh.' : `Kurang <strong class="text-amber-300">${formatRp(emGap)}</strong> lagi dari batas aman 3× pengeluaran (${formatRp(baseMonthlyExp)}/bln). <span class="text-emerald-300 font-semibold">Ketuk untuk atur Tabungan →</span>`}</p>
                 `;
@@ -9378,7 +9418,7 @@ function readJsonRows(ss, name) {
                     }).join('');
                     dashChartEl.innerHTML = `<div class="flex items-center gap-3">
                         <div class="flex-1 min-w-0 space-y-1">
-                            ${allocRows.slice(0, 5).map(row => {
+                            ${allocRows.slice(0, 5).map((row, bIdx) => {
                                 const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
                                 const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
                                 return `<div class="space-y-0.5">
@@ -9391,13 +9431,13 @@ function readJsonRows(ss, name) {
                                         <span class="font-bold text-white tabular-nums shrink-0">${formatRp(row.val)}</span>
                                     </div>
                                     <div style="width:100%;height:4px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
-                                        <div style="width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
+                                        <div class="kf-horz-bar" style="animation-delay:${bIdx * 70}ms;width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
                                     </div>
                                 </div>`;
                             }).join('')}
                         </div>
                         <div class="relative shrink-0" style="width:${dSize}px;height:${dSize}px;">
-                            <svg width="${dSize}" height="${dSize}" viewBox="0 0 ${dSize} ${dSize}" style="transform:rotate(-90deg);display:block;">
+                            <svg class="kf-donut-anim" width="${dSize}" height="${dSize}" viewBox="0 0 ${dSize} ${dSize}" style="transform:rotate(-90deg);display:block;">
                                 <circle cx="${dCx}" cy="${dCy}" r="${dR}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${dSw}"></circle>
                                 ${dSegs}
                             </svg>
@@ -9430,7 +9470,7 @@ function readJsonRows(ss, name) {
                     allocBody.innerHTML = `
                         <div class="py-2 flex items-center gap-3.5">
                             <div class="relative shrink-0" style="width:${size}px;height:${size}px;">
-                                <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
+                                <svg class="kf-donut-anim" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
                                     <circle cx="${cx}" cy="${cy}" r="${r}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${sw}"></circle>
                                     ${segs}
                                 </svg>
@@ -9440,7 +9480,7 @@ function readJsonRows(ss, name) {
                                 </div>
                             </div>
                             <div class="flex-1 min-w-0 space-y-1.5">
-                                ${allocRows.map(row => {
+                                ${allocRows.map((row, aIdx) => {
                                     const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
                                     const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
                                     return `<div class="space-y-0.5">
@@ -9453,7 +9493,7 @@ function readJsonRows(ss, name) {
                                             <span class="font-bold text-white tabular-nums shrink-0">${formatRp(row.val)}</span>
                                         </div>
                                         <div style="width:100%;height:5px;border-radius:9999px;background:rgba(148,163,184,0.15);overflow:hidden;">
-                                            <div style="width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
+                                            <div class="kf-horz-bar" style="animation-delay:${aIdx * 70}ms;width:${Math.max(4, share)}%;height:100%;border-radius:9999px;background:${meta.grad};"></div>
                                         </div>
                                     </div>`;
                                 }).join('')}
