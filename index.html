@@ -11903,13 +11903,22 @@ ${contextStr}`;
             saveState(true);
             loginWithGoogle();
         }
+        function kfShowGErr(msg) {
+            try {
+                const prev = document.getElementById('kf-gerr'); if (prev) prev.remove();
+                const d = document.createElement('div'); d.id = 'kf-gerr'; d.setAttribute('role', 'alert');
+                d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:300;background:#1f2937;border:1px solid #fb7185;color:#fff;border-radius:14px;padding:12px;font-size:12px;line-height:1.45;user-select:text;-webkit-user-select:text';
+                const t = document.createElement('div'); t.style.cssText = 'font-weight:700;margin-bottom:4px'; t.textContent = 'Detail error Google (kirim teks ini ke pengembang)';
+                const m = document.createElement('div'); m.style.cssText = 'word-break:break-word;color:#fecdd3'; m.textContent = String(msg);
+                const o = document.createElement('div'); o.style.cssText = 'margin-top:6px;word-break:break-all;color:#94a3b8'; o.textContent = 'Alamat aplikasi: ' + (location.origin && location.origin !== 'null' ? location.origin : location.href.slice(0, 80));
+                const x = document.createElement('button'); x.type = 'button'; x.textContent = 'Tutup'; x.style.cssText = 'margin-top:8px;padding:6px 12px;border-radius:10px;background:#374151;color:#fff;font-weight:600'; x.onclick = () => d.remove();
+                d.append(t, m, o, x); document.body.appendChild(d);
+            } catch (_) {}
+        }
         async function loginWithGoogle() {
             const clientId = getEffectiveGoogleClientId();
-            if (!clientId) {
-                
-                showToast('Login Google belum dikonfigurasi pada build prototipe ini');
-                return;
-            }
+            if (!clientId) { kfShowGErr('Client ID Google belum diisi.'); return; }
+            if (!/^https?:$/.test(location.protocol)) { kfShowGErr('Login Google tidak bisa dijalankan dari file lokal (' + location.protocol + '). Buka aplikasi lewat alamat https, misalnya GitHub Pages atau Netlify.'); return; }
             try {
                 showToast('Membuka Login Google...');
                 await ensureGoogleGsiLoaded();
@@ -11918,16 +11927,28 @@ ${contextStr}`;
                     scope: GOOGLE_OAUTH_SCOPES,
                     callback: async (resp) => {
                         if (!resp || resp.error || !resp.access_token) {
-                            showToast('Login Google dibatalkan');
+                            kfShowGErr('Google menolak login: ' + ((resp && resp.error) ? resp.error + (resp.error_description ? ' - ' + resp.error_description : '') : 'tidak ada token'));
                             return;
                         }
+                        try {
+                            const g = window.google.accounts.oauth2;
+                            if (g.hasGrantedAllScopes && !g.hasGrantedAllScopes(resp, 'https://www.googleapis.com/auth/drive.file')) {
+                                kfShowGErr('Izin Google Drive tidak dicentang. Login ulang dan centang semua izin.');
+                                return;
+                            }
+                        } catch (_) {}
                         window._googleAccessToken = resp.access_token;
                         await setupGoogleDriveAndSheet(resp.access_token);
+                    },
+                    error_callback: (err) => {
+                        const t = (err && err.type) || 'unknown';
+                        const hint = t === 'popup_failed_to_open' ? ' Pop-up diblokir browser. Izinkan pop-up untuk situs ini atau buka lewat Chrome.' : (t === 'popup_closed' ? ' Jendela ditutup sebelum selesai.' : '');
+                        kfShowGErr('Jendela login Google gagal [' + t + '].' + hint);
                     }
                 });
                 window._googleTokenClient.requestAccessToken({ prompt: appState.googleUserEmail ? '' : 'consent' });
             } catch (e) {
-                showToast('Gagal memuat layanan Login Google, cek koneksi internet');
+                kfShowGErr('Gagal memuat layanan Login Google: ' + ((e && e.message) || e));
             }
         }
         function logoutGoogle() {
@@ -12028,15 +12049,7 @@ ${contextStr}`;
             } catch (err) {
                 setHeaderSyncIndicator('error', 'Gagal hubung ke Google');
                 showToast(err?.message || 'Gagal menyiapkan Google Sheet');
-                try {
-                    const prev = document.getElementById('kf-gerr'); if (prev) prev.remove();
-                    const d = document.createElement('div'); d.id = 'kf-gerr'; d.setAttribute('role', 'alert');
-                    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:300;background:#1f2937;border:1px solid #fb7185;color:#fff;border-radius:14px;padding:12px;font-size:12px;line-height:1.4;user-select:text';
-                    const t = document.createElement('div'); t.style.cssText = 'font-weight:700;margin-bottom:4px'; t.textContent = 'Detail error Google (kirim teks ini ke pengembang)';
-                    const m = document.createElement('div'); m.style.cssText = 'word-break:break-word;color:#fecdd3'; m.textContent = String(err?.message || err);
-                    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tutup'; b.style.cssText = 'margin-top:8px;padding:6px 12px;border-radius:10px;background:#374151;color:#fff;font-weight:600'; b.onclick = () => d.remove();
-                    d.append(t, m, b); document.body.appendChild(d);
-                } catch (_) {}
+                kfShowGErr(String((err && err.message) || err));
             }
         }
         async function pushToGoogleSheetApi(isManual = false, force = false) {
