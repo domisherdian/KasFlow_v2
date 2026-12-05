@@ -566,7 +566,7 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 min-w-0">
                         <h1 class="text-sm font-extrabold tracking-tight text-white shrink-0 leading-none">KasFlow</h1>
-                        <span id="header-greeting-pill" class="text-[9.5px] font-semibold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 truncate">Hari Ini</span>
+                        <span id="header-greeting-pill" class="text-[10.5px] font-semibold text-emerald-400 truncate">Hari Ini</span>
                     </div>
                     <p class="text-[9px] text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
                 </div>
@@ -6402,11 +6402,11 @@ function readJsonRows(ss, name) {
                 if (heroBudgetLbl) heroBudgetLbl.textContent = 'Pengeluaran vs Anggaran Bulanan';
                 if (pctEl) {
                     pctEl.textContent = `${formatRpShort(monthExp)} / ${formatRpShort(monthlyBudget)} (${rawPct}%)`;
-                    pctEl.className = `font-bold tabular-nums ${isOver ? 'text-rose-400' : rawPct >= 80 ? 'text-amber-300' : 'text-emerald-300'}`;
+                    pctEl.className = `font-bold tabular-nums ${isOver ? 'text-rose-400' : rawPct >= 80 ? 'text-sky-300' : 'text-emerald-300'}`;
                 }
                 if (barEl) {
                     barEl.style.width = barWidth + '%';
-                    barEl.className = `h-full rounded-full transition-all duration-500 ${isOver ? 'bg-rose-400' : rawPct >= 80 ? 'bg-amber-400' : 'bg-emerald-400'}`;
+                    barEl.className = `h-full rounded-full transition-all duration-500 ${isOver ? 'bg-rose-400' : rawPct >= 80 ? 'bg-gradient-to-r from-emerald-400 to-sky-400' : 'bg-emerald-400'}`;
                 }
             } else {
                 if (heroBudgetLbl) heroBudgetLbl.textContent = 'Pengeluaran vs Pemasukan Bulan Ini';
@@ -6415,11 +6415,11 @@ function readJsonRows(ss, name) {
                 const barWidth = Math.min(100, Math.max(0, rawPct));
                 if (pctEl) {
                     pctEl.textContent = monthInc > 0 ? `${rawPct}% dari pemasukan` : (monthExp > 0 ? `${formatRpShort(monthExp)} keluar` : '0%');
-                    pctEl.className = `font-bold tabular-nums ${rawPct > 90 ? 'text-rose-400' : rawPct > 70 ? 'text-amber-300' : 'text-emerald-300'}`;
+                    pctEl.className = `font-bold tabular-nums ${rawPct > 90 ? 'text-rose-400' : rawPct > 70 ? 'text-sky-300' : 'text-emerald-300'}`;
                 }
                 if (barEl) {
                     barEl.style.width = barWidth + '%';
-                    barEl.className = `h-full rounded-full transition-all duration-500 ${rawPct > 90 ? 'bg-rose-400' : rawPct > 70 ? 'bg-amber-400' : 'bg-emerald-400'}`;
+                    barEl.className = `h-full rounded-full transition-all duration-500 ${rawPct > 90 ? 'bg-rose-400' : rawPct > 70 ? 'bg-gradient-to-r from-emerald-400 to-sky-400' : 'bg-emerald-400'}`;
                 }
             }
 
@@ -7998,23 +7998,20 @@ function readJsonRows(ss, name) {
                 { hex: '#fb923c', grad: 'linear-gradient(90deg, #f97316, #fb7185)' }
             ];
 
-            const size = 86;
-            const cx = size / 2;
-            const cy = size / 2;
-            const radius = 31;
-            const strokeWidth = 11;
-            const circumference = 2 * Math.PI * radius;
-            let cumulativePct = 0;
-
-            const donutSegments = spentRows.map((r, idx) => {
-                const pct = totalExpense > 0 ? (r.expense / totalExpense) : 0;
-                const segLen = Math.max(0, pct * circumference);
-                const gap = spentRows.length > 1 ? Math.min(2.2, segLen * 0.25) : 0;
-                const dashArray = `${Math.max(1, segLen - gap).toFixed(2)} ${(circumference - Math.max(1, segLen - gap)).toFixed(2)}`;
-                const dashOffset = (-cumulativePct * circumference).toFixed(2);
-                cumulativePct += pct;
-                const color = palette[idx % palette.length].hex;
-                return `<circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="${color}" stroke-width="${strokeWidth}" stroke-dasharray="${dashArray}" stroke-dashoffset="${dashOffset}" stroke-linecap="butt"></circle>`;
+            const topCatBars = spentRows.slice(0, 4);
+            const svgW = 94, svgH = 74, padX = 6, baseH = 56;
+            const slotW = topCatBars.length ? (svgW - padX * 2) / topCatBars.length : 18;
+            const barW = Math.min(16, Math.max(10, slotW - 6));
+            const catBarsSvg = topCatBars.map((r, idx) => {
+                const share = totalExpense > 0 ? Math.round((r.expense / totalExpense) * 100) : 0;
+                const h = maxExpense > 0 ? Math.max(6, Math.round((r.expense / maxExpense) * 40)) : 6;
+                const x = padX + idx * slotW + (slotW - barW) / 2;
+                const y = baseH - h;
+                const col = palette[idx % palette.length].hex;
+                const shortLbl = escapeHtml(r.name.split(' ')[0].slice(0, 4));
+                return `<text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(9, y - 3)}" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700">${share}%</text>
+                    <rect x="${x.toFixed(1)}" y="${y}" width="${barW}" height="${h}" rx="3.5" fill="${col}"></rect>
+                    <text x="${(x + barW / 2).toFixed(1)}" y="${svgH - 4}" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-weight="600">${shortLbl}</text>`;
             }).join('');
 
             const donutBlock = `
@@ -8064,15 +8061,12 @@ function readJsonRows(ss, name) {
                             `;
                         }).join('')}
                     </div>
-                    <div class="relative shrink-0" style="width:${size}px;height:${size}px;">
-                        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" style="transform:rotate(-90deg);display:block;">
-                            <circle cx="${cx}" cy="${cy}" r="${radius}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${strokeWidth}"></circle>
-                            ${donutSegments}
+                    <div class="shrink-0 rounded-xl bg-darkbg/50 border border-darkborder/70 px-1.5 py-1 flex flex-col items-center">
+                        <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" class="block">
+                            <line x1="4" y1="${baseH}" x2="${svgW - 4}" y2="${baseH}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                            ${catBarsSvg}
                         </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
-                            <span class="text-[8px] text-slate-400 leading-tight">Total</span>
-                            <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalExpense)}</span>
-                        </div>
+                        <span class="text-[8.5px] font-bold text-slate-300 tabular-nums -mt-0.5">${formatRpShort(totalExpense)}</span>
                     </div>
                 </div>
             `;
@@ -9396,38 +9390,39 @@ function readJsonRows(ss, name) {
             const dashChartEl = document.getElementById('dash-inv-chart');
             if (dashChartEl) {
                 if (!allocRows.length) {
-                    dashChartEl.innerHTML = `<div class="flex items-center gap-3 py-1">
-                        <div class="w-12 h-12 rounded-full border-[6px] border-slate-700/40 flex items-center justify-center shrink-0">
-                            <span class="text-[9px] font-bold text-slate-500">0%</span>
+                    dashChartEl.innerHTML = `<div class="flex items-center justify-between gap-3 py-1">
+                        <p class="flex-1 text-[10.5px] text-slate-400 leading-snug">Belum ada aset tercatat. Ketuk kartu ini untuk menambah investasi atau aset.</p>
+                        <div class="shrink-0 flex flex-col items-center justify-center px-2 py-1.5 rounded-xl bg-darkbg/50 border border-darkborder/70">
+                            <svg width="64" height="36" viewBox="0 0 64 36" class="block">
+                                <line x1="2" y1="33" x2="62" y2="33" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <rect x="6" y="21" width="10" height="11" rx="3" fill="rgba(148,163,184,0.22)"/>
+                                <rect x="20" y="13" width="10" height="19" rx="3" fill="rgba(148,163,184,0.28)"/>
+                                <rect x="34" y="17" width="10" height="15" rx="3" fill="rgba(148,163,184,0.22)"/>
+                                <rect x="48" y="8" width="10" height="24" rx="3" fill="rgba(16,185,129,0.28)"/>
+                            </svg>
+                            <span class="text-[8.5px] font-bold text-slate-500 mt-0.5">0% aset</span>
                         </div>
-                        <p class="text-[10.5px] text-slate-400 leading-snug">Belum ada aset tercatat. Ketuk kartu ini untuk menambah investasi atau aset.</p>
                     </div>`;
                 } else {
-                    const dSize = 86, dCx = 43, dCy = 43, dR = 31, dSw = 11, dCirc = 2 * Math.PI * dR;
-                    let dCum = 0;
-                    const dSegs = allocRows.map(row => {
-                        const pct = totalValue > 0 ? row.val / totalValue : 0;
-                        const segLen = Math.max(0, pct * dCirc);
-                        const gap = allocRows.length > 1 ? Math.min(2.2, segLen * 0.25) : 0;
-                        const da = `${Math.max(1, segLen - gap).toFixed(2)} ${(dCirc - Math.max(1, segLen - gap)).toFixed(2)}`;
-                        const doff = (-dCum * dCirc).toFixed(2);
-                        dCum += pct;
-                        const col = (INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya']).hex;
-                        return `<circle cx="${dCx}" cy="${dCy}" r="${dR}" fill="transparent" stroke="${col}" stroke-width="${dSw}" stroke-dasharray="${da}" stroke-dashoffset="${doff}"></circle>`;
+                    const topBars = allocRows.slice(0, 4);
+                    const maxVal = Math.max(...topBars.map(r => r.val), 1);
+                    const svgW = 92, svgH = 74, padX = 6, baseH = 56;
+                    const slotW = (svgW - padX * 2) / topBars.length;
+                    const barW = Math.min(16, Math.max(10, slotW - 6));
+                    const barsSvg = topBars.map((row, idx) => {
+                        const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
+                        const h = Math.max(6, Math.round((row.val / maxVal) * 40));
+                        const x = padX + idx * slotW + (slotW - barW) / 2;
+                        const y = baseH - h;
+                        const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
+                        const shortLbl = escapeHtml(row.name.split(' ')[0].slice(0, 4));
+                        return `<text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(9, y - 3)}" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700">${share}%</text>
+                            <rect x="${x.toFixed(1)}" y="${y}" width="${barW}" height="${h}" rx="3.5" fill="${meta.hex}"></rect>
+                            <text x="${(x + barW / 2).toFixed(1)}" y="${svgH - 4}" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-weight="600">${shortLbl}</text>`;
                     }).join('');
                     dashChartEl.innerHTML = `<div class="flex items-center gap-3">
-                        <div class="relative shrink-0" style="width:${dSize}px;height:${dSize}px;">
-                            <svg width="${dSize}" height="${dSize}" viewBox="0 0 ${dSize} ${dSize}" style="transform:rotate(-90deg);display:block;">
-                                <circle cx="${dCx}" cy="${dCy}" r="${dR}" fill="transparent" stroke="rgba(148,163,184,0.14)" stroke-width="${dSw}"></circle>
-                                ${dSegs}
-                            </svg>
-                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
-                                <span class="text-[8px] text-slate-400 leading-tight">${allocRows.length} Jenis</span>
-                                <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalValue)}</span>
-                            </div>
-                        </div>
                         <div class="flex-1 min-w-0 space-y-1">
-                            ${allocRows.slice(0, 4).map(row => {
+                            ${topBars.map(row => {
                                 const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
                                 const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
                                 return `<div class="space-y-0.5">
@@ -9444,6 +9439,12 @@ function readJsonRows(ss, name) {
                                     </div>
                                 </div>`;
                             }).join('')}
+                        </div>
+                        <div class="shrink-0 rounded-xl bg-darkbg/50 border border-darkborder/70 px-1.5 py-1 flex flex-col items-center">
+                            <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" class="block">
+                                <line x1="4" y1="${baseH}" x2="${svgW - 4}" y2="${baseH}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                ${barsSvg}
+                            </svg>
                         </div>
                     </div>`;
                 }
@@ -10377,7 +10378,7 @@ function readJsonRows(ss, name) {
         async function callGroqWithFallback_(promptText, jsonMode, timeoutMs, opts = {}) {
             const groqKey = (appState.groqApiKey || '').trim();
             if (!groqKey) return { ok: false, error: 'Groq API Key belum diisi', isQuota: false };
-            const models = ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
+            const models = ['qwen/qwen3.8-27b', 'openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
             if (Array.isArray(_cachedGroqDynModels)) {
                 _cachedGroqDynModels.forEach(m => { if (!models.includes(m)) models.unshift(m); });
             }
@@ -10424,9 +10425,10 @@ function readJsonRows(ss, name) {
             const pref = appState.aiProvider || 'auto';
 
             if (!hasImage && !opts.useSearch) {
-                const order = pref === 'gemini'
+                const effectivePref = (pref === 'auto' && opts.preferProvider) ? opts.preferProvider : pref;
+                const order = effectivePref === 'gemini'
                     ? ['gemini', 'groq', 'openrouter']
-                    : pref === 'openrouter'
+                    : effectivePref === 'openrouter'
                         ? ['openrouter', 'groq', 'gemini']
                         : ['groq', 'gemini', 'openrouter'];
                 const errors = [];
@@ -11257,8 +11259,9 @@ ${contextStr}`;
                         timeoutMs: 18000,
                         systemPrompt,
                         messages,
+                        preferProvider: 'gemini',
                         temperature: 0.78,
-                        maxTokens: 450,
+                        maxTokens: 1200,
                         thinkingBudget: isHeavyAnalysis ? 512 : 0
                     });
                     if (res.ok && res.text) {
