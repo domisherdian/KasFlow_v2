@@ -533,11 +533,11 @@
             background: rgba(148, 163, 184, 0.35); margin: 0 auto 5px;
         }
         .kf-form-label {
-            display: block; font-size: 10.5px; font-weight: 700;
+            display: block; font-size: 10px; font-weight: 700;
             letter-spacing: 0.01em; color: #94a3b8; margin-bottom: 3px;
         }
         .kf-form-input {
-            width: 100%; padding: 0.48rem 0.7rem; font-size: 12.5px;
+            width: 100%; padding: 0.48rem 0.7rem; font-size: 12px;
             border-radius: 0.7rem; background-color: var(--kf-input);
             border: 1px solid var(--kf-border); color: var(--kf-text);
             outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
@@ -610,14 +610,14 @@
                 <div class="min-w-0">
                     <div class="flex items-center gap-1.5 min-w-0">
                         <h1 class="text-sm font-extrabold tracking-tight text-white shrink-0 leading-none">KasFlow</h1>
-                        <span id="header-greeting-pill" class="text-[10.5px] font-semibold text-emerald-400 truncate">Hari Ini</span>
+                        <span id="header-greeting-pill" class="text-[10px] font-semibold text-emerald-400 truncate">Hari Ini</span>
                     </div>
                     <p class="text-[9px] text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openAiAdvisorModal()" class="h-8 px-2.5 rounded-xl bg-gradient-to-r from-sky-500/20 to-emerald-500/20 border border-sky-400/40 text-sky-300 hover:from-sky-600 hover:to-emerald-600 hover:text-white text-[10.5px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0" title="Asisten Keuangan AI">
-                    <i class="fa-solid fa-wand-magic-sparkles text-[9.5px]"></i><span>Tanya AI</span>
+                <button onclick="openAiAdvisorModal()" class="h-8 px-2.5 rounded-xl bg-gradient-to-r from-sky-500/20 to-emerald-500/20 border border-sky-400/40 text-sky-300 hover:from-sky-600 hover:to-emerald-600 hover:text-white text-[10px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0" title="Asisten Keuangan AI">
+                    <i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i><span>Tanya AI</span>
                 </button>
                 <button id="btn-privacy-toggle" onclick="togglePrivacyMode()" class="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition flex items-center justify-center" title="Mode Privasi (Sembunyikan Nominal)" aria-label="Mode Privasi">
                     <i id="privacy-toggle-icon" class="fa-solid fa-eye text-sm"></i>
@@ -649,7 +649,7 @@
                 </div>
                 <div class="space-y-3">
                     <div>
-                        <p class="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Harian & Arus Kas</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Harian & Arus Kas</p>
                         <nav class="space-y-0.5 text-xs">
                             <button onclick="switchTab('dashboard'); closeSidebarMobile();" id="side-dashboard" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-600/20 text-emerald-400 font-semibold transition">
                                 <i class="fa-solid fa-chart-pie w-3.5 text-center"></i><span>Dasbor Utama</span>
@@ -670,7 +670,7 @@
                         </nav>
                     </div>
                     <div>
-                        <p class="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Tagihan & Kewajiban</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Tagihan & Kewajiban</p>
                         <nav class="space-y-0.5 text-xs">
                             <button onclick="switchTab('cfmonthly'); closeSidebarMobile();" id="side-cfmonthly" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <i class="fa-solid fa-calendar-check w-3.5 text-center"></i><span>Tagihan Bulanan</span>
@@ -684,7 +684,7 @@
                         </nav>
                     </div>
                     <div>
-                        <p class="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Aset & Sistem</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Aset & Sistem</p>
                         <nav class="space-y-0.5 text-xs">
                             <button onclick="switchTab('savings'); closeSidebarMobile();" id="side-savings" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <i class="fa-solid fa-piggy-bank w-3.5 text-center"></i><span>Tabungan</span>
@@ -705,7 +705,7 @@
                         <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Cadangan &amp; Sinkronisasi</span>
                         <span id="sb-backup-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
                     </div>
-                    <p id="header-sync-status" class="text-[9.5px] text-emerald-400/90 flex items-center gap-1.5 truncate">
+                    <p id="header-sync-status" class="text-[10px] text-emerald-400/90 flex items-center gap-1.5 truncate">
                         <span id="header-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse shrink-0"></span>
                         <span id="header-sync-text" class="truncate">Tagihan Bulanan & Hutang Tersinkron</span>
                     </p>
@@ -743,16 +743,16 @@
                 <div class="pin-top">
                 <div id="dashboard-period-bar" class="bg-darkcard border border-darkborder rounded-xl px-2.5 py-1 flex items-center justify-between gap-2 select-none">
                     <button type="button" onclick="stepDashboardPeriod(-1)" class="w-6 h-6 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center text-xs transition shrink-0" title="Bulan Sebelumnya" aria-label="Bulan Sebelumnya">
-                        <i class="fa-solid fa-chevron-left text-[9.5px]"></i>
+                        <i class="fa-solid fa-chevron-left text-[10px]"></i>
                     </button>
                     <div id="dash-period-swipe-label" class="flex items-center justify-center gap-2 min-w-0 flex-1 py-0.5 cursor-grab active:cursor-grabbing" title="Geser kiri/kanan untuk ganti bulan">
-                        <span id="dash-period-label" class="text-[11px] font-bold text-white tracking-tight truncate"></span>
+                        <span id="dash-period-label" class="text-xs font-bold text-white tracking-tight truncate"></span>
                         <button type="button" onclick="resetDashboardPeriodToCurrent()" id="dash-period-now-btn" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-[9px] font-bold transition shrink-0" title="Kembali ke Bulan Ini">
                             Bulan Ini
                         </button>
                     </div>
                     <button type="button" onclick="stepDashboardPeriod(1)" class="w-6 h-6 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white hover:border-emerald-500/40 flex items-center justify-center text-xs transition shrink-0" title="Bulan Berikutnya" aria-label="Bulan Berikutnya">
-                        <i class="fa-solid fa-chevron-right text-[9.5px]"></i>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
                     </button>
                 </div>
                 </div>
@@ -762,7 +762,7 @@
                     <div class="flex items-start justify-between gap-2">
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap">
-                                <span class="text-[9.5px] font-bold uppercase tracking-wider text-emerald-300">Jatah Aman Hari Ini</span>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Jatah Aman Hari Ini</span>
                                 <span id="hero-daily-status-badge" class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Hemat</span>
                             </div>
                             <p id="hero-daily-allowance" class="text-sm sm:text-base font-extrabold text-white tracking-tight tabular-nums mt-0.5 leading-tight">Rp 0</p>
@@ -778,23 +778,23 @@
                     <div class="grid grid-cols-3 gap-1.5 items-stretch">
                         <button type="button" onclick="openHeroFilteredTransactions('income')" style="animation-delay:80ms;" class="kf-bar-lbl min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-sky-400/50 rounded-xl p-2 text-left active:scale-[0.97] transition min-w-0">
                             <span id="hero-inc-label" class="block text-[9px] text-slate-400 truncate">Pemasukan</span>
-                            <span id="stat-income" class="block text-[11.5px] sm:text-xs font-extrabold text-sky-300 tabular-nums truncate">Rp 0</span>
-                            <span id="hero-inc-sub" class="block text-[8.5px] text-slate-400 truncate">Rincian →</span>
+                            <span id="stat-income" class="block text-xs sm:text-xs font-extrabold text-sky-300 tabular-nums truncate">Rp 0</span>
+                            <span id="hero-inc-sub" class="block text-[9px] text-slate-400 truncate">Rincian →</span>
                         </button>
                         <button type="button" onclick="openHeroFilteredTransactions('expense')" style="animation-delay:140ms;" class="kf-bar-lbl min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-rose-400/50 rounded-xl p-2 text-left active:scale-[0.97] transition min-w-0">
                             <span id="hero-exp-label" class="block text-[9px] text-slate-400 truncate">Pengeluaran</span>
-                            <span id="stat-expense" class="block text-[11.5px] sm:text-xs font-extrabold text-rose-400 tabular-nums truncate">Rp 0</span>
-                            <span id="hero-exp-sub" class="block text-[8.5px] text-slate-400 truncate">Rincian →</span>
+                            <span id="stat-expense" class="block text-xs sm:text-xs font-extrabold text-rose-400 tabular-nums truncate">Rp 0</span>
+                            <span id="hero-exp-sub" class="block text-[9px] text-slate-400 truncate">Rincian →</span>
                         </button>
                         <button type="button" onclick="switchTab('cfmonthly')" style="animation-delay:200ms;" class="kf-bar-lbl min-h-[54px] flex flex-col justify-between bg-darkbg/55 hover:bg-darkbg/80 border border-darkborder hover:border-amber-400/50 rounded-xl p-2 text-left active:scale-[0.97] transition min-w-0">
                             <span class="block text-[9px] text-slate-400 truncate">Tagihan</span>
-                            <span id="hero-upcoming-bills" class="block text-[11.5px] sm:text-xs font-extrabold text-amber-300 tabular-nums truncate">Rp 0</span>
-                            <span id="hero-short-sub" class="block text-[8.5px] text-amber-300/85 truncate">JP: Rp 0</span>
+                            <span id="hero-upcoming-bills" class="block text-xs sm:text-xs font-extrabold text-amber-300 tabular-nums truncate">Rp 0</span>
+                            <span id="hero-short-sub" class="block text-[9px] text-amber-300/85 truncate">JP: Rp 0</span>
                         </button>
                     </div>
 
                     <div class="space-y-1">
-                        <div class="flex items-center justify-between text-[9.5px]">
+                        <div class="flex items-center justify-between text-[10px]">
                             <span id="hero-budget-label" class="text-slate-300 font-medium">Pengeluaran vs Pemasukan Bulan Ini</span>
                             <span id="hero-budget-pct" class="font-bold text-emerald-300 tabular-nums">0%</span>
                         </div>
@@ -805,7 +805,7 @@
 
                     <!-- Streak & Kalender Mini 7 Hari (Klik tetap di Dasbor, tidak pindah halaman) -->
                     <div class="pt-2 border-t border-emerald-500/20 space-y-1.5">
-                        <div class="flex items-center justify-between gap-1.5 text-[9.5px] flex-wrap">
+                        <div class="flex items-center justify-between gap-1.5 text-[10px] flex-wrap">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span id="hero-streak-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold shrink-0">🔥 0 hari beruntun</span>
                                 <button type="button" id="btn-no-spend-today" onclick="claimNoSpendDay()" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[9px] font-bold transition shrink-0">✓ Hari Tanpa Jajan</button>
@@ -813,7 +813,7 @@
                             <span id="hero-today-spend" class="text-slate-300 truncate tabular-nums">Keluar hari ini: Rp 0</span>
                         </div>
                         <div id="hero-mini-calendar" class="grid grid-cols-7 gap-1"></div>
-                        <div id="hero-minical-detail" class="text-[9.5px] text-slate-300 bg-darkbg/50 border border-darkborder rounded-lg px-2 py-1 flex items-center gap-1.5 min-w-0"></div>
+                        <div id="hero-minical-detail" class="text-[10px] text-slate-300 bg-darkbg/50 border border-darkborder rounded-lg px-2 py-1 flex items-center gap-1.5 min-w-0"></div>
                     </div>
                 </div>
 
@@ -821,7 +821,7 @@
                 <button type="button" id="dash-urgent-bill-pill" onclick="switchTab('cfmonthly')" class="hidden w-full px-3.5 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-500/35 text-left flex items-center justify-between gap-2 hover:bg-amber-500/15 transition">
                     <div class="flex items-center gap-2 min-w-0">
                         <i class="fa-solid fa-bell text-amber-400 text-xs shrink-0"></i>
-                        <span id="dash-urgent-bill-text" class="text-[11px] font-semibold text-amber-200 truncate">Tagihan jatuh tempo</span>
+                        <span id="dash-urgent-bill-text" class="text-xs font-semibold text-amber-200 truncate">Tagihan jatuh tempo</span>
                     </div>
                     <span class="text-[10px] font-bold text-amber-300 shrink-0">Bayar →</span>
                 </button>
@@ -829,8 +829,8 @@
                 <!-- AKSES CEPAT CADANGAN GOOGLE DRIVE (HILANG OTOMATIS SETELAH LOGIN) -->
                 <div id="dash-google-cta" class="hidden w-full px-3.5 py-2.5 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold text-white truncate">Amankan Catatan dengan Google</p>
-                        <p class="text-[9.5px] text-slate-300 truncate">Sinkron otomatis supaya data aman saat ganti HP</p>
+                        <p class="text-xs font-bold text-white truncate">Amankan Catatan dengan Google</p>
+                        <p class="text-[10px] text-slate-300 truncate">Sinkron otomatis supaya data aman saat ganti HP</p>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
                         <button type="button" onclick="loginWithGoogle()" class="px-2.5 py-1.5 rounded-xl bg-white text-slate-900 hover:bg-slate-100 text-[10px] font-extrabold shadow transition flex items-center gap-1.5">
@@ -845,7 +845,7 @@
                 <button type="button" id="dash-budget-pace-pill" onclick="switchTab('budgets')" class="hidden w-full px-3.5 py-2 rounded-2xl bg-rose-500/10 border border-rose-500/35 text-left flex items-center justify-between gap-2 hover:bg-rose-500/15 transition">
                     <div class="flex items-center gap-2 min-w-0">
                         <i class="fa-solid fa-wand-magic-sparkles text-rose-400 text-xs shrink-0"></i>
-                        <span id="dash-budget-pace-text" class="text-[10.5px] font-semibold text-rose-200 truncate">Prediksi anggaran akhir bulan</span>
+                        <span id="dash-budget-pace-text" class="text-[10px] font-semibold text-rose-200 truncate">Prediksi anggaran akhir bulan</span>
                     </div>
                     <span class="text-[10px] font-bold text-rose-300 shrink-0">Cek →</span>
                 </button>
@@ -857,7 +857,7 @@
                             <span class="w-5 h-5 rounded-md bg-amber-500/15 text-amber-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-bolt"></i></span>
                             <h2 class="text-xs font-extrabold text-white truncate">Catat Cepat 1-Tap</h2>
                         </div>
-                        <button type="button" onclick="openQuickPresetsModal()" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[9.5px] font-semibold text-emerald-400 hover:border-emerald-500/40 transition shrink-0">Atur</button>
+                        <button type="button" onclick="openQuickPresetsModal()" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[10px] font-semibold text-emerald-400 hover:border-emerald-500/40 transition shrink-0">Atur</button>
                     </div>
                     <div id="quick-catat-row" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5"></div>
                 </div>
@@ -882,7 +882,7 @@
                                 <h2 class="text-xs font-extrabold text-white truncate">Pengeluaran/Bln</h2>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button type="button" onclick="openBudgetModal()" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[9.5px] font-semibold text-emerald-400 hover:border-emerald-500/40 transition shrink-0">Atur Anggaran</button>
+                                <button type="button" onclick="openBudgetModal()" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[10px] font-semibold text-emerald-400 hover:border-emerald-500/40 transition shrink-0">Atur Anggaran</button>
                                 <span id="cat-matrix-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30 shrink-0">0 kategori</span>
                             </div>
                         </div>
@@ -897,20 +897,20 @@
                             <span class="w-5 h-5 rounded-md bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-arrow-trend-up"></i></span>
                             <h2 class="text-xs font-extrabold text-white truncate">Investasi &amp; Aset</h2>
                         </div>
-                        <span class="text-[10px] font-bold text-emerald-400 flex items-center gap-1">Portofolio <i class="fa-solid fa-chevron-right text-[8px]"></i></span>
+                        <span class="text-[10px] font-bold text-emerald-400 flex items-center gap-1">Portofolio <i class="fa-solid fa-chevron-right text-[9px]"></i></span>
                     </div>
                     <div class="grid grid-cols-3 gap-1.5">
                         <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2 py-1 min-w-0">
-                            <p class="text-[8.5px] text-slate-400 truncate">Nilai Aset</p>
-                            <p id="dash-inv-value" class="text-[10px] sm:text-[11px] font-bold text-white tabular-nums truncate">Rp 0</p>
+                            <p class="text-[9px] text-slate-400 truncate">Nilai Aset</p>
+                            <p id="dash-inv-value" class="text-[10px] sm:text-xs font-bold text-white tabular-nums truncate">Rp 0</p>
                         </div>
                         <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2 py-1 min-w-0">
-                            <p class="text-[8.5px] text-slate-400 truncate">Untung / Rugi</p>
-                            <p id="dash-inv-pnl" class="text-[10px] sm:text-[11px] font-bold text-emerald-400 tabular-nums truncate">Rp 0 (0%)</p>
+                            <p class="text-[9px] text-slate-400 truncate">Untung / Rugi</p>
+                            <p id="dash-inv-pnl" class="text-[10px] sm:text-xs font-bold text-emerald-400 tabular-nums truncate">Rp 0 (0%)</p>
                         </div>
                         <div class="bg-darkinput/70 border border-darkborder rounded-lg px-2 py-1 min-w-0">
-                            <p class="text-[8.5px] text-slate-400 truncate">Kekayaan Bersih</p>
-                            <p id="dash-net-worth" class="text-[10px] sm:text-[11px] font-bold text-sky-300 tabular-nums truncate">Rp 0</p>
+                            <p class="text-[9px] text-slate-400 truncate">Kekayaan Bersih</p>
+                            <p id="dash-net-worth" class="text-[10px] sm:text-xs font-bold text-sky-300 tabular-nums truncate">Rp 0</p>
                         </div>
                     </div>
                     <div id="dash-inv-chart" class="pt-1.5 border-t border-darkborder"></div>
@@ -936,16 +936,16 @@
                         </div>
                         <div class="grid grid-cols-3 gap-2">
                             <button type="button" onclick="switchTab('debts'); filterDebtSubTab('running');" class="bg-darkinput/80 border border-sky-500/30 hover:border-sky-500/60 rounded-lg px-2 py-1.5 flex flex-col items-start justify-center gap-0.5 text-left transition min-w-0">
-                                <span class="text-[9.5px] font-medium text-slate-400 leading-tight truncate w-full">Tagihan Berjalan</span>
-                                <span id="cf-running-sub" class="text-[11px] sm:text-xs font-bold text-white tabular-nums leading-tight truncate w-full">Rp 0</span>
+                                <span class="text-[10px] font-medium text-slate-400 leading-tight truncate w-full">Angsuran</span>
+                                <span id="cf-running-sub" class="text-xs sm:text-xs font-bold text-white tabular-nums leading-tight truncate w-full">Rp 0</span>
                             </button>
                             <button type="button" onclick="switchTab('debts'); filterDebtSubTab('short');" class="bg-darkinput/80 border border-amber-500/30 hover:border-amber-500/60 rounded-lg px-2 py-1.5 flex flex-col items-start justify-center gap-0.5 text-left transition min-w-0">
-                                <span class="text-[9.5px] font-medium text-slate-400 leading-tight truncate w-full">Jangka Pendek</span>
-                                <span id="cf-short-sub" class="text-[11px] sm:text-xs font-bold text-amber-400 tabular-nums leading-tight truncate w-full">Rp 0</span>
+                                <span class="text-[10px] font-medium text-slate-400 leading-tight truncate w-full">Tempo</span>
+                                <span id="cf-short-sub" class="text-xs sm:text-xs font-bold text-amber-400 tabular-nums leading-tight truncate w-full">Rp 0</span>
                             </button>
                             <button type="button" onclick="switchTab('debts'); filterDebtSubTab('receivable');" class="bg-darkinput/80 border border-emerald-500/30 hover:border-emerald-500/60 rounded-lg px-2 py-1.5 flex flex-col items-start justify-center gap-0.5 text-left transition min-w-0">
-                                <span class="text-[9.5px] font-medium text-slate-400 leading-tight truncate w-full">Piutang</span>
-                                <span id="cf-receivable-sub" class="text-[11px] sm:text-xs font-bold text-emerald-400 tabular-nums leading-tight truncate w-full">Rp 0</span>
+                                <span class="text-[10px] font-medium text-slate-400 leading-tight truncate w-full">Piutang</span>
+                                <span id="cf-receivable-sub" class="text-xs sm:text-xs font-bold text-emerald-400 tabular-nums leading-tight truncate w-full">Rp 0</span>
                             </button>
                         </div>
                     </div>
@@ -957,7 +957,7 @@
                     </div>
                     <p class="text-[10px] text-slate-400 mb-2 pb-2 border-b border-darkborder">
                         <i class="fa-solid fa-circle-info text-sky-400 mr-1"></i>
-                        Halaman ini khusus menghitung <strong>Tagihan Berjalan</strong> dan <strong>Tagihan Jangka Pendek</strong>. Hutang Pinjol/Tertunda dipisahkan agar tagihan bulanan tetap realistis.
+                        Halaman ini khusus menghitung <strong>Angsuran</strong> dan <strong>Tagihan Tempo</strong>. Hutang Tertunda dipisahkan agar tagihan bulanan tetap realistis.
                     </p>
                     <div id="list-cf-full" class="divide-y divide-darkborder"></div>
                 </div>
@@ -967,17 +967,17 @@
             <!-- VIEW 3: HUTANG / PIUTANG -->
             <div id="view-debts" class="hidden space-y-2">
                 <div class="pin-top">
-                    <div class="grid grid-cols-4 gap-1 bg-darkcard p-1.5 rounded-xl border border-indigo-500/25 text-[9.5px] sm:text-[10px] font-semibold">
-                        <button onclick="filterDebtSubTab('running')" id="dtab-running" class="dtab-btn py-1.5 px-1 rounded-lg bg-sky-600 text-white transition text-center leading-tight flex items-center justify-center">Tagihan Berjalan</button>
-                        <button onclick="filterDebtSubTab('short')" id="dtab-short" class="dtab-btn py-1.5 px-1 rounded-lg text-slate-400 hover:text-white transition text-center leading-tight flex items-center justify-center">Jangka Pendek</button>
-                        <button onclick="filterDebtSubTab('deferred')" id="dtab-deferred" class="dtab-btn py-1.5 px-1 rounded-lg text-slate-400 hover:text-white transition text-center leading-tight flex items-center justify-center">Pinjol / Nanti</button>
+                    <div class="grid grid-cols-4 gap-1 bg-darkcard p-1.5 rounded-xl border border-indigo-500/25 text-[10px] sm:text-[10px] font-semibold">
+                        <button onclick="filterDebtSubTab('running')" id="dtab-running" class="dtab-btn py-1.5 px-1 rounded-lg bg-sky-600 text-white transition text-center leading-tight flex items-center justify-center">Angsuran</button>
+                        <button onclick="filterDebtSubTab('short')" id="dtab-short" class="dtab-btn py-1.5 px-1 rounded-lg text-slate-400 hover:text-white transition text-center leading-tight flex items-center justify-center">Tempo</button>
+                        <button onclick="filterDebtSubTab('deferred')" id="dtab-deferred" class="dtab-btn py-1.5 px-1 rounded-lg text-slate-400 hover:text-white transition text-center leading-tight flex items-center justify-center">Tertunda</button>
                         <button onclick="filterDebtSubTab('receivable')" id="dtab-receivable" class="dtab-btn py-1.5 px-1 rounded-lg text-slate-400 hover:text-white transition text-center leading-tight flex items-center justify-center">Piutang</button>
                     </div>
                 </div>
                 <div id="debt-overview-chart-card" class="page-section-card !border-indigo-500/25 space-y-2">
                     <div class="flex items-center justify-between gap-2 bg-darkinput/75 border border-emerald-500/25 rounded-xl px-3 py-2">
                         <div class="min-w-0">
-                            <span class="block text-[9.5px] text-slate-400 truncate">Sisa Aman Setelah Tagihan</span>
+                            <span class="block text-[10px] text-slate-400 truncate">Sisa Aman Setelah Tagihan</span>
                             <span class="block text-[9px] text-slate-500 truncate">Saldo operasional dikurangi tagihan bulanan</span>
                         </div>
                         <span id="hero-safe-balance" class="text-xs sm:text-sm font-extrabold text-emerald-300 tabular-nums shrink-0">Rp 0</span>
@@ -994,17 +994,17 @@
                     </div>
                     <div id="debt-ai-planner-box" class="pt-2 border-t border-darkborder space-y-1.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-[10.5px] font-bold text-sky-300 flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-[9.5px]"></i>Simulasi Pelunasan AI</span>
-                            <button type="button" onclick="toggleDebtAiPlanner()" id="btn-toggle-debt-ai" class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white transition">Hitung Rencana</button>
+                            <span class="text-[10px] font-bold text-sky-300 flex items-center gap-1.5"><i class="fa-solid fa-wand-magic-sparkles text-[10px]"></i>Simulasi Pelunasan AI</span>
+                            <button type="button" onclick="toggleDebtAiPlanner()" id="btn-toggle-debt-ai" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white transition">Hitung Rencana</button>
                         </div>
-                        <div id="debt-ai-planner-body" class="hidden text-[10.5px] text-slate-300 space-y-1 bg-darkinput/65 border border-darkborder rounded-xl p-2.5"></div>
+                        <div id="debt-ai-planner-body" class="hidden text-[10px] text-slate-300 space-y-1 bg-darkinput/65 border border-darkborder rounded-xl p-2.5"></div>
                     </div>
                 </div>
                 <div id="debt-swipe-area" class="space-y-3">
                 <div id="panel-debt-running" class="page-section-card !border-sky-500/25">
                     <div class="flex items-center justify-between mb-2">
                         <div>
-                            <h3 class="text-xs font-extrabold text-sky-400">1. Tagihan Berjalan (Masuk Tagihan Bulanan)</h3>
+                            <h3 class="text-xs font-extrabold text-sky-400">1. Angsuran (Masuk Tagihan Bulanan)</h3>
                             <p class="text-[10px] text-slate-400">Cicilan rutin bulanan (Paylater, Koperasi, KKB, dll)</p>
                         </div>
                         <button onclick="openInputModal('debt', 'running')" class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-300 text-[10px] font-semibold">+ Tambah</button>
@@ -1015,7 +1015,7 @@
                 <div id="panel-debt-short" class="hidden page-section-card !border-amber-500/25">
                     <div class="flex items-center justify-between mb-2">
                         <div>
-                            <h3 class="text-xs font-extrabold text-amber-400">2. Tagihan Jangka Pendek (Masuk Tagihan Bulanan)</h3>
+                            <h3 class="text-xs font-extrabold text-amber-400">2. Tagihan Tempo (Masuk Tagihan Bulanan)</h3>
                             <p class="text-[10px] text-slate-400">Pinjaman tempo singkat dengan tanggal kembali pasti</p>
                         </div>
                         <button onclick="openInputModal('debt', 'short')" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[10px] font-semibold">+ Tambah</button>
@@ -1026,12 +1026,12 @@
                 <div id="panel-debt-deferred" class="hidden page-section-card !border-rose-500/25">
                     <div class="flex items-center justify-between mb-2">
                         <div>
-                            <h3 class="text-xs font-extrabold text-rose-400">3. Hutang Tertunda / Pinjol (Terpisah dari Tagihan)</h3>
-                            <p class="text-[10px] text-slate-400">Daftar pinjol yang belum ditentukan tanggal bayarnya</p>
+                            <h3 class="text-xs font-extrabold text-rose-400">3. Hutang Tertunda (Terpisah dari Tagihan)</h3>
+                            <p class="text-[10px] text-slate-400">Daftar hutang yang belum ditentukan tanggal bayarnya</p>
                         </div>
-                        <button onclick="openInputModal('debt', 'deferred')" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-semibold">+ Tambah Pinjol</button>
+                        <button onclick="openInputModal('debt', 'deferred')" class="px-2 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-[10px] font-semibold">+ Tambah</button>
                     </div>
-                    <div class="bg-darkinput/80 border border-rose-500/30 rounded-lg px-2.5 py-1.5 mb-2 flex items-center justify-between gap-2"><span id="debt-deferred-count" class="text-[10px] font-semibold text-rose-300 leading-tight">0 pinjol belum lunas</span><span id="debt-deferred-total" class="text-xs font-bold text-rose-400 tabular-nums shrink-0">Rp 0</span></div>
+                    <div class="bg-darkinput/80 border border-rose-500/30 rounded-lg px-2.5 py-1.5 mb-2 flex items-center justify-between gap-2"><span id="debt-deferred-count" class="text-[10px] font-semibold text-rose-300 leading-tight">0 hutang belum lunas</span><span id="debt-deferred-total" class="text-xs font-bold text-rose-400 tabular-nums shrink-0">Rp 0</span></div>
                     <div id="list-debt-deferred" class="divide-y divide-darkborder"></div>
                 </div>
                 <div id="panel-debt-receivable" class="hidden page-section-card !border-emerald-500/25">
@@ -1070,18 +1070,18 @@
                             <button type="button" onclick="setTxPeriodMode('all')" id="tx-mode-all" class="py-1 rounded-lg text-slate-400 hover:text-white transition">Semua</button>
                         </div>
                         <div id="tx-month-picker-wrap" class="flex items-center gap-1.5">
-                            <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Sebelumnya"><i class="fa-solid fa-chevron-left text-[9.5px]"></i></button>
-                            <input type="month" id="filter-tx-month" onchange="renderAll()" class="flex-1 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-[11px] font-semibold text-white outline-none focus:border-emerald-500">
-                            <button type="button" onclick="stepTxFilterPeriod(1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Berikutnya"><i class="fa-solid fa-chevron-right text-[9.5px]"></i></button>
+                            <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Sebelumnya"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
+                            <input type="month" id="filter-tx-month" onchange="renderAll()" class="flex-1 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-xs font-semibold text-white outline-none focus:border-emerald-500">
+                            <button type="button" onclick="stepTxFilterPeriod(1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Bulan Berikutnya"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
                         </div>
                         <div id="tx-day-picker-wrap" class="hidden flex items-center gap-1.5">
-                            <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Sebelumnya"><i class="fa-solid fa-chevron-left text-[9.5px]"></i></button>
-                            <input type="date" id="filter-tx-day" onchange="renderAll()" class="flex-1 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-[11px] font-semibold text-white outline-none focus:border-emerald-500">
-                            <button type="button" onclick="stepTxFilterPeriod(1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Berikutnya"><i class="fa-solid fa-chevron-right text-[9.5px]"></i></button>
+                            <button type="button" onclick="stepTxFilterPeriod(-1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Sebelumnya"><i class="fa-solid fa-chevron-left text-[10px]"></i></button>
+                            <input type="date" id="filter-tx-day" onchange="renderAll()" class="flex-1 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-xs font-semibold text-white outline-none focus:border-emerald-500">
+                            <button type="button" onclick="stepTxFilterPeriod(1)" class="w-7 h-7 rounded-xl bg-darkinput border border-darkborder text-slate-300 hover:text-white flex items-center justify-center shrink-0" title="Hari Berikutnya"><i class="fa-solid fa-chevron-right text-[10px]"></i></button>
                         </div>
                         <div class="grid grid-cols-[1.3fr_1fr] gap-1.5">
-                            <input type="text" id="filter-tx-search" oninput="renderAll()" placeholder="Cari transaksi..." class="w-full min-w-0 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-[10.5px] text-white outline-none focus:border-emerald-500">
-                            <select id="filter-tx-type" onchange="renderAll()" class="w-full min-w-0 h-7 bg-darkinput border border-darkborder rounded-xl px-2 text-[10.5px] text-white outline-none focus:border-emerald-500">
+                            <input type="text" id="filter-tx-search" oninput="renderAll()" placeholder="Cari transaksi..." class="w-full min-w-0 h-7 bg-darkinput border border-darkborder rounded-xl px-2.5 text-[10px] text-white outline-none focus:border-emerald-500">
+                            <select id="filter-tx-type" onchange="renderAll()" class="w-full min-w-0 h-7 bg-darkinput border border-darkborder rounded-xl px-2 text-[10px] text-white outline-none focus:border-emerald-500">
                                 <option value="all">Semua Tipe</option>
                                 <option value="expense">Pengeluaran</option>
                                 <option value="income">Pemasukan</option>
@@ -1102,7 +1102,7 @@
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-1.5 min-w-0">
                                     <span class="w-4 h-4 rounded bg-rose-500/15 text-rose-400 flex items-center justify-center text-[9px] shrink-0"><i class="fa-solid fa-chart-simple"></i></span>
-                                    <h3 id="tx-cat-breakdown-title" class="text-[11px] font-extrabold text-white truncate">Pengeluaran per Kategori</h3>
+                                    <h3 id="tx-cat-breakdown-title" class="text-xs font-extrabold text-white truncate">Pengeluaran per Kategori</h3>
                                 </div>
                                 <button type="button" id="tx-cat-clear-btn" onclick="selectTxCategoryFilter('')" class="hidden text-[9px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/35 hover:bg-rose-500 hover:text-white transition shrink-0">Semua Kategori ✕</button>
                             </div>
@@ -1114,7 +1114,7 @@
                     <div class="flex items-center justify-between gap-2 mb-2">
                         <h2 id="tx-full-list-title" class="text-xs font-extrabold text-white truncate">Transaksi Lengkap</h2>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="exportTransactionsCsv()" class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold transition flex items-center gap-1" title="Ekspor ke Excel / CSV"><i class="fa-solid fa-file-csv text-[9.5px]"></i><span>CSV</span></button>
+                            <button type="button" onclick="exportTransactionsCsv()" class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold transition flex items-center gap-1" title="Ekspor ke Excel / CSV"><i class="fa-solid fa-file-csv text-[10px]"></i><span>CSV</span></button>
                             <span id="tx-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-darkinput text-slate-300 border border-darkborder tabular-nums">0 transaksi</span>
                         </div>
                     </div>
@@ -1164,29 +1164,29 @@
                         <div class="page-summary-card !border-emerald-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[10px] font-medium text-emerald-400 truncate">Nilai Portofolio</span>
                             <p id="inv-total-value" class="text-xs sm:text-sm font-extrabold text-white leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                            <span id="inv-count-sub" class="text-[9.5px] text-slate-400 truncate">0 aset aktif</span>
+                            <span id="inv-count-sub" class="text-[10px] text-slate-400 truncate">0 aset aktif</span>
                         </div>
                         <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[10px] font-medium text-sky-400 truncate">Total Modal</span>
                             <p id="inv-total-cost" class="text-xs sm:text-sm font-extrabold text-white leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                            <span id="inv-realized-sub" class="text-[9.5px] text-slate-400 truncate">Realisasi: Rp 0</span>
+                            <span id="inv-realized-sub" class="text-[10px] text-slate-400 truncate">Realisasi: Rp 0</span>
                         </div>
                         <div class="page-summary-card !border-amber-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[10px] font-medium text-amber-400 truncate">Untung / Rugi</span>
                             <p id="inv-total-pnl" class="text-xs sm:text-sm font-extrabold text-emerald-400 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                            <span id="inv-pnl-pct" class="text-[9.5px] text-slate-400 truncate">0% dari modal</span>
+                            <span id="inv-pnl-pct" class="text-[10px] text-slate-400 truncate">0% dari modal</span>
                         </div>
                         <div class="page-summary-card !border-purple-500/25 !min-h-[60px] !py-2 !px-2.5">
                             <span class="text-[10px] font-medium text-purple-300 truncate">Kekayaan Bersih</span>
                             <p id="inv-net-worth" class="text-xs sm:text-sm font-extrabold text-purple-300 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                            <span class="text-[9.5px] text-slate-400 truncate">Dompet + Tabungan + Aset - Hutang</span>
+                            <span class="text-[10px] text-slate-400 truncate">Dompet + Tabungan + Aset - Hutang</span>
                         </div>
                     </div>
                 </div>
                 <div id="inv-emergency-banner" onclick="switchTab('savings')" role="button" tabindex="0" title="Ketuk untuk buka Tabungan & Target" class="page-section-card !border-emerald-500/25 !p-2.5 space-y-1.5 cursor-pointer hover:brightness-110 transition"></div>
                 <div class="page-section-card !border-teal-500/25 !p-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-1.5 items-center">
-                    <input type="text" id="inv-search" oninput="renderInvestments()" placeholder="Cari nama aset, kode, atau platform..." class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
-                    <select id="inv-filter-type" onchange="renderInvestments()" class="h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
+                    <input type="text" id="inv-search" oninput="renderInvestments()" placeholder="Cari nama aset, kode, atau platform..." class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-xs text-white outline-none focus:border-emerald-500">
+                    <select id="inv-filter-type" onchange="renderInvestments()" class="h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-xs text-white outline-none focus:border-emerald-500">
                         <option value="all">Semua Jenis Aset</option>
                         <option value="Saham">Saham</option>
                         <option value="Reksa Dana">Reksa Dana</option>
@@ -1198,10 +1198,10 @@
                         <option value="Kendaraan">Kendaraan</option>
                         <option value="Aset Lainnya">Aset Lainnya</option>
                     </select>
-                    <button onclick="autoRefreshAllInvestmentPrices()" id="btn-inv-auto-price" class="h-8 px-2.5 rounded-lg bg-purple-600/25 border border-purple-500/40 text-purple-200 hover:bg-purple-600 hover:text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+                    <button onclick="autoRefreshAllInvestmentPrices()" id="btn-inv-auto-price" class="h-8 px-2.5 rounded-lg bg-purple-600/25 border border-purple-500/40 text-purple-200 hover:bg-purple-600 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0">
                         <i id="inv-auto-icon" class="fa-solid fa-wand-magic-sparkles"></i><span>Update Harga Live</span>
                     </button>
-                    <button onclick="openInvestmentModal()" class="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition flex items-center justify-center gap-1.5 shrink-0">
+                    <button onclick="openInvestmentModal()" class="h-8 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center justify-center gap-1.5 shrink-0">
                         <i class="fa-solid fa-plus"></i><span>Tambah Aset</span>
                     </button>
                 </div>
@@ -1213,8 +1213,8 @@
                             <span class="w-5 h-5 rounded-md bg-sky-500/15 text-sky-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-bolt"></i></span>
                             <h3 class="text-xs font-extrabold text-white truncate">Insight Pasar &amp; Kurs</h3>
                         </div>
-                        <button type="button" onclick="loadHeroMarketInsight(true)" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[9.5px] font-semibold text-sky-300 hover:border-sky-400 transition flex items-center gap-1 shrink-0">
-                            <i id="inv-insight-spin" class="fa-solid fa-rotate text-[8.5px]"></i><span>Refresh</span>
+                        <button type="button" onclick="loadHeroMarketInsight(true)" class="px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-[10px] font-semibold text-sky-300 hover:border-sky-400 transition flex items-center gap-1 shrink-0">
+                            <i id="inv-insight-spin" class="fa-solid fa-rotate text-[9px]"></i><span>Refresh</span>
                         </button>
                     </div>
                     <div id="inv-market-insight-body" class="space-y-1.5 text-[10px]">
@@ -1242,34 +1242,34 @@
             <div id="view-wallets" class="hidden space-y-2">
                 <div class="grid grid-cols-2 gap-2 items-stretch">
                     <div class="page-summary-card !border-emerald-500/25 !min-h-[60px] !py-2 !px-2.5">
-                        <span class="text-[9.5px] font-semibold text-emerald-400 uppercase tracking-wide">Total Semua Dompet</span>
+                        <span class="text-[10px] font-semibold text-emerald-400 uppercase tracking-wide">Total Semua Dompet</span>
                         <p id="wallets-page-total" class="text-xs sm:text-sm font-bold text-white leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
-                        <span id="wallets-page-count" class="text-[9.5px] text-slate-400 truncate mt-0.5">0 dompet aktif</span>
+                        <span id="wallets-page-count" class="text-[10px] text-slate-400 truncate mt-0.5">0 dompet aktif</span>
                     </div>
                     <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5">
-                        <span class="text-[9.5px] font-semibold text-sky-400 uppercase tracking-wide">Tampil di Dasbor</span>
+                        <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-wide">Tampil di Dasbor</span>
                         <p id="wallets-page-dash-total" class="text-xs sm:text-sm font-bold text-sky-300 leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
-                        <span id="wallets-page-dash-count" class="text-[9.5px] text-slate-400 truncate mt-0.5">0 dari 0 dipilih</span>
+                        <span id="wallets-page-dash-count" class="text-[10px] text-slate-400 truncate mt-0.5">0 dari 0 dipilih</span>
                     </div>
                 </div>
                 <div class="page-section-card !border-emerald-500/25 !p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs font-extrabold text-white">Kelola Dompet & Tampilan Dasbor</h3>
-                            <p class="text-[9.5px] text-slate-400 mt-0.5">Atur nama, saldo, tambah dompet baru, atau pilih dompet yang dihitung di Dasbor.</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Atur nama, saldo, tambah dompet baru, atau pilih dompet yang dihitung di Dasbor.</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="openWalletModal()" class="px-2.5 py-1.5 rounded-lg bg-sky-600/20 border border-sky-500/40 text-sky-300 hover:bg-sky-600 hover:text-white text-[11px] font-semibold transition">Transfer</button>
-                            <button type="button" onclick="saveWalletBalances()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold transition">Simpan</button>
+                            <button type="button" onclick="openWalletModal()" class="px-2.5 py-1.5 rounded-lg bg-sky-600/20 border border-sky-500/40 text-sky-300 hover:bg-sky-600 hover:text-white text-xs font-semibold transition">Transfer</button>
+                            <button type="button" onclick="saveWalletBalances()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Simpan</button>
                         </div>
                     </div>
                     <div id="settings-wallets-list" class="sym-grid-2 grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                     <div class="pt-2 border-t border-darkborder">
-                        <p class="text-[9.5px] font-semibold text-slate-400 mb-1.5">+ Tambah Dompet Baru</p>
+                        <p class="text-[10px] font-semibold text-slate-400 mb-1.5">+ Tambah Dompet Baru</p>
                         <div class="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-1.5">
-                            <input type="text" id="new-wallet-name" placeholder="Nama (BCA, GoPay)" class="min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                            <input type="number" id="new-wallet-balance" placeholder="Saldo (Rp)" class="min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                            <button onclick="addNewWallet()" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-600 hover:text-white text-[11px] font-semibold shrink-0 transition">+ Tambah</button>
+                            <input type="text" id="new-wallet-name" placeholder="Nama (BCA, GoPay)" class="min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <input type="number" id="new-wallet-balance" placeholder="Saldo (Rp)" class="min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <button onclick="addNewWallet()" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-600 hover:text-white text-xs font-semibold shrink-0 transition">+ Tambah</button>
                         </div>
                     </div>
                 </div>
@@ -1279,14 +1279,14 @@
             <div id="view-budgets" class="hidden space-y-2">
                 <div class="grid grid-cols-2 gap-2 items-stretch">
                     <div class="page-summary-card !border-emerald-500/25 !min-h-[60px] !py-2 !px-2.5">
-                        <span class="text-[9.5px] font-semibold text-emerald-400 uppercase tracking-wide">Anggaran Bulanan</span>
+                        <span class="text-[10px] font-semibold text-emerald-400 uppercase tracking-wide">Anggaran Bulanan</span>
                         <p id="budgets-page-monthly-val" class="text-xs sm:text-sm font-bold text-white leading-tight mt-0.5 truncate tabular-nums">Tanpa batas</p>
-                        <span id="budgets-page-monthly-sub" class="text-[9.5px] text-slate-400 truncate mt-0.5">Terpakai Rp 0</span>
+                        <span id="budgets-page-monthly-sub" class="text-[10px] text-slate-400 truncate mt-0.5">Terpakai Rp 0</span>
                     </div>
                     <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5">
-                        <span class="text-[9.5px] font-semibold text-sky-400 uppercase tracking-wide">Batas per Kategori</span>
+                        <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-wide">Batas per Kategori</span>
                         <p id="budgets-page-cat-total" class="text-xs sm:text-sm font-bold text-sky-300 leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
-                        <span id="budgets-page-cat-count" class="text-[9.5px] text-slate-400 truncate mt-0.5">0 dari 0 diatur</span>
+                        <span id="budgets-page-cat-count" class="text-[10px] text-slate-400 truncate mt-0.5">0 dari 0 diatur</span>
                     </div>
                 </div>
 
@@ -1295,17 +1295,17 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs font-extrabold text-white">Batas Anggaran Bulanan</h3>
-                            <p id="monthly-budget-period-lbl" class="text-[9.5px] text-slate-400 mt-0.5">Target maksimal total pengeluaran per bulan</p>
+                            <p id="monthly-budget-period-lbl" class="text-[10px] text-slate-400 mt-0.5">Target maksimal total pengeluaran per bulan</p>
                         </div>
-                        <span id="monthly-budget-status-badge" class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-darkinput text-slate-300 border border-darkborder shrink-0">Belum diatur</span>
+                        <span id="monthly-budget-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-darkinput text-slate-300 border border-darkborder shrink-0">Belum diatur</span>
                     </div>
                     <form onsubmit="saveMonthlyBudgetFromPage(event)" class="flex items-center gap-1.5">
                         <div class="relative flex-1 min-w-0">
                             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">Rp</span>
-                            <input type="number" inputmode="numeric" min="0" id="page-monthly-budget-input" placeholder="Contoh: 5000000 (0 = tanpa batas)" class="w-full pl-7 pr-2.5 py-1.5 text-[11.5px] font-bold rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <input type="number" inputmode="numeric" min="0" id="page-monthly-budget-input" placeholder="Contoh: 5000000 (0 = tanpa batas)" class="w-full pl-7 pr-2.5 py-1.5 text-xs font-bold rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                         </div>
-                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold shrink-0 transition">Simpan</button>
-                        <button type="button" onclick="clearMonthlyBudget()" class="px-2.5 py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-rose-400 text-[11px] font-semibold shrink-0 transition" title="Hapus Batas Bulanan">Reset</button>
+                        <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shrink-0 transition">Simpan</button>
+                        <button type="button" onclick="clearMonthlyBudget()" class="px-2.5 py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-rose-400 text-xs font-semibold shrink-0 transition" title="Hapus Batas Bulanan">Reset</button>
                     </form>
                     <div id="monthly-budget-progress-wrap" class="hidden space-y-1 pt-1 border-t border-darkborder">
                         <div class="flex items-center justify-between text-[10px]">
@@ -1323,17 +1323,17 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs font-extrabold text-white">Kategori & Batas Anggaran</h3>
-                            <p class="text-[9.5px] text-slate-400 mt-0.5">Tambah, edit, hapus kategori, atau atur batas pengeluaran tiap pos.</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Tambah, edit, hapus kategori, atau atur batas pengeluaran tiap pos.</p>
                         </div>
                         <div class="flex items-center gap-1 shrink-0">
-                            <button type="button" onclick="suggestBudgetsWithAi()" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[9.5px] font-bold transition" title="Hitung rekomendasi anggaran dari riwayat"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-[8.5px]"></i>Saran AI</button>
-                            <button type="button" onclick="openBudgetModal()" class="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[9.5px] font-semibold transition">Atur Semua</button>
-                            <span id="category-count-badge" class="text-[9.5px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">0 Kategori</span>
+                            <button type="button" onclick="suggestBudgetsWithAi()" class="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold transition" title="Hitung rekomendasi anggaran dari riwayat"><i class="fa-solid fa-wand-magic-sparkles mr-1 text-[9px]"></i>Saran AI</button>
+                            <button type="button" onclick="openBudgetModal()" class="px-2 py-0.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[10px] font-semibold transition">Atur Semua</button>
+                            <span id="category-count-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">0 Kategori</span>
                         </div>
                     </div>
                     <form onsubmit="addCustomCategory(event)" class="flex gap-1.5">
-                        <input type="text" id="new-category-name" placeholder="Nama kategori baru (Bensin, Kopi)..." class="flex-1 min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                        <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold shrink-0 transition">+ Tambah</button>
+                        <input type="text" id="new-category-name" placeholder="Nama kategori baru (Bensin, Kopi)..." class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <button type="submit" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shrink-0 transition">+ Tambah</button>
                     </form>
                     <div id="settings-category-list" class="divide-y divide-darkborder border border-darkborder rounded-lg bg-darkinput/40 px-2.5"></div>
                 </div>
@@ -1343,14 +1343,14 @@
             <div id="view-notes" class="hidden space-y-2">
                 <div class="grid grid-cols-2 gap-2 items-stretch">
                     <div class="page-summary-card !border-amber-500/25 !min-h-[60px] !py-2 !px-2.5">
-                        <span class="text-[9.5px] font-semibold text-amber-400 uppercase tracking-wide">Catatan Aktif</span>
+                        <span class="text-[10px] font-semibold text-amber-400 uppercase tracking-wide">Catatan Aktif</span>
                         <p id="notes-page-active-count" class="text-xs sm:text-sm font-bold text-white leading-tight mt-0.5 truncate tabular-nums">0 catatan</p>
-                        <span id="notes-page-today-sub" class="text-[9.5px] text-slate-400 truncate mt-0.5">0 hari ini • 0 mendatang</span>
+                        <span id="notes-page-today-sub" class="text-[10px] text-slate-400 truncate mt-0.5">0 hari ini • 0 mendatang</span>
                     </div>
                     <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5">
-                        <span class="text-[9.5px] font-semibold text-sky-400 uppercase tracking-wide">Estimasi Rencana</span>
+                        <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-wide">Estimasi Rencana</span>
                         <p id="notes-page-est-total" class="text-xs sm:text-sm font-bold text-sky-300 leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
-                        <span id="notes-page-est-sub" class="text-[9.5px] text-slate-400 truncate mt-0.5">Dari catatan berbiaya</span>
+                        <span id="notes-page-est-sub" class="text-[10px] text-slate-400 truncate mt-0.5">Dari catatan berbiaya</span>
                     </div>
                 </div>
 
@@ -1359,15 +1359,15 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs font-extrabold text-white">Catatan Harian &amp; Rencana</h3>
-                            <p class="text-[9.5px] text-slate-400 mt-0.5">Agenda, rencana bayar (SPP/konser), atau catatan santai harian</p>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Agenda, rencana bayar (SPP/konser), atau catatan santai harian</p>
                         </div>
                         <button type="button" onclick="openNoteModal()" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold shrink-0 transition">+ Buat</button>
                     </div>
                     <form onsubmit="quickAddDailyNote(event)" class="space-y-1.5 sm:space-y-0 sm:flex sm:items-center sm:gap-1.5">
-                        <input type="text" id="quick-note-title" required placeholder="Misal: Mlm ini jalan ke mall / Tgl 25 konser..." class="w-full sm:flex-1 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <input type="text" id="quick-note-title" required placeholder="Misal: Mlm ini jalan ke mall / Tgl 25 konser..." class="w-full sm:flex-1 px-2.5 py-1.5 text-xs rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                         <div class="flex items-center gap-1.5 shrink-0">
-                            <input type="date" id="quick-note-date" class="flex-1 sm:w-[122px] px-2 py-1.5 text-[10.5px] rounded-lg bg-darkinput border border-darkborder text-slate-200 focus:border-emerald-500 outline-none">
-                            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-[11px] font-bold shrink-0 transition">Simpan</button>
+                            <input type="date" id="quick-note-date" class="flex-1 sm:w-[122px] px-2 py-1.5 text-[10px] rounded-lg bg-darkinput border border-darkborder text-slate-200 focus:border-emerald-500 outline-none">
+                            <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shrink-0 transition">Simpan</button>
                         </div>
                     </form>
                 </div>
@@ -1382,7 +1382,7 @@
                             <button type="button" onclick="setNotesFilter('done')" id="nfilter-done" class="nfilter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-darkinput text-slate-400 hover:text-white transition">Selesai</button>
                             <button type="button" onclick="setNotesFilter('all')" id="nfilter-all" class="nfilter-btn px-2.5 py-1 rounded-lg text-[10px] font-semibold bg-darkinput text-slate-400 hover:text-white transition">Semua</button>
                         </div>
-                        <input type="text" id="notes-search-input" oninput="renderDailyNotesPage()" placeholder="Cari catatan..." class="w-full sm:w-44 px-2.5 py-1 text-[10.5px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <input type="text" id="notes-search-input" oninput="renderDailyNotesPage()" placeholder="Cari catatan..." class="w-full sm:w-44 px-2.5 py-1 text-[10px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                     </div>
                     <div id="notes-list" class="space-y-1.5"></div>
                 </div>
@@ -1394,12 +1394,12 @@
                     <div class="flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs font-extrabold text-white">Cadangan Otomatis Google</h3>
-                            <p id="google-sync-status-text" class="text-[9.5px] text-slate-400 mt-0.5 leading-snug">Simpan &amp; sinkronkan catatan keuangan otomatis ke akun Google Anda.</p>
+                            <p id="google-sync-status-text" class="text-[10px] text-slate-400 mt-0.5 leading-snug">Simpan &amp; sinkronkan catatan keuangan otomatis ke akun Google Anda.</p>
                         </div>
                         <span id="google-auth-badge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-darkinput text-slate-400 border border-darkborder shrink-0">Lokal</span>
                     </div>
                     <div id="google-logged-out-actions">
-                        <button type="button" onclick="loginWithGoogle()" id="btn-google-login" class="w-full py-2 px-3 rounded-xl bg-darkinput hover:bg-sky-500/15 border border-sky-500/35 text-white text-[11px] font-bold transition flex items-center justify-center gap-2">
+                        <button type="button" onclick="loginWithGoogle()" id="btn-google-login" class="w-full py-2 px-3 rounded-xl bg-darkinput hover:bg-sky-500/15 border border-sky-500/35 text-white text-xs font-bold transition flex items-center justify-center gap-2">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
                             <span>Masuk dengan Google</span>
                         </button>
@@ -1410,9 +1410,9 @@
                             <a id="google-sheet-open-link" href="#" target="_blank" rel="noopener" class="text-sky-300 hover:underline font-bold shrink-0">Lihat Data ↗</a>
                         </div>
                         <div class="grid grid-cols-3 gap-1.5">
-                            <button type="button" onclick="manualSync()" class="py-1.5 px-2 rounded-lg bg-emerald-600/20 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10.5px] font-bold transition">Simpan</button>
-                            <button type="button" onclick="pullFromSheet()" class="py-1.5 px-2 rounded-lg bg-sky-600/20 border border-sky-500/35 text-sky-300 hover:bg-sky-600 hover:text-white text-[10.5px] font-bold transition">Ambil Data</button>
-                            <button type="button" onclick="logoutGoogle()" class="py-1.5 px-2 rounded-lg bg-darkinput border border-darkborder text-rose-300 hover:border-rose-500/40 text-[10.5px] font-semibold transition">Putuskan</button>
+                            <button type="button" onclick="manualSync()" class="py-1.5 px-2 rounded-lg bg-emerald-600/20 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold transition">Simpan</button>
+                            <button type="button" onclick="pullFromSheet()" class="py-1.5 px-2 rounded-lg bg-sky-600/20 border border-sky-500/35 text-sky-300 hover:bg-sky-600 hover:text-white text-[10px] font-bold transition">Ambil Data</button>
+                            <button type="button" onclick="logoutGoogle()" class="py-1.5 px-2 rounded-lg bg-darkinput border border-darkborder text-rose-300 hover:border-rose-500/40 text-[10px] font-semibold transition">Putuskan</button>
                         </div>
                     </div>
                 </div>
@@ -1423,11 +1423,11 @@
                     <div class="p-3 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs font-bold text-white">Mode Tampilan</h3>
-                            <p class="text-[9.5px] text-slate-400">Gelap atau terang sesuai kenyamanan</p>
+                            <p class="text-[10px] text-slate-400">Gelap atau terang sesuai kenyamanan</p>
                         </div>
-                        <div class="grid grid-cols-2 gap-1 bg-darkinput p-0.5 rounded-lg border border-darkborder text-[10.5px] font-semibold shrink-0">
-                            <button type="button" id="theme-btn-dark" onclick="setAppTheme('dark')" class="px-2.5 py-1 rounded-md bg-brand-600 text-white transition flex items-center gap-1"><i class="fa-solid fa-moon text-[9.5px]"></i><span>Gelap</span></button>
-                            <button type="button" id="theme-btn-light" onclick="setAppTheme('light')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition flex items-center gap-1"><i class="fa-solid fa-sun text-[9.5px]"></i><span>Terang</span></button>
+                        <div class="grid grid-cols-2 gap-1 bg-darkinput p-0.5 rounded-lg border border-darkborder text-[10px] font-semibold shrink-0">
+                            <button type="button" id="theme-btn-dark" onclick="setAppTheme('dark')" class="px-2.5 py-1 rounded-md bg-brand-600 text-white transition flex items-center gap-1"><i class="fa-solid fa-moon text-[10px]"></i><span>Gelap</span></button>
+                            <button type="button" id="theme-btn-light" onclick="setAppTheme('light')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition flex items-center gap-1"><i class="fa-solid fa-sun text-[10px]"></i><span>Terang</span></button>
                         </div>
                     </div>
 
@@ -1436,7 +1436,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <div class="min-w-0">
                                 <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-lock text-emerald-400 text-[10px]"></i><span>Kunci PIN &amp; Sidik Jari</span></h3>
-                                <p class="text-[9.5px] text-slate-400">Lindungi catatan dengan PIN 4–6 angka</p>
+                                <p class="text-[10px] text-slate-400">Lindungi catatan dengan PIN 4–6 angka</p>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer shrink-0">
                                 <input type="checkbox" id="setting-pin-enabled" onchange="togglePinLockSetting()" class="sr-only peer">
@@ -1445,12 +1445,12 @@
                         </div>
                         <div id="setting-pin-box" class="hidden space-y-2 pt-1">
                             <div class="flex items-center gap-1.5">
-                                <input type="password" inputmode="numeric" maxlength="6" id="setting-app-pin" placeholder="PIN 4–6 angka" class="flex-1 min-w-0 px-2.5 py-1.5 text-[11px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                                <button type="button" onclick="saveAppPinFromSettings()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold transition shrink-0">Simpan PIN</button>
+                                <input type="password" inputmode="numeric" maxlength="6" id="setting-app-pin" placeholder="PIN 4–6 angka" class="flex-1 min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                                <button type="button" onclick="saveAppPinFromSettings()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition shrink-0">Simpan PIN</button>
                             </div>
                             <div class="flex items-center justify-between gap-2 bg-darkinput/65 border border-darkborder rounded-xl px-2.5 py-1.5">
                                 <div class="min-w-0">
-                                    <p class="text-[10.5px] font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-fingerprint text-emerald-400 text-xs"></i><span>Sidik Jari</span></p>
+                                    <p class="text-[10px] font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-fingerprint text-emerald-400 text-xs"></i><span>Sidik Jari</span></p>
                                     <p id="setting-bio-status" class="text-[9px] text-slate-400 truncate">Buka kunci instan tanpa PIN</p>
                                 </div>
                                 <button type="button" id="btn-toggle-biometric" onclick="toggleBiometricLock()" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold transition shrink-0">Aktifkan</button>
@@ -1462,10 +1462,10 @@
                     <div class="p-3 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs font-bold text-white">Pengingat Catat Harian</h3>
-                            <p class="text-[9.5px] text-slate-400">Pengingat malam jika belum mencatat</p>
+                            <p class="text-[10px] text-slate-400">Pengingat malam jika belum mencatat</p>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                            <input type="time" id="setting-reminder-time" value="20:00" onchange="saveDailyReminderTime()" class="w-[82px] px-2 py-1 text-[10.5px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <input type="time" id="setting-reminder-time" value="20:00" onchange="saveDailyReminderTime()" class="w-[82px] px-2 py-1 text-[10px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                             <label class="relative inline-flex items-center cursor-pointer shrink-0">
                                 <input type="checkbox" id="setting-daily-reminder" onchange="toggleDailyReminderSetting()" class="sr-only peer">
                                 <div class="w-8 h-4 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-600"></div>
@@ -1477,12 +1477,12 @@
                     <div class="p-3 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs font-bold text-white">Pengingat Tagihan</h3>
-                            <p class="text-[9.5px] text-slate-400">Muncul sebelum tanggal jatuh tempo</p>
+                            <p class="text-[10px] text-slate-400">Muncul sebelum tanggal jatuh tempo</p>
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span id="notif-lead-badge" class="hidden"></span>
                             <span class="text-[10px] font-bold text-amber-300">H-</span>
-                            <input type="number" id="setting-notif-days" min="1" max="365" value="7" onchange="saveNotifLeadDays()" class="w-14 px-2 py-1 text-center text-[11px] font-bold rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <input type="number" id="setting-notif-days" min="1" max="365" value="7" onchange="saveNotifLeadDays()" class="w-14 px-2 py-1 text-center text-xs font-bold rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                             <span class="text-[10px] text-slate-400">hari</span>
                         </div>
                     </div>
@@ -1492,20 +1492,20 @@
                 <div class="page-section-card !p-3 space-y-2.5">
                     <div>
                         <h3 class="text-xs font-extrabold text-white">Laporan &amp; Cadangan Data</h3>
-                        <p class="text-[9.5px] text-slate-400 mt-0.5">Kelola arsip transaksi dan cadangan data perangkat Anda.</p>
+                        <p class="text-[10px] text-slate-400 mt-0.5">Kelola arsip transaksi dan cadangan data perangkat Anda.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="exportTransactionsCsv()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-sky-500/50 border border-darkborder text-sky-300 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="exportTransactionsCsv()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-sky-500/50 border border-darkborder text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-file-csv text-[10px]"></i><span>Unduh Excel</span>
                         </button>
-                        <button type="button" onclick="exportLocalBackupJson()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-emerald-500/50 border border-darkborder text-emerald-300 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="exportLocalBackupJson()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-emerald-500/50 border border-darkborder text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-cloud-arrow-down text-[10px]"></i><span>Cadangkan</span>
                         </button>
-                        <label class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-slate-500 border border-darkborder text-slate-200 text-[11px] font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <label class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-slate-500 border border-darkborder text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-rotate text-[10px]"></i><span>Pulihkan</span>
                             <input type="file" accept=".json,application/json" class="hidden" onchange="importLocalBackupJson(event)">
                         </label>
-                        <button type="button" onclick="resetDemoData()" class="py-2 px-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-bold transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="resetDemoData()" class="py-2 px-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-trash-can text-[10px]"></i><span>Reset Data</span>
                         </button>
                     </div>
@@ -1534,7 +1534,7 @@
         </button>
         <button id="bnav-notif" onclick="openNotifDrawer()" class="bnav-btn relative flex flex-col items-center justify-center text-[10px] text-slate-400 hover:text-rose-400 active:scale-90 transition py-1.5 rounded-2xl">
             <i class="fa-solid fa-bell text-sm mb-0.5 transition-transform"></i><span>Notif</span>
-            <span id="bottom-notif-badge" class="hidden absolute top-0.5 right-1/4 w-3.5 h-3.5 rounded-full bg-rose-500 text-white text-[8px] font-bold flex items-center justify-center">0</span>
+            <span id="bottom-notif-badge" class="hidden absolute top-0.5 right-1/4 w-3.5 h-3.5 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
         </button>
     </div>
 
@@ -1547,10 +1547,10 @@
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-darkborder p-3.5 max-h-[90vh] overflow-y-auto space-y-2.5">
             <div class="flex items-center justify-between pb-1.5 border-b border-darkborder">
                 <div class="flex items-center gap-2 min-w-0">
-                    <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-[11px] shrink-0"><i class="fa-solid fa-plus"></i></span>
+                    <span class="w-6 h-6 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-plus"></i></span>
                     <h3 id="modal-main-title" class="text-xs sm:text-sm font-extrabold text-white truncate">Catat Transaksi</h3>
                 </div>
-                <button onclick="closeInputModal()" class="w-7 h-7 rounded-full bg-darkinput border border-darkborder text-slate-400 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark text-[11px]"></i></button>
+                <button onclick="closeInputModal()" class="w-7 h-7 rounded-full bg-darkinput border border-darkborder text-slate-400 hover:text-white flex items-center justify-center transition"><i class="fa-solid fa-xmark text-xs"></i></button>
             </div>
 
             <div id="modal-mode-switcher" class="hidden grid grid-cols-2 gap-1 bg-darkinput p-1 rounded-2xl text-xs font-bold border border-darkborder">
@@ -1560,10 +1560,10 @@
 
             <!-- Baris Alat Cepat: Input AI Kompak + Scan Struk -->
             <div id="tx-tools-row" class="grid grid-cols-2 gap-1.5">
-                <button type="button" onclick="toggleCameraScanner()" id="btn-toggle-cam" class="py-1.5 px-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[10.5px] font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-500/20 transition">
+                <button type="button" onclick="toggleCameraScanner()" id="btn-toggle-cam" class="py-1.5 px-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/35 text-emerald-300 text-[10px] font-bold flex items-center justify-center gap-1.5 hover:bg-emerald-500/20 transition">
                     <i class="fa-solid fa-camera"></i><span>Scan Struk</span>
                 </button>
-                <button type="button" onclick="toggleAiInputBox()" id="btn-toggle-ai" class="py-1.5 px-2.5 rounded-xl bg-sky-500/10 border border-sky-500/35 text-sky-300 text-[10.5px] font-bold flex items-center justify-center gap-1.5 hover:bg-sky-500/20 transition">
+                <button type="button" onclick="toggleAiInputBox()" id="btn-toggle-ai" class="py-1.5 px-2.5 rounded-xl bg-sky-500/10 border border-sky-500/35 text-sky-300 text-[10px] font-bold flex items-center justify-center gap-1.5 hover:bg-sky-500/20 transition">
                     <i class="fa-solid fa-wand-magic-sparkles"></i><span>Input AI</span>
                 </button>
             </div>
@@ -1585,14 +1585,14 @@
                         </button>
                     </div>
                 </div>
-                <p id="ai-input-hint" class="text-[9.5px] text-slate-400 leading-snug">Otomatis mengenali transaksi, hutang, tabungan, &amp; aset.</p>
+                <p id="ai-input-hint" class="text-[10px] text-slate-400 leading-snug">Otomatis mengenali transaksi, hutang, tabungan, &amp; aset.</p>
                 <p id="ai-calc-preview" class="hidden text-xs font-bold text-emerald-400 tabular-nums"></p>
                 <div id="ai-multi-preview" class="hidden bg-darkbg/80 border border-sky-500/30 rounded-lg p-1.5 space-y-1"></div>
             </div>
 
             <div id="tx-manual-divider" class="flex items-center gap-2">
                 <div class="h-px bg-darkborder flex-1"></div>
-                <span class="text-[9.5px] font-bold text-slate-500 uppercase tracking-widest">Detail Transaksi</span>
+                <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Detail Transaksi</span>
                 <div class="h-px bg-darkborder flex-1"></div>
             </div>
 
@@ -1618,7 +1618,7 @@
                     </div>
                 </div>
                 <div id="iframe-cam-fallback" class="hidden bg-darkcard border border-amber-500/30 rounded-xl p-3 text-center space-y-2">
-                    <p class="text-[11px] text-amber-300 font-semibold"><i class="fa-solid fa-mobile-screen-button mr-1"></i> Mode Kamera Langsung HP</p>
+                    <p class="text-xs text-amber-300 font-semibold"><i class="fa-solid fa-mobile-screen-button mr-1"></i> Mode Kamera Langsung HP</p>
                     <p class="text-[10px] text-slate-300 leading-relaxed">Tekan tombol di bawah untuk langsung membuka <strong>Kamera Bawaan HP</strong> Anda.</p>
                     <label class="w-full py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center justify-center gap-2 cursor-pointer shadow transition">
                         <i class="fa-solid fa-camera"></i><span>Buka Kamera HP Sekarang</span>
@@ -1630,8 +1630,8 @@
                     <div class="flex items-center gap-2 min-w-0">
                         <span class="w-6 h-6 rounded-lg bg-purple-500/15 text-purple-300 flex items-center justify-center shrink-0 text-[10px]"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
                         <div class="min-w-0">
-                            <p class="text-[11px] font-semibold text-purple-200 leading-tight truncate">Scan AI Vision</p>
-                            <p class="text-[9.5px] text-slate-400 leading-tight truncate">Untuk struk buram atau tulisan tangan</p>
+                            <p class="text-xs font-semibold text-purple-200 leading-tight truncate">Scan AI Vision</p>
+                            <p class="text-[10px] text-slate-400 leading-tight truncate">Untuk struk buram atau tulisan tangan</p>
                         </div>
                     </div>
                     <input type="checkbox" id="scan-ai-vision-toggle" class="w-4 h-4 rounded border-darkborder bg-darkbg accent-purple-500 shrink-0 cursor-pointer">
@@ -1654,10 +1654,10 @@
                 <div>
                     <label class="kf-form-label">Tipe Transaksi</label>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" id="tx-pill-expense" onclick="setTxTypePill('expense')" class="py-1.5 px-2.5 rounded-xl bg-rose-600 border border-rose-500 text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 shadow transition">
+                        <button type="button" id="tx-pill-expense" onclick="setTxTypePill('expense')" class="py-1.5 px-2.5 rounded-xl bg-rose-600 border border-rose-500 text-white text-[10px] font-bold flex items-center justify-center gap-1.5 shadow transition">
                             <i class="fa-solid fa-arrow-up text-[10px]"></i><span>Pengeluaran (-)</span>
                         </button>
-                        <button type="button" id="tx-pill-income" onclick="setTxTypePill('income')" class="py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 transition">
+                        <button type="button" id="tx-pill-income" onclick="setTxTypePill('income')" class="py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10px] font-bold flex items-center justify-center gap-1.5 transition">
                             <i class="fa-solid fa-arrow-down text-[10px]"></i><span>Pemasukan (+)</span>
                         </button>
                     </div>
@@ -1668,7 +1668,7 @@
                 </div>
 
                 <div class="bg-darkinput/90 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5">
-                    <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal Transaksi (Rp)</label>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal Transaksi (Rp)</label>
                     <div class="flex items-center gap-1.5">
                         <span class="text-base font-extrabold text-slate-400">Rp</span>
                         <input type="number" inputmode="numeric" id="tx-amount" required min="1" placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
@@ -1684,7 +1684,7 @@
                     <div>
                         <div class="flex items-center justify-between mb-[3px]">
                             <label class="kf-form-label !mb-0">Kategori</label>
-                            <button type="button" onclick="closeInputModal(); switchTab('budgets');" class="text-[9.5px] font-semibold text-emerald-400 hover:underline">+ Kelola</button>
+                            <button type="button" onclick="closeInputModal(); switchTab('budgets');" class="text-[10px] font-semibold text-emerald-400 hover:underline">+ Kelola</button>
                         </div>
                         <select id="tx-category" class="kf-form-input"></select>
                     </div>
@@ -1716,14 +1716,14 @@
                 <div>
                     <label class="kf-form-label">Tipe Catatan</label>
                     <select id="debt-category-type" onchange="toggleDebtFields()" class="kf-form-input">
-                        <option value="running">1. Tagihan Berjalan (Cicilan Rutin)</option>
-                        <option value="short">2. Tagihan Jangka Pendek (Tempo Singkat)</option>
-                        <option value="deferred">3. Hutang Tertunda / Pinjol</option>
+                        <option value="running">1. Angsuran (Cicilan Rutin)</option>
+                        <option value="short">2. Tagihan Tempo (Jatuh Tempo Singkat)</option>
+                        <option value="deferred">3. Hutang Tertunda</option>
                         <option value="receivable">4. Piutang (Uang Dipinjamkan)</option>
                     </select>
                 </div>
                 <div class="bg-darkinput/90 border border-sky-500/30 rounded-2xl px-3.5 py-2.5">
-                    <label id="debt-amount-label" class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal Tagihan</label>
+                    <label id="debt-amount-label" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal Tagihan</label>
                     <div class="flex items-center gap-1.5">
                         <span class="text-base font-extrabold text-slate-400">Rp</span>
                         <input type="number" inputmode="numeric" id="debt-amount" required min="1" placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
@@ -1751,7 +1751,7 @@
                     </select>
                 </div>
                 <div id="debt-lend-wallet-wrapper" class="hidden rounded-2xl bg-darkinput/60 border border-emerald-500/25 p-2.5 space-y-2">
-                    <label class="flex items-center gap-2 text-[11px] font-semibold text-emerald-300 cursor-pointer select-none">
+                    <label class="flex items-center gap-2 text-xs font-semibold text-emerald-300 cursor-pointer select-none">
                         <input type="checkbox" id="debt-lend-deduct" onchange="toggleDebtLendWalletSelect()" class="w-3.5 h-3.5 rounded accent-emerald-500">
                         <span>Potong saldo dompet saat meminjamkan</span>
                     </label>
@@ -1776,7 +1776,7 @@
             <div class="flex items-center justify-between pb-2 border-b border-darkborder">
                 <div>
                     <h3 class="text-sm font-bold text-white">Saldo Dompet</h3>
-                    <p id="wallet-modal-total" class="text-[11px] font-semibold text-emerald-400 mt-0.5 tabular-nums">Total: Rp 0</p>
+                    <p id="wallet-modal-total" class="text-xs font-semibold text-emerald-400 mt-0.5 tabular-nums">Total: Rp 0</p>
                 </div>
                 <button type="button" onclick="closeWalletModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
@@ -1786,7 +1786,7 @@
             <form id="form-wallet-transfer" onsubmit="submitWalletTransfer(event)" class="pt-2.5 border-t border-darkborder space-y-2.5">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-white flex items-center gap-1.5">
-                        <i class="fa-solid fa-right-left text-sky-400 text-[11px]"></i>
+                        <i class="fa-solid fa-right-left text-sky-400 text-xs"></i>
                         <span>Transfer Antar Dompet</span>
                     </span>
                     <span class="text-[10px] text-slate-400">Pindah saldo instan</span>
@@ -1812,7 +1812,7 @@
                     </div>
                 </div>
                 <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow transition flex items-center justify-center gap-1.5">
-                    <i class="fa-solid fa-paper-plane text-[11px]"></i>
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
                     <span>Kirim Saldo Antar Dompet</span>
                 </button>
             </form>
@@ -1838,7 +1838,7 @@
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Saldo Asli di Rekening / Tunai Saat Ini (Rp)</label>
                 <input type="number" inputmode="numeric" id="rec-actual-balance" required oninput="updateReconcilePreview()" placeholder="Masukkan saldo sebenarnya..." class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-darkinput border border-emerald-500/40 text-white focus:border-emerald-500 outline-none">
             </div>
-            <div id="rec-diff-box" class="bg-darkinput/60 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between text-[11px]">
+            <div id="rec-diff-box" class="bg-darkinput/60 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between text-xs">
                 <span class="text-slate-400">Selisih Penyesuaian</span>
                 <span id="rec-diff-val" class="font-bold text-slate-300 tabular-nums">Rp 0</span>
             </div>
@@ -1870,9 +1870,9 @@
                 <input type="text" id="note-inp-title" required placeholder="Misal: Konser di GBK, Bayar SPP Sekolah, Jalan ke mall..." class="w-full bg-darkinput border border-darkborder rounded-xl px-3 py-2 text-xs font-semibold text-white focus:border-emerald-500 outline-none">
             </div>
             <div class="grid grid-cols-3 gap-1.5">
-                <button type="button" onclick="selectNoteTag('casual')" id="ntag-casual" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10.5px] font-bold transition bg-emerald-500/20 border-emerald-500/50 text-emerald-300">📝 Santai</button>
-                <button type="button" onclick="selectNoteTag('event')" id="ntag-event" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10.5px] font-semibold transition bg-darkinput border-darkborder text-slate-400">📅 Agenda</button>
-                <button type="button" onclick="selectNoteTag('plan')" id="ntag-plan" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10.5px] font-semibold transition bg-darkinput border-darkborder text-slate-400">💳 Rencana</button>
+                <button type="button" onclick="selectNoteTag('casual')" id="ntag-casual" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10px] font-bold transition bg-emerald-500/20 border-emerald-500/50 text-emerald-300">📝 Santai</button>
+                <button type="button" onclick="selectNoteTag('event')" id="ntag-event" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10px] font-semibold transition bg-darkinput border-darkborder text-slate-400">📅 Agenda</button>
+                <button type="button" onclick="selectNoteTag('plan')" id="ntag-plan" class="ntag-btn py-1.5 px-2 rounded-xl border text-[10px] font-semibold transition bg-darkinput border-darkborder text-slate-400">💳 Rencana</button>
             </div>
             <input type="hidden" id="note-inp-tag" value="casual">
             <div class="grid grid-cols-2 gap-2">
@@ -1888,7 +1888,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex items-center gap-1.5 flex-wrap text-[9.5px]">
+            <div class="flex items-center gap-1.5 flex-wrap text-[10px]">
                 <button type="button" onclick="setNoteQuickDate(0)" class="px-2 py-0.5 rounded-md bg-darkinput border border-darkborder text-slate-300 hover:text-emerald-300">Hari Ini</button>
                 <button type="button" onclick="setNoteQuickDate(1)" class="px-2 py-0.5 rounded-md bg-darkinput border border-darkborder text-slate-300 hover:text-emerald-300">Besok</button>
                 <button type="button" onclick="setNoteQuickDate(7)" class="px-2 py-0.5 rounded-md bg-darkinput border border-darkborder text-slate-300 hover:text-emerald-300">+7 Hari</button>
@@ -1899,7 +1899,7 @@
                 <label class="text-[10px] font-semibold text-slate-300">Detail / Catatan Tambahan (Opsional)</label>
                 <textarea id="note-inp-detail" rows="2" placeholder="Lokasi, jam, atau pengingat tambahan..." class="w-full bg-darkinput border border-darkborder rounded-xl px-3 py-2 text-xs text-white focus:border-emerald-500 outline-none resize-none"></textarea>
             </div>
-            <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer select-none">
+            <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
                 <input type="checkbox" id="note-inp-pinned" class="rounded border-darkborder bg-darkinput text-emerald-500 focus:ring-0">
                 <span>📌 Pin ke bagian atas &amp; prioritaskan tampil di Dasbor</span>
             </label>
@@ -1921,7 +1921,7 @@
                 <button type="button" onclick="closeBudgetModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="bg-darkinput/80 border border-emerald-500/35 rounded-xl p-2.5 space-y-1.5">
-                <div class="flex items-center justify-between gap-2 text-[11px]">
+                <div class="flex items-center justify-between gap-2 text-xs">
                     <span class="font-bold text-emerald-300">Batas Anggaran Bulanan (Global)</span>
                     <span id="budget-modal-monthly-spent" class="text-[10px] text-slate-400 tabular-nums">Terpakai: Rp 0</span>
                 </div>
@@ -1933,7 +1933,7 @@
                     <button type="button" onclick="const el=document.getElementById('budget-modal-monthly-inp');if(el)el.value='';" class="px-2 py-1.5 rounded-lg bg-darkbg border border-darkborder text-slate-400 hover:text-rose-400 text-[10px]" title="Hapus Batas Bulanan"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
-            <div class="bg-darkinput/60 border border-darkborder rounded-xl px-3 py-1.5 flex items-center justify-between text-[11px]">
+            <div class="bg-darkinput/60 border border-darkborder rounded-xl px-3 py-1.5 flex items-center justify-between text-xs">
                 <span class="text-slate-300 font-medium">Total Batas Semua Kategori</span>
                 <span id="budget-modal-total" class="font-extrabold text-sky-300 tabular-nums">Rp 0</span>
             </div>
@@ -1999,8 +1999,8 @@
                 <button type="button" onclick="closeSavingsModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="flex gap-1.5 items-center bg-darkinput/80 border border-purple-500/35 rounded-xl p-1.5">
-                <input type="text" id="savings-ai-prompt" placeholder="AI: &quot;Dana Darurat target 10jt&quot;" class="flex-1 min-w-0 px-2 py-1 text-[11px] bg-transparent text-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();fillSavingsFromAi();}">
-                <button type="button" onclick="fillSavingsFromAi()" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10.5px] font-bold shrink-0 transition"><i class="fa-solid fa-bolt mr-1"></i>Isi AI</button>
+                <input type="text" id="savings-ai-prompt" placeholder="AI: &quot;Dana Darurat target 10jt&quot;" class="flex-1 min-w-0 px-2 py-1 text-xs bg-transparent text-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();fillSavingsFromAi();}">
+                <button type="button" onclick="fillSavingsFromAi()" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-bold shrink-0 transition"><i class="fa-solid fa-bolt mr-1"></i>Isi AI</button>
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nama Tabungan</label>
@@ -2057,8 +2057,8 @@
                 <button type="button" onclick="closeRecurringModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <div class="flex gap-1.5 items-center bg-darkinput/80 border border-purple-500/35 rounded-xl p-1.5">
-                <input type="text" id="recurring-ai-prompt" placeholder="AI: &quot;Listrik 350rb tgl 20&quot;" class="flex-1 min-w-0 px-2 py-1 text-[11px] bg-transparent text-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();fillRecurringFromAi();}">
-                <button type="button" onclick="fillRecurringFromAi()" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10.5px] font-bold shrink-0 transition"><i class="fa-solid fa-bolt mr-1"></i>Isi AI</button>
+                <input type="text" id="recurring-ai-prompt" placeholder="AI: &quot;Listrik 350rb tgl 20&quot;" class="flex-1 min-w-0 px-2 py-1 text-xs bg-transparent text-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();fillRecurringFromAi();}">
+                <button type="button" onclick="fillRecurringFromAi()" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-bold shrink-0 transition"><i class="fa-solid fa-bolt mr-1"></i>Isi AI</button>
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Judul</label>
@@ -2128,8 +2128,8 @@
             </div>
             <input type="hidden" id="inv-id" value="">
             <div class="flex gap-1.5 items-center bg-darkinput/80 border border-purple-500/35 rounded-xl p-1.5">
-                <input type="text" id="inv-ai-prompt" placeholder="AI: &quot;Beli BBCA 100 lembar 9500 Ajaib&quot;" class="flex-1 min-w-0 px-2 py-1 text-[11px] bg-transparent text-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();fillInvestmentFromAi();}">
-                <button type="button" onclick="fillInvestmentFromAi()" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10.5px] font-bold shrink-0 transition"><i class="fa-solid fa-bolt mr-1"></i>Isi AI</button>
+                <input type="text" id="inv-ai-prompt" placeholder="AI: &quot;Beli BBCA 100 lembar 9500 Ajaib&quot;" class="flex-1 min-w-0 px-2 py-1 text-xs bg-transparent text-white outline-none" onkeydown="if(event.key==='Enter'){event.preventDefault();fillInvestmentFromAi();}">
+                <button type="button" onclick="fillInvestmentFromAi()" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[10px] font-bold shrink-0 transition"><i class="fa-solid fa-bolt mr-1"></i>Isi AI</button>
             </div>
             <div class="grid grid-cols-3 gap-2">
                 <div class="col-span-2">
@@ -2184,7 +2184,7 @@
                     <input type="number" step="any" min="0" id="inv-current-price" placeholder="Kosong = sama dg beli" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                 </div>
             </div>
-            <div class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between text-[11px]">
+            <div class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between text-xs">
                 <span class="text-slate-400">Estimasi Nilai Sekarang:</span>
                 <span id="inv-modal-preview" class="font-bold text-emerald-400 tabular-nums">Rp 0</span>
             </div>
@@ -2228,7 +2228,7 @@
             <input type="hidden" id="inv-act-mode" value="buy">
             <div class="bg-darkinput/80 border border-darkborder rounded-xl p-2.5 flex items-center justify-between gap-2">
                 <span id="inv-act-name" class="text-xs font-semibold text-white truncate">-</span>
-                <span id="inv-act-holding" class="text-[11px] font-bold text-emerald-400 shrink-0 tabular-nums">0 unit</span>
+                <span id="inv-act-holding" class="text-xs font-bold text-emerald-400 shrink-0 tabular-nums">0 unit</span>
             </div>
             <div id="inv-act-unit-wrap">
                 <label id="inv-act-unit-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Jumlah Unit</label>
@@ -2241,7 +2241,7 @@
                 </div>
                 <input type="number" step="any" min="0" id="inv-act-price" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
-            <div id="inv-act-preview" class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 text-[11px] text-slate-300 flex items-center justify-between">
+            <div id="inv-act-preview" class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 text-xs text-slate-300 flex items-center justify-between">
                 <span>Total:</span>
                 <span id="inv-act-total" class="font-bold text-white tabular-nums">Rp 0</span>
             </div>
@@ -2324,7 +2324,7 @@
             </div>
             <div id="ai-health-score-bar" class="bg-darkinput/75 border border-darkborder rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
                 <div class="min-w-0">
-                    <span class="text-[9.5px] text-slate-400 block leading-tight">Skor Kesehatan Keuangan</span>
+                    <span class="text-[10px] text-slate-400 block leading-tight">Skor Kesehatan Keuangan</span>
                     <span id="ai-health-score-sub" class="text-[10px] text-slate-300 truncate block">Menghitung kondisi kas...</span>
                 </div>
                 <span id="ai-health-score-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 tabular-nums shrink-0">--/100</span>
@@ -2340,7 +2340,7 @@
                 <button type="button" onclick="prepareBulkMutationHint()" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/35 text-[10px] font-semibold text-sky-300 hover:border-sky-400 transition">Impor Mutasi</button>
             </div>
             <div id="ai-advisor-output" class="flex-1 min-h-[150px] max-h-[42vh] overflow-y-auto bg-darkinput/50 border border-darkborder rounded-xl p-2.5 text-xs text-slate-200 leading-relaxed space-y-2.5">
-                <p class="text-slate-400 text-[11px]">Tanya apa saja, beri perintah (mis. <em>"catat kopi 25rb"</em>, <em>"set anggaran Makanan 1jt"</em>), atau tempel teks mutasi rekening beberapa baris sekaligus.</p>
+                <p class="text-slate-400 text-xs">Tanya apa saja, beri perintah (mis. <em>"catat kopi 25rb"</em>, <em>"set anggaran Makanan 1jt"</em>), atau tempel teks mutasi rekening beberapa baris sekaligus.</p>
             </div>
             <form onsubmit="event.preventDefault(); askAiAdvisor(document.getElementById('ai-advisor-input').value);" class="flex gap-1.5 items-end shrink-0">
                 <textarea id="ai-advisor-input" rows="1" placeholder="Tanya, perintah aksi, atau tempel mutasi..." class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none resize-none max-h-20" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAiAdvisor(this.value);}"></textarea>
@@ -2356,7 +2356,7 @@
                 <img src="data:image/png;base64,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" alt="KasFlow" class="w-10 h-10 rounded-[10px] object-contain shrink-0">
                 <div>
                     <h3 class="text-sm font-extrabold text-white">Selamat Datang di KasFlow</h3>
-                    <p class="text-[10.5px] text-slate-400">Siapkan dompet utama Anda untuk mulai mencatat.</p>
+                    <p class="text-[10px] text-slate-400">Siapkan dompet utama Anda untuk mulai mencatat.</p>
                 </div>
             </div>
             <div class="space-y-2.5">
@@ -2374,19 +2374,19 @@
                 </div>
                 <label class="flex items-center justify-between gap-2 bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 cursor-pointer">
                     <div class="min-w-0">
-                        <p class="text-[11px] font-bold text-white">Pengingat Catat Harian (20:00)</p>
-                        <p class="text-[9.5px] text-slate-400 truncate">Bantu jaga kebiasaan catat tanpa lupa</p>
+                        <p class="text-xs font-bold text-white">Pengingat Catat Harian (20:00)</p>
+                        <p class="text-[10px] text-slate-400 truncate">Bantu jaga kebiasaan catat tanpa lupa</p>
                     </div>
                     <input type="checkbox" id="ob-reminder-cb" checked class="w-4 h-4 accent-emerald-500 shrink-0">
                 </label>
             </div>
             <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-extrabold shadow-lg transition">Mulai Gunakan KasFlow →</button>
-            <button type="button" onclick="loginWithGoogleFromOnboarding()" class="w-full py-2 px-3 rounded-xl bg-darkinput hover:bg-sky-500/15 border border-sky-500/35 text-white text-[11px] font-bold transition flex items-center justify-center gap-2">
+            <button type="button" onclick="loginWithGoogleFromOnboarding()" class="w-full py-2 px-3 rounded-xl bg-darkinput hover:bg-sky-500/15 border border-sky-500/35 text-white text-xs font-bold transition flex items-center justify-center gap-2">
                 <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
                 <span>Masuk dengan Google (Pulihkan / Sinkron)</span>
             </button>
             <div class="text-center pt-0.5">
-                <button type="button" onclick="loadDemoDataFromOnboarding()" class="text-[10.5px] text-slate-400 hover:text-sky-300 underline transition">Ingin coba-coba dulu? Muat data simulasi (demo)</button>
+                <button type="button" onclick="loadDemoDataFromOnboarding()" class="text-[10px] text-slate-400 hover:text-sky-300 underline transition">Ingin coba-coba dulu? Muat data simulasi (demo)</button>
             </div>
         </form>
     </div>
@@ -2397,7 +2397,7 @@
             <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-lock"></i></div>
             <div>
                 <h2 class="text-base font-extrabold text-white">KasFlow Terkunci</h2>
-                <p id="pin-lock-hint" class="text-[11px] text-slate-400 mt-0.5">Masukkan PIN keamanan Anda</p>
+                <p id="pin-lock-hint" class="text-xs text-slate-400 mt-0.5">Masukkan PIN keamanan Anda</p>
             </div>
             <div id="pin-dots" class="flex items-center justify-center gap-3 py-1"></div>
             <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto">
@@ -2672,10 +2672,10 @@
         }
 
         function getDebtCategoryLabel(category) {
-            if (category === 'running') return 'Tagihan Berjalan';
-            if (category === 'short') return 'Tagihan Jangka Pendek';
+            if (category === 'running') return 'Angsuran';
+            if (category === 'short') return 'Tagihan Tempo';
             if (category === 'receivable') return 'Piutang';
-            return 'Hutang Tertunda / Pinjol';
+            return 'Hutang Tertunda';
         }
 
         function createLinkedDebtPaymentTx(debt, walletId, paymentAmount) {
@@ -3418,9 +3418,9 @@
                     const balCls = bal < 0 ? 'text-rose-400' : (active ? 'text-sky-300' : 'text-emerald-400');
                     return `<button type="button" onclick="selectTxWalletPill('${escapeHtml(opt.value)}')" class="shrink-0 min-w-[116px] max-w-[168px] rounded-xl px-2.5 py-1.5 text-left border transition ${active ? 'bg-sky-500/15 border-sky-400 ring-1 ring-sky-400/40' : 'bg-darkinput border-darkborder hover:border-sky-500/40'}">
                         <div class="flex items-center justify-between gap-1.5">
-                            <span class="text-[8.5px] font-semibold text-slate-400 shrink-0">${wType}</span>
+                            <span class="text-[9px] font-semibold text-slate-400 shrink-0">${wType}</span>
                         </div>
-                        <p class="text-[10.5px] font-bold ${active ? 'text-white' : 'text-slate-200'} truncate leading-tight mt-0.5">${escapeHtml(wObj.name)}</p>
+                        <p class="text-[10px] font-bold ${active ? 'text-white' : 'text-slate-200'} truncate leading-tight mt-0.5">${escapeHtml(wObj.name)}</p>
                         <p class="text-[10px] font-extrabold ${balCls} tabular-nums leading-tight mt-0.5">${formatRp(bal)}</p>
                     </button>`;
                 }).join('');
@@ -3430,8 +3430,8 @@
             const pFalse = document.getElementById('tx-paid-pill-false');
             if (paidSel && pTrue && pFalse) {
                 const isPaid = paidSel.value !== 'false';
-                pTrue.className = 'h-full rounded-lg text-[10.5px] transition ' + (isPaid ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white font-semibold');
-                pFalse.className = 'h-full rounded-lg text-[10.5px] transition ' + (!isPaid ? 'bg-amber-600 text-white font-bold' : 'text-slate-400 hover:text-white font-semibold');
+                pTrue.className = 'h-full rounded-lg text-[10px] transition ' + (isPaid ? 'bg-emerald-600 text-white font-bold' : 'text-slate-400 hover:text-white font-semibold');
+                pFalse.className = 'h-full rounded-lg text-[10px] transition ' + (!isPaid ? 'bg-amber-600 text-white font-bold' : 'text-slate-400 hover:text-white font-semibold');
             }
         }
 
@@ -3595,11 +3595,11 @@
             const pInc = document.getElementById('tx-pill-income');
             if (!pExp || !pInc) return;
             if (val === 'income') {
-                pInc.className = 'py-1.5 px-2.5 rounded-xl bg-emerald-600 border border-emerald-500 text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 shadow transition';
-                pExp.className = 'py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 transition';
+                pInc.className = 'py-1.5 px-2.5 rounded-xl bg-emerald-600 border border-emerald-500 text-white text-[10px] font-bold flex items-center justify-center gap-1.5 shadow transition';
+                pExp.className = 'py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10px] font-bold flex items-center justify-center gap-1.5 transition';
             } else {
-                pExp.className = 'py-1.5 px-2.5 rounded-xl bg-rose-600 border border-rose-500 text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 shadow transition';
-                pInc.className = 'py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 transition';
+                pExp.className = 'py-1.5 px-2.5 rounded-xl bg-rose-600 border border-rose-500 text-white text-[10px] font-bold flex items-center justify-center gap-1.5 shadow transition';
+                pInc.className = 'py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10px] font-bold flex items-center justify-center gap-1.5 transition';
             }
         }
 
@@ -4053,10 +4053,10 @@
                     ${items.map((it) => {
                         const wName = (appState.wallets.find(w => w.id === it.walletId) || {}).name || 'Dompet';
                         const isInc = it.type === 'income';
-                        return `<div class="py-1.5 flex items-center justify-between gap-2 text-[10.5px]">
+                        return `<div class="py-1.5 flex items-center justify-between gap-2 text-[10px]">
                             <div class="min-w-0">
                                 <p class="font-semibold text-white truncate">${escapeHtml(it.title)}</p>
-                                <p class="text-[9.5px] text-slate-400 truncate">${escapeHtml(it.category)} • ${escapeHtml(wName)}</p>
+                                <p class="text-[10px] text-slate-400 truncate">${escapeHtml(it.category)} • ${escapeHtml(wName)}</p>
                             </div>
                             <span class="font-bold tabular-nums shrink-0 ${isInc ? 'text-emerald-400' : 'text-rose-400'}">${isInc ? '+' : '-'}${formatRp(it.amount)}</span>
                         </div>`;
@@ -4797,7 +4797,7 @@ Balas HANYA JSON object: {"merchant":"Nama toko/transaksi","total":12345,"date":
             if (isReceivable) {
                 showToast(targetPaid ? 'Piutang lunas & saldo dompet bertambah' : (lentDeducted ? 'Piutang dicatat & saldo dompet dipotong' : 'Catatan piutang ditambahkan'));
             } else {
-                showToast(targetPaid ? 'Hutang lunas & saldo dompet diperbarui' : (category === 'deferred' ? 'Pinjol / hutang tertunda dicatat' : 'Hutang ditambahkan ke Tagihan Bulanan'));
+                showToast(targetPaid ? 'Hutang lunas & saldo dompet diperbarui' : (category === 'deferred' ? 'Hutang tertunda dicatat' : 'Hutang ditambahkan ke Tagihan Bulanan'));
             }
         }
 
@@ -5956,7 +5956,7 @@ function readJsonRows(ss, name) {
                     const sharePct = absWalletTotal > 0 ? Math.max(0, Math.min(100, Math.round((Math.max(0, Number(w.balance) || 0) / absWalletTotal) * 100))) : 0;
                     return `
                     <div class="bg-darkinput/80 border ${isShown ? 'border-emerald-500/30' : 'border-darkborder'} rounded-xl p-2.5 space-y-2">
-                        <div class="flex items-center justify-between text-[9.5px] text-slate-400">
+                        <div class="flex items-center justify-between text-[10px] text-slate-400">
                             <span>Porsi Saldo</span>
                             <span class="font-bold text-emerald-400 tabular-nums">${sharePct}%</span>
                         </div>
@@ -5972,7 +5972,7 @@ function readJsonRows(ss, name) {
                         <div class="flex items-center justify-between gap-2 pt-1 border-t border-darkborder/70">
                             <label class="flex items-center gap-1.5 cursor-pointer select-none">
                                 <input type="checkbox" id="wallet-dash-${w.id}" ${isShown ? 'checked' : ''} onchange="toggleWalletDashboard('${w.id}')" class="w-3.5 h-3.5 rounded accent-emerald-500 cursor-pointer">
-                                <span class="text-[10.5px] font-medium ${isShown ? 'text-emerald-400' : 'text-slate-400'}">Tampil di Dasbor</span>
+                                <span class="text-[10px] font-medium ${isShown ? 'text-emerald-400' : 'text-slate-400'}">Tampil di Dasbor</span>
                             </label>
                             <button type="button" onclick="openReconcileModal('${w.id}')" class="px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[10px] font-semibold transition">Sesuaikan Saldo Asli</button>
                         </div>
@@ -5995,7 +5995,7 @@ function readJsonRows(ss, name) {
                     const isWarn = limit > 0 && !isOver && pct >= 80;
                     const limitBadge = limit > 0
                         ? `<span class="text-[9px] font-semibold px-1.5 py-0.5 rounded border tabular-nums shrink-0 ${isOver ? 'bg-rose-500/20 text-rose-300 border-rose-500/35' : isWarn ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-sky-500/15 text-sky-300 border-sky-500/25'}">${formatRpShort(spent)} / ${formatRpShort(limit)} (${pct}%)</span>`
-                        : `<span class="text-[9.5px] text-slate-500 shrink-0">Tanpa batas</span>`;
+                        : `<span class="text-[10px] text-slate-500 shrink-0">Tanpa batas</span>`;
                     return `
                     <div id="cat-row-${idx}" data-cat-idx="${idx}" class="py-2 flex items-center justify-between gap-2 transition">
                         <div class="flex items-center gap-2 min-w-0">
@@ -6100,11 +6100,11 @@ function readJsonRows(ss, name) {
                     : `<button onclick="openPayDebtModal('${d.id}')" class="w-full h-7 px-2.5 rounded-md bg-emerald-600/20 text-emerald-400 hover:bg-emerald-600 hover:text-white text-[10px] font-semibold transition flex items-center justify-center">Lunasi</button>`;
 
                 const catKey = String(d.category || 'running').trim().toLowerCase();
-                const catNames = { running: 'Berjalan', short: 'Jangka Pendek', deferred: 'Pinjol / Tertunda' };
+                const catNames = { running: 'Angsuran', short: 'Tempo', deferred: 'Tertunda' };
                 const catColors = isDashboard
                     ? { running: 'text-sky-300 bg-sky-500/15', short: 'text-amber-300 bg-amber-500/15', deferred: 'text-slate-300 bg-slate-700/60' }
                     : { running: 'text-sky-400 bg-sky-500/15', short: 'text-amber-400 bg-amber-500/15', deferred: 'text-rose-400 bg-rose-500/15' };
-                const catText = escapeHtml(d.categoryLabel || catNames[catKey] || 'Berjalan');
+                const catText = escapeHtml(d.categoryLabel || catNames[catKey] || 'Angsuran');
                 const catBadgeClass = catColors[catKey] || 'text-sky-300 bg-sky-500/15';
                 const tenorText = d.remainingMonths ? ` • Tenor ${d.remainingMonths} bln` : '';
                 const metaLine = `Tempo: ${formatDateId(d.dueDate)}${tenorText}`;
@@ -6183,13 +6183,13 @@ function readJsonRows(ss, name) {
                                 <i class="fa-solid ${iconCls}"></i>
                             </div>
                             <div class="min-w-0">
-                                <p class="${compact ? 'text-[11px] font-bold' : 'text-xs font-semibold'} text-white truncate leading-tight">${escapeHtml(t.title)}</p>
-                                <p class="${compact ? 'text-[9.5px]' : 'text-[10px]'} text-slate-400 truncate leading-tight mt-0.5">${escapeHtml(t.category)} • ${escapeHtml(walletName)} • ${formatDateId(t.date)}</p>
+                                <p class="text-xs font-bold text-white truncate leading-tight">${escapeHtml(t.title)}</p>
+                                <p class="text-[10px] text-slate-400 truncate leading-tight mt-0.5">${escapeHtml(t.category)} • ${escapeHtml(walletName)} • ${formatDateId(t.date)}</p>
                             </div>
                         </div>
                         <div class="text-right shrink-0 flex items-center gap-1.5">
                             <div>
-                                <p class="${compact ? 'text-[10.5px]' : 'text-xs'} font-bold ${amtColor} tabular-nums">${amtPrefix}${formatRp(t.amount)}</p>
+                                <p class="text-xs font-bold ${amtColor} tabular-nums">${amtPrefix}${formatRp(t.amount)}</p>
                                 ${statusPill}
                             </div>
                             <div class="flex flex-col gap-1 shrink-0">
@@ -6203,7 +6203,7 @@ function readJsonRows(ss, name) {
 
             document.getElementById('dashboard-tx-list').innerHTML = periodTx.length
                 ? periodTx.slice(0, 4).map((t, i) => renderTxRow(t, i, true)).join('')
-                : `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada transaksi pada ${escapeHtml(periodLabel)}.</p>`;
+                : `<p class="text-xs text-slate-400 py-3 text-center">Belum ada transaksi pada ${escapeHtml(periodLabel)}.</p>`;
 
             const filterType = document.getElementById('filter-tx-type').value;
             const monthInp = document.getElementById('filter-tx-month');
@@ -6354,9 +6354,9 @@ function readJsonRows(ss, name) {
             const renderDebtRow = (d, showCategoryBadge = false, idx = 0) => {
                 const catKey = String(d.category || 'running').trim().toLowerCase();
                 const isRec = catKey === 'receivable';
-                const catNames = { running: 'Berjalan', short: 'Jangka Pendek', deferred: 'Pinjol / Tertunda', receivable: 'Piutang' };
+                const catNames = { running: 'Angsuran', short: 'Tempo', deferred: 'Tertunda', receivable: 'Piutang' };
                 const catColors = { running: 'text-sky-400 bg-sky-500/15', short: 'text-amber-400 bg-amber-500/15', deferred: 'text-rose-400 bg-rose-500/15', receivable: 'text-emerald-400 bg-emerald-500/15' };
-                const labelText = catNames[catKey] || d.category || 'Berjalan';
+                const labelText = catNames[catKey] || d.category || 'Angsuran';
                 const colorClass = catColors[catKey] || 'text-sky-400 bg-sky-500/15';
                 const hasDue = Boolean(d.dueDate);
                 const daysLeft = hasDue ? getDaysUntil(d.dueDate) : 999;
@@ -6422,7 +6422,7 @@ function readJsonRows(ss, name) {
                 },
                 deferred: {
                     items: appState.debts.filter(d => d.category === 'deferred' && !d.paid),
-                    label: 'pinjol belum lunas'
+                    label: 'hutang belum lunas'
                 },
                 receivable: {
                     items: appState.debts.filter(d => d.category === 'receivable' && !d.paid),
@@ -6631,7 +6631,7 @@ function readJsonRows(ss, name) {
                 safeEl.className = `text-xs sm:text-sm font-extrabold tabular-nums shrink-0 ${safeBalance >= 0 ? 'text-emerald-300' : 'text-rose-400'}`;
             }
             if (billsEl) billsEl.textContent = formatRp(activeBills);
-            if (shortSubEl) shortSubEl.textContent = `Jangka Pendek: ${formatRp(shortTotal)} (${shortDebts.length})`;
+            if (shortSubEl) shortSubEl.textContent = `Tempo: ${formatRp(shortTotal)} (${shortDebts.length})`;
 
             const selDayIso = window._selectedHeroDayIso || null;
             if (selDayIso) {
@@ -6659,13 +6659,13 @@ function readJsonRows(ss, name) {
             if (statusBadge) {
                 if (todayExp === 0) {
                     statusBadge.textContent = 'Hari Tanpa Jajan';
-                    statusBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35';
+                    statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35';
                 } else if (dailyAllowance > 0 && todayExp <= dailyAllowance) {
                     statusBadge.textContent = 'Hemat • Aman';
-                    statusBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/35';
+                    statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/35';
                 } else {
                     statusBadge.textContent = 'Boros • Over Jatah';
-                    statusBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/35';
+                    statusBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/35';
                 }
             }
 
@@ -6755,7 +6755,7 @@ function readJsonRows(ss, name) {
                     }
                     cells.push(`
                         <button type="button" onclick="selectHeroMiniCalDay('${iso}')" title="${escapeHtml(formatDateId(iso))}: ${formatRp(dayExp)}" class="flex flex-col items-center justify-center py-1 rounded-lg ${isSelected ? 'bg-emerald-500/25 border border-emerald-400' : 'bg-darkbg/50 border border-darkborder/70'} hover:border-emerald-400/60 transition">
-                            <span class="text-[8.5px] font-semibold ${isSelected ? 'text-emerald-300' : 'text-slate-400'} leading-none">${dayNames[d.getDay()]}</span>
+                            <span class="text-[9px] font-semibold ${isSelected ? 'text-emerald-300' : 'text-slate-400'} leading-none">${dayNames[d.getDay()]}</span>
                             <span class="text-[10px] font-extrabold text-white leading-tight my-0.5 tabular-nums">${d.getDate()}</span>
                             <span class="w-1.5 h-1.5 rounded-full ${dotCls}"></span>
                         </button>
@@ -6975,13 +6975,13 @@ function readJsonRows(ss, name) {
 
                 invBody.innerHTML = `
                     <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5 flex items-center gap-2 min-w-0">
-                        <span class="text-[9.5px] font-bold text-emerald-400 shrink-0">💱 Kurs</span>
+                        <span class="text-[10px] font-bold text-emerald-400 shrink-0">💱 Kurs</span>
                         <div class="kf-marquee-wrap flex-1 min-w-0">
                             <div class="kf-marquee-track" style="animation-duration:36s">${kursSegment}${kursSegment}</div>
                         </div>
                     </div>
                     <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5 flex items-center gap-2 min-w-0">
-                        <span class="text-[9.5px] font-bold text-sky-300 shrink-0">📈 Saham</span>
+                        <span class="text-[10px] font-bold text-sky-300 shrink-0">📈 Saham</span>
                         <div class="kf-marquee-wrap flex-1 min-w-0">
                             <div class="kf-marquee-track" style="animation-duration:42s">${sahamSegment}${sahamSegment}</div>
                         </div>
@@ -7171,11 +7171,11 @@ function readJsonRows(ss, name) {
                     <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-xs leading-none shrink-0">${escapeHtml(p.icon || '⚡')}</span>
                         <div class="min-w-0">
-                            <p class="text-[11px] font-bold text-white truncate leading-tight">${escapeHtml(p.title)}</p>
-                            <p class="text-[9.5px] font-semibold text-emerald-400 tabular-nums leading-tight">${formatRpShort(p.amount)}</p>
+                            <p class="text-xs font-bold text-white truncate leading-tight">${escapeHtml(p.title)}</p>
+                            <p class="text-[10px] font-semibold text-emerald-400 tabular-nums leading-tight">${formatRpShort(p.amount)}</p>
                         </div>
                     </div>
-                    <i class="fa-solid fa-plus text-[8px] text-slate-400 shrink-0"></i>
+                    <i class="fa-solid fa-plus text-[9px] text-slate-400 shrink-0"></i>
                 </button>
             `).join('');
         }
@@ -7223,7 +7223,7 @@ function readJsonRows(ss, name) {
                         <input type="text" id="qp-title-${idx}" value="${escapeHtml(p.title)}" required placeholder="Nama" class="px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-white outline-none">
                         <input type="number" id="qp-amount-${idx}" value="${Number(p.amount) || 0}" required min="1" placeholder="Nominal" class="px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-emerald-400 font-bold outline-none">
                     </div>
-                    <select id="qp-cat-${idx}" class="w-full px-2.5 py-1.5 text-[11px] rounded-lg bg-darkbg border border-darkborder text-white outline-none">${catOpts(p.category)}</select>
+                    <select id="qp-cat-${idx}" class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-white outline-none">${catOpts(p.category)}</select>
                 </div>
             `).join('');
             openMoveModalShell('quick-presets-modal');
@@ -7363,11 +7363,11 @@ function readJsonRows(ss, name) {
                         </div>
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-xs font-bold ${cClass.split(' ')[0]} tabular-nums">${formatRp(w.balance)}</span>
-                            <button type="button" onclick="openReconcileModal('${w.id}')" class="px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[9.5px] font-semibold transition" title="Cocokkan dengan saldo asli">Sesuaikan</button>
+                            <button type="button" onclick="openReconcileModal('${w.id}')" class="px-2 py-1 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[10px] font-semibold transition" title="Cocokkan dengan saldo asli">Sesuaikan</button>
                         </div>
                     </div>
                 `;
-            }).join('') + `<div class="pt-1 flex justify-end"><button type="button" onclick="closeWalletModal(); switchTab('wallets');" class="text-[10.5px] font-semibold text-sky-400 hover:underline">Atur Dompet & Tampilan Dasbor →</button></div>`;
+            }).join('') + `<div class="pt-1 flex justify-end"><button type="button" onclick="closeWalletModal(); switchTab('wallets');" class="text-[10px] font-semibold text-sky-400 hover:underline">Atur Dompet & Tampilan Dasbor →</button></div>`;
 
             const fromSel = document.getElementById('transfer-from-wallet');
             const toSel = document.getElementById('transfer-to-wallet');
@@ -7626,7 +7626,7 @@ function readJsonRows(ss, name) {
             ['casual', 'event', 'plan'].forEach(k => {
                 const btn = document.getElementById('ntag-' + k);
                 if (!btn) return;
-                btn.className = 'ntag-btn py-1.5 px-2 rounded-xl border text-[10.5px] transition ' +
+                btn.className = 'ntag-btn py-1.5 px-2 rounded-xl border text-[10px] transition ' +
                     (k === tag ? styles[k] : 'bg-darkinput border-darkborder text-slate-400 font-semibold');
             });
         }
@@ -7841,7 +7841,7 @@ function readJsonRows(ss, name) {
             });
 
             if (filtered.length === 0) {
-                listEl.innerHTML = `<p class="text-[11px] text-slate-400 py-6 text-center">Belum ada catatan pada filter ini. Tulis rencana atau pengingat di atas.</p>`;
+                listEl.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada catatan pada filter ini. Tulis rencana atau pengingat di atas.</p>`;
                 return;
             }
 
@@ -7875,7 +7875,7 @@ function readJsonRows(ss, name) {
                         <div class="flex items-start justify-between gap-2">
                             <div class="min-w-0 flex-1">
                                 <p class="text-xs font-bold leading-snug ${n.done ? 'line-through text-slate-500' : 'text-white'}">${n.pinned ? '📌 ' : ''}${escapeHtml(n.title)}</p>
-                                ${n.detail ? `<p class="text-[10.5px] text-slate-400 mt-0.5 leading-snug ${n.done ? 'line-through opacity-70' : ''}">${escapeHtml(n.detail)}</p>` : ''}
+                                ${n.detail ? `<p class="text-[10px] text-slate-400 mt-0.5 leading-snug ${n.done ? 'line-through opacity-70' : ''}">${escapeHtml(n.detail)}</p>` : ''}
                             </div>
                             <div class="flex items-center gap-1 shrink-0">
                                 <button type="button" onclick="toggleDailyNotePin('${n.id}')" class="icon-btn rounded-lg bg-darkbg border border-darkborder ${n.pinned ? 'text-amber-300' : 'text-slate-400 hover:text-amber-300'} text-[10px]" title="Pin"><i class="fa-solid fa-thumbtack"></i></button>
@@ -8063,7 +8063,7 @@ function readJsonRows(ss, name) {
                     const dl = d.dueDate ? getDaysUntil(d.dueDate) : null;
                     const note = dl !== null ? (dl < 0 ? `telat ${Math.abs(dl)} hr` : dl === 0 ? 'hari ini' : `${dl} hr lagi`) : 'tanpa tempo';
                     return `<div class="flex items-center justify-between gap-2 py-0.5 border-t border-darkborder/60 first:border-t-0">
-                        <span class="truncate"><strong class="text-sky-300">${i + 1}.</strong> ${escapeHtml(d.name)} <span class="text-[9.5px] text-slate-400">(${note})</span></span>
+                        <span class="truncate"><strong class="text-sky-300">${i + 1}.</strong> ${escapeHtml(d.name)} <span class="text-[10px] text-slate-400">(${note})</span></span>
                         <span class="font-bold text-white tabular-nums shrink-0">${formatRp(d.amount)}</span>
                     </div>`;
                 }).join('');
@@ -8106,7 +8106,7 @@ function readJsonRows(ss, name) {
                 const isWarn = !isOver && pct >= 80;
                 if (mBadge) {
                     mBadge.textContent = isOver ? `Over ${pct}%` : isWarn ? `Hampir Penuh (${pct}%)` : `Aman (${pct}%)`;
-                    mBadge.className = `text-[9.5px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${isOver ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : isWarn ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}`;
+                    mBadge.className = `text-[10px] font-bold px-2 py-0.5 rounded-full border shrink-0 ${isOver ? 'bg-rose-500/20 text-rose-300 border-rose-500/40' : isWarn ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}`;
                 }
                 if (mProgWrap) mProgWrap.classList.remove('hidden');
                 if (mSpentTxt) mSpentTxt.textContent = `Terpakai ${formatRp(monthSpent)} / ${formatRp(monthlyBudget)}`;
@@ -8121,7 +8121,7 @@ function readJsonRows(ss, name) {
             } else {
                 if (mBadge) {
                     mBadge.textContent = 'Belum diatur';
-                    mBadge.className = 'text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-darkinput text-slate-300 border border-darkborder shrink-0';
+                    mBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-darkinput text-slate-300 border border-darkborder shrink-0';
                 }
                 if (mProgWrap) mProgWrap.classList.add('hidden');
             }
@@ -8169,7 +8169,7 @@ function readJsonRows(ss, name) {
                 const statusColor = limit > 0 ? (pct >= 100 ? 'text-rose-400' : pct >= 80 ? 'text-amber-300' : 'text-emerald-400') : 'text-slate-400';
                 return `
                     <div class="bg-darkinput/70 border ${focusCategory === cat ? 'border-emerald-400' : 'border-darkborder'} rounded-xl p-2.5 space-y-1.5">
-                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                        <div class="flex items-center justify-between gap-2 text-xs">
                             <span class="font-bold text-white truncate">${escapeHtml(cat)}</span>
                             <span class="text-[10px] ${statusColor} tabular-nums shrink-0">Terpakai: ${formatRp(spent)}${limit > 0 ? ` (${pct}%)` : ''}</span>
                         </div>
@@ -8272,7 +8272,7 @@ function readJsonRows(ss, name) {
             }
 
             if (!rows.length) {
-                body.innerHTML = `<p class="text-[11px] text-slate-400 py-3 text-center">Belum ada pengeluaran lunas atau batas anggaran.</p>`;
+                body.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Belum ada pengeluaran lunas atau batas anggaran.</p>`;
                 return;
             }
 
@@ -8343,9 +8343,9 @@ function readJsonRows(ss, name) {
             if (!chartEl) return;
 
             const groups = [
-                { key: 'running', name: 'Tagihan Berjalan', hex: '#38bdf8', grad: 'linear-gradient(90deg, #0ea5e9, #22d3ee)' },
-                { key: 'short', name: 'Jangka Pendek', hex: '#fbbf24', grad: 'linear-gradient(90deg, #f59e0b, #fde047)' },
-                { key: 'deferred', name: 'Pinjol / Nanti', hex: '#fb7185', grad: 'linear-gradient(90deg, #f43f5e, #fb7185)' },
+                { key: 'running', name: 'Angsuran', hex: '#38bdf8', grad: 'linear-gradient(90deg, #0ea5e9, #22d3ee)' },
+                { key: 'short', name: 'Tempo', hex: '#fbbf24', grad: 'linear-gradient(90deg, #f59e0b, #fde047)' },
+                { key: 'deferred', name: 'Tertunda', hex: '#fb7185', grad: 'linear-gradient(90deg, #f43f5e, #fb7185)' },
                 { key: 'receivable', name: 'Piutang', hex: '#34d399', grad: 'linear-gradient(90deg, #10b981, #2dd4bf)' }
             ];
 
@@ -8364,7 +8364,7 @@ function readJsonRows(ss, name) {
                     <div class="w-12 h-12 rounded-full border-[6px] border-slate-700/40 flex items-center justify-center shrink-0">
                         <span class="text-[9px] font-bold text-slate-500">0%</span>
                     </div>
-                    <p class="text-[10.5px] text-slate-400 leading-snug">Belum ada hutang atau piutang aktif. Tambahkan catatan untuk melihat grafik komposisi.</p>
+                    <p class="text-[10px] text-slate-400 leading-snug">Belum ada hutang atau piutang aktif. Tambahkan catatan untuk melihat grafik komposisi.</p>
                 </div>`;
                 return;
             }
@@ -8393,8 +8393,8 @@ function readJsonRows(ss, name) {
                             ${donutSegments}
                         </svg>
                         <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
-                            <span class="text-[8px] text-slate-400 leading-tight">${rows.length} Kategori</span>
-                            <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalVal)}</span>
+                            <span class="text-[9px] text-slate-400 leading-tight">${rows.length} Kategori</span>
+                            <span class="text-[10px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalVal)}</span>
                         </div>
                     </div>
                     <div class="flex-1 min-w-0 space-y-1.5">
@@ -8403,11 +8403,11 @@ function readJsonRows(ss, name) {
                             const widthPct = maxVal > 0 ? Math.max(4, Math.round((r.val / maxVal) * 100)) : 0;
                             return `
                                 <button type="button" onclick="filterDebtSubTab('${r.key}')" class="w-full text-left space-y-0.5 hover:opacity-90 transition">
-                                    <div class="flex items-center justify-between gap-2 text-[10.5px]">
+                                    <div class="flex items-center justify-between gap-2 text-[10px]">
                                         <div class="flex items-center gap-1.5 min-w-0">
                                             <span class="inline-block w-2 h-2 rounded-full shrink-0" style="background-color:${r.hex};"></span>
                                             <span class="text-slate-200 truncate">${escapeHtml(r.name)}</span>
-                                            <span class="text-[9.5px] font-semibold text-slate-400 tabular-nums shrink-0">${sharePct}%</span>
+                                            <span class="text-[10px] font-semibold text-slate-400 tabular-nums shrink-0">${sharePct}%</span>
                                         </div>
                                         <span class="font-bold text-white tabular-nums shrink-0">${formatRp(r.val)}</span>
                                     </div>
@@ -8814,7 +8814,7 @@ function readJsonRows(ss, name) {
             document.getElementById('savings-count').textContent = goals.length + ' target tabungan';
             document.getElementById('savings-total').textContent = formatRp(total);
             if (!goals.length) {
-                list.innerHTML = '<div class="page-section-card text-center text-[11px] text-slate-400 py-6">Belum ada tabungan. Tekan <b class="text-emerald-400">Target Baru</b> untuk mulai menabung.</div>';
+                list.innerHTML = '<div class="page-section-card text-center text-xs text-slate-400 py-6">Belum ada tabungan. Tekan <b class="text-emerald-400">Target Baru</b> untuk mulai menabung.</div>';
                 return;
             }
             list.innerHTML = goals.map(g => {
@@ -8834,9 +8834,9 @@ function readJsonRows(ss, name) {
                     ${target > 0 ? `<div class="h-1.5 rounded-full bg-darkinput overflow-hidden"><div class="h-full rounded-full ${done ? 'bg-emerald-400' : 'bg-emerald-600'}" style="width:${pct}%"></div></div>` : ''}
                     ${hist ? `<div class="space-y-0.5 pt-0.5">${hist}</div>` : ''}
                     <div class="grid grid-cols-5 gap-1.5 pt-0.5">
-                        <button onclick="quickDepositSavings('${g.id}', 50000)" class="py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10.5px] font-bold transition" title="Setor cepat Rp 50.000">+50rb</button>
-                        <button onclick="openSavingsMove('${g.id}','deposit')" class="col-span-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold transition">Setor</button>
-                        <button onclick="openSavingsMove('${g.id}','withdraw')" class="py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white text-[11px] font-semibold transition">Tarik</button>
+                        <button onclick="quickDepositSavings('${g.id}', 50000)" class="py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold transition" title="Setor cepat Rp 50.000">+50rb</button>
+                        <button onclick="openSavingsMove('${g.id}','deposit')" class="col-span-2 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">Setor</button>
+                        <button onclick="openSavingsMove('${g.id}','withdraw')" class="py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-white text-xs font-semibold transition">Tarik</button>
                         <div class="flex gap-1.5">
                             <button onclick="openSavingsModal('${g.id}')" class="flex-1 py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10px] transition" title="Edit"><i class="fa-solid fa-pen"></i></button>
                             <button onclick="deleteSavingsGoal('${g.id}')" class="flex-1 py-1.5 rounded-lg bg-darkinput border border-darkborder text-rose-400 hover:text-rose-300 text-[10px] transition" title="Hapus"><i class="fa-solid fa-trash-can"></i></button>
@@ -9055,7 +9055,7 @@ function readJsonRows(ss, name) {
             netEl.textContent = (net < 0 ? '-' : '') + formatRp(Math.abs(net));
             netEl.className = 'text-xs font-bold tabular-nums ' + (net < 0 ? 'text-rose-400' : 'text-emerald-400');
             if (!rules.length) {
-                list.innerHTML = '<div class="page-section-card text-center text-[11px] text-slate-400 py-6">Belum ada transaksi berulang. Contoh: gaji tanggal 25, listrik bulanan, atau pajak motor tahunan.</div>';
+                list.innerHTML = '<div class="page-section-card text-center text-xs text-slate-400 py-6">Belum ada transaksi berulang. Contoh: gaji tanggal 25, listrik bulanan, atau pajak motor tahunan.</div>';
                 return;
             }
             const sortedRules = rules.slice().sort((a, b) => {
@@ -9535,7 +9535,7 @@ function readJsonRows(ss, name) {
                                 <span class="text-[9px] font-bold px-1.5 py-0.5 rounded ${cls}">${lbl}</span>
                                 <span class="text-[10px] text-slate-400">${formatDateId(h.date)}</span>
                             </div>
-                            <p class="text-[11px] text-slate-200 truncate mt-0.5">${escapeHtml(h.note || '-')}${h.action === 'buy' || h.action === 'sell' ? ` (${formatUnit(h.unit)} ${escapeHtml(a.unitLabel)} @ ${formatRp(h.pricePerUnit)})` : ''}</p>
+                            <p class="text-xs text-slate-200 truncate mt-0.5">${escapeHtml(h.note || '-')}${h.action === 'buy' || h.action === 'sell' ? ` (${formatUnit(h.unit)} ${escapeHtml(a.unitLabel)} @ ${formatRp(h.pricePerUnit)})` : ''}</p>
                         </div>
                         <span class="text-xs font-bold text-white tabular-nums shrink-0">${formatRp(h.totalAmount)}</span>
                     </div>`;
@@ -9583,11 +9583,11 @@ function readJsonRows(ss, name) {
             if (dPnl) {
                 const sign = totalUnrealized >= 0 ? '+' : '-';
                 dPnl.textContent = `${sign}${formatRpShort(Math.abs(totalUnrealized))} (${pnlPct >= 0 ? '+' : ''}${pnlPct.toFixed(1)}%)`;
-                dPnl.className = `text-[10px] sm:text-[11px] font-bold tabular-nums truncate ${totalUnrealized >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+                dPnl.className = `text-[10px] sm:text-xs font-bold tabular-nums truncate ${totalUnrealized >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
             }
             if (dNet) {
                 dNet.textContent = (netWorth < 0 ? '-' : '') + formatRpShort(Math.abs(netWorth));
-                dNet.className = `text-[10px] sm:text-[11px] font-bold tabular-nums truncate ${netWorth >= 0 ? 'text-sky-300' : 'text-rose-400'}`;
+                dNet.className = `text-[10px] sm:text-xs font-bold tabular-nums truncate ${netWorth >= 0 ? 'text-sky-300' : 'text-rose-400'}`;
             }
 
             const vEl = document.getElementById('inv-total-value');
@@ -9625,15 +9625,15 @@ function readJsonRows(ss, name) {
                 emEl.innerHTML = `
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
                         <div class="flex items-center gap-1.5 min-w-0">
-                            <span class="text-[10.5px] font-extrabold ${emSafe ? 'text-emerald-300' : 'text-amber-300'}">${emSafe ? '✓ Dana Darurat Aman (≥3×)' : '⚠ Prioritaskan Dana Darurat (3×)'}</span>
-                            <span class="text-[9.5px] text-slate-400 truncate">Likuid ${formatRpShort(liquidCash)} / ${formatRpShort(idealEmergency)} (${emPct}%)</span>
+                            <span class="text-[10px] font-extrabold ${emSafe ? 'text-emerald-300' : 'text-amber-300'}">${emSafe ? '✓ Dana Darurat Aman (≥3×)' : '⚠ Prioritaskan Dana Darurat (3×)'}</span>
+                            <span class="text-[10px] text-slate-400 truncate">Likuid ${formatRpShort(liquidCash)} / ${formatRpShort(idealEmergency)} (${emPct}%)</span>
                         </div>
-                        <span class="text-[9.5px] font-semibold px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-slate-300 shrink-0">${totalValue > 0 ? `Rasio Aset: Berisiko ${riskyPct}% • Defensif ${safePct}%` : 'Belum ada aset'}</span>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-slate-300 shrink-0">${totalValue > 0 ? `Rasio Aset: Berisiko ${riskyPct}% • Defensif ${safePct}%` : 'Belum ada aset'}</span>
                     </div>
                     <div class="w-full h-1.5 rounded-full bg-darkinput overflow-hidden">
                         <div class="kf-horz-bar h-full rounded-full transition-all duration-500 ${emSafe ? 'bg-emerald-500' : 'bg-amber-400'}" style="width:${emPct}%"></div>
                     </div>
-                    <p class="text-[9.5px] text-slate-400 leading-snug">${emSafe ? 'Dana likuid (Dompet + Tabungan) sudah memenuhi batas aman 3× pengeluaran. Surplus kas lebih leluasa dialokasikan ke aset bertumbuh.' : `Kurang <strong class="text-amber-300">${formatRp(emGap)}</strong> lagi dari batas aman 3× pengeluaran (${formatRp(baseMonthlyExp)}/bln). <span class="text-emerald-300 font-semibold">Ketuk untuk atur Tabungan →</span>`}</p>
+                    <p class="text-[10px] text-slate-400 leading-snug">${emSafe ? 'Dana likuid (Dompet + Tabungan) sudah memenuhi batas aman 3× pengeluaran. Surplus kas lebih leluasa dialokasikan ke aset bertumbuh.' : `Kurang <strong class="text-amber-300">${formatRp(emGap)}</strong> lagi dari batas aman 3× pengeluaran (${formatRp(baseMonthlyExp)}/bln). <span class="text-emerald-300 font-semibold">Ketuk untuk atur Tabungan →</span>`}</p>
                 `;
             }
 
@@ -9654,7 +9654,7 @@ function readJsonRows(ss, name) {
             if (dashChartEl) {
                 if (!allocRows.length) {
                     dashChartEl.innerHTML = `<div class="flex items-center justify-between gap-3 py-1">
-                        <p class="flex-1 text-[10.5px] text-slate-400 leading-snug">Belum ada aset tercatat. Ketuk kartu ini untuk menambah investasi atau aset.</p>
+                        <p class="flex-1 text-[10px] text-slate-400 leading-snug">Belum ada aset tercatat. Ketuk kartu ini untuk menambah investasi atau aset.</p>
                         <div class="w-12 h-12 rounded-full border-[6px] border-slate-700/40 flex items-center justify-center shrink-0">
                             <span class="text-[9px] font-bold text-slate-500">0%</span>
                         </div>
@@ -9678,11 +9678,11 @@ function readJsonRows(ss, name) {
                                 const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
                                 const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
                                 return `<div class="space-y-0.5">
-                                    <div class="flex items-center justify-between gap-2 text-[10.5px]">
+                                    <div class="flex items-center justify-between gap-2 text-[10px]">
                                         <div class="flex items-center gap-1.5 min-w-0">
                                             <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${meta.hex};"></span>
                                             <span class="text-slate-200 truncate">${escapeHtml(row.name)}</span>
-                                            <span class="text-[9.5px] font-semibold text-slate-400 tabular-nums shrink-0">${share}%</span>
+                                            <span class="text-[10px] font-semibold text-slate-400 tabular-nums shrink-0">${share}%</span>
                                         </div>
                                         <span class="font-bold text-white tabular-nums shrink-0">${formatRp(row.val)}</span>
                                     </div>
@@ -9698,8 +9698,8 @@ function readJsonRows(ss, name) {
                                 ${dSegs}
                             </svg>
                             <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-1 pointer-events-none">
-                                <span class="text-[8px] text-slate-400 leading-tight">Aset</span>
-                                <span class="text-[9.5px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalValue)}</span>
+                                <span class="text-[9px] text-slate-400 leading-tight">Aset</span>
+                                <span class="text-[10px] font-bold text-white leading-tight tabular-nums">${formatRpShort(totalValue)}</span>
                             </div>
                         </div>
                     </div>`;
@@ -9708,7 +9708,7 @@ function readJsonRows(ss, name) {
 
             if (allocBody) {
                 if (!allocRows.length) {
-                    allocBody.innerHTML = `<p class="text-[11px] text-slate-400 py-3 text-center">Tambahkan aset untuk melihat grafik alokasi portofolio.</p>`;
+                    allocBody.innerHTML = `<p class="text-xs text-slate-400 py-3 text-center">Tambahkan aset untuk melihat grafik alokasi portofolio.</p>`;
                 } else {
                     const size = 104, cx = 52, cy = 52, r = 37, sw = 13, circ = 2 * Math.PI * r;
                     let cumPct = 0;
@@ -9740,7 +9740,7 @@ function readJsonRows(ss, name) {
                                     const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
                                     const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
                                     return `<div class="space-y-0.5">
-                                        <div class="flex items-center justify-between gap-2 text-[11px]">
+                                        <div class="flex items-center justify-between gap-2 text-xs">
                                             <div class="flex items-center gap-1.5 min-w-0">
                                                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${meta.hex};"></span>
                                                 <span class="text-slate-200 truncate">${escapeHtml(row.name)}</span>
@@ -9770,7 +9770,7 @@ function readJsonRows(ss, name) {
             const listEl = document.getElementById('inv-list');
             if (!listEl) return;
             if (!filtered.length) {
-                listEl.innerHTML = `<div class="page-section-card text-center text-[11px] text-slate-400 py-6">${assets.length ? 'Tidak ada aset yang cocok dengan filter.' : 'Belum ada data investasi & aset. Tekan <b class="text-emerald-400">+ Tambah Aset</b> untuk mulai mencatat portofolio Anda.'}</div>`;
+                listEl.innerHTML = `<div class="page-section-card text-center text-xs text-slate-400 py-6">${assets.length ? 'Tidak ada aset yang cocok dengan filter.' : 'Belum ada data investasi & aset. Tekan <b class="text-emerald-400">+ Tambah Aset</b> untuk mulai mencatat portofolio Anda.'}</div>`;
                 return;
             }
 
@@ -11053,7 +11053,7 @@ function readJsonRows(ss, name) {
                     lines.push(`<p>Urutan prioritas pelunasan: ${dp.items.slice(0, 3).map((d, i) => `<strong>${i + 1}. ${escapeHtml(d.name)}</strong> (${formatRp(d.amount)})`).join(' → ')}.</p>`);
                 }
             } else if (/hutang|tagihan|prioritas|cicil|piutang/.test(q)) {
-                lines.push(`<p>Tagihan bulanan aktif: <strong>${formatRp(snap.monthlyBills)}</strong>, pinjol/tertunda: <strong>${formatRp(snap.pinjolDebts)}</strong> (${snap.activeDebtCount} item belum lunas)${snap.receivableTotal > 0 ? ` • Piutang: <strong>${formatRp(snap.receivableTotal)}</strong>` : ''}.</p>`);
+                lines.push(`<p>Tagihan bulanan aktif: <strong>${formatRp(snap.monthlyBills)}</strong>, hutang tertunda: <strong>${formatRp(snap.pinjolDebts)}</strong> (${snap.activeDebtCount} item belum lunas)${snap.receivableTotal > 0 ? ` • Piutang: <strong>${formatRp(snap.receivableTotal)}</strong>` : ''}.</p>`);
                 if (snap.nearestDebt) {
                     const dl = getDaysUntil(snap.nearestDebt.dueDate);
                     lines.push(`<p>Prioritas terdekat: <strong>${escapeHtml(snap.nearestDebt.name)}</strong> (${formatRp(snap.nearestDebt.amount)}, ${dl < 0 ? 'telat ' + Math.abs(dl) + ' hari' : dl === 0 ? 'jatuh tempo hari ini' : dl + ' hari lagi'}).</p>`);
@@ -11117,7 +11117,7 @@ function readJsonRows(ss, name) {
             const sub = document.getElementById('ai-health-score-sub');
             if (badge) {
                 badge.textContent = `${h.score}/100 • ${h.label}`;
-                badge.className = `text-[10.5px] font-extrabold px-2.5 py-0.5 rounded-full border tabular-nums shrink-0 ${h.score >= 80 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35' : h.score >= 60 ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-rose-500/20 text-rose-300 border-rose-500/35'}`;
+                badge.className = `text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border tabular-nums shrink-0 ${h.score >= 80 ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/35' : h.score >= 60 ? 'bg-amber-500/20 text-amber-300 border-amber-500/35' : 'bg-rose-500/20 text-rose-300 border-rose-500/35'}`;
             }
             if (sub) sub.textContent = h.summary;
         }
@@ -11127,7 +11127,7 @@ function readJsonRows(ss, name) {
             window._aiPendingActions = {};
             const out = document.getElementById('ai-advisor-output');
             if (out) {
-                out.innerHTML = '<p class="text-slate-400 text-[11px]">Riwayat chat dibersihkan. Silakan tanya, beri perintah aksi, atau tempel mutasi rekening.</p>';
+                out.innerHTML = '<p class="text-slate-400 text-xs">Riwayat chat dibersihkan. Silakan tanya, beri perintah aksi, atau tempel mutasi rekening.</p>';
             }
         }
 
@@ -11294,8 +11294,8 @@ function readJsonRows(ss, name) {
             }
             const div = document.createElement('div');
             div.className = role === 'user'
-                ? 'ml-6 bg-purple-600/20 border border-purple-500/35 rounded-xl px-3 py-2 text-[11px] text-purple-200 font-medium'
-                : 'mr-2 bg-darkbg/75 border border-darkborder rounded-xl px-3 py-2 text-[11.5px] text-slate-200 leading-relaxed space-y-1.5';
+                ? 'ml-6 bg-purple-600/20 border border-purple-500/35 rounded-xl px-3 py-2 text-xs text-purple-200 font-medium'
+                : 'mr-2 bg-darkbg/75 border border-darkborder rounded-xl px-3 py-2 text-xs text-slate-200 leading-relaxed space-y-1.5';
             div.innerHTML = innerHtml;
             out.appendChild(div);
             out.scrollTop = out.scrollHeight;
@@ -11465,7 +11465,7 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
                     window._aiPendingActions[actId] = { kind: 'bulk_tx', items, done: false };
                     const previewList = items.slice(0, 6).map(it => `<div class="flex justify-between text-[10px]"><span>${escapeHtml(it.title)} (${escapeHtml(it.category)})</span><span class="font-bold ${it.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">${it.type === 'income' ? '+' : '-'}${formatRp(it.amount)}</span></div>`).join('');
                     if (loadingBubble) {
-                        loadingBubble.innerHTML = `<p class="font-bold text-sky-300">Terdeteksi ${items.length} transaksi mutasi:</p><div class="space-y-0.5 py-1 border-y border-darkborder">${previewList}${items.length > 6 ? `<p class="text-[9.5px] text-slate-400">...dan ${items.length - 6} lainnya</p>` : ''}</div><button type="button" onclick="executeAiPendingAction('${actId}', this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-bold transition">✓ Simpan Semua (${items.length})</button>`;
+                        loadingBubble.innerHTML = `<p class="font-bold text-sky-300">Terdeteksi ${items.length} transaksi mutasi:</p><div class="space-y-0.5 py-1 border-y border-darkborder">${previewList}${items.length > 6 ? `<p class="text-[10px] text-slate-400">...dan ${items.length - 6} lainnya</p>` : ''}</div><button type="button" onclick="executeAiPendingAction('${actId}', this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition">✓ Simpan Semua (${items.length})</button>`;
                     }
                     return;
                 }
@@ -11476,7 +11476,7 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
             if (detectedAct) {
                 const actId = 'act_' + Date.now();
                 window._aiPendingActions[actId] = { ...detectedAct, done: false };
-                appendAiChatBubble('ai', `<p class="text-emerald-300 font-semibold">Siap dijalankan:</p><p>${escapeHtml(detectedAct.label)}</p><button type="button" onclick="executeAiPendingAction('${actId}', this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10.5px] font-bold transition">✓ Konfirmasi &amp; Jalankan</button>`);
+                appendAiChatBubble('ai', `<p class="text-emerald-300 font-semibold">Siap dijalankan:</p><p>${escapeHtml(detectedAct.label)}</p><button type="button" onclick="executeAiPendingAction('${actId}', this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-bold transition">✓ Konfirmasi &amp; Jalankan</button>`);
                 window._aiChatHistory.push({ q: question, a: detectedAct.label });
                 if (window._aiChatHistory.length > 6) window._aiChatHistory.shift();
                 return;
@@ -11505,7 +11505,7 @@ Pemasukan Bulan Ini: ${formatRp(snap.monthInc)} | Pengeluaran Bulan Ini: ${forma
 Top Kategori Keluar: ${snap.topCats.map(([k, v]) => k + ' ' + formatRp(v)).join(', ') || 'Belum ada'}
 Anggaran Bulanan Global: ${snap.monthlyBudget > 0 ? formatRp(snap.monthExp) + ' / ' + formatRp(snap.monthlyBudget) + ' (' + snap.monthlyBudgetPct + '%)' : 'Belum diatur'}
 Anggaran per Kategori: ${(snap.budgetStatus || []).map(b => b.cat + ' ' + formatRp(b.spent) + '/' + formatRp(b.limit) + ' (' + b.pct + '%)').join(', ') || 'Belum diatur'}
-Tagihan Bulanan Belum Lunas: ${formatRp(snap.monthlyBills)} (Jangka Pendek: ${formatRp(snap.shortBills)}) | Pinjol/Tertunda: ${formatRp(snap.pinjolDebts)} | Piutang: ${formatRp(snap.receivableTotal)}
+Tagihan Bulanan Belum Lunas: ${formatRp(snap.monthlyBills)} (Tempo: ${formatRp(snap.shortBills)}) | Hutang Tertunda: ${formatRp(snap.pinjolDebts)} | Piutang: ${formatRp(snap.receivableTotal)}
 Tagihan Terdekat: ${snap.nearestDebt ? snap.nearestDebt.name + ' ' + formatRp(snap.nearestDebt.amount) + ' (' + snap.nearestDebt.dueDate + ')' : 'Tidak ada'}
 Transaksi Berulang Aktif (${snap.activeRecurring.length}): ${snap.activeRecurring.slice(0, 6).map(r => r.title + ' [' + r.freq + '] ' + formatRp(r.amount) + ' tgl ' + r.nextDate).join(', ') || 'Tidak ada'}
 Catatan Harian Aktif (${snap.activeNotes.length}, Est. ${formatRp(snap.notesEstTotal)}): ${snap.activeNotes.slice(0, 6).map(n => n.title + (n.date ? ' (' + n.date + ')' : '') + (n.estimatedAmount > 0 ? ' Est ' + formatRp(n.estimatedAmount) : '')).join(', ') || 'Tidak ada'}
@@ -11550,7 +11550,7 @@ ${contextStr}`;
                     });
                     if (res.ok && res.text) {
                         answerText = res.text;
-                        const provBadge = `<div class="mt-2 pt-1.5 border-t border-white/10 text-[9.5px] text-slate-400 flex items-center justify-between"><span>✨ Dijawab oleh ${escapeHtml(res.provider || 'AI')}</span></div>`;
+                        const provBadge = `<div class="mt-2 pt-1.5 border-t border-white/10 text-[10px] text-slate-400 flex items-center justify-between"><span>✨ Dijawab oleh ${escapeHtml(res.provider || 'AI')}</span></div>`;
                         answerHtml = formatAiMarkdownHtml(res.text) + provBadge;
                     } else if (res.error) {
                         apiFallbackErr = res.error;
@@ -11563,7 +11563,7 @@ ${contextStr}`;
                         answerHtml = generateLocalFinancialAdvice(question, snap, dynCtx);
                     }
                     const fallbackNote = apiFallbackErr ? ` • API gagal: ${escapeHtml(apiFallbackErr.slice(0, 90))}` : '';
-                    answerHtml += `<div class="mt-2 pt-1.5 border-t border-white/10 text-[9.5px] text-amber-300/90">📱 Mode Analisis Lokal${fallbackNote}</div>`;
+                    answerHtml += `<div class="mt-2 pt-1.5 border-t border-white/10 text-[10px] text-amber-300/90">📱 Mode Analisis Lokal${fallbackNote}</div>`;
                     answerText = answerHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
                 }
                 if (loadingBubble) loadingBubble.innerHTML = answerHtml;
@@ -11869,7 +11869,7 @@ ${contextStr}`;
                     }
                 }
             } catch (err) {
-                if (hint) { hint.textContent = 'Sidik jari gagal, silakan masukkan PIN'; hint.className = 'text-[11px] text-amber-300 mt-0.5'; }
+                if (hint) { hint.textContent = 'Sidik jari gagal, silakan masukkan PIN'; hint.className = 'text-xs text-amber-300 mt-0.5'; }
             }
         }
 
@@ -12173,7 +12173,7 @@ ${contextStr}`;
                     _enteredPin = '';
                 } else {
                     const hint = document.getElementById('pin-lock-hint');
-                    if (hint) { hint.textContent = 'PIN salah, coba lagi'; hint.className = 'text-[11px] text-rose-400 mt-0.5 font-semibold'; }
+                    if (hint) { hint.textContent = 'PIN salah, coba lagi'; hint.className = 'text-xs text-rose-400 mt-0.5 font-semibold'; }
                     setTimeout(() => { _enteredPin = ''; renderPinDots(); }, 280);
                 }
             }
