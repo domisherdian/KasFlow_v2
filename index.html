@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
     <script>
         tailwind.config = {
             future: { hoverOnlyWhenSupported: true },
@@ -597,6 +597,53 @@
     </style>
 </head>
 <body class="font-sans antialiased h-full flex flex-col overflow-hidden">
+    <style id="kfl-critical">
+#pin-lock-screen{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:#060b16 !important;background-image:radial-gradient(120% 55% at 50% 0%,rgba(16,185,129,.24),transparent 62%) !important;color:#fff;-webkit-user-select:none;user-select:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#pin-lock-screen.flex{display:flex !important}
+#pin-lock-screen.hidden,#pin-lock-screen .hidden{display:none !important}
+#pin-lock-screen .kfl-wrap{width:100%;max-width:320px;text-align:center}
+#pin-lock-screen .kfl-logo{width:72px;height:72px;margin:0 auto 14px;border-radius:22px;background:#10b981;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(16,185,129,.35)}
+#pin-lock-screen .kfl-title{font-size:30px;font-weight:800;letter-spacing:-.02em;color:#fff;line-height:1.1}
+#pin-lock-screen .kfl-sub{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#34d399;margin-top:6px}
+#pin-lock-hint{font-size:14px !important;font-weight:600 !important;margin-top:20px !important;min-height:20px;line-height:1.4}
+#pin-lock-screen #pin-lock-hint{color:#94a3b8 !important}
+#pin-lock-screen #pin-lock-hint.text-rose-400{color:#fda4af !important}
+#pin-lock-screen #pin-lock-hint.text-amber-300{color:#fcd34d !important}
+#pin-dots{display:flex;justify-content:center;gap:16px;margin:16px 0 26px}
+#pin-dots span{width:16px !important;height:16px !important;border-radius:50%;border:2px solid #475569 !important;background:transparent !important;transition:background .12s,border-color .12s,transform .12s}
+#pin-dots span.bg-emerald-400{background:#34d399 !important;border-color:#34d399 !important;transform:scale(1.12)}
+#pin-lock-screen .kfl-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#pin-lock-screen .kfl-key{height:64px;border-radius:18px;border:1px solid #26334d;background:#0f1a2e;color:#fff;font-size:26px;font-weight:700;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .08s}
+#pin-lock-screen .kfl-key:active{transform:scale(.94);background:#10b981;border-color:#10b981;color:#04130d}
+#pin-lock-screen .kfl-key.bio{background:#10b981;border-color:#10b981;color:#04130d;font-size:28px}
+#pin-lock-screen .kfl-key.del{color:#fb7185;font-size:22px}
+</style>
+<div id="pin-lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="KasFlow terkunci">
+        <div class="kfl-wrap">
+            <div class="kfl-logo" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#04130d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+            <div class="kfl-title">KasFlow</div>
+            <div class="kfl-sub">Terkunci</div>
+            <p id="pin-lock-hint" style="color:#94a3b8">Masukkan PIN keamanan Anda</p>
+            <div id="pin-dots" aria-live="polite"></div>
+            <div class="kfl-pad">
+                <button type="button" onclick="pressPinKey('1')" class="kfl-key" aria-label="Angka 1">1</button>
+                <button type="button" onclick="pressPinKey('2')" class="kfl-key" aria-label="Angka 2">2</button>
+                <button type="button" onclick="pressPinKey('3')" class="kfl-key" aria-label="Angka 3">3</button>
+                <button type="button" onclick="pressPinKey('4')" class="kfl-key" aria-label="Angka 4">4</button>
+                <button type="button" onclick="pressPinKey('5')" class="kfl-key" aria-label="Angka 5">5</button>
+                <button type="button" onclick="pressPinKey('6')" class="kfl-key" aria-label="Angka 6">6</button>
+                <button type="button" onclick="pressPinKey('7')" class="kfl-key" aria-label="Angka 7">7</button>
+                <button type="button" onclick="pressPinKey('8')" class="kfl-key" aria-label="Angka 8">8</button>
+                <button type="button" onclick="pressPinKey('9')" class="kfl-key" aria-label="Angka 9">9</button>
+                <button type="button" id="btn-pin-biometric" onclick="unlockWithBiometric()" class="hidden kfl-key bio" aria-label="Buka dengan sidik jari"><i class="fa-solid fa-fingerprint"></i></button>
+                <div id="pin-bio-spacer"></div>
+                <button type="button" onclick="pressPinKey('0')" class="kfl-key" aria-label="Angka 0">0</button>
+                <button type="button" onclick="backspacePinKey()" class="kfl-key del" aria-label="Hapus satu angka">&#9003;</button>
+            </div>
+        </div>
+    </div>
+    <script>try{var __r=localStorage.getItem('kasflow_data_sheet_exact_v2');if(__r&&__r.indexOf('"pinEnabled":true')>-1&&__r.indexOf('"appPin":"')>-1&&__r.indexOf('"appPin":""')===-1){var __e=document.getElementById('pin-lock-screen');__e.classList.remove('hidden');__e.classList.add('flex');}}catch(_){}</script>
+
     <!-- Header Atas Kompak -->
     <header class="shrink-0 z-30 px-3 sm:px-4 py-2">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
@@ -2398,32 +2445,6 @@
     </div>
 
     <!-- LAYAR KUNCI PIN KEAMANAN -->
-    <div id="pin-lock-screen" class="fixed inset-0 z-[100] bg-darkbg hidden flex-col items-center justify-center p-6 select-none">
-        <div class="w-full max-w-xs space-y-5 text-center">
-            <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-lock"></i></div>
-            <div>
-                <h2 class="text-base font-extrabold text-white">KasFlow Terkunci</h2>
-                <p id="pin-lock-hint" class="text-[11px] text-slate-400 mt-0.5">Masukkan PIN keamanan Anda</p>
-            </div>
-            <div id="pin-dots" class="flex items-center justify-center gap-3 py-1"></div>
-            <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto">
-                <button type="button" onclick="pressPinKey('1')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">1</button>
-                <button type="button" onclick="pressPinKey('2')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">2</button>
-                <button type="button" onclick="pressPinKey('3')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">3</button>
-                <button type="button" onclick="pressPinKey('4')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">4</button>
-                <button type="button" onclick="pressPinKey('5')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">5</button>
-                <button type="button" onclick="pressPinKey('6')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">6</button>
-                <button type="button" onclick="pressPinKey('7')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">7</button>
-                <button type="button" onclick="pressPinKey('8')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">8</button>
-                <button type="button" onclick="pressPinKey('9')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">9</button>
-                <button type="button" id="btn-pin-biometric" onclick="unlockWithBiometric()" class="hidden h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 active:scale-95 transition flex items-center justify-center" title="Buka dengan Sidik Jari"><i class="fa-solid fa-fingerprint text-lg"></i></button>
-                <div id="pin-bio-spacer" class="h-12"></div>
-                <button type="button" onclick="pressPinKey('0')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">0</button>
-                <button type="button" onclick="backspacePinKey()" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-sm font-bold text-rose-400 active:scale-95 transition">⌫</button>
-            </div>
-        </div>
-    </div>
-
     <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[92vw] text-center px-4 py-2 rounded-full bg-slate-900 border border-emerald-400/60 text-white text-xs font-semibold shadow-2xl"></div>
 
     <script>
@@ -11930,7 +11951,18 @@ ${contextStr}`;
                 }
             }, 15000);
             if (res.status === 401) { window._googleAccessToken = ''; throw new Error('Sesi Google habis, silakan login ulang'); }
-            if (!res.ok) throw new Error('Google API HTTP ' + res.status);
+            if (!res.ok) {
+                let info = {};
+                try { info = (await res.json()).error || {}; } catch (_) {}
+                const det = (info.details || []).find(d => d && d.reason) || {};
+                const reason = det.reason || (info.errors && info.errors[0] && info.errors[0].reason) || info.status || '';
+                const api = (det.metadata && (det.metadata.serviceTitle || det.metadata.service)) || '';
+                let hint = '';
+                if (/SERVICE_DISABLED|accessNotConfigured/i.test(reason)) hint = ' - ' + (api || 'API Google') + ' belum diaktifkan di proyek Google Cloud. Aktifkan, tunggu 1-2 menit, lalu coba lagi.';
+                else if (/SCOPE_INSUFFICIENT|insufficientPermissions/i.test(reason)) hint = ' - izin Drive belum diberikan. Keluar, login ulang, dan centang semua izin.';
+                else if (info.message) hint = ' - ' + String(info.message).slice(0, 110);
+                throw new Error('Google API HTTP ' + res.status + (reason ? ' [' + reason + ']' : '') + hint);
+            }
             return await res.json();
         }
         async function setupGoogleDriveAndSheet(token) {
@@ -11996,6 +12028,15 @@ ${contextStr}`;
             } catch (err) {
                 setHeaderSyncIndicator('error', 'Gagal hubung ke Google');
                 showToast(err?.message || 'Gagal menyiapkan Google Sheet');
+                try {
+                    const prev = document.getElementById('kf-gerr'); if (prev) prev.remove();
+                    const d = document.createElement('div'); d.id = 'kf-gerr'; d.setAttribute('role', 'alert');
+                    d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:300;background:#1f2937;border:1px solid #fb7185;color:#fff;border-radius:14px;padding:12px;font-size:12px;line-height:1.4;user-select:text';
+                    const t = document.createElement('div'); t.style.cssText = 'font-weight:700;margin-bottom:4px'; t.textContent = 'Detail error Google (kirim teks ini ke pengembang)';
+                    const m = document.createElement('div'); m.style.cssText = 'word-break:break-word;color:#fecdd3'; m.textContent = String(err?.message || err);
+                    const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tutup'; b.style.cssText = 'margin-top:8px;padding:6px 12px;border-radius:10px;background:#374151;color:#fff;font-weight:600'; b.onclick = () => d.remove();
+                    d.append(t, m, b); document.body.appendChild(d);
+                } catch (_) {}
             }
         }
         async function pushToGoogleSheetApi(isManual = false, force = false) {
@@ -12085,7 +12126,7 @@ ${contextStr}`;
             dotsEl.innerHTML = htmlDots;
         }
         function initPinLockScreen() {
-            if (!appState.pinEnabled || !appState.appPin) return;
+            if (!appState.pinEnabled || !appState.appPin) { const l = document.getElementById('pin-lock-screen'); if (l) { l.classList.add('hidden'); l.classList.remove('flex'); } return; }
             _enteredPin = '';
             renderPinDots();
             const bioBtn = document.getElementById('btn-pin-biometric');
@@ -12120,6 +12161,7 @@ ${contextStr}`;
                 } else {
                     const hint = document.getElementById('pin-lock-hint');
                     if (hint) { hint.textContent = 'PIN salah, coba lagi'; hint.className = 'text-[11px] text-rose-400 mt-0.5 font-semibold'; }
+                    { const dd = document.getElementById('pin-dots'); if (dd && dd.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) dd.animate([{ transform: 'translateX(-9px)' }, { transform: 'translateX(9px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }
                     setTimeout(() => { _enteredPin = ''; renderPinDots(); }, 280);
                 }
             }
@@ -12207,6 +12249,7 @@ ${contextStr}`;
             if (window.__kasflowBooted) return;
             window.__kasflowBooted = true;
             applyTheme(appState.theme || 'dark');
+            initPinLockScreen();
             syncHeaderHeight();
             setTimeout(() => { try { autoCheckRemoteUpdate(); } catch (e) {} }, 1500);
             document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { autoCheckRemoteUpdate(); } catch (e) {} } });
@@ -12220,7 +12263,6 @@ ${contextStr}`;
             setupMobileBackHandler();
             setupPullToRefresh();
             setHeaderSyncIndicator('ok');
-            initPinLockScreen();
             checkOnboardingOnBoot();
             setTimeout(() => { try { checkDailyReminderNotification(); } catch (_) {} }, 1200);
 
