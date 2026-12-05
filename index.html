@@ -9412,22 +9412,23 @@ function readJsonRows(ss, name) {
                 } else {
                     const topBars = allocRows.slice(0, 4);
                     const maxVal = Math.max(...topBars.map(r => r.val), 1);
-                    const svgW = 92, svgH = 74, padX = 6, baseH = 56;
+                    const svgW = 86, svgH = 78, padX = 2, baseH = 60;
                     const slotW = (svgW - padX * 2) / topBars.length;
-                    const barW = Math.min(16, Math.max(10, slotW - 6));
+                    const barW = Math.min(16, Math.max(10, slotW - 7));
+                    const shortMap = { 'Saham': 'Saham', 'Emas': 'Emas', 'Kripto': 'Kripto', 'Reksa Dana': 'RD', 'Obligasi / SBN': 'SBN', 'Deposito': 'Depo', 'Properti': 'Prop', 'Kendaraan': 'Kend', 'Aset Lainnya': 'Lain' };
                     const barsSvg = topBars.map((row, idx) => {
                         const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
-                        const h = Math.max(6, Math.round((row.val / maxVal) * 40));
+                        const h = Math.max(6, Math.round((row.val / maxVal) * 42));
                         const x = padX + idx * slotW + (slotW - barW) / 2;
                         const y = baseH - h;
                         const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
-                        const shortLbl = escapeHtml(row.name.split(' ')[0].slice(0, 4));
-                        return `<text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(9, y - 3)}" text-anchor="middle" fill="#cbd5e1" font-size="7.5" font-weight="700">${share}%</text>
+                        const shortLbl = escapeHtml(shortMap[row.name] || row.name.split(' ')[0].slice(0, 5));
+                        return `<text x="${(x + barW / 2).toFixed(1)}" y="${Math.max(10, y - 3)}" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="700">${share}%</text>
                             <rect x="${x.toFixed(1)}" y="${y}" width="${barW}" height="${h}" rx="3.5" fill="${meta.hex}"></rect>
                             <text x="${(x + barW / 2).toFixed(1)}" y="${svgH - 4}" text-anchor="middle" fill="#94a3b8" font-size="7.5" font-weight="600">${shortLbl}</text>`;
                     }).join('');
                     dashChartEl.innerHTML = `<div class="flex items-center gap-3">
-                        <div class="flex-1 min-w-0 space-y-1">
+                        <div class="flex-1 min-w-0 space-y-1.5">
                             ${topBars.map(row => {
                                 const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
                                 const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
@@ -9446,9 +9447,9 @@ function readJsonRows(ss, name) {
                                 </div>`;
                             }).join('')}
                         </div>
-                        <div class="shrink-0 rounded-xl bg-darkbg/50 border border-darkborder/70 px-1.5 py-1 flex flex-col items-center">
+                        <div class="shrink-0 flex items-center justify-center" style="width:${svgW}px;">
                             <svg width="${svgW}" height="${svgH}" viewBox="0 0 ${svgW} ${svgH}" class="block">
-                                <line x1="4" y1="${baseH}" x2="${svgW - 4}" y2="${baseH}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
+                                <line x1="2" y1="${baseH}" x2="${svgW - 2}" y2="${baseH}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>
                                 ${barsSvg}
                             </svg>
                         </div>
