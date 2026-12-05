@@ -16,7 +16,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             future: { hoverOnlyWhenSupported: true },
@@ -44,7 +44,9 @@
         html, body { overscroll-behavior-x: none; }
         #views-container { touch-action: pan-y; overflow-x: clip; position: relative; }
         /* Ikon inline (tanpa CDN Font Awesome) */
-                        .fa-fingerprint{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .131-5.354 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 0 1 9 5.2v2'/%3E%3C/svg%3E")}
+                                .fa-eye{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
+        .fa-eye-slash{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22'/%3E%3C/svg%3E")}
+        .fa-fingerprint{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .131-5.354 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 0 1 9 5.2v2'/%3E%3C/svg%3E")}
         .fa-lock{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0110 0v4'/%3E%3C/svg%3E")}
         .fa-file-csv{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M8 13h8M8 17h5'/%3E%3C/svg%3E")}
         .fa-piggy-bank{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zM16 11h.01'/%3E%3C/svg%3E")}
@@ -90,7 +92,7 @@
         .fa-thumbtack{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 17v5M9 10.76a2 2 0 01-1.11 1.79l-1.78.9A2 2 0 005 15.24V16a1 1 0 001 1h12a1 1 0 001-1v-.76a2 2 0 00-1.11-1.79l-1.78-.9A2 2 0 0115 10.76V7a1 1 0 011-1 2 2 0 000-4H8a2 2 0 000 4 1 1 0 011 1z'/%3E%3C/svg%3E")}
         .fa-check{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E")}
         .fa-rotate-left{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8M3 3v5h5'/%3E%3C/svg%3E")}
-        html { font-size: 17px; }
+        html { font-size: 18px; }
         body {
             background-color: #090d16;
             color: #f3f4f6;
@@ -531,11 +533,11 @@
             background: rgba(148, 163, 184, 0.35); margin: 0 auto 5px;
         }
         .kf-form-label {
-            display: block; font-size: 9.5px; font-weight: 700;
-            letter-spacing: 0.01em; color: #94a3b8; margin-bottom: 2px;
+            display: block; font-size: 10.5px; font-weight: 700;
+            letter-spacing: 0.01em; color: #94a3b8; margin-bottom: 3px;
         }
         .kf-form-input {
-            width: 100%; padding: 0.4rem 0.65rem; font-size: 11.5px;
+            width: 100%; padding: 0.48rem 0.7rem; font-size: 12.5px;
             border-radius: 0.7rem; background-color: var(--kf-input);
             border: 1px solid var(--kf-border); color: var(--kf-text);
             outline: none; transition: border-color 0.16s ease, box-shadow 0.16s ease;
@@ -595,137 +597,8 @@
             animation: kfSoftPulse 2.4s ease-in-out infinite;
         }
     </style>
-<style id="kf-motion">
-.kf-pre{opacity:0;transform:translate3d(0,18px,0)}
-.kf-pre.kf-in{opacity:1;transform:none;transition:opacity .45s ease,transform .55s cubic-bezier(.22,1,.36,1)}
-@media (prefers-reduced-motion:no-preference){
-@keyframes kfRise{from{opacity:0;transform:translate3d(0,14px,0)}to{opacity:1;transform:none}}
-@keyframes kfBreath{from{opacity:.35}to{opacity:1}}
-@keyframes kfTabPop{0%{transform:scale(.7)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
-@keyframes kfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-[id^="view-"]:not(.hidden) > *:nth-child(-n+9){animation:kfRise .5s cubic-bezier(.22,1,.36,1) backwards}
-[id^="view-"]:not(.hidden) > *:nth-child(2){animation-delay:0.045s}
-[id^="view-"]:not(.hidden) > *:nth-child(3){animation-delay:0.090s}
-[id^="view-"]:not(.hidden) > *:nth-child(4){animation-delay:0.135s}
-[id^="view-"]:not(.hidden) > *:nth-child(5){animation-delay:0.180s}
-[id^="view-"]:not(.hidden) > *:nth-child(6){animation-delay:0.225s}
-[id^="view-"]:not(.hidden) > *:nth-child(7){animation-delay:0.270s}
-[id^="view-"]:not(.hidden) > *:nth-child(8){animation-delay:0.315s}
-[id^="view-"]:not(.hidden) > *:nth-child(9){animation-delay:0.360s}
-#hero-daily-card{position:relative;isolation:isolate}
-#hero-daily-card::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:radial-gradient(70% 90% at 85% 0%,rgba(52,211,153,.28),transparent 65%),radial-gradient(60% 80% at 0% 100%,rgba(56,189,248,.16),transparent 60%);animation:kfBreath 6s ease-in-out infinite alternate}
-.bnav-btn.is-active i{animation:kfTabPop .45s cubic-bezier(.3,1.6,.5,1)}
-button{transition:scale .12s ease}
-button:not(:disabled):active,[role="button"]:active{scale:.965}
-#pin-lock-screen.flex .kfl-logo{animation:kfFloat 3.2s ease-in-out infinite}
-}
-</style>
 </head>
 <body class="font-sans antialiased h-full flex flex-col overflow-hidden">
-    <style id="kfl-critical">
-#pin-lock-screen{position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(20px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom));background:var(--kf-bg,#080d1a) !important;color:var(--kf-text,#f8fafc);overflow:hidden;-webkit-user-select:none;user-select:none;font-family:inherit;transition:opacity .4s ease,transform .4s cubic-bezier(.4,0,.2,1),filter .4s ease}
-#pin-lock-screen.flex{display:flex !important}
-#pin-lock-screen.hidden,#pin-lock-screen .hidden{display:none !important}
-#pin-lock-screen::before,#pin-lock-screen::after{content:"";position:absolute;border-radius:50%;filter:blur(64px);pointer-events:none;z-index:0}
-#pin-lock-screen::before{width:320px;height:320px;top:-110px;left:-90px;background:rgba(var(--kf-primary-rgb,52,211,153),.26);animation:kflDriftA 9s ease-in-out infinite alternate}
-#pin-lock-screen::after{width:280px;height:280px;bottom:-100px;right:-80px;background:rgba(56,189,248,.16);animation:kflDriftB 11s ease-in-out infinite alternate}
-#pin-lock-screen .kfl-wrap{position:relative;z-index:1;width:100%;max-width:300px;text-align:center}
-/* Logo */
-#pin-lock-screen .kfl-logo{position:relative;width:62px;height:62px;margin:0 auto 12px;border-radius:20px;background:linear-gradient(145deg,var(--kf-primary,#34d399),var(--kf-primary-dark,#10b981));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(var(--kf-primary-rgb,52,211,153),.32);animation:kfFloat 3.4s ease-in-out infinite}
-#pin-lock-screen .kfl-logo::before{content:"";position:absolute;inset:-6px;border-radius:25px;border:2px solid rgba(var(--kf-primary-rgb,52,211,153),.5);animation:kflRing 2.6s ease-out infinite}
-#pin-lock-screen .kfl-logo svg{position:absolute;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .25s ease}
-#pin-lock-screen .kfl-ic-check{opacity:0;transform:scale(.4) rotate(-20deg)}
-#pin-lock-screen .kfl-ic-check path{stroke-dasharray:26;stroke-dashoffset:26}
-#pin-lock-screen .kfl-title{font-size:22px;font-weight:800;letter-spacing:-.015em;color:var(--kf-text,#fff);line-height:1.1}
-#pin-lock-screen .kfl-sub{font-size:10.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--kf-primary,#34d399);margin-top:5px}
-#pin-lock-hint{font-size:13px !important;font-weight:600 !important;margin-top:16px !important;min-height:19px;line-height:1.4;color:#94a3b8;transition:color .2s ease}
-body.theme-light #pin-lock-hint{color:#64748b}
-#pin-lock-screen #pin-lock-hint.text-rose-400{color:var(--kf-danger,#fb7185) !important}
-#pin-lock-screen #pin-lock-hint.text-amber-300{color:var(--kf-accent,#fbbf24) !important}
-#pin-lock-screen #pin-lock-hint.text-emerald-400{color:var(--kf-primary,#34d399) !important}
-/* Titik PIN */
-#pin-dots{display:flex;justify-content:center;gap:14px;margin:14px 0 24px;height:14px}
-#pin-dots span{width:11px !important;height:11px !important;border-radius:50%;border:1.5px solid rgba(148,163,184,.55) !important;background:transparent !important;transition:background .15s,border-color .15s,box-shadow .2s}
-#pin-dots span.on{background:var(--kf-primary,#34d399) !important;border-color:var(--kf-primary,#34d399) !important;box-shadow:0 0 12px rgba(var(--kf-primary-rgb,52,211,153),.55)}
-#pin-dots span.pop{animation:kflDotPop .28s cubic-bezier(.3,1.7,.5,1)}
-#pin-dots span.err{background:var(--kf-danger,#fb7185) !important;border-color:var(--kf-danger,#fb7185) !important;box-shadow:0 0 12px rgba(var(--kf-danger-rgb,251,113,133),.5)}
-#pin-lock-screen.kfl-error #pin-dots{animation:kflShake .42s cubic-bezier(.36,.07,.19,.97)}
-/* Tombol angka */
-#pin-lock-screen .kfl-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;max-width:250px;margin:0 auto}
-#pin-lock-screen .kfl-key{position:relative;width:58px;height:58px;margin:0 auto;border-radius:50%;border:1px solid var(--kf-border,#22304f);background:var(--kf-card,#121a2f);color:var(--kf-text,#fff);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform .12s ease,background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,opacity .25s ease}
-#pin-lock-screen .kfl-key:active{transform:scale(.88);background:rgba(var(--kf-primary-rgb,52,211,153),.2);border-color:var(--kf-primary,#34d399);box-shadow:0 0 0 6px rgba(var(--kf-primary-rgb,52,211,153),.1)}
-#pin-lock-screen .kfl-key.del{background:transparent;border-color:transparent;color:var(--kf-danger,#fb7185);font-size:17px}
-#pin-lock-screen .kfl-key.del:active{background:rgba(var(--kf-danger-rgb,251,113,133),.14);border-color:transparent;box-shadow:none}
-#pin-lock-screen .kfl-key.bio{background:rgba(var(--kf-primary-rgb,52,211,153),.14);border-color:rgba(var(--kf-primary-rgb,52,211,153),.5);color:var(--kf-primary,#34d399);font-size:22px;animation:kflBioPulse 2.4s ease-out infinite}
-#pin-lock-screen .kfl-key.bio::before{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid transparent;border-top-color:var(--kf-primary,#34d399);opacity:0}
-#pin-lock-screen.kfl-scan .kfl-key.bio{animation:none;box-shadow:0 0 18px rgba(var(--kf-primary-rgb,52,211,153),.45)}
-#pin-lock-screen.kfl-scan .kfl-key.bio::before{opacity:1;animation:kflSpin .8s linear infinite}
-/* Masuk bertahap */
-#pin-lock-screen.flex .kfl-wrap>*{animation:kflRise .55s cubic-bezier(.16,1,.3,1) both}
-#pin-lock-screen.flex .kfl-wrap>.kfl-logo{animation:kflRise .55s cubic-bezier(.16,1,.3,1) both,kfFloat 3.4s ease-in-out .6s infinite}
-#pin-lock-screen.flex .kfl-wrap>.kfl-title{animation-delay:.06s}
-#pin-lock-screen.flex .kfl-wrap>.kfl-sub{animation-delay:.1s}
-#pin-lock-screen.flex .kfl-wrap>#pin-lock-hint{animation-delay:.14s}
-#pin-lock-screen.flex .kfl-wrap>#pin-dots{animation-delay:.18s}
-#pin-lock-screen.flex .kfl-key{animation:kflKeyIn .5s cubic-bezier(.16,1,.3,1) both}
-#pin-lock-screen.flex .kfl-pad>*:nth-child(1){animation-delay:.2s}#pin-lock-screen.flex .kfl-pad>*:nth-child(2){animation-delay:.23s}#pin-lock-screen.flex .kfl-pad>*:nth-child(3){animation-delay:.26s}
-#pin-lock-screen.flex .kfl-pad>*:nth-child(4){animation-delay:.29s}#pin-lock-screen.flex .kfl-pad>*:nth-child(5){animation-delay:.32s}#pin-lock-screen.flex .kfl-pad>*:nth-child(6){animation-delay:.35s}
-#pin-lock-screen.flex .kfl-pad>*:nth-child(7){animation-delay:.38s}#pin-lock-screen.flex .kfl-pad>*:nth-child(8){animation-delay:.41s}#pin-lock-screen.flex .kfl-pad>*:nth-child(9){animation-delay:.44s}
-#pin-lock-screen.flex .kfl-pad>*:nth-child(10){animation-delay:.47s}#pin-lock-screen.flex .kfl-pad>*:nth-child(11){animation-delay:.5s}#pin-lock-screen.flex .kfl-pad>*:nth-child(12){animation-delay:.53s}
-#pin-lock-screen.flex .kfl-key.bio{animation:kflKeyIn .5s cubic-bezier(.16,1,.3,1) .47s both,kflBioPulse 2.4s ease-out 1.1s infinite}
-/* Berhasil dibuka */
-#pin-lock-screen.kfl-unlocking .kfl-logo{animation:kflSuccessPop .6s cubic-bezier(.3,1.5,.5,1) both !important;box-shadow:0 12px 36px rgba(var(--kf-primary-rgb,52,211,153),.5)}
-#pin-lock-screen.kfl-unlocking .kfl-logo::before{animation:kflBurst .75s ease-out both}
-#pin-lock-screen.kfl-unlocking .kfl-ic-lock{opacity:0;transform:scale(.3) rotate(25deg)}
-#pin-lock-screen.kfl-unlocking .kfl-ic-check{opacity:1;transform:none}
-#pin-lock-screen.kfl-unlocking .kfl-ic-check path{animation:kflCheck .42s .12s ease-out forwards}
-#pin-lock-screen.kfl-unlocking #pin-dots span{background:var(--kf-primary,#34d399) !important;border-color:var(--kf-primary,#34d399) !important;animation:kflDotWave .5s cubic-bezier(.3,1.5,.5,1) both}
-#pin-lock-screen.kfl-unlocking #pin-dots span:nth-child(2){animation-delay:.05s}#pin-lock-screen.kfl-unlocking #pin-dots span:nth-child(3){animation-delay:.1s}
-#pin-lock-screen.kfl-unlocking #pin-dots span:nth-child(4){animation-delay:.15s}#pin-lock-screen.kfl-unlocking #pin-dots span:nth-child(5){animation-delay:.2s}#pin-lock-screen.kfl-unlocking #pin-dots span:nth-child(6){animation-delay:.25s}
-#pin-lock-screen.kfl-unlocking .kfl-key{opacity:.25;pointer-events:none;animation:none !important}
-#pin-lock-screen.kfl-leaving{opacity:0;transform:scale(1.07);filter:blur(7px);pointer-events:none}
-@keyframes kflRise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes kflKeyIn{from{opacity:0;transform:translateY(16px) scale(.8)}to{opacity:1;transform:none}}
-@keyframes kflRing{0%{transform:scale(.92);opacity:.7}70%,100%{transform:scale(1.25);opacity:0}}
-@keyframes kflDotPop{0%{transform:scale(.4)}60%{transform:scale(1.5)}100%{transform:scale(1)}}
-@keyframes kflShake{10%,90%{transform:translateX(-2px)}20%,80%{transform:translateX(5px)}30%,50%,70%{transform:translateX(-9px)}40%,60%{transform:translateX(9px)}}
-@keyframes kflBioPulse{0%{box-shadow:0 0 0 0 rgba(var(--kf-primary-rgb,52,211,153),.45)}70%,100%{box-shadow:0 0 0 14px rgba(var(--kf-primary-rgb,52,211,153),0)}}
-@keyframes kflSpin{to{transform:rotate(360deg)}}
-@keyframes kflSuccessPop{0%{transform:scale(1)}45%{transform:scale(1.22)}100%{transform:scale(1.08)}}
-@keyframes kflBurst{0%{transform:scale(.95);opacity:.9;border-width:3px}100%{transform:scale(2.4);opacity:0;border-width:1px}}
-@keyframes kflCheck{to{stroke-dashoffset:0}}
-@keyframes kflDotWave{0%{transform:scale(1)}50%{transform:scale(1.7)}100%{transform:scale(1.2)}}
-@keyframes kflDriftA{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,70px) scale(1.15)}}
-@keyframes kflDriftB{from{transform:translate(0,0) scale(1)}to{transform:translate(-60px,-50px) scale(1.2)}}
-@media (max-height:640px){#pin-lock-screen .kfl-key{width:52px;height:52px;font-size:18px}#pin-dots{margin:10px 0 16px}#pin-lock-screen .kfl-logo{width:54px;height:54px;margin-bottom:8px}}
-@media (prefers-reduced-motion:reduce){#pin-lock-screen,#pin-lock-screen *,#pin-lock-screen::before,#pin-lock-screen::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
-</style>
-<div id="pin-lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="KasFlow terkunci">
-        <div class="kfl-wrap">
-            <div class="kfl-logo" aria-hidden="true"><svg class="kfl-ic-lock" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#04130d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><svg class="kfl-ic-check" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#04130d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-            <div class="kfl-title">KasFlow</div>
-            <div class="kfl-sub" id="pin-lock-sub">Terkunci</div>
-            <p id="pin-lock-hint" style="color:#94a3b8">Masukkan PIN keamanan Anda</p>
-            <div id="pin-dots" aria-live="polite"></div>
-            <div class="kfl-pad">
-                <button type="button" onclick="pressPinKey('1')" class="kfl-key" aria-label="Angka 1">1</button>
-                <button type="button" onclick="pressPinKey('2')" class="kfl-key" aria-label="Angka 2">2</button>
-                <button type="button" onclick="pressPinKey('3')" class="kfl-key" aria-label="Angka 3">3</button>
-                <button type="button" onclick="pressPinKey('4')" class="kfl-key" aria-label="Angka 4">4</button>
-                <button type="button" onclick="pressPinKey('5')" class="kfl-key" aria-label="Angka 5">5</button>
-                <button type="button" onclick="pressPinKey('6')" class="kfl-key" aria-label="Angka 6">6</button>
-                <button type="button" onclick="pressPinKey('7')" class="kfl-key" aria-label="Angka 7">7</button>
-                <button type="button" onclick="pressPinKey('8')" class="kfl-key" aria-label="Angka 8">8</button>
-                <button type="button" onclick="pressPinKey('9')" class="kfl-key" aria-label="Angka 9">9</button>
-                <button type="button" id="btn-pin-biometric" onclick="unlockWithBiometric()" class="hidden kfl-key bio" aria-label="Buka dengan sidik jari"><i class="fa-solid fa-fingerprint"></i></button>
-                <div id="pin-bio-spacer"></div>
-                <button type="button" onclick="pressPinKey('0')" class="kfl-key" aria-label="Angka 0">0</button>
-                <button type="button" onclick="backspacePinKey()" class="kfl-key del" aria-label="Hapus satu angka">&#9003;</button>
-            </div>
-        </div>
-    </div>
-    <script>try{var __r=localStorage.getItem('kasflow_data_sheet_exact_v2');if(__r&&__r.indexOf('"pinEnabled":true')>-1&&__r.indexOf('"appPin":"')>-1&&__r.indexOf('"appPin":""')===-1){var __e=document.getElementById('pin-lock-screen');__e.classList.remove('hidden');__e.classList.add('flex');}}catch(_){}</script>
-
     <!-- Header Atas Kompak -->
     <header class="shrink-0 z-30 px-3 sm:px-4 py-2">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
@@ -746,8 +619,8 @@ body.theme-light #pin-lock-hint{color:#64748b}
                 <button onclick="openAiAdvisorModal()" class="h-8 px-2.5 rounded-xl bg-gradient-to-r from-sky-500/20 to-emerald-500/20 border border-sky-400/40 text-sky-300 hover:from-sky-600 hover:to-emerald-600 hover:text-white text-[10.5px] font-bold transition flex items-center gap-1 whitespace-nowrap shrink-0" title="Asisten Keuangan AI">
                     <i class="fa-solid fa-wand-magic-sparkles text-[9.5px]"></i><span>Tanya AI</span>
                 </button>
-                <button id="btn-theme-toggle" onclick="toggleAppTheme()" class="w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 transition flex items-center justify-center" title="Ganti Tema Terang / Gelap" aria-label="Ganti Tema">
-                    <i id="theme-toggle-icon" class="fa-solid fa-sun text-xs"></i>
+                <button id="btn-privacy-toggle" onclick="togglePrivacyMode()" class="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition flex items-center justify-center" title="Mode Privasi (Sembunyikan Nominal)" aria-label="Mode Privasi">
+                    <i id="privacy-toggle-icon" class="fa-solid fa-eye text-sm"></i>
                 </button>
                 <button onclick="openNotifDrawer()" class="relative w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 transition flex items-center justify-center" title="Pengingat Tagihan">
                     <i class="fa-solid fa-bell text-xs"></i>
@@ -1701,18 +1574,18 @@ body.theme-light #pin-lock-hint{color:#64748b}
                     <span class="text-[10px] font-bold text-sky-300 uppercase tracking-wider flex items-center gap-1"><i class="fa-solid fa-bolt text-[9px]"></i>Ketik / Ucapkan Otomatis</span>
                     <button type="button" onclick="toggleAiInputBox()" class="text-[10px] text-slate-400 hover:text-white">Tutup</button>
                 </div>
-                <textarea id="ai-prompt-text" rows="2" oninput="updateAiCalcPreview()" placeholder='Misal: "kopi 25rb, bensin 30rb", "hendra minjem 250rb"' class="w-full px-3 py-2 text-xs sm:text-[13px] font-medium rounded-xl bg-darkbg border border-darkborder text-white focus:border-sky-500 outline-none resize-none leading-snug" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();processAiTextInput();}"></textarea>
-                <div class="flex items-center justify-between gap-2">
-                    <p id="ai-input-hint" class="text-[9.5px] text-slate-400 leading-snug min-w-0">Otomatis mengenali transaksi, hutang, tabungan, &amp; aset.</p>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" id="btn-ai-voice" onclick="startAiVoiceInput()" class="w-9 h-8 rounded-xl bg-darkbg border border-darkborder text-sky-300 hover:text-white text-xs flex items-center justify-center shrink-0" title="Input Suara">
+                <div class="flex items-end gap-1.5 rounded-xl bg-darkbg border border-darkborder focus-within:border-sky-500 px-2.5 py-1.5 transition">
+                    <textarea id="ai-prompt-text" rows="2" oninput="updateAiCalcPreview()" placeholder='Misal: "kopi 25rb, bensin 30rb", "hendra minjem 250rb"' class="flex-1 min-w-0 py-1 text-xs sm:text-[13px] font-medium bg-transparent !border-0 text-white outline-none resize-none leading-snug" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();processAiTextInput();}"></textarea>
+                    <div class="flex items-center gap-1 shrink-0 pb-0.5">
+                        <button type="button" id="btn-ai-voice" onclick="startAiVoiceInput()" class="w-8 h-8 rounded-lg bg-darkinput/80 border border-darkborder text-sky-300 hover:text-white text-xs flex items-center justify-center shrink-0 transition" title="Input Suara">
                             <i class="fa-solid fa-microphone"></i>
                         </button>
-                        <button type="button" id="btn-ai-process" onclick="processAiTextInput()" class="h-8 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shrink-0 transition" title="Proses Otomatis">
+                        <button type="button" id="btn-ai-process" onclick="processAiTextInput()" class="h-8 px-3 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shrink-0 transition" title="Proses Otomatis">
                             Isi
                         </button>
                     </div>
                 </div>
+                <p id="ai-input-hint" class="text-[9.5px] text-slate-400 leading-snug">Otomatis mengenali transaksi, hutang, tabungan, &amp; aset.</p>
                 <p id="ai-calc-preview" class="hidden text-xs font-bold text-emerald-400 tabular-nums"></p>
                 <div id="ai-multi-preview" class="hidden bg-darkbg/80 border border-sky-500/30 rounded-lg p-1.5 space-y-1"></div>
             </div>
@@ -1775,32 +1648,30 @@ body.theme-light #pin-lock-hint{color:#64748b}
                 </div>
             </div>
 
-            <!-- FORM 1: TRANSAKSI BIASA (RAPAT) -->
-            <form id="form-tx" onsubmit="saveTransaction(event)" class="space-y-2">
+            <!-- FORM 1: TRANSAKSI BIASA (SERAGAM DENGAN FORM HUTANG) -->
+            <form id="form-tx" onsubmit="saveTransaction(event)" class="space-y-2.5">
                 <input type="hidden" id="edit-tx-id" value="">
-                <div class="grid grid-cols-2 gap-1 bg-darkinput p-0.5 rounded-xl border border-darkborder">
-                    <button type="button" id="tx-pill-expense" onclick="setTxTypePill('expense')" class="py-1.5 rounded-lg text-[11px] font-bold bg-rose-600 text-white shadow transition">Pengeluaran (-)</button>
-                    <button type="button" id="tx-pill-income" onclick="setTxTypePill('income')" class="py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition">Pemasukan (+)</button>
-                </div>
-                <select id="tx-type" onchange="syncTxTypePills()" class="hidden">
-                    <option value="expense">Pengeluaran (-)</option>
-                    <option value="income">Pemasukan (+)</option>
-                </select>
-
-                <!-- Hero Nominal Input -->
-                <div class="bg-darkinput/90 border border-emerald-500/30 rounded-xl px-3 py-1.5 space-y-1.5">
-                    <label class="block text-[9px] font-bold uppercase tracking-wider text-slate-400">Nominal</label>
-                    <div class="flex items-center gap-1.5">
-                        <span class="text-sm font-extrabold text-slate-400">Rp</span>
-                        <input type="number" inputmode="numeric" id="tx-amount" required min="1" placeholder="0" class="w-full bg-transparent text-lg font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
+                <div>
+                    <label class="kf-form-label">Tipe Transaksi</label>
+                    <div class="grid grid-cols-2 gap-1.5">
+                        <button type="button" id="tx-pill-expense" onclick="setTxTypePill('expense')" class="py-1.5 px-2.5 rounded-xl bg-rose-600 border border-rose-500 text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 shadow transition">
+                            <i class="fa-solid fa-arrow-up text-[10px]"></i><span>Pengeluaran (-)</span>
+                        </button>
+                        <button type="button" id="tx-pill-income" onclick="setTxTypePill('income')" class="py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-solid fa-arrow-down text-[10px]"></i><span>Pemasukan (+)</span>
+                        </button>
                     </div>
-                    <div class="flex items-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-darkborder/60">
-                        <button type="button" onclick="applyTxNominalHelper('mul', 100)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-bold text-sky-300 hover:border-sky-400 transition tabular-nums">+00</button>
-                        <button type="button" onclick="applyTxNominalHelper('mul', 1000)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-bold text-emerald-300 hover:border-emerald-400 transition tabular-nums">+000</button>
-                        <button type="button" onclick="applyTxNominalHelper('add', 10000)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-semibold text-slate-300 hover:text-white transition tabular-nums">+10rb</button>
-                        <button type="button" onclick="applyTxNominalHelper('add', 50000)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-semibold text-slate-300 hover:text-white transition tabular-nums">+50rb</button>
-                        <button type="button" onclick="applyTxNominalHelper('add', 100000)" class="shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-semibold text-slate-300 hover:text-white transition tabular-nums">+100rb</button>
-                        <button type="button" onclick="applyTxNominalHelper('clear', 0)" class="ml-auto shrink-0 px-2 py-0.5 rounded-md bg-darkbg border border-darkborder text-[10px] font-semibold text-rose-400 hover:border-rose-400 transition" title="Kosongkan nominal">C</button>
+                    <select id="tx-type" onchange="syncTxTypePills()" class="hidden">
+                        <option value="expense">Pengeluaran (-)</option>
+                        <option value="income">Pemasukan (+)</option>
+                    </select>
+                </div>
+
+                <div class="bg-darkinput/90 border border-emerald-500/30 rounded-2xl px-3.5 py-2.5">
+                    <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal Transaksi (Rp)</label>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-base font-extrabold text-slate-400">Rp</span>
+                        <input type="number" inputmode="numeric" id="tx-amount" required min="1" placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
                     </div>
                 </div>
 
@@ -1809,40 +1680,34 @@ body.theme-light #pin-lock-hint{color:#64748b}
                     <input type="text" id="tx-title" required oninput="autoSuggestTxCategoryFromTitle()" placeholder="Contoh: Makan Siang, Gaji, Listrik" class="kf-form-input">
                 </div>
 
-                <div class="space-y-1.5">
+                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <div class="flex items-center justify-between mb-1">
-                            <label class="text-[9.5px] font-bold text-slate-400">Kategori</label>
-                            <button type="button" onclick="closeInputModal(); switchTab('budgets');" class="text-[9px] font-semibold text-emerald-400 hover:underline">+ Kelola</button>
+                        <div class="flex items-center justify-between mb-[3px]">
+                            <label class="kf-form-label !mb-0">Kategori</label>
+                            <button type="button" onclick="closeInputModal(); switchTab('budgets');" class="text-[9.5px] font-semibold text-emerald-400 hover:underline">+ Kelola</button>
                         </div>
-                        <select id="tx-category" class="hidden"></select>
-                        <div id="tx-category-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap py-0.5"></div>
+                        <select id="tx-category" class="kf-form-input"></select>
                     </div>
                     <div>
-                        <label class="kf-form-label mb-1">Dompet</label>
-                        <select id="tx-wallet" class="hidden"></select>
-                        <div id="tx-wallet-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap py-0.5"></div>
+                        <label class="kf-form-label">Dompet</label>
+                        <select id="tx-wallet" class="kf-form-input"></select>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2 items-end">
+                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="kf-form-label">Tanggal</label>
-                        <input type="date" id="tx-date" required class="kf-form-input !h-9 !py-0">
+                        <input type="date" id="tx-date" required class="kf-form-input">
                     </div>
                     <div>
                         <label class="kf-form-label">Status</label>
-                        <select id="tx-paid" class="hidden">
+                        <select id="tx-paid" class="kf-form-input">
                             <option value="true">Lunas (Potong Saldo)</option>
                             <option value="false">Belum Lunas (Tertunda)</option>
                         </select>
-                        <div class="h-9 grid grid-cols-2 gap-1 bg-darkinput p-0.5 rounded-xl border border-darkborder">
-                            <button type="button" id="tx-paid-pill-true" onclick="selectTxPaidPill('true')" class="h-full rounded-lg text-[10.5px] font-bold bg-emerald-600 text-white transition">Lunas</button>
-                            <button type="button" id="tx-paid-pill-false" onclick="selectTxPaidPill('false')" class="h-full rounded-lg text-[10.5px] font-semibold text-slate-400 hover:text-white transition">Belum Lunas</button>
-                        </div>
                     </div>
                 </div>
-                <button type="submit" id="btn-submit-tx" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-extrabold shadow-lg shadow-emerald-600/25 transition">Simpan Transaksi</button>
+                <button type="submit" id="btn-submit-tx" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold shadow-lg transition">Simpan Transaksi</button>
             </form>
 
             <!-- FORM 2: HUTANG / CICILAN / PIUTANG -->
@@ -2527,6 +2392,32 @@ body.theme-light #pin-lock-hint{color:#64748b}
     </div>
 
     <!-- LAYAR KUNCI PIN KEAMANAN -->
+    <div id="pin-lock-screen" class="fixed inset-0 z-[100] bg-darkbg hidden flex-col items-center justify-center p-6 select-none">
+        <div class="w-full max-w-xs space-y-5 text-center">
+            <div class="w-12 h-12 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 flex items-center justify-center text-lg"><i class="fa-solid fa-lock"></i></div>
+            <div>
+                <h2 class="text-base font-extrabold text-white">KasFlow Terkunci</h2>
+                <p id="pin-lock-hint" class="text-[11px] text-slate-400 mt-0.5">Masukkan PIN keamanan Anda</p>
+            </div>
+            <div id="pin-dots" class="flex items-center justify-center gap-3 py-1"></div>
+            <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto">
+                <button type="button" onclick="pressPinKey('1')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">1</button>
+                <button type="button" onclick="pressPinKey('2')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">2</button>
+                <button type="button" onclick="pressPinKey('3')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">3</button>
+                <button type="button" onclick="pressPinKey('4')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">4</button>
+                <button type="button" onclick="pressPinKey('5')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">5</button>
+                <button type="button" onclick="pressPinKey('6')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">6</button>
+                <button type="button" onclick="pressPinKey('7')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">7</button>
+                <button type="button" onclick="pressPinKey('8')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">8</button>
+                <button type="button" onclick="pressPinKey('9')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">9</button>
+                <button type="button" id="btn-pin-biometric" onclick="unlockWithBiometric()" class="hidden h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 active:scale-95 transition flex items-center justify-center" title="Buka dengan Sidik Jari"><i class="fa-solid fa-fingerprint text-lg"></i></button>
+                <div id="pin-bio-spacer" class="h-12"></div>
+                <button type="button" onclick="pressPinKey('0')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">0</button>
+                <button type="button" onclick="backspacePinKey()" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-sm font-bold text-rose-400 active:scale-95 transition">⌫</button>
+            </div>
+        </div>
+    </div>
+
     <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[92vw] text-center px-4 py-2 rounded-full bg-slate-900 border border-emerald-400/60 text-white text-xs font-semibold shadow-2xl"></div>
 
     <script>
@@ -2593,6 +2484,7 @@ body.theme-light #pin-lock-hint{color:#64748b}
         const defaultData = {
             updatedAt: new Date().toISOString(),
             onboardingDone: false,
+            privacyMode: false,
             pinEnabled: false,
             appPin: '',
             dailyReminderEnabled: false,
@@ -2725,6 +2617,7 @@ body.theme-light #pin-lock-hint{color:#64748b}
                     parsed.recurring = normalizeRecurringList(parsed.recurring);
                     parsed.investments = normalizeInvestmentsList(parsed.investments);
                     if (parsed.onboardingDone === undefined) parsed.onboardingDone = true;
+                    parsed.privacyMode = Boolean(parsed.privacyMode);
                     parsed.pinEnabled = Boolean(parsed.pinEnabled && parsed.appPin);
                     parsed.appPin = String(parsed.appPin || '');
                     parsed.dailyReminderEnabled = Boolean(parsed.dailyReminderEnabled);
@@ -2912,7 +2805,30 @@ body.theme-light #pin-lock-hint{color:#64748b}
             );
         }
 
-        function formatRp(num) { return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID'); }
+        function isPrivacyActive() {
+            return Boolean(typeof appState !== 'undefined' && appState && appState.privacyMode);
+        }
+        function formatRp(num) {
+            if (isPrivacyActive()) return 'Rp *****';
+            return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
+        }
+        function applyPrivacyButtonUi() {
+            const on = isPrivacyActive();
+            const btn = document.getElementById('btn-privacy-toggle');
+            const icon = document.getElementById('privacy-toggle-icon');
+            if (icon) icon.className = `fa-solid ${on ? 'fa-eye-slash' : 'fa-eye'} text-sm`;
+            if (btn) {
+                btn.className = on
+                    ? 'w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/45 text-amber-300 hover:bg-amber-500/30 transition flex items-center justify-center'
+                    : 'w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition flex items-center justify-center';
+            }
+        }
+        function togglePrivacyMode() {
+            appState.privacyMode = !Boolean(appState.privacyMode);
+            applyPrivacyButtonUi();
+            saveState(true);
+            showToast(appState.privacyMode ? 'Mode Privasi aktif (nominal disamarkan)' : 'Mode Privasi dimatikan');
+        }
 
         const animatedNumbers = {};
         const animatedRafIds = {};
@@ -2922,6 +2838,11 @@ body.theme-light #pin-lock-hint{color:#64748b}
             if (animatedRafIds[elId]) {
                 cancelAnimationFrame(animatedRafIds[elId]);
                 delete animatedRafIds[elId];
+            }
+            if (isPrivacyActive()) {
+                el.textContent = 'Rp *****';
+                animatedNumbers[elId] = Math.round(Number(targetVal) || 0);
+                return;
             }
             const target = Math.round(Number(targetVal) || 0);
             const start = animatedNumbers[elId] !== undefined ? animatedNumbers[elId] : target;
@@ -3606,7 +3527,7 @@ body.theme-light #pin-lock-hint{color:#64748b}
             window._aiParsedMultiItems = [];
             const aiInp = document.getElementById('ai-prompt-text');
             if (aiInp) { aiInp.value = ''; updateAiCalcPreview(); }
-            document.getElementById('tx-wallet').innerHTML = appState.wallets.map(w => `<option value="${w.id}">${escapeHtml(w.name)}</option>`).join('');
+            document.getElementById('tx-wallet').innerHTML = appState.wallets.map(w => `<option value="${w.id}">${escapeHtml(w.name)} (${formatRp(w.balance)})</option>`).join('');
             renderCategorySelectOptions(appState.categories[0]);
             toggleDebtPaymentWalletRow(appState.wallets[0].id);
             switchModalMode(mode);
@@ -3674,11 +3595,11 @@ body.theme-light #pin-lock-hint{color:#64748b}
             const pInc = document.getElementById('tx-pill-income');
             if (!pExp || !pInc) return;
             if (val === 'income') {
-                pInc.className = 'py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 text-white shadow transition';
-                pExp.className = 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+                pInc.className = 'py-1.5 px-2.5 rounded-xl bg-emerald-600 border border-emerald-500 text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 shadow transition';
+                pExp.className = 'py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 transition';
             } else {
-                pExp.className = 'py-1.5 rounded-lg text-[11px] font-bold bg-rose-600 text-white shadow transition';
-                pInc.className = 'py-1.5 rounded-lg text-[11px] font-bold text-slate-400 hover:text-white transition';
+                pExp.className = 'py-1.5 px-2.5 rounded-xl bg-rose-600 border border-rose-500 text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 shadow transition';
+                pInc.className = 'py-1.5 px-2.5 rounded-xl bg-darkinput border border-darkborder text-slate-400 hover:text-white text-[10.5px] font-bold flex items-center justify-center gap-1.5 transition';
             }
         }
 
@@ -6337,20 +6258,49 @@ function readJsonRows(ss, name) {
                             : (txPeriodMode === 'daily' && dayInp?.value ? formatDateId(dayInp.value) : 'Semua Periode');
                         txCatTitle.textContent = `Pengeluaran per Kategori (${periodTxt})`;
                     }
-                    txCatList.innerHTML = catRows.map((c, idx) => {
-                        const share = totalPeriodExp > 0 ? Math.round((c.total / totalPeriodExp) * 100) : 0;
-                        const col = catColors[idx % catColors.length];
-                        const isSel = activeCatFilter && activeCatFilter.toLowerCase() === c.name.toLowerCase();
-                        return `
-                            <button type="button" onclick="selectTxCategoryFilter('${escapeHtml(c.name)}')" class="w-full flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-[10.5px] transition ${isSel ? 'bg-rose-500/15 ring-1 ring-rose-400/50' : 'bg-darkinput/45 hover:bg-darkinput/80'}">
-                                <div class="flex items-center gap-1.5 min-w-0">
-                                    <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${col};"></span>
-                                    <span class="font-semibold text-slate-200 truncate">${escapeHtml(c.name)}</span>
-                                    <span class="text-[9.5px] text-slate-400 tabular-nums shrink-0">${c.count}x • ${share}%</span>
-                                </div>
-                                <span class="font-bold text-rose-300 tabular-nums shrink-0">${formatRp(c.total)}</span>
-                            </button>`;
+                    const topTxCols = catRows.slice(0, 6);
+                    const colMax = Math.max(...topTxCols.map(r => r.total), 1);
+                    const isLightTheme = document.body.classList.contains('theme-light');
+                    const pctCol = isLightTheme ? '#0f172a' : '#e2e8f0';
+                    const lblCol = isLightTheme ? '#334155' : '#cbd5e1';
+                    const subCol = isLightTheme ? '#64748b' : '#94a3b8';
+                    const W = 340, H = 122, topPad = 20, baseH = 86, padX = 4;
+                    const plotH = baseH - topPad;
+                    const slotW = (W - padX * 2) / Math.max(1, topTxCols.length);
+                    const barW = Math.min(34, Math.max(18, slotW * 0.56));
+                    const grads = topTxCols.map((r, i) => {
+                        const col = catColors[i % catColors.length];
+                        return `<linearGradient id="txCatBarGrad${i}" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="${col}" stop-opacity="0.98"/>
+                            <stop offset="100%" stop-color="${col}" stop-opacity="0.38"/>
+                        </linearGradient>`;
                     }).join('');
+                    const colsSvg = topTxCols.map((c, idx) => {
+                        const share = totalPeriodExp > 0 ? Math.round((c.total / totalPeriodExp) * 100) : 0;
+                        const h = c.total > 0 ? Math.max(8, Math.round((c.total / colMax) * plotH)) : 4;
+                        const x = padX + idx * slotW + (slotW - barW) / 2;
+                        const y = baseH - h;
+                        const cxMid = (x + barW / 2).toFixed(1);
+                        const shortCat = c.name.length > 7 ? c.name.slice(0, 6) + '.' : c.name;
+                        const isSel = activeCatFilter && activeCatFilter.toLowerCase() === c.name.toLowerCase();
+                        const dimmed = activeCatFilter && !isSel;
+                        const strokeAttr = isSel ? 'stroke="#ffffff" stroke-width="1.5"' : '';
+                        return `<g onclick="selectTxCategoryFilter('${escapeHtml(c.name)}')" style="cursor:pointer;opacity:${dimmed ? '0.45' : '1'};">
+                            <text x="${cxMid}" y="${Math.max(12, y - 4)}" text-anchor="middle" fill="${pctCol}" font-size="8.5" font-weight="800">${share}%</text>
+                            <rect x="${x.toFixed(1)}" y="${y}" width="${barW.toFixed(1)}" height="${h}" rx="5" fill="url(#txCatBarGrad${idx})" ${strokeAttr}></rect>
+                            <text x="${cxMid}" y="${baseH + 13}" text-anchor="middle" fill="${isSel ? '#34d399' : lblCol}" font-size="9" font-weight="700">${escapeHtml(shortCat)}</text>
+                            <text x="${cxMid}" y="${baseH + 25}" text-anchor="middle" fill="${subCol}" font-size="7.5" font-weight="600">${formatRp(c.total)}</text>
+                        </g>`;
+                    }).join('');
+                    txCatList.innerHTML = `<div class="pt-1">
+                        <svg viewBox="0 0 ${W} ${H}" class="w-full h-auto block">
+                            <defs>${grads}</defs>
+                            <line x1="0" y1="${topPad}" x2="${W}" y2="${topPad}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3" stroke-width="1"/>
+                            <line x1="0" y1="${Math.round((topPad + baseH) / 2)}" x2="${W}" y2="${Math.round((topPad + baseH) / 2)}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3 3" stroke-width="1"/>
+                            <line x1="0" y1="${baseH}" x2="${W}" y2="${baseH}" stroke="rgba(148,163,184,0.28)" stroke-width="1"/>
+                            ${colsSvg}
+                        </svg>
+                    </div>`;
                     txCatCard.classList.remove('hidden');
                 } else {
                     txCatCard.classList.add('hidden');
@@ -6557,8 +6507,8 @@ function readJsonRows(ss, name) {
             return groups.map(g => {
                 const label = g.date === todayIso ? 'Hari Ini' : g.date === yestIso ? 'Kemarin' : formatDateId(g.date);
                 const sumParts = [];
-                if (g.inc > 0) sumParts.push(`<span class="text-emerald-400">+${formatRpShort(g.inc)}</span>`);
-                if (g.exp > 0) sumParts.push(`<span class="text-rose-400">-${formatRpShort(g.exp)}</span>`);
+                if (g.inc > 0) sumParts.push(`<span class="text-emerald-400">+${formatRp(g.inc)}</span>`);
+                if (g.exp > 0) sumParts.push(`<span class="text-rose-400">-${formatRp(g.exp)}</span>`);
                 const rowsHtml = g.items.map(item => renderTxRowFn(item, idxCounter++)).join('');
                 return `<div class="py-1.5">
                     <div class="flex items-center justify-between gap-2 px-1 py-1 mb-0.5 rounded-lg bg-darkinput/55 text-[10px]">
@@ -7369,6 +7319,7 @@ function readJsonRows(ss, name) {
         }
 
         function formatRpShort(num) {
+            if (isPrivacyActive()) return 'Rp ***';
             const n = Math.round(Number(num) || 0);
             const a = Math.abs(n);
             const trim = (v, d) => v.toFixed(d).replace('.', ',').replace(/(,\d*?)0+$/, '$1').replace(/,$/, '');
@@ -11889,17 +11840,14 @@ ${contextStr}`;
         }
         async function unlockWithBiometric() {
             if (!appState.biometricEnabled) return;
-            const lockEl = document.getElementById('pin-lock-screen');
-            if (lockEl && (lockEl.classList.contains('kfl-scan') || lockEl.classList.contains('kfl-unlocking'))) return;
             const hint = document.getElementById('pin-lock-hint');
-            const setHint = (txt, cls) => { if (hint) { hint.textContent = txt; hint.className = cls || ''; } };
-            if (lockEl) lockEl.classList.add('kfl-scan');
-            setHint('Memindai sidik jari…', '');
             try {
                 const capBio = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.NativeBiometric;
                 if (capBio && appState.biometricCredId === 'native_cap') {
                     await capBio.verifyIdentity({ reason: 'Buka kunci KasFlow', title: 'Verifikasi Sidik Jari' });
-                    kfUnlockSuccess();
+                    const el = document.getElementById('pin-lock-screen');
+                    if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+                    _enteredPin = '';
                     return;
                 }
                 if (window.PublicKeyCredential && navigator.credentials && appState.biometricCredId && appState.biometricCredId !== 'native_cap') {
@@ -11913,14 +11861,15 @@ ${contextStr}`;
                             timeout: 45000
                         }
                     });
-                    if (assertion) { kfUnlockSuccess(); return; }
+                    if (assertion) {
+                        const el = document.getElementById('pin-lock-screen');
+                        if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+                        _enteredPin = '';
+                        return;
+                    }
                 }
-                if (lockEl) lockEl.classList.remove('kfl-scan');
-                setHint('Masukkan PIN keamanan Anda', '');
             } catch (err) {
-                if (lockEl) lockEl.classList.remove('kfl-scan');
-                kflVibrate([30, 40, 30]);
-                setHint('Sidik jari gagal, silakan masukkan PIN', 'text-amber-300');
+                if (hint) { hint.textContent = 'Sidik jari gagal, silakan masukkan PIN'; hint.className = 'text-[11px] text-amber-300 mt-0.5'; }
             }
         }
 
@@ -11987,22 +11936,13 @@ ${contextStr}`;
             saveState(true);
             loginWithGoogle();
         }
-        function kfShowGErr(msg) {
-            try {
-                const prev = document.getElementById('kf-gerr'); if (prev) prev.remove();
-                const d = document.createElement('div'); d.id = 'kf-gerr'; d.setAttribute('role', 'alert');
-                d.style.cssText = 'position:fixed;left:12px;right:12px;bottom:84px;z-index:300;background:#1f2937;border:1px solid #fb7185;color:#fff;border-radius:14px;padding:12px;font-size:12px;line-height:1.45;user-select:text;-webkit-user-select:text';
-                const t = document.createElement('div'); t.style.cssText = 'font-weight:700;margin-bottom:4px'; t.textContent = 'Detail error Google (kirim teks ini ke pengembang)';
-                const m = document.createElement('div'); m.style.cssText = 'word-break:break-word;color:#fecdd3'; m.textContent = String(msg);
-                const o = document.createElement('div'); o.style.cssText = 'margin-top:6px;word-break:break-all;color:#94a3b8'; o.textContent = 'Alamat aplikasi: ' + (location.origin && location.origin !== 'null' ? location.origin : location.href.slice(0, 80));
-                const x = document.createElement('button'); x.type = 'button'; x.textContent = 'Tutup'; x.style.cssText = 'margin-top:8px;padding:6px 12px;border-radius:10px;background:#374151;color:#fff;font-weight:600'; x.onclick = () => d.remove();
-                d.append(t, m, o, x); document.body.appendChild(d);
-            } catch (_) {}
-        }
         async function loginWithGoogle() {
             const clientId = getEffectiveGoogleClientId();
-            if (!clientId) { kfShowGErr('Client ID Google belum diisi.'); return; }
-            if (!/^https?:$/.test(location.protocol)) { kfShowGErr('Login Google tidak bisa dijalankan dari file lokal (' + location.protocol + '). Buka aplikasi lewat alamat https, misalnya GitHub Pages atau Netlify.'); return; }
+            if (!clientId) {
+                
+                showToast('Login Google belum dikonfigurasi pada build prototipe ini');
+                return;
+            }
             try {
                 showToast('Membuka Login Google...');
                 await ensureGoogleGsiLoaded();
@@ -12011,28 +11951,16 @@ ${contextStr}`;
                     scope: GOOGLE_OAUTH_SCOPES,
                     callback: async (resp) => {
                         if (!resp || resp.error || !resp.access_token) {
-                            kfShowGErr('Google menolak login: ' + ((resp && resp.error) ? resp.error + (resp.error_description ? ' - ' + resp.error_description : '') : 'tidak ada token'));
+                            showToast('Login Google dibatalkan');
                             return;
                         }
-                        try {
-                            const g = window.google.accounts.oauth2;
-                            if (g.hasGrantedAllScopes && !g.hasGrantedAllScopes(resp, 'https://www.googleapis.com/auth/drive.file')) {
-                                kfShowGErr('Izin Google Drive tidak dicentang. Login ulang dan centang semua izin.');
-                                return;
-                            }
-                        } catch (_) {}
                         window._googleAccessToken = resp.access_token;
                         await setupGoogleDriveAndSheet(resp.access_token);
-                    },
-                    error_callback: (err) => {
-                        const t = (err && err.type) || 'unknown';
-                        const hint = t === 'popup_failed_to_open' ? ' Pop-up diblokir browser. Izinkan pop-up untuk situs ini atau buka lewat Chrome.' : (t === 'popup_closed' ? ' Jendela ditutup sebelum selesai.' : '');
-                        kfShowGErr('Jendela login Google gagal [' + t + '].' + hint);
                     }
                 });
                 window._googleTokenClient.requestAccessToken({ prompt: appState.googleUserEmail ? '' : 'consent' });
             } catch (e) {
-                kfShowGErr('Gagal memuat layanan Login Google: ' + ((e && e.message) || e));
+                showToast('Gagal memuat layanan Login Google, cek koneksi internet');
             }
         }
         function logoutGoogle() {
@@ -12056,18 +11984,7 @@ ${contextStr}`;
                 }
             }, 15000);
             if (res.status === 401) { window._googleAccessToken = ''; throw new Error('Sesi Google habis, silakan login ulang'); }
-            if (!res.ok) {
-                let info = {};
-                try { info = (await res.json()).error || {}; } catch (_) {}
-                const det = (info.details || []).find(d => d && d.reason) || {};
-                const reason = det.reason || (info.errors && info.errors[0] && info.errors[0].reason) || info.status || '';
-                const api = (det.metadata && (det.metadata.serviceTitle || det.metadata.service)) || '';
-                let hint = '';
-                if (/SERVICE_DISABLED|accessNotConfigured/i.test(reason)) hint = ' - ' + (api || 'API Google') + ' belum diaktifkan di proyek Google Cloud. Aktifkan, tunggu 1-2 menit, lalu coba lagi.';
-                else if (/SCOPE_INSUFFICIENT|insufficientPermissions/i.test(reason)) hint = ' - izin Drive belum diberikan. Keluar, login ulang, dan centang semua izin.';
-                else if (info.message) hint = ' - ' + String(info.message).slice(0, 110);
-                throw new Error('Google API HTTP ' + res.status + (reason ? ' [' + reason + ']' : '') + hint);
-            }
+            if (!res.ok) throw new Error('Google API HTTP ' + res.status);
             return await res.json();
         }
         async function setupGoogleDriveAndSheet(token) {
@@ -12133,7 +12050,6 @@ ${contextStr}`;
             } catch (err) {
                 setHeaderSyncIndicator('error', 'Gagal hubung ke Google');
                 showToast(err?.message || 'Gagal menyiapkan Google Sheet');
-                kfShowGErr(String((err && err.message) || err));
             }
         }
         async function pushToGoogleSheetApi(isManual = false, force = false) {
@@ -12215,61 +12131,16 @@ ${contextStr}`;
             const dotsEl = document.getElementById('pin-dots');
             if (!dotsEl) return;
             const targetLen = Math.max(4, String(appState.appPin || '').length || 4);
-            if (dotsEl.children.length !== targetLen) {
-                dotsEl.innerHTML = Array.from({ length: targetLen }, () => '<span></span>').join('');
+            let htmlDots = '';
+            for (let i = 0; i < targetLen; i++) {
+                const filled = i < _enteredPin.length;
+                htmlDots += `<span class="w-3 h-3 rounded-full border ${filled ? 'bg-emerald-400 border-emerald-400' : 'border-slate-500 bg-transparent'} transition"></span>`;
             }
-            Array.prototype.forEach.call(dotsEl.children, (d, idx) => {
-                const filled = idx < _enteredPin.length;
-                const was = d.classList.contains('on');
-                d.classList.toggle('on', filled);
-                if (filled && !was) { d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); }
-                if (!filled) d.classList.remove('pop', 'err');
-            });
-        }
-        function kflVibrate(p) { try { if (navigator.vibrate) navigator.vibrate(p); } catch (_) {} }
-        function kflReducedMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
-        function kflResetLockState() {
-            const el = document.getElementById('pin-lock-screen');
-            if (!el) return;
-            el.classList.remove('kfl-unlocking', 'kfl-leaving', 'kfl-scan', 'kfl-error');
-            const hint = document.getElementById('pin-lock-hint');
-            if (hint) { hint.textContent = 'Masukkan PIN keamanan Anda'; hint.className = ''; hint.style.color = ''; }
-            const sub = document.getElementById('pin-lock-sub'); if (sub) sub.textContent = 'Terkunci';
-        }
-        // Animasi sukses: ikon gembok berubah centang, titik berombak hijau, layar memudar & membesar lalu terbuka
-        function kfUnlockSuccess() {
-            const el = document.getElementById('pin-lock-screen');
-            _enteredPin = '';
-            if (!el) return;
-            if (el.classList.contains('kfl-unlocking')) return;
-            const finish = () => { el.classList.add('hidden'); el.classList.remove('flex'); kflResetLockState(); renderPinDots(); };
-            if (kflReducedMotion()) { finish(); return; }
-            kflVibrate([14, 40, 22]);
-            el.classList.remove('kfl-scan', 'kfl-error');
-            const hint = document.getElementById('pin-lock-hint');
-            if (hint) { hint.textContent = 'Berhasil dibuka'; hint.className = 'text-emerald-400'; }
-            const sub = document.getElementById('pin-lock-sub'); if (sub) sub.textContent = 'Terbuka';
-            el.classList.add('kfl-unlocking');
-            setTimeout(() => el.classList.add('kfl-leaving'), 720);
-            setTimeout(finish, 1130);
-        }
-        function kfPinError() {
-            const el = document.getElementById('pin-lock-screen');
-            const hint = document.getElementById('pin-lock-hint');
-            if (hint) { hint.textContent = 'PIN salah, coba lagi'; hint.className = 'text-rose-400 font-semibold'; }
-            const dots = document.getElementById('pin-dots');
-            if (dots) Array.prototype.forEach.call(dots.children, d => d.classList.add('err'));
-            if (el && !kflReducedMotion()) { el.classList.remove('kfl-error'); void el.offsetWidth; el.classList.add('kfl-error'); }
-            kflVibrate([40, 50, 40]);
-            setTimeout(() => {
-                _enteredPin = ''; renderPinDots();
-                if (el) el.classList.remove('kfl-error');
-            }, 460);
+            dotsEl.innerHTML = htmlDots;
         }
         function initPinLockScreen() {
-            if (!appState.pinEnabled || !appState.appPin) { const l = document.getElementById('pin-lock-screen'); if (l) { l.classList.add('hidden'); l.classList.remove('flex'); } return; }
+            if (!appState.pinEnabled || !appState.appPin) return;
             _enteredPin = '';
-            kflResetLockState();
             renderPinDots();
             const bioBtn = document.getElementById('btn-pin-biometric');
             const bioSpacer = document.getElementById('pin-bio-spacer');
@@ -12291,22 +12162,24 @@ ${contextStr}`;
         });
         function pressPinKey(digit) {
             if (!appState.pinEnabled || !appState.appPin) return;
-            const lockEl = document.getElementById('pin-lock-screen');
-            if (lockEl && (lockEl.classList.contains('kfl-unlocking') || lockEl.classList.contains('kfl-error'))) return;
             const target = String(appState.appPin);
             if (_enteredPin.length >= target.length) return;
             _enteredPin += String(digit);
-            kflVibrate(6);
             renderPinDots();
             if (_enteredPin.length === target.length) {
-                if (_enteredPin === target) kfUnlockSuccess();
-                else kfPinError();
+                if (_enteredPin === target) {
+                    const el = document.getElementById('pin-lock-screen');
+                    if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+                    _enteredPin = '';
+                } else {
+                    const hint = document.getElementById('pin-lock-hint');
+                    if (hint) { hint.textContent = 'PIN salah, coba lagi'; hint.className = 'text-[11px] text-rose-400 mt-0.5 font-semibold'; }
+                    setTimeout(() => { _enteredPin = ''; renderPinDots(); }, 280);
+                }
             }
         }
         function backspacePinKey() {
             if (!_enteredPin.length) return;
-            const lk = document.getElementById('pin-lock-screen');
-            if (lk && (lk.classList.contains('kfl-unlocking') || lk.classList.contains('kfl-error'))) return;
             _enteredPin = _enteredPin.slice(0, -1);
             renderPinDots();
         }
@@ -12388,7 +12261,7 @@ ${contextStr}`;
             if (window.__kasflowBooted) return;
             window.__kasflowBooted = true;
             applyTheme(appState.theme || 'dark');
-            initPinLockScreen();
+            applyPrivacyButtonUi();
             syncHeaderHeight();
             setTimeout(() => { try { autoCheckRemoteUpdate(); } catch (e) {} }, 1500);
             document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { autoCheckRemoteUpdate(); } catch (e) {} } });
@@ -12402,6 +12275,7 @@ ${contextStr}`;
             setupMobileBackHandler();
             setupPullToRefresh();
             setHeaderSyncIndicator('ok');
+            initPinLockScreen();
             checkOnboardingOnBoot();
             setTimeout(() => { try { checkDailyReminderNotification(); } catch (_) {} }, 1200);
 
@@ -12418,37 +12292,5 @@ ${contextStr}`;
             window.addEventListener('DOMContentLoaded', bootKasFlowFast, { once: true });
         }
     </script>
-<script>
-(function () {
-    try {
-        document.addEventListener('pointerdown', function (e) {
-            var t = e.target && e.target.closest && e.target.closest('.bnav-btn,.kfl-key,.animate-fab-pulse');
-            if (t && navigator.vibrate) { try { navigator.vibrate(8); } catch (_) {} }
-        }, { passive: true });
-        if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var io = new IntersectionObserver(function (es) {
-            es.forEach(function (e) {
-                if (!e.isIntersecting) return;
-                var el = e.target; el.classList.add('kf-in'); io.unobserve(el);
-                setTimeout(function () { el.classList.remove('kf-pre', 'kf-in'); }, 800);
-            });
-        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.05 });
-        function arm() {
-            var vh = window.innerHeight;
-            document.querySelectorAll('.page-section-card:not([data-kfr])').forEach(function (el) {
-                var r = el.getBoundingClientRect();
-                if (!(r.height > 0)) return;
-                el.setAttribute('data-kfr', '1');
-                if (r.top > vh) {
-                    el.classList.add('kf-pre'); io.observe(el);
-                    setTimeout(function () { el.classList.add('kf-in'); setTimeout(function () { el.classList.remove('kf-pre', 'kf-in'); }, 800); }, 3000);
-                }
-            });
-        }
-        setTimeout(arm, 400);
-        document.addEventListener('click', function () { setTimeout(arm, 350); }, true);
-    } catch (_) {}
-})();
-</script>
 </body>
 </html>
