@@ -1118,7 +1118,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="inv-emergency-banner" class="page-section-card !border-emerald-500/25 !p-2.5 space-y-1.5"></div>
+                <div id="inv-emergency-banner" onclick="switchTab('savings')" role="button" tabindex="0" title="Ketuk untuk buka Tabungan & Target" class="page-section-card !border-emerald-500/25 !p-2.5 space-y-1.5 cursor-pointer hover:brightness-110 transition"></div>
                 <div class="page-section-card !border-teal-500/25 !p-2 grid grid-cols-1 sm:grid-cols-[1fr_auto_auto_auto] gap-1.5 items-center">
                     <input type="text" id="inv-search" oninput="renderInvestments()" placeholder="Cari nama aset, kode, atau platform..." class="w-full h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
                     <select id="inv-filter-type" onchange="renderInvestments()" class="h-8 bg-darkinput border border-darkborder rounded-lg px-2.5 text-[11px] text-white outline-none focus:border-emerald-500">
@@ -9364,7 +9364,7 @@ function readJsonRows(ss, name) {
                 const riskyVal = assets.filter(a => riskyTypes.has(a.assetType)).reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)), 0);
                 const riskyPct = totalValue > 0 ? Math.round((riskyVal / totalValue) * 100) : 0;
                 const safePct = totalValue > 0 ? (100 - riskyPct) : 0;
-                emEl.className = `page-section-card !p-2.5 space-y-1.5 ${emSafe ? '!border-emerald-500/30' : '!border-amber-500/35'}`;
+                emEl.className = `page-section-card !p-2.5 space-y-1.5 cursor-pointer hover:brightness-110 transition ${emSafe ? '!border-emerald-500/30' : '!border-amber-500/35'}`;
                 emEl.innerHTML = `
                     <div class="flex flex-wrap items-center justify-between gap-1.5">
                         <div class="flex items-center gap-1.5 min-w-0">
@@ -9376,7 +9376,7 @@ function readJsonRows(ss, name) {
                     <div class="w-full h-1.5 rounded-full bg-darkinput overflow-hidden">
                         <div class="h-full rounded-full transition-all duration-500 ${emSafe ? 'bg-emerald-500' : 'bg-amber-400'}" style="width:${emPct}%"></div>
                     </div>
-                    <p class="text-[9.5px] text-slate-400 leading-snug">${emSafe ? 'Dana likuid (Dompet + Tabungan) sudah memenuhi batas aman 3× pengeluaran. Surplus kas lebih leluasa dialokasikan ke aset bertumbuh.' : `Kurang <strong class="text-amber-300">${formatRp(emGap)}</strong> lagi dari batas aman 3× pengeluaran (${formatRp(baseMonthlyExp)}/bln). Sebaiknya perkuat tabungan sebelum menambah aset berisiko.`}</p>
+                    <p class="text-[9.5px] text-slate-400 leading-snug">${emSafe ? 'Dana likuid (Dompet + Tabungan) sudah memenuhi batas aman 3× pengeluaran. Surplus kas lebih leluasa dialokasikan ke aset bertumbuh.' : `Kurang <strong class="text-amber-300">${formatRp(emGap)}</strong> lagi dari batas aman 3× pengeluaran (${formatRp(baseMonthlyExp)}/bln). <span class="text-emerald-300 font-semibold">Ketuk untuk atur Tabungan →</span>`}</p>
                 `;
             }
 
