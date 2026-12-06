@@ -6161,6 +6161,9 @@ function readJsonRows(ss, name) {
         }
 
         async function pullFromSheet(silent = false) {
+            if (!silent && appState.googleSheetId && !window._googleAccessToken && !(appState.sheetUrl || '').trim()) {
+                await ensureGoogleSessionForSync();
+            }
             if (appState.googleSheetId && window._googleAccessToken) {
                 return await pullFromGoogleSheetApi(silent);
             }
@@ -6296,6 +6299,17 @@ function readJsonRows(ss, name) {
             const icon = document.getElementById('sync-icon');
             if (icon) icon.classList.add('fa-spin');
             renderAll();
+            if (appState.googleSheetId && !window._googleAccessToken && !(appState.sheetUrl || '').trim()) {
+                const ok = await ensureGoogleSessionForSync();
+                if (!ok) { if (icon) icon.classList.remove('fa-spin'); return; }
+            }
+            // Pengaman: jangan timpa data asli di Google Sheet dengan data demo
+            if (appState.googleSheetId && (appState.investments || []).some(a => String(a.id || '').startsWith('inv_demo_'))) {
+                if (!window.confirm('Data di perangkat ini adalah DATA DEMO. Menyimpan sekarang akan menimpa data asli di Google Sheet Anda.\n\nSebaiknya tekan "Ambil Data" dulu. Tetap simpan?')) {
+                    if (icon) icon.classList.remove('fa-spin');
+                    return;
+                }
+            }
             const url = (appState.sheetUrl || '').trim();
             const hasGoogle = Boolean(appState.googleSheetId && window._googleAccessToken);
             if (url || hasGoogle) {
@@ -7533,6 +7547,17 @@ function readJsonRows(ss, name) {
             const sgdPctHtml = fmtPctBadge(cache.sgdPct);
             const eurPctHtml = fmtPctBadge(cache.eurPct);
             const goldPctHtml = fmtPctBadge(cache.goldPct);
+            const antamPctHtml = fmtPctBadge(cache.antamPct);
+            const antamTxt = cache.antamIdr ? formatRp(cache.antamIdr) + '/gr' : '...';
+
+            const mktSig = JSON.stringify([cache.usdIdr, cache.usdPct, cache.sgdIdr, cache.sgdPct, cache.eurIdr, cache.eurPct, cache.goldIdr, cache.goldPct, cache.antamIdr, cache.antamPct, stocks, cryptos, newsList.slice(0, 2)]);
+            if (window._mktSig === mktSig
+                && (!box || box.querySelector('.kf-marquee-track'))
+                && (!invBody || invBody.querySelector('.kf-marquee-track'))) {
+                if (box) box.querySelectorAll('.fa-rotate').forEach(i => i.classList.toggle('fa-spin', Boolean(cache.loading)));
+                return;
+            }
+            window._mktSig = mktSig;
 
             const marqueeSegment = `
                 <span class="inline-flex items-center gap-2 tabular-nums">
@@ -7541,7 +7566,9 @@ function readJsonRows(ss, name) {
                     <span class="text-slate-500">•</span>
                     <span>SGD <strong class="text-white">${sgdTxt}</strong>${sgdPctHtml}</span>
                     <span class="text-slate-500">•</span>
-                    <span class="text-amber-300">Emas <strong>${formatRpShort(cache.goldIdr || 0)}/gr</strong>${goldPctHtml}</span>
+                    <span class="text-amber-300">Emas Dunia <strong>${formatRpShort(cache.goldIdr || 0)}/gr</strong>${goldPctHtml}</span>
+                    <span class="text-slate-500">•</span>
+                    <span class="text-yellow-300">Antam <strong>${cache.antamIdr ? formatRpShort(cache.antamIdr) + '/gr' : '...'}</strong>${antamPctHtml}</span>
                     <span class="text-slate-500">|</span>
                     <span class="text-sky-300 font-bold">📈 Saham:</span>
                     ${stockTickerText}${cryptoTickerText}
@@ -7567,7 +7594,9 @@ function readJsonRows(ss, name) {
                         <span class="text-slate-500">•</span>
                         <span>EUR <strong class="text-white">${eurTxt}</strong>${eurPctHtml}</span>
                         <span class="text-slate-500">•</span>
-                        <span class="text-amber-300">Emas <strong>${goldTxt}</strong>${goldPctHtml}</span>
+                        <span class="text-amber-300">Emas Dunia <strong>${goldTxt}</strong>${goldPctHtml}</span>
+                        <span class="text-slate-500">•</span>
+                        <span class="text-yellow-300">Antam <strong>${antamTxt}</strong>${antamPctHtml}</span>
                     </span>`;
                 const sahamSegment = `
                     <span class="inline-flex items-center gap-2 tabular-nums">
@@ -7648,7 +7677,16 @@ function readJsonRows(ss, name) {
                 const targetSyms = ['^JKSE', ...new Set([...userStocks, ...defaultSyms])].slice(0, 10);
                 const stocksPromise = Promise.allSettled(targetSyms.map(sym => fetchStockSnapshotWithChange(sym)));
 
-                const [rates, newsResp, stockResults] = await Promise.all([ratesPromise, newsPromise, stocksPromise]);
+                const antamPromise = fetchAntamGoldPriceIdr(false).catch(() => 0);
+                const [rates, newsResp, stockResults, antamNow] = await Promise.all([ratesPromise, newsPromise, stocksPromise, antamPromise]);
+                if (antamNow > 0) {
+                    // Persen = perubahan dari harga Antam sebelumnya yang berbeda (harga Antam berubah per update)
+                    if (cache.antamIdr > 0 && Math.round(antamNow) !== Math.round(cache.antamIdr)) {
+                        cache.antamPrevIdr = cache.antamIdr;
+                    }
+                    cache.antamIdr = Math.round(antamNow);
+                    cache.antamPct = cache.antamPrevIdr > 0 ? Number((((cache.antamIdr - cache.antamPrevIdr) / cache.antamPrevIdr) * 100).toFixed(2)) : null;
+                }
                 if (rates && rates.liveFx) {
                     if (rates.liveFx.usd && rates.liveFx.usd.price > 0) {
                         cache.usdIdr = Math.round(rates.liveFx.usd.price);
@@ -10495,8 +10533,35 @@ function readJsonRows(ss, name) {
         }
 
         async function fetchLiveFxPairWithChange(yfSym, gfPair) {
+            // Prioritas 1: Google Finance (angka sama dengan hasil pencarian Google)
+            if (gfPair) {
+                const gfUrl0 = `https://www.google.com/finance/quote/${encodeURIComponent(gfPair)}`;
+                const gfProxies0 = [
+                    ...(KF_PROXY ? [{ url: kfProxied(gfUrl0), wrapped: false }] : []),
+                    { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(gfUrl0)}`, wrapped: false },
+                    { url: `https://api.allorigins.win/get?url=${encodeURIComponent(gfUrl0)}`, wrapped: true }
+                ];
+                try {
+                    const gWin = await Promise.any(gfProxies0.map(async (item) => {
+                        const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 5000);
+                        if (!res.ok) throw new Error('bad');
+                        const html = item.wrapped ? (await res.json())?.contents : await res.text();
+                        if (!html || typeof html !== 'string') throw new Error('empty');
+                        const lastM = html.match(/data-last-price="([0-9.,]+)"/);
+                        const prevM = html.match(/data-previous-close="([0-9.,]+)"/);
+                        const pctM = html.match(/data-percent-change="(-?[0-9.,]+)"/);
+                        const price = lastM ? Number(lastM[1].replace(/,/g, '')) : 0;
+                        const prev = prevM ? Number(prevM[1].replace(/,/g, '')) : 0;
+                        if (!(price > 0)) throw new Error('zero');
+                        let pctVal = prev > 0 ? ((price - prev) / prev) * 100 : (pctM ? Number(pctM[1].replace(/,/g, '')) : null);
+                        return { price, changePct: (pctVal !== null && !Number.isNaN(pctVal)) ? Number(pctVal.toFixed(2)) : null };
+                    }));
+                    if (gWin && gWin.price > 0) return gWin;
+                } catch (_) {}
+            }
             const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=5d`;
             const proxies = [
+                ...(KF_PROXY ? [{ url: kfProxied(yfUrl), wrapped: false }] : []),
                 { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false },
                 { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl)}`, wrapped: true },
                 { url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false }
@@ -10735,6 +10800,7 @@ function readJsonRows(ss, name) {
                 } catch (e) {}
             }
             const proxies = [
+                ...(KF_PROXY ? [{ url: kfProxied('https://harga-emas.org/'), wrapped: false }] : []),
                 { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent('https://harga-emas.org/')}`, wrapped: false },
                 { url: `https://api.allorigins.win/get?url=${encodeURIComponent('https://harga-emas.org/')}`, wrapped: true }
             ];
@@ -12678,6 +12744,12 @@ ${contextStr}`;
                     ? 'text-[9px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 shrink-0'
                     : 'text-[9px] font-bold px-2 py-0.5 rounded-full bg-darkinput text-slate-400 border border-darkborder shrink-0';
             }
+            if (badge) {
+                const needRelogin = isLinked && !window._googleAccessToken;
+                badge.onclick = needRelogin ? () => { pullFromSheet(); } : null;
+                badge.style.cursor = needRelogin ? 'pointer' : '';
+                if (needRelogin) { try { ensureGoogleGsiLoaded().catch(() => {}); } catch (_) {} }
+            }
             if (isLinked) {
                 if (emailEl) emailEl.textContent = appState.googleUserEmail;
                 if (linkEl) linkEl.href = appState.googleSheetUrl || `https://docs.google.com/spreadsheets/d/${appState.googleSheetId}/edit`;
@@ -12743,6 +12815,40 @@ ${contextStr}`;
             saveState(true);
             showToast('Akun Google dilepas dari perangkat ini');
         }
+        // Token Google hanya disimpan di memori (hilang saat aplikasi dibuka ulang / lewat 1 jam).
+        // Fungsi ini meminta token baru untuk akun yang sudah terhubung. Harus dipanggil dari klik tombol.
+        function requestGoogleTokenInteractive() {
+            return new Promise(async (resolve) => {
+                const clientId = getEffectiveGoogleClientId();
+                if (!clientId) { resolve(''); return; }
+                try {
+                    await ensureGoogleGsiLoaded();
+                    const client = window.google.accounts.oauth2.initTokenClient({
+                        client_id: clientId,
+                        scope: GOOGLE_OAUTH_SCOPES,
+                        callback: (resp) => {
+                            if (resp && resp.access_token) {
+                                window._googleAccessToken = resp.access_token;
+                                try { renderGoogleSyncSettingsUi(); } catch (_) {}
+                                resolve(resp.access_token);
+                            } else {
+                                resolve('');
+                            }
+                        },
+                        error_callback: () => resolve('')
+                    });
+                    client.requestAccessToken({ prompt: '', hint: appState.googleUserEmail || undefined });
+                } catch (_) { resolve(''); }
+            });
+        }
+        async function ensureGoogleSessionForSync() {
+            if (!appState.googleSheetId || window._googleAccessToken) return true;
+            showToast('Sesi Google habis, masuk ulang...');
+            const tok = await requestGoogleTokenInteractive();
+            if (!tok) showToast('Masuk ulang Google gagal / dibatalkan');
+            return Boolean(tok);
+        }
+
         async function gFetchJson(url, token, options = {}) {
             const res = await fetchWithTimeout(url, {
                 ...options,
@@ -13069,8 +13175,9 @@ ${contextStr}`;
                 setupDebtAndEmptyAreaSwipe();
                 setupMobileBackHandler();
                 setupPullToRefresh();
-                setInterval(() => { if (!document.hidden) { try { loadHeroMarketInsight(true); } catch (_) {} } }, 90000);
+                setInterval(() => { if (!document.hidden) { try { loadHeroMarketInsight(true); } catch (_) {} } }, 60000);
                 document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { loadHeroMarketInsight(false); } catch (_) {} } });
+                window.addEventListener('online', () => { try { loadHeroMarketInsight(true); } catch (_) {} });
                 setHeaderSyncIndicator('ok');
                 if (!isLocked) checkOnboardingOnBoot();
                 else setTimeout(() => { checkOnboardingOnBoot(); }, 50);
