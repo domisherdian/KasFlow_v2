@@ -871,8 +871,109 @@
         body.theme-light #bnav-transactions.is-active { background-color: #0284c7 !important; color: #ffffff !important; }
         body.theme-light #bnav-cfmonthly.is-active { background-color: #d97706 !important; color: #ffffff !important; }
         </style>
+<style id="kf-uniform">
+/* skala huruf seragam: 10.5 / 11.5 / 12.5 / 13.5(text-xs) / 15.75(text-sm) / 18(base) */
+[class~="text-[8px]"],[class~="text-[8.5px]"],[class~="text-[9px]"],[class~="text-[9.5px]"]{font-size:10.5px !important}
+[class~="text-[10px]"],[class~="text-[10.5px]"]{font-size:11.5px !important}
+[class~="text-[11px]"],[class~="text-[11.5px]"]{font-size:12.5px !important}
+.kf-form-label{font-size:11px !important}
+.kf-form-input{font-size:13px !important}
+[id^="view-"] h3{font-size:15px !important;font-weight:800 !important;line-height:1.3 !important}
+</style>
+<style id="kfl-critical">
+#pin-lock-screen{--kfl-on:#04130d;position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:var(--kf-bg,#080d1a) !important;background-image:radial-gradient(120% 55% at 50% 0%,rgba(var(--kf-primary-rgb,52,211,153),.20),transparent 62%),radial-gradient(80% 40% at 100% 100%,rgba(56,189,248,.08),transparent 60%) !important;color:var(--kf-text,#f8fafc);-webkit-user-select:none;user-select:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body.theme-light #pin-lock-screen{--kfl-on:#fff}
+#pin-lock-screen.flex{display:flex !important}
+#pin-lock-screen.hidden,#pin-lock-screen .hidden{display:none !important}
+#pin-lock-screen .kfl-wrap{width:100%;max-width:300px;text-align:center}
+#pin-lock-screen .kfl-logo{position:relative;width:60px;height:60px;margin:0 auto 12px;border-radius:18px;background:linear-gradient(135deg,var(--kf-primary,#34d399),var(--kf-primary-dark,#10b981));display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(var(--kf-primary-rgb,52,211,153),.35)}
+#pin-lock-screen .kfl-logo i{position:absolute;font-size:26px;color:var(--kfl-on);transition:opacity .15s,transform .15s}
+#pin-lock-screen .kfl-logo svg{position:absolute;width:30px;height:30px;fill:none;stroke:var(--kfl-on);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#pin-lock-screen .kfl-check{opacity:0}
+#pin-lock-screen .kfl-check path{stroke-dasharray:1;stroke-dashoffset:1}
+#pin-lock-screen .kfl-logo::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--kf-primary,#34d399);opacity:0;pointer-events:none}
+#pin-lock-screen .kfl-title{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--kf-text,#f8fafc);line-height:1.1}
+#pin-lock-screen .kfl-sub{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--kf-primary,#34d399);margin-top:5px}
+#pin-lock-screen #pin-lock-hint{font-size:13px !important;font-weight:600 !important;margin-top:16px !important;min-height:19px;line-height:1.4;color:color-mix(in srgb,var(--kf-text,#f8fafc) 58%,transparent) !important}
+#pin-lock-screen #pin-lock-hint.text-rose-400{color:var(--kf-danger,#fb7185) !important}
+#pin-lock-screen #pin-lock-hint.text-amber-300{color:var(--kf-accent,#fbbf24) !important}
+#pin-lock-screen #pin-lock-hint.text-emerald-400{color:var(--kf-primary,#34d399) !important}
+#pin-dots{display:flex;justify-content:center;gap:14px;margin:14px 0 22px}
+#pin-dots span{width:13px !important;height:13px !important;border-radius:50%;border:2px solid color-mix(in srgb,var(--kf-text,#f8fafc) 32%,transparent) !important;background:transparent !important;transition:background .12s,border-color .12s,box-shadow .12s}
+#pin-dots span.bg-emerald-400{background:var(--kf-primary,#34d399) !important;border-color:var(--kf-primary,#34d399) !important;box-shadow:0 0 10px rgba(var(--kf-primary-rgb,52,211,153),.55)}
+#pin-lock-screen .kfl-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#pin-lock-screen .kfl-key{position:relative;height:54px;border-radius:16px;border:1px solid var(--kf-border,#22304f);background:var(--kf-card,#121a2f);color:var(--kf-text,#f8fafc);font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .1s,border-color .1s}
+body.theme-light #pin-lock-screen .kfl-key{box-shadow:0 1px 2px rgba(15,23,42,.07)}
+#pin-lock-screen .kfl-key:active{transform:scale(.93);background:var(--kf-primary,#34d399);border-color:var(--kf-primary,#34d399);color:var(--kfl-on)}
+#pin-lock-screen .kfl-key.bio{background:rgba(var(--kf-primary-rgb,52,211,153),.14);border-color:rgba(var(--kf-primary-rgb,52,211,153),.5);color:var(--kf-primary,#34d399)}
+#pin-lock-screen .kfl-key.bio i{font-size:22px !important}
+#pin-lock-screen .kfl-key.del{color:var(--kf-danger,#fb7185);font-size:18px}
+#pin-lock-screen.kfl-ok{pointer-events:none}
+#pin-lock-screen.kfl-ok #pin-dots span{background:var(--kf-primary,#34d399) !important;border-color:var(--kf-primary,#34d399) !important}
+#pin-lock-screen.kfl-err #pin-dots span.bg-emerald-400{background:var(--kf-danger,#fb7185) !important;border-color:var(--kf-danger,#fb7185) !important;box-shadow:0 0 10px rgba(var(--kf-danger-rgb,251,113,133),.55)}
+@media (prefers-reduced-motion:no-preference){
+@keyframes kflPop{0%{opacity:0;transform:scale(.6)}65%{transform:scale(1.08)}100%{opacity:1;transform:scale(1)}}
+@keyframes kflRise{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+@keyframes kflDot{0%{transform:scale(.5)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes kflRing{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
+@keyframes kflDraw{to{stroke-dashoffset:0}}
+@keyframes kflScan{0%{box-shadow:0 0 0 0 rgba(var(--kf-primary-rgb,52,211,153),.55)}100%{box-shadow:0 0 0 16px rgba(var(--kf-primary-rgb,52,211,153),0)}}
+@keyframes kflOut{to{opacity:0;transform:scale(1.07)}}
+#pin-lock-screen.flex .kfl-logo{animation:kflPop .5s cubic-bezier(.3,1.4,.5,1) backwards}
+#pin-lock-screen.flex .kfl-logo.animate-fab-pulse{animation:kflPop .5s cubic-bezier(.3,1.4,.5,1) backwards,kflScan 1.1s .5s ease-out infinite}
+#pin-lock-screen.flex .kfl-title,#pin-lock-screen.flex .kfl-sub,#pin-lock-screen.flex #pin-lock-hint,#pin-lock-screen.flex #pin-dots{animation:kflRise .45s cubic-bezier(.22,1,.36,1) backwards;animation-delay:.1s}
+#pin-lock-screen.flex .kfl-pad > *{animation:kflRise .45s cubic-bezier(.22,1,.36,1) backwards}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(1){animation-delay:0.21s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(2){animation-delay:0.24s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(3){animation-delay:0.27s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(4){animation-delay:0.30s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(5){animation-delay:0.33s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(6){animation-delay:0.36s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(7){animation-delay:0.39s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(8){animation-delay:0.42s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(9){animation-delay:0.45s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(10){animation-delay:0.48s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(11){animation-delay:0.51s}
+#pin-lock-screen.flex .kfl-pad > *:nth-child(12){animation-delay:0.54s}
+#pin-dots span.bg-emerald-400{animation:kflDot .22s ease-out}
+#pin-lock-screen .kfl-key.bio.scanning{animation:kflScan 1s ease-out infinite}
+#pin-lock-screen.kfl-ok .kfl-logo i{opacity:0;transform:scale(.6)}
+#pin-lock-screen.kfl-ok .kfl-check{opacity:1}
+#pin-lock-screen.kfl-ok .kfl-check path{animation:kflDraw .32s .12s ease-out forwards}
+#pin-lock-screen.kfl-ok .kfl-logo,#pin-lock-screen.kfl-ok .kfl-logo.animate-fab-pulse{animation:kflPop .4s cubic-bezier(.3,1.4,.5,1)}
+#pin-lock-screen.kfl-ok .kfl-logo::after{animation:kflRing .65s .1s ease-out}
+#pin-lock-screen.kfl-ok .kfl-pad,#pin-lock-screen.kfl-ok #pin-lock-hint{opacity:0;transform:translateY(10px);transition:opacity .22s,transform .22s}
+#pin-lock-screen.kfl-ok{animation:kflOut .32s .46s ease-in forwards}
+}
+</style>
 </head>
 <body class="theme-light font-sans antialiased h-full flex flex-col overflow-hidden">
+    <div id="pin-lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="KasFlow terkunci">
+        <div class="kfl-wrap">
+            <div id="pin-lock-badge" class="kfl-logo" aria-hidden="true"><i id="pin-lock-badge-icon" class="fa-solid fa-lock"></i><svg class="kfl-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg></div>
+            <div class="kfl-title">KasFlow</div>
+            <div class="kfl-sub">Terkunci</div>
+            <p id="pin-lock-hint" class="text-xs text-slate-400 mt-0.5">Masukkan PIN keamanan Anda</p>
+            <div id="pin-dots" aria-live="polite"></div>
+            <div class="kfl-pad">
+                <button type="button" onclick="pressPinKey('1')" class="kfl-key" aria-label="Angka 1">1</button>
+                <button type="button" onclick="pressPinKey('2')" class="kfl-key" aria-label="Angka 2">2</button>
+                <button type="button" onclick="pressPinKey('3')" class="kfl-key" aria-label="Angka 3">3</button>
+                <button type="button" onclick="pressPinKey('4')" class="kfl-key" aria-label="Angka 4">4</button>
+                <button type="button" onclick="pressPinKey('5')" class="kfl-key" aria-label="Angka 5">5</button>
+                <button type="button" onclick="pressPinKey('6')" class="kfl-key" aria-label="Angka 6">6</button>
+                <button type="button" onclick="pressPinKey('7')" class="kfl-key" aria-label="Angka 7">7</button>
+                <button type="button" onclick="pressPinKey('8')" class="kfl-key" aria-label="Angka 8">8</button>
+                <button type="button" onclick="pressPinKey('9')" class="kfl-key" aria-label="Angka 9">9</button>
+                <button type="button" id="btn-pin-biometric" onclick="unlockWithBiometric(true)" class="hidden kfl-key bio" aria-label="Buka dengan biometrik"><i id="pin-biometric-btn-icon" class="fa-solid fa-fingerprint"></i></button>
+                <div id="pin-bio-spacer"></div>
+                <button type="button" onclick="pressPinKey('0')" class="kfl-key" aria-label="Angka 0">0</button>
+                <button type="button" onclick="backspacePinKey()" class="kfl-key del" aria-label="Hapus satu angka">&#9003;</button>
+            </div>
+        </div>
+    </div>
+    <script>try{var __r=localStorage.getItem('kasflow_data_sheet_exact_v2');if(__r&&__r.indexOf('"pinEnabled":true')>-1&&__r.indexOf('"appPin":"')>-1&&__r.indexOf('"appPin":""')===-1){var __e=document.getElementById('pin-lock-screen');__e.classList.remove('hidden');__e.classList.add('flex');}}catch(_){}</script>
+
     <!-- Header Atas Kompak -->
     <header class="shrink-0 z-30 px-3 sm:px-4 py-2">
         <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
@@ -2650,32 +2751,6 @@
     </div>
 
     <!-- LAYAR KUNCI PIN KEAMANAN -->
-    <div id="pin-lock-screen" class="fixed inset-0 z-[100] bg-darkbg hidden flex-col items-center justify-center p-6 select-none transition-all duration-200">
-        <div class="w-full max-w-xs space-y-5 text-center">
-            <div id="pin-lock-badge" class="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-2xl transition-all duration-200"><i id="pin-lock-badge-icon" class="fa-solid fa-lock"></i></div>
-            <div>
-                <h2 class="text-base font-extrabold text-white">KasFlow Terkunci</h2>
-                <p id="pin-lock-hint" class="text-xs text-slate-400 mt-0.5">Masukkan PIN keamanan Anda</p>
-            </div>
-            <div id="pin-dots" class="flex items-center justify-center gap-3 py-1"></div>
-            <div class="grid grid-cols-3 gap-2.5 max-w-[240px] mx-auto">
-                <button type="button" onclick="pressPinKey('1')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">1</button>
-                <button type="button" onclick="pressPinKey('2')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">2</button>
-                <button type="button" onclick="pressPinKey('3')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">3</button>
-                <button type="button" onclick="pressPinKey('4')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">4</button>
-                <button type="button" onclick="pressPinKey('5')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">5</button>
-                <button type="button" onclick="pressPinKey('6')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">6</button>
-                <button type="button" onclick="pressPinKey('7')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">7</button>
-                <button type="button" onclick="pressPinKey('8')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">8</button>
-                <button type="button" onclick="pressPinKey('9')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">9</button>
-                <button type="button" id="btn-pin-biometric" onclick="unlockWithBiometric()" class="hidden animate-fab-pulse h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 active:scale-95 transition flex items-center justify-center" title="Buka dengan Biometrik"><i id="pin-biometric-btn-icon" class="fa-solid fa-fingerprint text-xl"></i></button>
-                <div id="pin-bio-spacer" class="h-12"></div>
-                <button type="button" onclick="pressPinKey('0')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">0</button>
-                <button type="button" onclick="backspacePinKey()" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-sm font-bold text-rose-400 active:scale-95 transition">⌫</button>
-            </div>
-        </div>
-    </div>
-
     <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[90] hidden max-w-[92vw] text-center px-4 py-2 rounded-full bg-slate-900 border border-emerald-400/60 text-white text-xs font-semibold shadow-2xl"></div>
 
     <script>
@@ -7292,10 +7367,15 @@ function readJsonRows(ss, name) {
             renderDashBudgetPaceAlert();
         }
 
+        // Isi dengan URL Cloudflare Worker Anda, mis. 'https://kf-proxy.namaanda.workers.dev/'. Kosong = pakai proxy publik.
+        const KF_PROXY = 'https://kasflow-ai.domisherdian.workers.dev/';
+        const kfProxied = (u) => `${KF_PROXY}?url=${encodeURIComponent(u)}`;
+
         async function fetchStockSnapshotWithChange(yfSym) {
             const cleanSym = yfSym === '^JKSE' ? 'IHSG' : yfSym.replace(/\.JK$/i, '').toUpperCase();
             const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=5d`;
             const proxies = [
+                ...(KF_PROXY ? [{ url: kfProxied(yfUrl), wrapped: false }] : []),
                 { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false },
                 { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl)}`, wrapped: true },
                 { url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false }
@@ -7335,6 +7415,7 @@ function readJsonRows(ss, name) {
                 const gfSym = yfSym === '^JKSE' ? 'COMPOSITE:IDX' : `${encodeURIComponent(cleanSym)}:IDX`;
                 const gfUrl = `https://www.google.com/finance/quote/${gfSym}`;
                 const gfProxies = [
+                    ...(KF_PROXY ? [{ url: kfProxied(gfUrl), wrapped: false }] : []),
                     { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(gfUrl)}`, wrapped: false },
                     { url: `https://api.allorigins.win/get?url=${encodeURIComponent(gfUrl)}`, wrapped: true }
                 ];
@@ -7535,9 +7616,12 @@ function readJsonRows(ss, name) {
             try {
                 const ratesPromise = fetchPublicMarketRates().catch(() => ({ goldPerGramIdr: 0, idrRates: null }));
                 const rssUrl = 'https://news.google.com/rss/search?q=IHSG+saham+Indonesia&hl=id&gl=ID&ceid=ID:id';
-                const newsPromise = fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`, { cache: 'no-store' }, 6500)
+                const newsViaWorker = KF_PROXY
+                    ? fetchWithTimeout(kfProxied(rssUrl), { cache: 'no-store' }, 6500).then(r => r.ok ? r.text() : null).then(t => t ? { contents: t } : null).catch(() => null)
+                    : Promise.resolve(null);
+                const newsPromise = newsViaWorker.then(res => res || fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`, { cache: 'no-store' }, 6500)
                     .then(r => r.ok ? r.json() : null)
-                    .catch(() => null);
+                    .catch(() => null));
 
                 const defaultSyms = userStocks.length > 0 ? [] : ['BBCA.JK', 'BBRI.JK', 'TLKM.JK'];
                 const targetSyms = ['^JKSE', ...new Set([...userStocks, ...defaultSyms])].slice(0, 10);
@@ -12473,23 +12557,20 @@ ${contextStr}`;
             }
         }
         function completePinUnlockAnimation() {
-            const el = document.getElementById('pin-lock-screen');
-            const badge = document.getElementById('pin-lock-badge');
-            const badgeIcon = document.getElementById('pin-lock-badge-icon');
-            if (badge) badge.classList.add('scale-110');
-            if (badgeIcon) badgeIcon.className = 'fa-solid fa-check';
             _enteredPin = '';
-            if (!el) return;
-            el.style.opacity = '0';
-            el.style.transform = 'scale(1.03)';
-            setTimeout(() => {
-                el.classList.add('hidden');
-                el.classList.remove('flex');
-                el.style.opacity = '';
-                el.style.transform = '';
-                if (badge) badge.classList.remove('scale-110');
-                if (badgeIcon) badgeIcon.className = 'fa-solid fa-lock';
-            }, 190);
+            const el = document.getElementById('pin-lock-screen');
+            if (!el || window._kflBusy) return;
+            const finish = () => {
+                el.classList.add('hidden'); el.classList.remove('flex', 'kfl-ok', 'kfl-err');
+                el.style.opacity = ''; el.style.transform = ''; window._kflBusy = false;
+                const bi = document.getElementById('pin-lock-badge-icon'); if (bi) bi.className = 'fa-solid fa-lock';
+                const h = document.getElementById('pin-lock-hint'); if (h) { h.textContent = 'Masukkan PIN keamanan Anda'; h.className = 'text-xs text-slate-400 mt-0.5'; }
+                const bb = document.getElementById('btn-pin-biometric'); if (bb) bb.classList.remove('scanning');
+            };
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
+            window._kflBusy = true; el.classList.add('kfl-ok');
+            try { navigator.vibrate && navigator.vibrate([12, 40, 18]); } catch (_) {}
+            setTimeout(finish, 800);
         }
         async function unlockWithBiometric(fromUserTap = false) {
             if (!appState.biometricEnabled) return;
@@ -12498,13 +12579,14 @@ ${contextStr}`;
             const badge = document.getElementById('pin-lock-badge');
             const badgeIcon = document.getElementById('pin-lock-badge-icon');
             if (badge) badge.classList.add('animate-fab-pulse');
+            const __bb = document.getElementById('btn-pin-biometric'); if (__bb) __bb.classList.add('scanning');
             if (badgeIcon) badgeIcon.className = `fa-solid ${meta.iconClass} animate-pulse`;
             if (hint) { hint.textContent = meta.scanningText; hint.className = 'text-xs text-emerald-400 mt-0.5 font-semibold'; }
             try {
                 const capBio = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.NativeBiometric;
                 if (capBio && appState.biometricCredId === 'native_cap') {
                     await capBio.verifyIdentity({ reason: 'Buka kunci KasFlow', title: `Verifikasi ${meta.label}` });
-                    if (badge) badge.classList.remove('animate-fab-pulse');
+                    if (badge) badge.classList.remove('animate-fab-pulse'); if (__bb) __bb.classList.remove('scanning');
                     completePinUnlockAnimation();
                     return;
                 }
@@ -12520,16 +12602,16 @@ ${contextStr}`;
                         }
                     });
                     if (assertion) {
-                        if (badge) badge.classList.remove('animate-fab-pulse');
+                        if (badge) badge.classList.remove('animate-fab-pulse'); if (__bb) __bb.classList.remove('scanning');
                         completePinUnlockAnimation();
                         return;
                     }
                 }
-                if (badge) badge.classList.remove('animate-fab-pulse');
+                if (badge) badge.classList.remove('animate-fab-pulse'); if (__bb) __bb.classList.remove('scanning');
                 if (badgeIcon) badgeIcon.className = `fa-solid ${meta.iconClass}`;
                 if (hint) { hint.textContent = meta.tapHint; hint.className = 'text-xs text-slate-400 mt-0.5'; }
             } catch (err) {
-                if (badge) badge.classList.remove('animate-fab-pulse');
+                if (badge) badge.classList.remove('animate-fab-pulse'); if (__bb) __bb.classList.remove('scanning');
                 if (badgeIcon) badgeIcon.className = `fa-solid ${meta.iconClass}`;
                 const needsTap = !fromUserTap && err && (err.name === 'NotAllowedError' || meta.isIos);
                 if (hint) {
@@ -12859,6 +12941,7 @@ ${contextStr}`;
                 } else {
                     const hint = document.getElementById('pin-lock-hint');
                     if (hint) { hint.textContent = 'PIN salah, coba lagi'; hint.className = 'text-xs text-rose-400 mt-0.5 font-semibold'; }
+                    { const lk = document.getElementById('pin-lock-screen'); if (lk) { lk.classList.add('kfl-err'); setTimeout(() => lk.classList.remove('kfl-err'), 450); } try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch (_) {} const dd = document.getElementById('pin-dots'); if (dd && dd.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) dd.animate([{ transform: 'translateX(-9px)' }, { transform: 'translateX(9px)' }, { transform: 'translateX(0)' }], { duration: 240 }); }
                     setTimeout(() => { _enteredPin = ''; renderPinDots(); }, 280);
                 }
             }
@@ -12965,6 +13048,8 @@ ${contextStr}`;
                 setupDebtAndEmptyAreaSwipe();
                 setupMobileBackHandler();
                 setupPullToRefresh();
+                setInterval(() => { if (!document.hidden) { try { loadHeroMarketInsight(true); } catch (_) {} } }, 90000);
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { loadHeroMarketInsight(false); } catch (_) {} } });
                 setHeaderSyncIndicator('ok');
                 if (!isLocked) checkOnboardingOnBoot();
                 else setTimeout(() => { checkOnboardingOnBoot(); }, 50);
