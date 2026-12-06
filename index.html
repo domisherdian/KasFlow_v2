@@ -2807,41 +2807,38 @@ body.theme-light #pin-lock-screen .kfl-key{box-shadow:0 1px 2px rgba(15,23,42,.0
     <!-- MODAL ASISTEN ANALISIS KEUANGAN AI -->
     <div id="ai-advisor-modal" onclick="if(event.target === this) closeAiAdvisorModal()" class="fixed inset-0 z-[60] bg-black/80 hidden items-center justify-center p-3.5 sm:p-4 transition-opacity duration-200">
         <div class="animate-modal-card bg-darkcard w-full sm:max-w-md rounded-3xl border border-purple-500/30 p-4 max-h-[90vh] flex flex-col gap-2.5">
-            <div class="flex items-center justify-between pb-2 border-b border-darkborder shrink-0">
+            <div class="flex items-start justify-between gap-2 pb-2 border-b border-darkborder shrink-0">
                 <div class="min-w-0">
                     <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
                         <i class="fa-solid fa-wand-magic-sparkles text-purple-300 text-xs"></i>
                         <span>Asisten Analisis Keuangan</span>
                     </h3>
-                    <p id="ai-advisor-mode-note" class="text-[10px] text-slate-400 mt-0.5 truncate">Analisis langsung dari data KasFlow Anda</p>
+                    <p id="ai-advisor-mode-note" class="text-[10px] text-slate-400 mt-0.5 leading-snug">Analisis langsung dari data KasFlow Anda</p>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                     <button type="button" onclick="clearAiAdvisorChat()" class="px-2 py-1 rounded-lg bg-darkinput border border-darkborder text-[10px] font-semibold text-slate-300 hover:text-white transition" title="Bersihkan riwayat chat">Bersihkan</button>
                     <button type="button" onclick="closeAiAdvisorModal()" class="p-1.5 rounded-lg bg-darkinput text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
-            <div id="ai-health-score-bar" class="bg-darkinput/75 border border-darkborder rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 shrink-0">
-                <div class="min-w-0">
-                    <span class="text-[10px] text-slate-400 block leading-tight">Skor Kesehatan Keuangan</span>
-                    <span id="ai-health-score-sub" class="text-[10px] text-slate-300 truncate block">Menghitung kondisi kas...</span>
-                </div>
+            <div id="ai-health-score-bar" class="bg-darkinput/75 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+                <span class="text-[11px] font-semibold text-slate-300 leading-tight">Skor Kesehatan Keuangan</span>
                 <span id="ai-health-score-badge" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/35 tabular-nums shrink-0">--/100</span>
             </div>
-            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap py-0.5 shrink-0">
-                <button type="button" onclick="askAiAdvisor('Analisis skor kesehatan keuangan saya bulan ini dan saran konkretnya')" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-semibold text-emerald-300 hover:border-emerald-400 transition">Skor Kesehatan</button>
-                <button type="button" onclick="askAiAdvisor('Pengeluaran terbesar ke mana dan bagaimana cara hematnya?')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Pengeluaran terbesar</button>
-                <button type="button" onclick="askAiAdvisor('Tagihan atau hutang mana yang sebaiknya diprioritaskan lunas duluan?')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Prioritas hutang</button>
-                <button type="button" onclick="askAiAdvisor('Buat simulasi urutan pelunasan hutang dan cicilan saya')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Simulasi lunas</button>
-                <button type="button" onclick="askAiAdvisor('Cek catatan harian, jadwal berulang, dan anggaran bulan ini')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Jadwal &amp; Catatan</button>
-                <button type="button" onclick="askAiAdvisor('Evaluasi portofolio investasi saya: mana yang layak hold, take profit, atau perlu rebalancing?')" class="shrink-0 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-[10px] font-semibold text-amber-300 hover:border-amber-400 transition">Saran Investasi</button>
-                <button type="button" onclick="askAiAdvisor('Berapa dana darurat ideal saya dan bagaimana strategi menabung dari sisa kas?')" class="shrink-0 px-2.5 py-1 rounded-full bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition">Strategi Tabungan</button>
-                <button type="button" onclick="prepareBulkMutationHint()" class="shrink-0 px-2.5 py-1 rounded-full bg-sky-500/15 border border-sky-500/35 text-[10px] font-semibold text-sky-300 hover:border-sky-400 transition">Impor Mutasi</button>
+            <div class="grid grid-cols-2 gap-1.5 py-0.5 shrink-0">
+                <button type="button" onclick="askAiAdvisor('Analisis skor kesehatan keuangan saya bulan ini dan saran konkretnya')" class="w-full px-2 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-[10px] font-semibold text-emerald-300 hover:border-emerald-400 transition text-center">Skor Kesehatan</button>
+                <button type="button" onclick="askAiAdvisor('Pengeluaran terbesar ke mana dan bagaimana cara hematnya?')" class="w-full px-2 py-1 rounded-xl bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition text-center">Pengeluaran Terbesar</button>
+                <button type="button" onclick="askAiAdvisor('Tagihan atau hutang mana yang sebaiknya diprioritaskan lunas duluan?')" class="w-full px-2 py-1 rounded-xl bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition text-center">Prioritas Hutang</button>
+                <button type="button" onclick="askAiAdvisor('Buat simulasi urutan pelunasan hutang dan cicilan saya')" class="w-full px-2 py-1 rounded-xl bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition text-center">Simulasi Lunas</button>
+                <button type="button" onclick="askAiAdvisor('Cek catatan harian, jadwal berulang, dan anggaran bulan ini')" class="w-full px-2 py-1 rounded-xl bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition text-center">Jadwal &amp; Catatan</button>
+                <button type="button" onclick="askAiAdvisor('Evaluasi portofolio investasi saya: mana yang layak hold, take profit, atau perlu rebalancing?')" class="w-full px-2 py-1 rounded-xl bg-amber-500/15 border border-amber-500/35 text-[10px] font-semibold text-amber-300 hover:border-amber-400 transition text-center">Saran Investasi</button>
+                <button type="button" onclick="askAiAdvisor('Berapa dana darurat ideal saya dan bagaimana strategi menabung dari sisa kas?')" class="w-full px-2 py-1 rounded-xl bg-darkinput border border-darkborder text-[10px] text-slate-200 hover:border-purple-400 transition text-center">Strategi Tabungan</button>
+                <button type="button" onclick="prepareBulkMutationHint()" class="w-full px-2 py-1 rounded-xl bg-sky-500/15 border border-sky-500/35 text-[10px] font-semibold text-sky-300 hover:border-sky-400 transition text-center">Impor Mutasi</button>
             </div>
             <div id="ai-advisor-output" class="flex-1 min-h-[150px] max-h-[42vh] overflow-y-auto bg-darkinput/50 border border-darkborder rounded-xl p-2.5 text-xs text-slate-200 leading-relaxed space-y-2.5">
                 <p class="text-slate-400 text-xs">Tanya apa saja, beri perintah (mis. <em>"catat kopi 25rb"</em>, <em>"set anggaran Makanan 1jt"</em>), atau tempel teks mutasi rekening beberapa baris sekaligus.</p>
             </div>
             <form onsubmit="event.preventDefault(); askAiAdvisor(document.getElementById('ai-advisor-input').value);" class="flex gap-1.5 items-end shrink-0">
-                <textarea id="ai-advisor-input" rows="1" placeholder="Tanya, perintah aksi, atau tempel mutasi..." class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none resize-none max-h-20" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAiAdvisor(this.value);}"></textarea>
+                <textarea id="ai-advisor-input" rows="1" placeholder="Tanya, perintah, atau tempel mutasi" class="flex-1 min-w-0 px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-purple-500 outline-none resize-none max-h-20" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();askAiAdvisor(this.value);}"></textarea>
                 <button type="submit" id="btn-ai-advisor-send" class="h-9 px-3.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold shrink-0 transition">Kirim</button>
             </form>
         </div>
@@ -12354,10 +12351,10 @@ function readJsonRows(ss, name) {
             const note = document.getElementById('ai-advisor-mode-note');
             if (note) {
                 note.textContent = getAiProxyEndpoint()
-                    ? 'Asisten AI Cloud Siap Pakai • aksi & riwayat chat aktif'
+                    ? 'AI Cloud Siap • aksi & riwayat aktif'
                     : (hasAnyAiKey()
-                        ? 'Mode AI Aktif • aksi & riwayat chat aktif'
-                        : 'Mode Pintar Bawaan (Offline & Siap Pakai)');
+                        ? 'Mode AI Aktif • aksi & riwayat aktif'
+                        : 'Mode Pintar Bawaan (Offline Siap)');
             }
             try {
                 refreshAiHealthScoreBar();
