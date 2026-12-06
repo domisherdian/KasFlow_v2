@@ -1,0 +1,23 @@
+{
+  "name": "KasFlow — Keuangan & Tagihan Pribadi",
+  "short_name": "KasFlow",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d1a",
+  "theme_color": "#edf2f8",
+  "icons": [
+    {
+      "src": "./kasflow-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./kasflow-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
