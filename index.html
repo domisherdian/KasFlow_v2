@@ -47,6 +47,7 @@
                                 .fa-eye{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E")}
         .fa-eye-slash{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24M1 1l22 22'/%3E%3C/svg%3E")}
         .fa-fingerprint{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4M14 13.12c0 2.38 0 6.38-1 8.88M17.29 21.02c.12-.6.43-2.3.5-3.02M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .131-5.354 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2M8.65 22c.21-.66.45-1.32.57-2M9 6.8a6 6 0 0 1 9 5.2v2'/%3E%3C/svg%3E")}
+        .fa-face-id{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3H5a2 2 0 00-2 2v3M16 3h3a2 2 0 012 2v3M8 21H5a2 2 0 01-2-2v-3M16 21h3a2 2 0 002-2v-3M9 9v2M15 9v2M12 9v4l-1 1M9 16a4.5 4.5 0 006 0'/%3E%3C/svg%3E")}
         .fa-lock{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0110 0v4'/%3E%3C/svg%3E")}
         .fa-file-csv{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z'/%3E%3Cpolyline points='14 2 14 8 20 8'/%3E%3Cpath d='M8 13h8M8 17h5'/%3E%3C/svg%3E")}
         .fa-piggy-bank{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 5c-1.5 0-2.8 1.4-3 2-3.5-1.5-11-.3-11 5 0 1.8 0 3 2 4.5V20h4v-2h3v2h4v-4c1-.5 1.7-1 2-2h2v-4h-2c0-1-.5-1.5-1-2V5zM16 11h.01'/%3E%3C/svg%3E")}
@@ -1691,7 +1692,7 @@
                     <div class="p-3 space-y-2">
                         <div class="flex items-center justify-between gap-2">
                             <div class="min-w-0">
-                                <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-lock text-emerald-400 text-[10px]"></i><span>Kunci PIN &amp; Sidik Jari</span></h3>
+                                <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-lock text-emerald-400 text-[10px]"></i><span id="setting-pin-heading">Kunci PIN &amp; Sidik Jari</span></h3>
                                 <p class="text-[10px] text-slate-400">Lindungi catatan dengan PIN 4–6 angka</p>
                             </div>
                             <label class="relative inline-flex items-center cursor-pointer shrink-0">
@@ -1706,7 +1707,7 @@
                             </div>
                             <div class="flex items-center justify-between gap-2 bg-darkinput/65 border border-darkborder rounded-xl px-2.5 py-1.5">
                                 <div class="min-w-0">
-                                    <p class="text-[10px] font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-fingerprint text-emerald-400 text-xs"></i><span>Sidik Jari</span></p>
+                                    <p class="text-[10px] font-bold text-white flex items-center gap-1.5"><i id="setting-bio-icon" class="fa-solid fa-fingerprint text-emerald-400 text-xs"></i><span id="setting-bio-title">Sidik Jari</span></p>
                                     <p id="setting-bio-status" class="text-[9px] text-slate-400 truncate">Buka kunci instan tanpa PIN</p>
                                 </div>
                                 <button type="button" id="btn-toggle-biometric" onclick="toggleBiometricLock()" class="px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold transition shrink-0">Aktifkan</button>
@@ -2667,7 +2668,7 @@
                 <button type="button" onclick="pressPinKey('7')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">7</button>
                 <button type="button" onclick="pressPinKey('8')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">8</button>
                 <button type="button" onclick="pressPinKey('9')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">9</button>
-                <button type="button" id="btn-pin-biometric" onclick="unlockWithBiometric()" class="hidden animate-fab-pulse h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 active:scale-95 transition flex items-center justify-center" title="Buka dengan Sidik Jari"><i class="fa-solid fa-fingerprint text-xl"></i></button>
+                <button type="button" id="btn-pin-biometric" onclick="unlockWithBiometric()" class="hidden animate-fab-pulse h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 active:scale-95 transition flex items-center justify-center" title="Buka dengan Biometrik"><i id="pin-biometric-btn-icon" class="fa-solid fa-fingerprint text-xl"></i></button>
                 <div id="pin-bio-spacer" class="h-12"></div>
                 <button type="button" onclick="pressPinKey('0')" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-base font-bold text-white active:scale-95 transition">0</button>
                 <button type="button" onclick="backspacePinKey()" class="h-12 rounded-2xl bg-darkcard border border-darkborder text-sm font-bold text-rose-400 active:scale-95 transition">⌫</button>
@@ -12165,59 +12166,94 @@ ${contextStr}`;
             for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
             return btoa(bin);
         }
+        function isIosDevice() {
+            const ua = navigator.userAgent || '';
+            return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        }
+        function getBiometricMeta() {
+            if (isIosDevice()) {
+                return {
+                    isIos: true,
+                    label: 'Face ID',
+                    lowerLabel: 'Face ID',
+                    iconClass: 'fa-face-id',
+                    scanningText: 'Memindai Face ID...',
+                    tapHint: 'Ketuk ikon Face ID untuk membuka',
+                    failText: 'Face ID gagal, silakan masukkan PIN'
+                };
+            }
+            return {
+                isIos: false,
+                label: 'Sidik Jari',
+                lowerLabel: 'sidik jari',
+                iconClass: 'fa-fingerprint',
+                scanningText: 'Memindai sidik jari...',
+                tapHint: 'Ketuk ikon sidik jari untuk membuka',
+                failText: 'Sidik jari gagal, silakan masukkan PIN'
+            };
+        }
         function renderBiometricSettingsUi() {
+            const meta = getBiometricMeta();
+            const heading = document.getElementById('setting-pin-heading');
+            const bioIcon = document.getElementById('setting-bio-icon');
+            const bioTitle = document.getElementById('setting-bio-title');
+            if (heading) heading.textContent = `Kunci PIN & ${meta.label}`;
+            if (bioIcon) bioIcon.className = `fa-solid ${meta.iconClass} text-emerald-400 text-xs`;
+            if (bioTitle) bioTitle.textContent = meta.label;
+
             const btn = document.getElementById('btn-toggle-biometric');
             const st = document.getElementById('setting-bio-status');
             if (!btn || !st) return;
             if (appState.biometricEnabled) {
                 btn.textContent = 'Nonaktifkan';
                 btn.className = 'px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/35 text-rose-300 hover:bg-rose-600 hover:text-white text-[10px] font-bold transition shrink-0';
-                st.textContent = 'Aktif • Ketuk ikon sidik jari saat buka kunci';
+                st.textContent = `Aktif • Ketuk ikon ${meta.lowerLabel} saat buka kunci`;
                 st.className = 'text-[9px] text-emerald-400 truncate';
             } else {
                 btn.textContent = 'Aktifkan';
                 btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[10px] font-bold transition shrink-0';
-                st.textContent = 'Buka kunci instan tanpa ketik PIN';
+                st.textContent = `Buka kunci instan dengan ${meta.label} tanpa ketik PIN`;
                 st.className = 'text-[9px] text-slate-400 truncate';
             }
         }
         async function toggleBiometricLock() {
+            const meta = getBiometricMeta();
             if (appState.biometricEnabled) {
                 appState.biometricEnabled = false;
                 appState.biometricCredId = '';
                 saveState(true);
-                showToast('Kunci sidik jari dinonaktifkan');
+                showToast(`Kunci ${meta.lowerLabel} dinonaktifkan`);
                 return;
             }
             if (!appState.pinEnabled || !appState.appPin) {
                 showToast('Simpan PIN keamanan terlebih dahulu sebagai cadangan');
                 return;
             }
-            // Prioritas 1: Native Capacitor Biometric (APK)
+            // Prioritas 1: Native Capacitor Biometric (APK / iOS Native)
             try {
                 const capBio = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.NativeBiometric;
                 if (capBio && typeof capBio.isAvailable === 'function') {
                     const avail = await capBio.isAvailable();
                     if (avail && avail.isAvailable) {
-                        await capBio.verifyIdentity({ reason: 'Aktifkan sidik jari KasFlow', title: 'Verifikasi Biometrik' });
+                        await capBio.verifyIdentity({ reason: `Aktifkan ${meta.label} KasFlow`, title: `Verifikasi ${meta.label}` });
                         appState.biometricEnabled = true;
                         appState.biometricCredId = 'native_cap';
                         saveState(true);
-                        showToast('Sidik jari native berhasil diaktifkan!');
+                        showToast(`${meta.label} native berhasil diaktifkan!`);
                         return;
                     }
                 }
             } catch (e) {}
 
-            // Prioritas 2: WebAuthn Platform Authenticator (PWA / HTTPS / Localhost)
+            // Prioritas 2: WebAuthn Platform Authenticator (PWA Android Sidik Jari & PWA iPhone Face ID / Touch ID)
             if (!window.PublicKeyCredential || !navigator.credentials || !window.isSecureContext) {
-                showToast('Sidik jari Web butuh HTTPS/APK; PIN tetap aktif menjaga aplikasi');
+                showToast(`${meta.label} Web butuh HTTPS/PWA; PIN tetap aktif menjaga aplikasi`);
                 return;
             }
             try {
                 const avail = await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable();
                 if (!avail) {
-                    showToast('Perangkat ini belum mengaktifkan biometrik layar');
+                    showToast(`Perangkat ini belum mengaktifkan ${meta.label}`);
                     return;
                 }
                 const challenge = new Uint8Array(32);
@@ -12230,7 +12266,7 @@ ${contextStr}`;
                         rp: { name: 'KasFlow' },
                         user: { id: userId, name: 'user@kasflow.local', displayName: 'Pengguna KasFlow' },
                         pubKeyCredParams: [{ alg: -7, type: 'public-key' }, { alg: -257, type: 'public-key' }],
-                        authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required' },
+                        authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'preferred', userVerification: 'required' },
                         timeout: 45000
                     }
                 });
@@ -12238,10 +12274,10 @@ ${contextStr}`;
                     appState.biometricEnabled = true;
                     appState.biometricCredId = bufToB64(cred.rawId);
                     saveState(true);
-                    showToast('Sidik jari berhasil diaktifkan!');
+                    showToast(`${meta.label} berhasil diaktifkan!`);
                 }
             } catch (err) {
-                showToast('Aktivasi sidik jari dibatalkan atau tidak didukung browser ini');
+                showToast(`Aktivasi ${meta.lowerLabel} dibatalkan atau tidak didukung browser ini`);
             }
         }
         function completePinUnlockAnimation() {
@@ -12263,18 +12299,19 @@ ${contextStr}`;
                 if (badgeIcon) badgeIcon.className = 'fa-solid fa-lock';
             }, 190);
         }
-        async function unlockWithBiometric() {
+        async function unlockWithBiometric(fromUserTap = false) {
             if (!appState.biometricEnabled) return;
+            const meta = getBiometricMeta();
             const hint = document.getElementById('pin-lock-hint');
             const badge = document.getElementById('pin-lock-badge');
             const badgeIcon = document.getElementById('pin-lock-badge-icon');
             if (badge) badge.classList.add('animate-fab-pulse');
-            if (badgeIcon) badgeIcon.className = 'fa-solid fa-fingerprint animate-pulse';
-            if (hint) { hint.textContent = 'Memindai sidik jari...'; hint.className = 'text-xs text-emerald-400 mt-0.5 font-semibold'; }
+            if (badgeIcon) badgeIcon.className = `fa-solid ${meta.iconClass} animate-pulse`;
+            if (hint) { hint.textContent = meta.scanningText; hint.className = 'text-xs text-emerald-400 mt-0.5 font-semibold'; }
             try {
                 const capBio = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.NativeBiometric;
                 if (capBio && appState.biometricCredId === 'native_cap') {
-                    await capBio.verifyIdentity({ reason: 'Buka kunci KasFlow', title: 'Verifikasi Sidik Jari' });
+                    await capBio.verifyIdentity({ reason: 'Buka kunci KasFlow', title: `Verifikasi ${meta.label}` });
                     if (badge) badge.classList.remove('animate-fab-pulse');
                     completePinUnlockAnimation();
                     return;
@@ -12297,12 +12334,16 @@ ${contextStr}`;
                     }
                 }
                 if (badge) badge.classList.remove('animate-fab-pulse');
-                if (badgeIcon) badgeIcon.className = 'fa-solid fa-lock';
-                if (hint) { hint.textContent = 'Masukkan PIN keamanan Anda'; hint.className = 'text-xs text-slate-400 mt-0.5'; }
+                if (badgeIcon) badgeIcon.className = `fa-solid ${meta.iconClass}`;
+                if (hint) { hint.textContent = meta.tapHint; hint.className = 'text-xs text-slate-400 mt-0.5'; }
             } catch (err) {
                 if (badge) badge.classList.remove('animate-fab-pulse');
-                if (badgeIcon) badgeIcon.className = 'fa-solid fa-lock';
-                if (hint) { hint.textContent = 'Sidik jari gagal, silakan masukkan PIN'; hint.className = 'text-xs text-amber-300 mt-0.5'; }
+                if (badgeIcon) badgeIcon.className = `fa-solid ${meta.iconClass}`;
+                const needsTap = !fromUserTap && err && (err.name === 'NotAllowedError' || meta.isIos);
+                if (hint) {
+                    hint.textContent = needsTap ? meta.tapHint : meta.failText;
+                    hint.className = needsTap ? 'text-xs text-emerald-400 mt-0.5 font-semibold' : 'text-xs text-amber-300 mt-0.5';
+                }
             }
         }
 
@@ -12575,18 +12616,25 @@ ${contextStr}`;
             if (!appState.pinEnabled || !appState.appPin) return;
             _enteredPin = '';
             renderPinDots();
+            const meta = getBiometricMeta();
             const bioBtn = document.getElementById('btn-pin-biometric');
+            const bioBtnIcon = document.getElementById('pin-biometric-btn-icon');
             const bioSpacer = document.getElementById('pin-bio-spacer');
             const badge = document.getElementById('pin-lock-badge');
             const badgeIcon = document.getElementById('pin-lock-badge-icon');
             const hint = document.getElementById('pin-lock-hint');
             const hasBio = Boolean(appState.biometricEnabled && appState.biometricCredId);
-            if (bioBtn) bioBtn.classList.toggle('hidden', !hasBio);
+            if (bioBtn) {
+                bioBtn.classList.toggle('hidden', !hasBio);
+                bioBtn.title = `Buka dengan ${meta.label}`;
+                bioBtn.setAttribute('onclick', 'unlockWithBiometric(true)');
+            }
+            if (bioBtnIcon) bioBtnIcon.className = `fa-solid ${meta.iconClass} text-xl`;
             if (bioSpacer) bioSpacer.classList.toggle('hidden', hasBio);
             if (badge) badge.classList.toggle('animate-fab-pulse', hasBio);
-            if (badgeIcon) badgeIcon.className = hasBio ? 'fa-solid fa-fingerprint animate-pulse' : 'fa-solid fa-lock';
+            if (badgeIcon) badgeIcon.className = hasBio ? `fa-solid ${meta.iconClass} animate-pulse` : 'fa-solid fa-lock';
             if (hint) {
-                hint.textContent = hasBio ? 'Memindai sidik jari...' : 'Masukkan PIN keamanan Anda';
+                hint.textContent = hasBio ? meta.scanningText : 'Masukkan PIN keamanan Anda';
                 hint.className = hasBio ? 'text-xs text-emerald-400 mt-0.5 font-semibold' : 'text-xs text-slate-400 mt-0.5';
             }
             const el = document.getElementById('pin-lock-screen');
@@ -12596,7 +12644,7 @@ ${contextStr}`;
                 el.classList.remove('hidden');
                 el.classList.add('flex');
             }
-            if (hasBio) requestAnimationFrame(() => { unlockWithBiometric(); });
+            if (hasBio) requestAnimationFrame(() => { unlockWithBiometric(false); });
         }
         window._bgLockedAt = 0;
         document.addEventListener('visibilitychange', () => {
