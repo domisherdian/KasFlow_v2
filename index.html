@@ -12149,7 +12149,7 @@ ${contextStr}`;
             if (bioSpacer) bioSpacer.classList.toggle('hidden', hasBio);
             const el = document.getElementById('pin-lock-screen');
             if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
-            if (hasBio) setTimeout(() => { unlockWithBiometric(); }, 180);
+            if (hasBio) unlockWithBiometric();
         }
         window._bgLockedAt = 0;
         document.addEventListener('visibilitychange', () => {
@@ -12261,29 +12261,39 @@ ${contextStr}`;
             if (window.__kasflowBooted) return;
             window.__kasflowBooted = true;
             applyTheme(appState.theme || 'dark');
-            applyPrivacyButtonUi();
-            syncHeaderHeight();
-            setTimeout(() => { try { autoCheckRemoteUpdate(); } catch (e) {} }, 1500);
-            document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { autoCheckRemoteUpdate(); } catch (e) {} } });
-            window.addEventListener('online', () => { try { autoCheckRemoteUpdate(); } catch (e) {} });
-            try { processRecurring(); } catch (e) { console.error(e); }
-            document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { processRecurring(); } catch (e) {} } });
-            window.addEventListener('resize', syncHeaderHeight);
-            window.addEventListener('load', syncHeaderHeight);
-            renderAll();
-            setupDebtAndEmptyAreaSwipe();
-            setupMobileBackHandler();
-            setupPullToRefresh();
-            setHeaderSyncIndicator('ok');
-            initPinLockScreen();
-            checkOnboardingOnBoot();
-            setTimeout(() => { try { checkDailyReminderNotification(); } catch (_) {} }, 1200);
+            const isLocked = Boolean(appState.pinEnabled && appState.appPin);
+            if (isLocked) initPinLockScreen();
 
-            setTimeout(() => {
-                if ('serviceWorker' in navigator) {
-                    navigator.serviceWorker.register('./sw.js').catch(() => {});
-                }
-            }, 120);
+            const finishBoot = () => {
+                applyPrivacyButtonUi();
+                syncHeaderHeight();
+                setTimeout(() => { try { autoCheckRemoteUpdate(); } catch (e) {} }, 1500);
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { autoCheckRemoteUpdate(); } catch (e) {} } });
+                window.addEventListener('online', () => { try { autoCheckRemoteUpdate(); } catch (e) {} });
+                try { processRecurring(); } catch (e) { console.error(e); }
+                document.addEventListener('visibilitychange', () => { if (!document.hidden) { try { processRecurring(); } catch (e) {} } });
+                window.addEventListener('resize', syncHeaderHeight);
+                window.addEventListener('load', syncHeaderHeight);
+                window._deferHiddenTabsOnBoot = true;
+                renderAll();
+                window._deferHiddenTabsOnBoot = false;
+                setupDebtAndEmptyAreaSwipe();
+                setupMobileBackHandler();
+                setupPullToRefresh();
+                setHeaderSyncIndicator('ok');
+                if (!isLocked) checkOnboardingOnBoot();
+                else setTimeout(() => { checkOnboardingOnBoot(); }, 50);
+                setTimeout(() => { try { checkDailyReminderNotification(); } catch (_) {} }, 1200);
+
+                setTimeout(() => {
+                    if ('serviceWorker' in navigator) {
+                        navigator.serviceWorker.register('./sw.js').catch(() => {});
+                    }
+                }, 120);
+            };
+
+            if (isLocked) setTimeout(finishBoot, 16);
+            else finishBoot();
         }
 
         if (document.readyState !== 'loading') {
