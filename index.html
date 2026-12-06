@@ -825,6 +825,9 @@
 
         /* Teks sidebar lebih jelas, tebal, dan kontras tinggi */
         #app-sidebar .side-btn {
+            font-size: 11px !important;
+            padding-top: 0.38rem !important;
+            padding-bottom: 0.38rem !important;
             font-weight: 600 !important;
         }
         #app-sidebar .side-btn.text-slate-400 {
@@ -841,7 +844,11 @@
         }
         #app-sidebar p.uppercase {
             color: #94a3b8 !important;
+            font-size: 9.5px !important;
             font-weight: 800 !important;
+        }
+        #app-sidebar > div > div > span.uppercase {
+            font-size: 11px !important;
         }
         body.theme-light #app-sidebar p.uppercase {
             color: #475569 !important;
@@ -7570,8 +7577,8 @@ function readJsonRows(ss, name) {
                     <div class="flex items-center gap-1.5 min-w-0">
                         <span class="text-xs leading-none shrink-0">${escapeHtml(p.icon || '⚡')}</span>
                         <div class="min-w-0">
-                            <p class="text-xs font-bold text-white truncate leading-tight">${escapeHtml(p.title)}</p>
-                            <p class="text-[10px] font-semibold text-emerald-400 tabular-nums leading-tight">${formatRpShort(p.amount)}</p>
+                            <p class="text-[11px] font-bold text-white truncate leading-tight">${escapeHtml(p.title)}</p>
+                            <p class="text-[9.5px] font-semibold text-emerald-400 tabular-nums leading-tight">${formatRpShort(p.amount)}</p>
                         </div>
                     </div>
                     <i class="fa-solid fa-plus text-[9px] text-slate-400 shrink-0"></i>
