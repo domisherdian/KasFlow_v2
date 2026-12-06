@@ -11028,11 +11028,18 @@ function readJsonRows(ss, name) {
                 } catch (e) {}
             }
             // Sumber utama: situs resmi Logam Mulia (Antam) - harga batangan 1 gram
-            try {
-                const lmHtml = await fetchHtmlViaProxies('https://www.logammulia.com/id/harga-emas-hari-ini', 7000);
-                const lmPrice = parseLogamMuliaOneGram(lmHtml);
-                if (lmPrice > 0) return lmPrice;
-            } catch (_) {}
+            const lmUrls = [
+                'https://logammulia.com/harga-hari-ini/emas',
+                'https://logammulia.com/harga-emas',
+                'https://www.logammulia.com/id/harga-emas-hari-ini'
+            ];
+            for (const lmUrl of lmUrls) {
+                try {
+                    const lmHtml = await fetchHtmlViaProxies(lmUrl, 7000);
+                    const lmPrice = parseLogamMuliaOneGram(lmHtml);
+                    if (lmPrice > 0) return lmPrice;
+                } catch (_) {}
+            }
             // Cadangan: tabel Antam/Pegadaian di harga-emas.org (jika formatnya masih tabel lama)
             try {
                 const home = await fetchHtmlViaProxies('https://harga-emas.org/');
@@ -11053,6 +11060,13 @@ function readJsonRows(ss, name) {
                 .replace(/<[^>]+>/g, ' ')
                 .replace(/&nbsp;/g, ' ')
                 .replace(/\s+/g, ' ');
+            // Pola 1: halaman "Harga Beli Emas Hari Ini" -> "Emas Fisik. Rp 2,540,000/gr"
+            const fisik = text.match(/Emas\s*Fisik\.?\s*Rp\.?\s*(\d{1,3}(?:[.,]\d{3}){2})\s*\/\s*gr/i);
+            if (fisik) {
+                const nf = Number(fisik[1].replace(/[.,]/g, ''));
+                if (nf >= 1000000 && nf <= 8000000) return nf;
+            }
+            // Pola 2: tabel batangan -> baris "1 gr | harga dasar"
             const re = /(?:^|[^0-9.,])1\s*(?:gr|gram)\b[^0-9]{0,15}(\d{1,3}(?:[.,]\d{3}){2})(?![\d.,])/gi;
             let m;
             while ((m = re.exec(text))) {
