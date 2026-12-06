@@ -908,6 +908,35 @@
             background-image: radial-gradient(90% 55% at 22% 0%, rgba(16, 185, 129, 0.14), transparent 62%), linear-gradient(155deg, #162942 0%, #162238 100%) !important;
             box-shadow: 0 8px 22px -12px rgba(2, 6, 23, 0.7) !important;
         }
+        body:not(.theme-light) #hero-daily-card button[onclick="openWalletModal()"] {
+            background-color: #153839 !important;
+            box-shadow: none !important;
+        }
+        body:not(.theme-light) #hero-daily-card .grid.grid-cols-3 > button {
+            background-color: #22334d !important;
+            box-shadow: none !important;
+        }
+        body:not(.theme-light) #hero-mini-calendar > button.bg-darkbg\/50 {
+            background-color: #22334d !important;
+            box-shadow: none !important;
+        }
+        body:not(.theme-light) #hero-minical-detail {
+            background-color: #1e2d44 !important;
+            box-shadow: none !important;
+        }
+        /* Konsistensi warna kartu ringkasan & kartu dalam di semua halaman (Dark Mode) */
+        body:not(.theme-light) [id^="view-"] .page-summary-card,
+        body:not(.theme-light) [id^="view-"] .page-section-card :is(div, button, a)[class*="bg-darkbg/"],
+        body:not(.theme-light) [id^="view-"] .page-section-card :is(div, button, a)[class*="bg-darkinput/"] {
+            background-color: #22334d !important;
+            box-shadow: none !important;
+        }
+        body:not(.theme-light) #quick-catat-row > button {
+            background-color: #22334d !important;
+        }
+        body:not(.theme-light) #dash-budget-pace-pill {
+            background-color: #1c2f47 !important;
+        }
         body:not(.theme-light) .animate-fab-pulse {
             animation: none !important;
             background: #0d9468 !important;
@@ -8845,7 +8874,7 @@ function readJsonRows(ss, name) {
         ];
         window._kfTipIdx = Math.floor(Math.random() * KF_FINANCE_TIPS.length);
         function renderFinanceTipMarquee(txtEl, tipStr) {
-            const safe = escapeHtml('Tips: ' + tipStr);
+            const safe = escapeHtml(tipStr);
             txtEl.style.animationName = 'none';
             txtEl.innerHTML = `<span>${safe}</span><span aria-hidden="true">${safe}</span>`;
             void txtEl.offsetWidth;
