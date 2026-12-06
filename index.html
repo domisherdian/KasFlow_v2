@@ -1536,7 +1536,7 @@
                         <p class="text-[10px] font-semibold text-slate-400 mb-1.5">+ Tambah Dompet Baru</p>
                         <div class="grid grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_auto] gap-1.5">
                             <input type="text" id="new-wallet-name" placeholder="Nama (BCA, GoPay)" class="min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                            <input type="number" id="new-wallet-balance" placeholder="Saldo (Rp)" class="min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <input type="text" inputmode="numeric" data-kf-num="int" id="new-wallet-balance" placeholder="Saldo (Rp)" class="min-w-0 px-2.5 py-1.5 text-xs rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                             <button onclick="addNewWallet()" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-600 hover:text-white text-xs font-semibold shrink-0 transition">+ Tambah</button>
                         </div>
                     </div>
@@ -1570,7 +1570,7 @@
                     <form onsubmit="saveMonthlyBudgetFromPage(event)" class="flex items-center gap-1.5">
                         <div class="relative flex-1 min-w-0">
                             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">Rp</span>
-                            <input type="number" inputmode="numeric" min="0" id="page-monthly-budget-input" placeholder="Contoh: 5000000 (0 = tanpa batas)" class="w-full pl-7 pr-2.5 py-1.5 text-xs font-bold rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <input type="text" inputmode="numeric" data-kf-num="int" id="page-monthly-budget-input" placeholder="Contoh: 5.000.000 (0 = tanpa batas)" class="w-full pl-7 pr-2.5 py-1.5 text-xs font-bold rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                         </div>
                         <button type="submit" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shrink-0 transition">Simpan</button>
                         <button type="button" onclick="clearMonthlyBudget()" class="px-2.5 py-1.5 rounded-lg bg-darkinput border border-darkborder text-slate-300 hover:text-rose-400 text-xs font-semibold shrink-0 transition" title="Hapus Batas Bulanan">Reset</button>
@@ -1929,7 +1929,7 @@
                     <label class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal Transaksi (Rp)</label>
                     <div class="flex items-center gap-1.5">
                         <span class="text-base font-extrabold text-slate-400">Rp</span>
-                        <input type="number" inputmode="numeric" id="tx-amount" required min="1" placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
+                        <input type="text" inputmode="numeric" data-kf-num="int" id="tx-amount" required placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
                     </div>
                 </div>
 
@@ -1984,7 +1984,7 @@
                     <label id="debt-amount-label" class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Nominal Tagihan</label>
                     <div class="flex items-center gap-1.5">
                         <span class="text-base font-extrabold text-slate-400">Rp</span>
-                        <input type="number" inputmode="numeric" id="debt-amount" required min="1" placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
+                        <input type="text" inputmode="numeric" data-kf-num="int" id="debt-amount" required placeholder="0" class="w-full bg-transparent text-xl font-extrabold text-white tabular-nums outline-none placeholder:text-slate-600">
                     </div>
                 </div>
                 <div>
@@ -2062,7 +2062,7 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nominal Transfer (Rp)</label>
-                        <input type="number" id="transfer-amount" required min="1" placeholder="100000" class="w-full px-2.5 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                        <input type="text" inputmode="numeric" data-kf-num="int" id="transfer-amount" required placeholder="100.000" class="w-full px-2.5 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                     </div>
                     <div>
                         <label class="block text-[10px] font-semibold text-slate-300 mb-1">Catatan (Opsional)</label>
@@ -2094,7 +2094,7 @@
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Saldo Asli di Rekening / Tunai Saat Ini (Rp)</label>
-                <input type="number" inputmode="numeric" id="rec-actual-balance" required oninput="updateReconcilePreview()" placeholder="Masukkan saldo sebenarnya..." class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-darkinput border border-emerald-500/40 text-white focus:border-emerald-500 outline-none">
+                <input type="text" inputmode="numeric" data-kf-num="int" id="rec-actual-balance" required oninput="updateReconcilePreview()" placeholder="Masukkan saldo sebenarnya..." class="w-full px-3 py-2 text-xs font-bold rounded-xl bg-darkinput border border-emerald-500/40 text-white focus:border-emerald-500 outline-none">
             </div>
             <div id="rec-diff-box" class="bg-darkinput/60 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between text-xs">
                 <span class="text-slate-400">Selisih Penyesuaian</span>
@@ -2142,7 +2142,7 @@
                     <label class="text-[10px] font-semibold text-slate-300">Estimasi Biaya (Opsional)</label>
                     <div class="relative">
                         <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">Rp</span>
-                        <input type="number" inputmode="numeric" min="0" id="note-inp-amount" placeholder="0" class="w-full bg-darkinput border border-darkborder rounded-xl pl-7 pr-2.5 py-1.5 text-xs font-bold text-white focus:border-emerald-500 outline-none">
+                        <input type="text" inputmode="numeric" data-kf-num="int" id="note-inp-amount" placeholder="0" class="w-full bg-darkinput border border-darkborder rounded-xl pl-7 pr-2.5 py-1.5 text-xs font-bold text-white focus:border-emerald-500 outline-none">
                     </div>
                 </div>
             </div>
@@ -2186,7 +2186,7 @@
                 <div class="flex items-center gap-1.5">
                     <div class="relative flex-1">
                         <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">Rp</span>
-                        <input type="number" inputmode="numeric" min="0" id="budget-modal-monthly-inp" placeholder="Tanpa batas bulanan" class="w-full bg-darkbg border border-darkborder rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-bold text-white focus:border-emerald-500 outline-none">
+                        <input type="text" inputmode="numeric" data-kf-num="int" id="budget-modal-monthly-inp" placeholder="Tanpa batas bulanan" class="w-full bg-darkbg border border-darkborder rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-bold text-white focus:border-emerald-500 outline-none">
                     </div>
                     <button type="button" onclick="const el=document.getElementById('budget-modal-monthly-inp');if(el)el.value='';" class="px-2 py-1.5 rounded-lg bg-darkbg border border-darkborder text-slate-400 hover:text-rose-400 text-[10px]" title="Hapus Batas Bulanan"><i class="fa-solid fa-xmark"></i></button>
                 </div>
@@ -2266,7 +2266,7 @@
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Target (Rp, kosongkan jika tanpa target)</label>
-                <input type="number" inputmode="numeric" id="sv-target" min="0" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                <input type="text" inputmode="numeric" data-kf-num="int" id="sv-target" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
             <input type="hidden" id="sv-id" value="">
             <div class="grid grid-cols-2 gap-2 pt-1">
@@ -2292,7 +2292,7 @@
             <input type="hidden" id="svm-id" value=""><input type="hidden" id="svm-mode" value="deposit">
             <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nominal (Rp)</label>
-                <input type="number" inputmode="numeric" id="svm-amount" required min="1" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                <input type="text" inputmode="numeric" data-kf-num="int" id="svm-amount" required placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1"><span id="svm-wallet-label">Ambil dari Dompet</span></label>
@@ -2352,7 +2352,7 @@
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Nominal (Rp)</label>
-                <input type="number" inputmode="numeric" id="rc-amount" required min="1" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                <input type="text" inputmode="numeric" data-kf-num="int" id="rc-amount" required placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
             <div>
                 <label class="block text-[10px] font-semibold text-slate-300 mb-1">Kategori</label>
@@ -2422,7 +2422,7 @@
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="block text-[10px] font-semibold text-slate-300 mb-1">Jumlah Unit</label>
-                    <input type="number" step="any" min="0.000001" id="inv-unit" required placeholder="10" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                    <input type="text" inputmode="decimal" data-kf-num="dec" id="inv-unit" required placeholder="10" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                 </div>
                 <div>
                     <label class="block text-[10px] font-semibold text-slate-300 mb-1">Satuan Unit</label>
@@ -2432,14 +2432,14 @@
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="block text-[10px] font-semibold text-slate-300 mb-1">Harga Beli / Unit (Rp)</label>
-                    <input type="number" step="any" min="0" id="inv-buy-price" required placeholder="100000" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                    <input type="text" inputmode="numeric" data-kf-num="int" id="inv-buy-price" required placeholder="100.000" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                 </div>
                 <div>
                     <div class="flex items-center justify-between mb-1">
                         <label class="block text-[10px] font-semibold text-slate-300">Harga Saat Ini / Unit (Rp)</label>
                         <button type="button" onclick="autoFetchSingleAssetPrice()" id="btn-inv-single-fetch" class="text-[9px] font-bold text-purple-300 hover:text-purple-200 flex items-center gap-1"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Cek Harga</span></button>
                     </div>
-                    <input type="number" step="any" min="0" id="inv-current-price" placeholder="Kosong = sama dg beli" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                    <input type="text" inputmode="numeric" data-kf-num="int" id="inv-current-price" placeholder="Kosong = sama dg beli" oninput="updateInvModalPreview()" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                 </div>
             </div>
             <div class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 flex items-center justify-between text-xs">
@@ -2490,14 +2490,14 @@
             </div>
             <div id="inv-act-unit-wrap">
                 <label id="inv-act-unit-label" class="block text-[10px] font-semibold text-slate-300 mb-1">Jumlah Unit</label>
-                <input type="number" step="any" min="0.000001" id="inv-act-unit" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                <input type="text" inputmode="decimal" data-kf-num="dec" id="inv-act-unit" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
             <div id="inv-act-price-wrap">
                 <div class="flex items-center justify-between mb-1">
                     <label id="inv-act-price-label" class="block text-[10px] font-semibold text-slate-300">Harga / Nominal (Rp)</label>
                     <button type="button" onclick="autoFetchActionAssetPrice()" id="btn-inv-act-fetch" class="text-[10px] font-bold text-purple-300 hover:text-purple-200 flex items-center gap-1"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Cek Harga Terkini</span></button>
                 </div>
-                <input type="number" step="any" min="0" id="inv-act-price" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                <input type="text" inputmode="numeric" data-kf-num="int" id="inv-act-price" oninput="updateInvActionPreview()" placeholder="0" class="w-full px-3 py-2 text-xs rounded-xl bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
             </div>
             <div id="inv-act-preview" class="bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 text-xs text-slate-300 flex items-center justify-between">
                 <span>Total:</span>
@@ -2624,11 +2624,11 @@
                 </div>
                 <div>
                     <label class="kf-form-label">Saldo Awal Saat Ini (Rp)</label>
-                    <input type="number" inputmode="numeric" id="ob-wallet-balance" min="0" placeholder="Contoh: 1500000" class="kf-form-input font-bold text-emerald-400">
+                    <input type="text" inputmode="numeric" data-kf-num="int" id="ob-wallet-balance" placeholder="Contoh: 1.500.000" class="kf-form-input font-bold text-emerald-400">
                 </div>
                 <div>
                     <label class="kf-form-label">Target Anggaran Belanja Bulan Ini (Opsional, Rp)</label>
-                    <input type="number" inputmode="numeric" id="ob-monthly-budget" min="0" placeholder="Kosongkan jika belum ingin dibatasi" class="kf-form-input">
+                    <input type="text" inputmode="numeric" data-kf-num="int" id="ob-monthly-budget" placeholder="Kosongkan jika belum ingin dibatasi" class="kf-form-input">
                 </div>
                 <label class="flex items-center justify-between gap-2 bg-darkinput/70 border border-darkborder rounded-xl px-3 py-2 cursor-pointer">
                     <div class="min-w-0">
@@ -3067,6 +3067,94 @@
         function isPrivacyActive() {
             return Boolean(typeof appState !== 'undefined' && appState && appState.privacyMode);
         }
+        function kfParseNum(val) {
+            if (typeof val === 'number') return Number.isFinite(val) ? val : 0;
+            const str = String(val ?? '').trim();
+            if (!str) return 0;
+            if (str.includes(',')) {
+                const n = Number(str.replace(/\./g, '').replace(',', '.'));
+                return Number.isFinite(n) ? n : 0;
+            }
+            const dotParts = str.split('.');
+            if (dotParts.length > 2) {
+                const n = Number(str.replace(/\./g, ''));
+                return Number.isFinite(n) ? n : 0;
+            }
+            if (dotParts.length === 2) {
+                const [intP, decP] = dotParts;
+                if (intP !== '0' && intP !== '' && decP.length === 3 && /^\d{3}$/.test(decP)) {
+                    const n = Number(intP + decP);
+                    return Number.isFinite(n) ? n : 0;
+                }
+            }
+            const n = Number(str);
+            return Number.isFinite(n) ? n : 0;
+        }
+
+        function kfFormatInputNum(val, allowDecimal = false) {
+            if (val === '' || val === null || val === undefined) return '';
+            if (typeof val === 'number') {
+                if (!Number.isFinite(val)) return '';
+                if (!allowDecimal) {
+                    return Math.round(val).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                }
+                const parts = String(val).split('.');
+                const intFormatted = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+                return parts[1] ? `${intFormatted},${parts[1]}` : intFormatted;
+            }
+            const str = String(val);
+            if (!allowDecimal) {
+                const digits = str.replace(/\D/g, '');
+                if (!digits) return '';
+                const clean = digits.replace(/^0+(?=\d)/, '');
+                return clean.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            }
+            let cleaned = str.replace(/[^0-9,]/g, '');
+            const commaIdx = cleaned.indexOf(',');
+            let intPart = commaIdx >= 0 ? cleaned.slice(0, commaIdx) : cleaned;
+            const decPart = commaIdx >= 0 ? cleaned.slice(commaIdx + 1).replace(/,/g, '') : '';
+            if (!intPart && commaIdx < 0) return '';
+            if (!intPart && commaIdx >= 0) intPart = '0';
+            intPart = intPart.replace(/^0+(?=\d)/, '');
+            const intFormatted = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+            return commaIdx >= 0 ? `${intFormatted},${decPart}` : intFormatted;
+        }
+
+        function kfSetNumInput(elOrId, val) {
+            const el = typeof elOrId === 'string' ? document.getElementById(elOrId) : elOrId;
+            if (!el) return;
+            if (val === '' || val === null || val === undefined) {
+                el.value = '';
+                return;
+            }
+            const allowDec = el.dataset && el.dataset.kfNum === 'dec';
+            el.value = kfFormatInputNum(val, allowDec);
+        }
+
+        document.addEventListener('input', function(e) {
+            const el = e.target;
+            if (!el || el.tagName !== 'INPUT' || !el.dataset || !el.dataset.kfNum) return;
+            const allowDec = el.dataset.kfNum === 'dec';
+            const raw = el.value;
+            const selStart = typeof el.selectionStart === 'number' ? el.selectionStart : raw.length;
+            let sigBefore = 0;
+            for (let i = 0; i < selStart; i++) {
+                const ch = raw[i];
+                if ((ch >= '0' && ch <= '9') || (allowDec && ch === ',')) sigBefore++;
+            }
+            const formatted = kfFormatInputNum(raw, allowDec);
+            if (formatted !== raw) {
+                el.value = formatted;
+                let newPos = 0, seen = 0;
+                while (newPos < formatted.length && seen < sigBefore) {
+                    const ch = formatted[newPos];
+                    if ((ch >= '0' && ch <= '9') || (allowDec && ch === ',')) seen++;
+                    newPos++;
+                }
+                try { el.setSelectionRange(newPos, newPos); } catch (_) {}
+            }
+        }, true);
+
         function formatRp(num) {
             if (isPrivacyActive()) return 'Rp *****';
             return 'Rp ' + Math.round(Number(num) || 0).toLocaleString('id-ID');
@@ -3481,7 +3569,7 @@
                 const balInp = document.getElementById('wallet-inp-' + w.id);
                 const dashCb = document.getElementById('wallet-dash-' + w.id);
                 if (nameInp && nameInp.value.trim()) w.name = nameInp.value.trim();
-                if (balInp) w.balance = Number(balInp.value) || 0;
+                if (balInp) w.balance = kfParseNum(balInp.value);
                 if (dashCb) w.showOnDashboard = Boolean(dashCb.checked);
             });
             saveState();
@@ -3492,7 +3580,7 @@
             const nameInp = document.getElementById('new-wallet-name');
             const balInp = document.getElementById('new-wallet-balance');
             const name = nameInp ? nameInp.value.trim() : '';
-            const balance = balInp ? (Number(balInp.value) || 0) : 0;
+            const balance = balInp ? kfParseNum(balInp.value) : 0;
             if (!name) { showToast('Masukkan nama dompet atau rekening'); return; }
             appState.wallets.push({ id: 'w_' + Date.now(), name, balance, showOnDashboard: true });
             if (nameInp) nameInp.value = '';
@@ -3724,13 +3812,13 @@
         function applyTxNominalHelper(mode, val) {
             const inp = document.getElementById('tx-amount');
             if (!inp) return;
-            const cur = Math.max(0, Math.round(Number(inp.value) || 0));
+            const cur = Math.max(0, Math.round(kfParseNum(inp.value)));
             if (mode === 'clear') {
                 inp.value = '';
             } else if (mode === 'mul') {
-                inp.value = cur > 0 ? String(cur * val) : String(val);
+                kfSetNumInput(inp, cur > 0 ? cur * val : val);
             } else if (mode === 'add') {
-                inp.value = String(cur + val);
+                kfSetNumInput(inp, cur + val);
             }
             try { inp.focus({ preventScroll: true }); } catch (_) {}
         }
@@ -3816,7 +3904,7 @@
             syncTxTypePills();
             document.getElementById('tx-paid').value = tx.paid ? 'true' : 'false'; syncTxPickerPills();
             document.getElementById('tx-title').value = tx.title;
-            document.getElementById('tx-amount').value = tx.amount;
+            kfSetNumInput('tx-amount', tx.amount);
             document.getElementById('tx-date').value = normalizeIsoDate(tx.date) || tx.date;
             document.getElementById('tx-wallet').value = tx.walletId;
             if (!appState.categories.includes(tx.category)) appState.categories.push(tx.category);
@@ -3835,7 +3923,7 @@
             document.getElementById('btn-submit-debt').textContent = isRec ? 'Perbarui Piutang' : 'Perbarui Hutang';
             document.getElementById('debt-category-type').value = d.category;
             document.getElementById('debt-name').value = d.name;
-            document.getElementById('debt-amount').value = d.amount;
+            kfSetNumInput('debt-amount', d.amount);
             document.getElementById('debt-due').value = normalizeIsoDate(d.dueDate);
             document.getElementById('debt-tenor').value = d.remainingMonths || 1;
             document.getElementById('debt-paid').value = d.paid ? 'true' : 'false';
@@ -4278,7 +4366,7 @@
                 switchModalMode('debt');
                 toggleDebtFields();
                 document.getElementById('debt-name').value = cleanTitle;
-                if (amount > 0) document.getElementById('debt-amount').value = amount;
+                if (amount > 0) kfSetNumInput('debt-amount', amount);
                 const dayMatch = lower.match(/(\d+)\s*hari/);
                 if (dayMatch) document.getElementById('debt-due').value = getRelativeDate(parseInt(dayMatch[1], 10));
                 const tenorMatch = lower.match(/(\d+)\s*(?:bln|bulan)/);
@@ -4288,7 +4376,7 @@
                 document.getElementById('tx-type').value = isIncome ? 'income' : 'expense';
                 syncTxTypePills();
                 document.getElementById('tx-title').value = cleanTitle;
-                if (amount > 0) document.getElementById('tx-amount').value = amount;
+                if (amount > 0) kfSetNumInput('tx-amount', amount);
                 document.getElementById('tx-category').value = matchCategoryByText(lower, isIncome);
                 document.getElementById('tx-wallet').value = matchWalletIdByText(lower); syncTxPickerPills();
             }
@@ -4400,7 +4488,7 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
                         document.getElementById('tx-type').value = it.type;
                         syncTxTypePills();
                         document.getElementById('tx-title').value = it.title;
-                        document.getElementById('tx-amount').value = it.amount;
+                        kfSetNumInput('tx-amount', it.amount);
                         document.getElementById('tx-category').value = it.category;
                         document.getElementById('tx-wallet').value = it.walletId; syncTxPickerPills();
                         document.getElementById('tx-date').value = it.date;
@@ -4447,7 +4535,7 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
             if (!title) title = 'Target Tabungan';
             title = title.charAt(0).toUpperCase() + title.slice(1);
             document.getElementById('sv-name').value = title;
-            if (amount > 0) document.getElementById('sv-target').value = amount;
+            if (amount > 0) kfSetNumInput('sv-target', amount);
             showToast('Form tabungan diisi otomatis!');
         }
 
@@ -4471,7 +4559,7 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
             document.getElementById('rc-title').value = title;
             document.getElementById('rc-type').value = isIncome ? 'income' : 'expense';
             document.getElementById('rc-day').value = day;
-            if (amount > 0) document.getElementById('rc-amount').value = amount;
+            if (amount > 0) kfSetNumInput('rc-amount', amount);
             document.getElementById('rc-category').value = matchCategoryByText(lower, isIncome);
             document.getElementById('rc-wallet').value = matchWalletIdByText(lower);
             showToast('Form transaksi berulang diisi otomatis!');
@@ -4514,10 +4602,10 @@ Balas HANYA JSON array: [{"title":"...","amount":12345,"type":"expense|income","
             document.getElementById('inv-name').value = name;
             if (tickerM) document.getElementById('inv-symbol').value = tickerM[1];
             else if (invType === 'Emas') document.getElementById('inv-symbol').value = 'XAU';
-            if (unitVal > 0) document.getElementById('inv-unit').value = unitVal;
+            if (unitVal > 0) kfSetNumInput('inv-unit', unitVal);
             if (priceVal > 0) {
-                document.getElementById('inv-buy-price').value = priceVal;
-                document.getElementById('inv-current-price').value = priceVal;
+                kfSetNumInput('inv-buy-price', priceVal);
+                kfSetNumInput('inv-current-price', priceVal);
             }
             if (matchedPlat) document.getElementById('inv-platform').value = matchedPlat;
             showToast('Form investasi diisi otomatis!');
@@ -4824,7 +4912,7 @@ Balas HANYA JSON object valid:
             document.getElementById('tx-type').value = 'expense';
             syncTxTypePills();
             document.getElementById('tx-title').value = String(d.merchant || (items[0]?.title) || 'Belanja Struk').trim();
-            document.getElementById('tx-amount').value = total;
+            kfSetNumInput('tx-amount', total);
             document.getElementById('tx-date').value = parsedDate;
             document.getElementById('tx-category').value = matchCategoryByText(d.category || d.merchant || '', false);
             document.getElementById('tx-wallet').value = walletId;
@@ -4861,7 +4949,7 @@ Balas HANYA JSON object valid:
                     result = await Tesseract.recognize(processedSrc, 'eng');
                 }
                 fillFormFromReceiptText(result.data.text || '');
-                if (!(Number(document.getElementById('tx-amount').value) > 0) && !useVision && (appState.geminiApiKey || getAiProxyEndpoint())) {
+                if (!(kfParseNum(document.getElementById('tx-amount').value) > 0) && !useVision && (appState.geminiApiKey || getAiProxyEndpoint())) {
                     statusEl.textContent = 'OCR lokal belum menemukan total, mencoba AI Vision...';
                     await analyzeReceiptWithGeminiVision(imageSource);
                 }
@@ -5022,7 +5110,7 @@ Balas HANYA JSON object valid:
             }
 
             if (detectedTotal > 0) {
-                document.getElementById('tx-amount').value = detectedTotal;
+                kfSetNumInput('tx-amount', detectedTotal);
                 showToast(lineItems.length >= 2
                     ? `Struk terbaca: ${lineItems.length} item (Total ${formatRp(detectedTotal)})`
                     : `Struk terbaca: ${merchantName} (${formatRp(detectedTotal)})`);
@@ -5057,7 +5145,7 @@ Balas HANYA JSON object valid:
             const type = document.getElementById('tx-type').value;
             const paid = document.getElementById('tx-paid').value === 'true';
             const title = document.getElementById('tx-title').value.trim();
-            const amount = Number(document.getElementById('tx-amount').value);
+            const amount = Math.round(kfParseNum(document.getElementById('tx-amount').value));
             const category = document.getElementById('tx-category').value;
             const date = normalizeIsoDate(document.getElementById('tx-date').value) || document.getElementById('tx-date').value;
             const walletId = document.getElementById('tx-wallet').value;
@@ -5151,7 +5239,7 @@ Balas HANYA JSON object valid:
             const category = document.getElementById('debt-category-type').value;
             const isReceivable = category === 'receivable';
             const name = document.getElementById('debt-name').value.trim();
-            const amount = Math.max(0, Number(document.getElementById('debt-amount').value) || 0);
+            const amount = Math.max(0, Math.round(kfParseNum(document.getElementById('debt-amount').value)));
             const rawDue = document.getElementById('debt-due').value;
             const dueDate = category === 'deferred' ? '' : (rawDue ? (normalizeIsoDate(rawDue) || rawDue) : '');
             const remainingMonths = (category === 'deferred' || isReceivable) ? 0 : (Math.max(1, Number(document.getElementById('debt-tenor').value) || 1));
@@ -6374,7 +6462,7 @@ function readJsonRows(ss, name) {
                         </div>
                         <div class="relative">
                             <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">Rp</span>
-                            <input type="number" id="wallet-inp-${w.id}" value="${w.balance}" class="w-full bg-darkbg border border-darkborder rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-bold text-emerald-400 focus:border-emerald-500 outline-none">
+                            <input type="text" inputmode="numeric" data-kf-num="int" id="wallet-inp-${w.id}" value="${kfFormatInputNum(w.balance)}" class="w-full bg-darkbg border border-darkborder rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-bold text-emerald-400 focus:border-emerald-500 outline-none">
                         </div>
                         <div class="flex items-center justify-between gap-2 pt-1 border-t border-darkborder/70">
                             <label class="flex items-center gap-1.5 cursor-pointer select-none">
@@ -7333,14 +7421,25 @@ function readJsonRows(ss, name) {
                     : `<span>📰 ${escapeHtml(n.title)}</span>`).join(' <span class="text-slate-500">•</span> ')
                 : `<span class="text-slate-300">📰 ${cache.loading ? 'Memuat berita saham...' : 'Pantau pergerakan saham & kurs terkini'}</span>`;
 
+            const fmtPctBadge = (pct) => {
+                if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return '';
+                const p = Number(pct);
+                const up = p >= 0;
+                return ` <span class="${up ? 'text-emerald-400' : 'text-rose-400'} font-bold tabular-nums">${up ? '▲' : '▼'}${Math.abs(p).toFixed(2)}%</span>`;
+            };
+            const usdPctHtml = fmtPctBadge(cache.usdPct);
+            const sgdPctHtml = fmtPctBadge(cache.sgdPct);
+            const eurPctHtml = fmtPctBadge(cache.eurPct);
+            const goldPctHtml = fmtPctBadge(cache.goldPct);
+
             const marqueeSegment = `
                 <span class="inline-flex items-center gap-2 tabular-nums">
                     <span class="text-emerald-400 font-bold">💱 Kurs:</span>
-                    <span>USD <strong class="text-white">${usdTxt}</strong></span>
+                    <span>USD <strong class="text-white">${usdTxt}</strong>${usdPctHtml}</span>
                     <span class="text-slate-500">•</span>
-                    <span>SGD <strong class="text-white">${sgdTxt}</strong></span>
+                    <span>SGD <strong class="text-white">${sgdTxt}</strong>${sgdPctHtml}</span>
                     <span class="text-slate-500">•</span>
-                    <span class="text-amber-300">Emas <strong>${formatRpShort(cache.goldIdr || 0)}/gr</strong></span>
+                    <span class="text-amber-300">Emas <strong>${formatRpShort(cache.goldIdr || 0)}/gr</strong>${goldPctHtml}</span>
                     <span class="text-slate-500">|</span>
                     <span class="text-sky-300 font-bold">📈 Saham:</span>
                     ${stockTickerText}${cryptoTickerText}
@@ -7360,13 +7459,13 @@ function readJsonRows(ss, name) {
             if (invBody) {
                 const kursSegment = `
                     <span class="inline-flex items-center gap-2 tabular-nums">
-                        <span>USD <strong class="text-white">${usdTxt}</strong></span>
+                        <span>USD <strong class="text-white">${usdTxt}</strong>${usdPctHtml}</span>
                         <span class="text-slate-500">•</span>
-                        <span>SGD <strong class="text-white">${sgdTxt}</strong></span>
+                        <span>SGD <strong class="text-white">${sgdTxt}</strong>${sgdPctHtml}</span>
                         <span class="text-slate-500">•</span>
-                        <span>EUR <strong class="text-white">${eurTxt}</strong></span>
+                        <span>EUR <strong class="text-white">${eurTxt}</strong>${eurPctHtml}</span>
                         <span class="text-slate-500">•</span>
-                        <span class="text-amber-300">Emas <strong>${goldTxt}</strong></span>
+                        <span class="text-amber-300">Emas <strong>${goldTxt}</strong>${goldPctHtml}</span>
                     </span>`;
                 const sahamSegment = `
                     <span class="inline-flex items-center gap-2 tabular-nums">
@@ -7411,7 +7510,7 @@ function readJsonRows(ss, name) {
             const assetsSig = [...userStocks, ...userCryptos].sort().join(',');
 
             const nowMs = Date.now();
-            if (!forceRefresh && cache.fetchedAt && cache.assetsSig === assetsSig && (nowMs - cache.fetchedAt < 180000)) {
+            if (!forceRefresh && cache.fetchedAt && cache.usdPct !== undefined && cache.assetsSig === assetsSig && (nowMs - cache.fetchedAt < 180000)) {
                 if (Array.isArray(cache.stocks) && cache.stocks.length) {
                     let synced = false;
                     (appState.investments || []).forEach(a => {
@@ -7445,12 +7544,27 @@ function readJsonRows(ss, name) {
                 const stocksPromise = Promise.allSettled(targetSyms.map(sym => fetchStockSnapshotWithChange(sym)));
 
                 const [rates, newsResp, stockResults] = await Promise.all([ratesPromise, newsPromise, stocksPromise]);
+                if (rates && rates.liveFx) {
+                    if (rates.liveFx.usd && rates.liveFx.usd.price > 0) {
+                        cache.usdIdr = Math.round(rates.liveFx.usd.price);
+                        cache.usdPct = rates.liveFx.usd.changePct;
+                    }
+                    if (rates.liveFx.sgd && rates.liveFx.sgd.price > 0) {
+                        cache.sgdIdr = Math.round(rates.liveFx.sgd.price);
+                        cache.sgdPct = rates.liveFx.sgd.changePct;
+                    }
+                    if (rates.liveFx.eur && rates.liveFx.eur.price > 0) {
+                        cache.eurIdr = Math.round(rates.liveFx.eur.price);
+                        cache.eurPct = rates.liveFx.eur.changePct;
+                    }
+                }
                 if (rates && rates.idrRates) {
-                    if (rates.idrRates.usd > 0) cache.usdIdr = Math.round(1 / rates.idrRates.usd);
-                    if (rates.idrRates.sgd > 0) cache.sgdIdr = Math.round(1 / rates.idrRates.sgd);
-                    if (rates.idrRates.eur > 0) cache.eurIdr = Math.round(1 / rates.idrRates.eur);
+                    if (!(rates.liveFx?.usd?.price > 0) && rates.idrRates.usd > 0) cache.usdIdr = Math.round(1 / rates.idrRates.usd);
+                    if (!(rates.liveFx?.sgd?.price > 0) && rates.idrRates.sgd > 0) cache.sgdIdr = Math.round(1 / rates.idrRates.sgd);
+                    if (!(rates.liveFx?.eur?.price > 0) && rates.idrRates.eur > 0) cache.eurIdr = Math.round(1 / rates.idrRates.eur);
                 }
                 if (rates && rates.goldPerGramIdr > 0) cache.goldIdr = rates.goldPerGramIdr;
+                if (rates && rates.goldChangePct !== null && rates.goldChangePct !== undefined) cache.goldPct = rates.goldChangePct;
 
                 // Update live crypto ticker & portfolio price if user holds Kripto
                 let cryptoPortfolioUpdated = false;
@@ -7628,7 +7742,7 @@ function readJsonRows(ss, name) {
                     <div class="grid grid-cols-[48px_1fr_1fr] gap-1.5">
                         <input type="text" id="qp-icon-${idx}" value="${escapeHtml(p.icon || '⚡')}" maxlength="4" class="px-2 py-1.5 text-center text-xs rounded-lg bg-darkbg border border-darkborder text-white outline-none">
                         <input type="text" id="qp-title-${idx}" value="${escapeHtml(p.title)}" required placeholder="Nama" class="px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-white outline-none">
-                        <input type="number" id="qp-amount-${idx}" value="${Number(p.amount) || 0}" required min="1" placeholder="Nominal" class="px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-emerald-400 font-bold outline-none">
+                        <input type="text" inputmode="numeric" data-kf-num="int" id="qp-amount-${idx}" value="${kfFormatInputNum(Number(p.amount) || 0)}" required placeholder="Nominal" class="px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-emerald-400 font-bold outline-none">
                     </div>
                     <select id="qp-cat-${idx}" class="w-full px-2.5 py-1.5 text-xs rounded-lg bg-darkbg border border-darkborder text-white outline-none">${catOpts(p.category)}</select>
                 </div>
@@ -7647,7 +7761,7 @@ function readJsonRows(ss, name) {
                 id: p.id || ('qp_' + idx),
                 icon: (document.getElementById('qp-icon-' + idx)?.value || '⚡').trim() || '⚡',
                 title: (document.getElementById('qp-title-' + idx)?.value || p.title).trim() || p.title,
-                amount: Math.max(1, Math.round(Number(document.getElementById('qp-amount-' + idx)?.value) || p.amount)),
+                amount: Math.max(1, Math.round(kfParseNum(document.getElementById('qp-amount-' + idx)?.value) || p.amount)),
                 category: document.getElementById('qp-cat-' + idx)?.value || appState.categories[0] || 'Lainnya'
             }));
             closeQuickPresetsModal();
@@ -7661,7 +7775,7 @@ function readJsonRows(ss, name) {
             document.getElementById('rec-wallet-id').value = w.id;
             document.getElementById('rec-wallet-name').textContent = w.name;
             document.getElementById('rec-app-balance').textContent = formatRp(w.balance);
-            document.getElementById('rec-actual-balance').value = w.balance;
+            kfSetNumInput('rec-actual-balance', w.balance);
             document.getElementById('rec-note').value = 'Penyesuaian Saldo';
             updateReconcilePreview();
             openMoveModalShell('reconcile-modal');
@@ -7682,7 +7796,7 @@ function readJsonRows(ss, name) {
                 diffEl.className = 'font-bold text-slate-400 tabular-nums';
                 return;
             }
-            const diff = Math.round((Number(raw) || 0) - appBal);
+            const diff = Math.round(kfParseNum(raw) - appBal);
             if (diff === 0) {
                 diffEl.textContent = 'Sudah Cocok (Rp 0)';
                 diffEl.className = 'font-bold text-emerald-400 tabular-nums';
@@ -7700,7 +7814,7 @@ function readJsonRows(ss, name) {
             const wid = document.getElementById('rec-wallet-id').value;
             const w = appState.wallets.find(item => item.id === wid);
             if (!w) return;
-            const actual = Math.round(Number(document.getElementById('rec-actual-balance').value) || 0);
+            const actual = Math.round(kfParseNum(document.getElementById('rec-actual-balance').value));
             const diff = actual - (Number(w.balance) || 0);
             if (diff === 0) {
                 closeReconcileModal();
@@ -7814,7 +7928,7 @@ function readJsonRows(ss, name) {
             }
             const fromId = document.getElementById('transfer-from-wallet').value;
             const toId = document.getElementById('transfer-to-wallet').value;
-            const amount = Math.round(Number(document.getElementById('transfer-amount').value) || 0);
+            const amount = Math.round(kfParseNum(document.getElementById('transfer-amount').value));
             const note = (document.getElementById('transfer-note').value || '').trim();
 
             if (!fromId || !toId || fromId === toId) {
@@ -8094,7 +8208,7 @@ function readJsonRows(ss, name) {
             if (!title) return;
             const tag = (document.getElementById('note-inp-tag')?.value || 'casual').trim();
             const date = (document.getElementById('note-inp-date')?.value || '').trim();
-            const estimatedAmount = Math.max(0, Math.round(Number(document.getElementById('note-inp-amount')?.value) || 0));
+            const estimatedAmount = Math.max(0, Math.round(kfParseNum(document.getElementById('note-inp-amount')?.value)));
             const detail = (document.getElementById('note-inp-detail')?.value || '').trim();
             const pinned = Boolean(document.getElementById('note-inp-pinned')?.checked);
 
@@ -8418,7 +8532,7 @@ function readJsonRows(ss, name) {
             }
             openBudgetModal();
             const mInp = document.getElementById('budget-modal-monthly-inp');
-            if (mInp && recGlobal > 0) mInp.value = recGlobal;
+            if (mInp && recGlobal > 0) kfSetNumInput(mInp, recGlobal);
             let filledCount = 0;
             document.querySelectorAll('.cat-budget-inp').forEach(el => {
                 const c = el.dataset.cat;
@@ -8504,7 +8618,7 @@ function readJsonRows(ss, name) {
             if (mSubEl) mSubEl.textContent = `Terpakai ${formatRpShort(monthSpent)} (${formatDashboardPeriodLabel()})`;
             if (cTotEl) cTotEl.textContent = formatRp(totalCatBudget);
             if (cCntEl) cCntEl.textContent = `${activeCatKeys.length} dari ${cats.length} kategori diatur`;
-            if (mInp && document.activeElement !== mInp) mInp.value = monthlyBudget > 0 ? monthlyBudget : '';
+            if (mInp && document.activeElement !== mInp) kfSetNumInput(mInp, monthlyBudget > 0 ? monthlyBudget : '');
             if (mPeriodLbl) mPeriodLbl.textContent = `Target maksimal pengeluaran • ${formatDashboardPeriodLabel()}`;
 
             if (monthlyBudget > 0) {
@@ -8537,7 +8651,7 @@ function readJsonRows(ss, name) {
         function saveMonthlyBudgetFromPage(e) {
             e.preventDefault();
             const inp = document.getElementById('page-monthly-budget-input');
-            const val = inp ? Math.max(0, Math.round(Number(inp.value) || 0)) : 0;
+            const val = inp ? Math.max(0, Math.round(kfParseNum(inp.value))) : 0;
             appState.monthlyBudget = val;
             saveState();
             showToast(val > 0 ? `Batas anggaran bulanan diatur ke ${formatRp(val)}` : 'Batas anggaran bulanan dihapus');
@@ -8561,7 +8675,7 @@ function readJsonRows(ss, name) {
             if (subEl) subEl.textContent = `${formatDashboardPeriodLabel()} • 0 atau kosong = tanpa batas`;
             const mLimit = Number(appState.monthlyBudget) || 0;
             const mSpent = getTotalSpentInPeriod(periodKey);
-            if (mInp) mInp.value = mLimit > 0 ? mLimit : '';
+            if (mInp) kfSetNumInput(mInp, mLimit > 0 ? mLimit : '');
             if (mSpentEl) {
                 const mPct = mLimit > 0 ? Math.round((mSpent / mLimit) * 100) : 0;
                 mSpentEl.textContent = `Terpakai: ${formatRp(mSpent)}${mLimit > 0 ? ` (${mPct}%)` : ''}`;
@@ -8583,7 +8697,7 @@ function readJsonRows(ss, name) {
                         <div class="flex items-center gap-1.5">
                             <div class="relative flex-1">
                                 <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400">Rp</span>
-                                <input type="number" inputmode="numeric" min="0" id="budget-inp-${idx}" data-cat="${escapeHtml(cat)}" value="${limit > 0 ? limit : ''}" oninput="updateBudgetModalTotal()" placeholder="Tanpa batas" class="w-full bg-darkbg border border-darkborder rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-bold text-white focus:border-emerald-500 outline-none">
+                                <input type="text" inputmode="numeric" data-kf-num="int" id="budget-inp-${idx}" data-cat="${escapeHtml(cat)}" value="${limit > 0 ? kfFormatInputNum(limit) : ''}" oninput="updateBudgetModalTotal()" placeholder="Tanpa batas" class="w-full bg-darkbg border border-darkborder rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-bold text-white focus:border-emerald-500 outline-none">
                             </div>
                             <button type="button" onclick="const el=document.getElementById('budget-inp-${idx}');if(el){el.value='';updateBudgetModalTotal();}" class="px-2 py-1.5 rounded-lg bg-darkbg border border-darkborder text-slate-400 hover:text-rose-400 text-[10px]" title="Hapus Batas"><i class="fa-solid fa-xmark"></i></button>
                         </div>
@@ -8611,7 +8725,7 @@ function readJsonRows(ss, name) {
             let total = 0;
             (appState.categories || []).forEach((_, idx) => {
                 const inp = document.getElementById('budget-inp-' + idx);
-                if (inp) total += Math.max(0, Math.round(Number(inp.value) || 0));
+                if (inp) total += Math.max(0, Math.round(kfParseNum(inp.value)));
             });
             totalEl.textContent = formatRp(total);
         }
@@ -8619,12 +8733,12 @@ function readJsonRows(ss, name) {
         function saveCategoryBudgets(e) {
             e.preventDefault();
             const mInp = document.getElementById('budget-modal-monthly-inp');
-            appState.monthlyBudget = mInp ? Math.max(0, Math.round(Number(mInp.value) || 0)) : 0;
+            appState.monthlyBudget = mInp ? Math.max(0, Math.round(kfParseNum(mInp.value))) : 0;
 
             const nextBudgets = {};
             (appState.categories || []).forEach((cat, idx) => {
                 const inp = document.getElementById('budget-inp-' + idx);
-                const val = inp ? Math.max(0, Math.round(Number(inp.value) || 0)) : 0;
+                const val = inp ? Math.max(0, Math.round(kfParseNum(inp.value))) : 0;
                 if (val > 0) nextBudgets[cat] = val;
             });
             appState.categoryBudgets = nextBudgets;
@@ -9257,7 +9371,7 @@ function readJsonRows(ss, name) {
             const g = id ? (appState.savings || []).find(x => x.id === id) : null;
             document.getElementById('sv-id').value = g ? g.id : '';
             document.getElementById('sv-name').value = g ? g.name : '';
-            document.getElementById('sv-target').value = g && g.target ? g.target : '';
+            kfSetNumInput('sv-target', g && g.target ? g.target : '');
             document.getElementById('savings-modal-title').textContent = g ? 'Edit Tabungan' : 'Target Tabungan Baru';
             document.getElementById('savings-modal-submit').textContent = g ? 'Perbarui' : 'Simpan';
             openMoveModalShell('savings-modal');
@@ -9268,7 +9382,7 @@ function readJsonRows(ss, name) {
             e.preventDefault();
             const id = document.getElementById('sv-id').value;
             const name = document.getElementById('sv-name').value.trim();
-            const target = Math.max(0, Number(document.getElementById('sv-target').value) || 0);
+            const target = Math.max(0, Math.round(kfParseNum(document.getElementById('sv-target').value)));
             if (!name) return;
             if (!Array.isArray(appState.savings)) appState.savings = [];
             if (id) {
@@ -9305,7 +9419,7 @@ function readJsonRows(ss, name) {
             const g = (appState.savings || []).find(x => x.id === document.getElementById('svm-id').value);
             if (!g) return;
             const mode = document.getElementById('svm-mode').value;
-            const amount = Math.round(Number(document.getElementById('svm-amount').value) || 0);
+            const amount = Math.round(kfParseNum(document.getElementById('svm-amount').value));
             const walletId = ensureWalletExists(document.getElementById('svm-wallet').value);
             const wallet = appState.wallets.find(w => w.id === walletId);
             if (amount <= 0 || !wallet) return;
@@ -9514,7 +9628,7 @@ function readJsonRows(ss, name) {
             document.getElementById('rc-freq').value = (r && r.freq === 'yearly') ? 'yearly' : 'monthly';
             document.getElementById('rc-month').value = (r && r.month) ? String(r.month) : String(new Date().getMonth() + 1);
             document.getElementById('rc-day').value = r ? r.day : '';
-            document.getElementById('rc-amount').value = r ? r.amount : '';
+            kfSetNumInput('rc-amount', r ? r.amount : '');
             document.getElementById('rc-paid').value = r && r.autoPaid === false ? 'false' : 'true';
             toggleRecurringFreqFields();
             const cats = appState.categories.slice();
@@ -9532,7 +9646,7 @@ function readJsonRows(ss, name) {
             e.preventDefault();
             const id = document.getElementById('rc-id').value;
             const title = document.getElementById('rc-title').value.trim();
-            const amount = Math.round(Number(document.getElementById('rc-amount').value) || 0);
+            const amount = Math.round(kfParseNum(document.getElementById('rc-amount').value));
             const freq = document.getElementById('rc-freq')?.value === 'yearly' ? 'yearly' : 'monthly';
             const month = Math.max(1, Math.min(12, Math.round(Number(document.getElementById('rc-month')?.value) || (new Date().getMonth() + 1))));
             const day = Math.max(1, Math.min(31, Math.round(Number(document.getElementById('rc-day').value) || 0)));
@@ -9651,10 +9765,10 @@ function readJsonRows(ss, name) {
         }
 
         function updateInvModalPreview() {
-            const u = Math.max(0, Number(document.getElementById('inv-unit').value) || 0);
+            const u = Math.max(0, kfParseNum(document.getElementById('inv-unit').value));
             const rawCp = document.getElementById('inv-current-price').value.trim();
-            const bp = Math.max(0, Number(document.getElementById('inv-buy-price').value) || 0);
-            const cp = rawCp === '' ? bp : Math.max(0, Number(rawCp) || 0);
+            const bp = Math.max(0, Math.round(kfParseNum(document.getElementById('inv-buy-price').value)));
+            const cp = rawCp === '' ? bp : Math.max(0, Math.round(kfParseNum(rawCp)));
             const el = document.getElementById('inv-modal-preview');
             if (el) el.textContent = formatRp(u * cp);
         }
@@ -9666,10 +9780,10 @@ function readJsonRows(ss, name) {
             document.getElementById('inv-symbol').value = a ? (a.symbol || '') : '';
             document.getElementById('inv-type').value = a ? (a.assetType || 'Saham') : 'Saham';
             document.getElementById('inv-platform').value = a ? (a.platform || '') : '';
-            document.getElementById('inv-unit').value = a ? a.unit : '';
+            kfSetNumInput('inv-unit', a ? a.unit : '');
             document.getElementById('inv-unit-label').value = a ? (a.unitLabel || 'unit') : (INV_UNIT_DEFAULTS['Saham'] || 'lembar');
-            document.getElementById('inv-buy-price').value = a ? a.buyPrice : '';
-            document.getElementById('inv-current-price').value = a ? a.currentPrice : '';
+            kfSetNumInput('inv-buy-price', a ? a.buyPrice : '');
+            kfSetNumInput('inv-current-price', a ? a.currentPrice : '');
             document.getElementById('inv-buy-date').value = a ? (normalizeIsoDate(a.buyDate) || localIso(new Date())) : localIso(new Date());
             document.getElementById('inv-notes').value = a ? (a.notes || '') : '';
             document.getElementById('inv-modal-title').textContent = a ? 'Edit Investasi / Aset' : 'Tambah Investasi / Aset';
@@ -9696,11 +9810,11 @@ function readJsonRows(ss, name) {
             const symbol = document.getElementById('inv-symbol').value.trim().toUpperCase();
             const assetType = document.getElementById('inv-type').value;
             const platform = document.getElementById('inv-platform').value.trim();
-            const unit = Math.max(0, Number(document.getElementById('inv-unit').value) || 0);
+            const unit = Math.max(0, kfParseNum(document.getElementById('inv-unit').value));
             const unitLabel = document.getElementById('inv-unit-label').value.trim() || 'unit';
-            const buyPrice = Math.max(0, Number(document.getElementById('inv-buy-price').value) || 0);
+            const buyPrice = Math.max(0, Math.round(kfParseNum(document.getElementById('inv-buy-price').value)));
             const rawCurrent = document.getElementById('inv-current-price').value.trim();
-            const currentPrice = rawCurrent === '' ? buyPrice : Math.max(0, Number(rawCurrent) || 0);
+            const currentPrice = rawCurrent === '' ? buyPrice : Math.max(0, Math.round(kfParseNum(rawCurrent)));
             const buyDate = normalizeIsoDate(document.getElementById('inv-buy-date').value) || localIso(new Date());
             const notes = document.getElementById('inv-notes').value.trim();
             if (!name || unit <= 0) return;
@@ -9792,7 +9906,7 @@ function readJsonRows(ss, name) {
                 document.getElementById('inv-act-submit').textContent = 'Catat Pembelian';
                 unitWrap.classList.remove('hidden');
                 unitInp.required = true; unitInp.value = '';
-                priceInp.value = a.currentPrice || a.buyPrice || '';
+                kfSetNumInput(priceInp, a.currentPrice || a.buyPrice || '');
                 walletBox.classList.remove('hidden');
                 syncCb.checked = true; walletSel.classList.remove('hidden');
                 previewBox.classList.remove('hidden');
@@ -9804,8 +9918,8 @@ function readJsonRows(ss, name) {
                 document.getElementById('inv-act-wallet-check-label').textContent = 'Masukkan hasil jual ke saldo dompet';
                 document.getElementById('inv-act-submit').textContent = 'Jual Aset';
                 unitWrap.classList.remove('hidden');
-                unitInp.required = true; unitInp.value = a.unit;
-                priceInp.value = a.currentPrice || a.buyPrice || '';
+                unitInp.required = true; kfSetNumInput(unitInp, a.unit);
+                kfSetNumInput(priceInp, a.currentPrice || a.buyPrice || '');
                 walletBox.classList.remove('hidden');
                 syncCb.checked = true; walletSel.classList.remove('hidden');
                 previewBox.classList.remove('hidden');
@@ -9815,8 +9929,8 @@ function readJsonRows(ss, name) {
                 document.getElementById('inv-act-price-label').textContent = `Harga Pasar Terbaru per ${a.unitLabel} (Rp)`;
                 document.getElementById('inv-act-submit').textContent = 'Perbarui Harga';
                 unitWrap.classList.add('hidden');
-                unitInp.required = false; unitInp.value = a.unit;
-                priceInp.value = a.currentPrice || a.buyPrice || '';
+                unitInp.required = false; kfSetNumInput(unitInp, a.unit);
+                kfSetNumInput(priceInp, a.currentPrice || a.buyPrice || '');
                 walletBox.classList.add('hidden');
                 previewBox.classList.remove('hidden');
             } else if (mode === 'yield') {
@@ -9841,8 +9955,8 @@ function readJsonRows(ss, name) {
         function updateInvActionPreview() {
             const mode = document.getElementById('inv-act-mode').value;
             const a = (appState.investments || []).find(x => x.id === document.getElementById('inv-act-id').value);
-            const u = Math.max(0, Number(document.getElementById('inv-act-unit').value) || 0);
-            const p = Math.max(0, Number(document.getElementById('inv-act-price').value) || 0);
+            const u = Math.max(0, kfParseNum(document.getElementById('inv-act-unit').value));
+            const p = Math.max(0, Math.round(kfParseNum(document.getElementById('inv-act-price').value)));
             const totalEl = document.getElementById('inv-act-total');
             if (!totalEl || !a) return;
             if (mode === 'revalue') {
@@ -9862,8 +9976,8 @@ function readJsonRows(ss, name) {
             const mode = document.getElementById('inv-act-mode').value;
             const a = (appState.investments || []).find(x => x.id === id);
             if (!a) return;
-            const unit = Math.max(0, Number(document.getElementById('inv-act-unit').value) || 0);
-            const price = Math.max(0, Number(document.getElementById('inv-act-price').value) || 0);
+            const unit = Math.max(0, kfParseNum(document.getElementById('inv-act-unit').value));
+            const price = Math.max(0, Math.round(kfParseNum(document.getElementById('inv-act-price').value)));
             const syncWallet = document.getElementById('inv-act-sync-wallet').checked;
             const walletId = ensureWalletExists(document.getElementById('inv-act-wallet').value);
             const note = document.getElementById('inv-act-note').value.trim();
@@ -10147,10 +10261,10 @@ function readJsonRows(ss, name) {
                                     const share = totalValue > 0 ? Math.round((row.val / totalValue) * 100) : 0;
                                     const meta = INV_TYPE_BADGES[row.name] || INV_TYPE_BADGES['Aset Lainnya'];
                                     return `<div class="space-y-0.5">
-                                        <div class="flex items-center justify-between gap-2 text-xs">
+                                        <div class="flex items-center justify-between gap-2 text-[10px]">
                                             <div class="flex items-center gap-1.5 min-w-0">
                                                 <span class="w-2 h-2 rounded-full shrink-0" style="background-color:${meta.hex};"></span>
-                                                <span class="text-slate-200 truncate">${escapeHtml(row.name)}</span>
+                                                <span class="text-slate-200 font-semibold truncate">${escapeHtml(row.name)}</span>
                                                 <span class="text-[9px] text-slate-400 tabular-nums">${share}%</span>
                                             </div>
                                             <span class="font-bold text-white tabular-nums shrink-0">${formatRp(row.val)}</span>
@@ -10275,10 +10389,72 @@ function readJsonRows(ss, name) {
             showToast('Gemini API Key dihapus dari perangkat');
         }
 
+        async function fetchLiveFxPairWithChange(yfSym, gfPair) {
+            const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=5d`;
+            const proxies = [
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl)}`, wrapped: true },
+                { url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false }
+            ];
+            try {
+                const win = await Promise.any(proxies.map(async (item) => {
+                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 4200);
+                    if (!res.ok) throw new Error('bad');
+                    let data = await res.json();
+                    if (item.wrapped && data && typeof data.contents === 'string') data = JSON.parse(data.contents);
+                    const r0 = data?.chart?.result?.[0];
+                    const meta = r0?.meta;
+                    const price = Number(meta?.regularMarketPrice || 0);
+                    if (!(price > 0)) throw new Error('zero');
+                    const closes = (r0?.indicators?.quote?.[0]?.close || []).filter(v => typeof v === 'number' && !Number.isNaN(v) && v > 0);
+                    let prevFromCloses = 0;
+                    if (closes.length >= 2) {
+                        const lastC = closes[closes.length - 1];
+                        prevFromCloses = Math.abs(lastC - price) / price < 0.0008 ? closes[closes.length - 2] : lastC;
+                    } else if (closes.length === 1) {
+                        prevFromCloses = closes[0];
+                    }
+                    const prev = Number(meta?.regularMarketPreviousClose || meta?.previousClose || prevFromCloses || meta?.chartPreviousClose || price);
+                    const pct = prev > 0 ? ((price - prev) / prev) * 100 : 0;
+                    return { price, changePct: Number(pct.toFixed(2)) };
+                }));
+                if (win && win.price > 0) return win;
+            } catch (_) {}
+            if (gfPair) {
+                const gfUrl = `https://www.google.com/finance/quote/${encodeURIComponent(gfPair)}`;
+                const gfProxies = [
+                    { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(gfUrl)}`, wrapped: false },
+                    { url: `https://api.allorigins.win/get?url=${encodeURIComponent(gfUrl)}`, wrapped: true }
+                ];
+                for (const item of gfProxies) {
+                    try {
+                        const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 5500);
+                        if (!res.ok) continue;
+                        const html = item.wrapped ? (await res.json())?.contents : await res.text();
+                        if (!html || typeof html !== 'string') continue;
+                        const lastM = html.match(/data-last-price="([0-9.,]+)"/);
+                        const prevM = html.match(/data-previous-close="([0-9.,]+)"/);
+                        const pctM = html.match(/data-percent-change="(-?[0-9.,]+)"/);
+                        const price = lastM ? Number(lastM[1].replace(/,/g, '')) : 0;
+                        const prev = prevM ? Number(prevM[1].replace(/,/g, '')) : 0;
+                        if (price > 0) {
+                            let pctVal = pctM ? Number(pctM[1].replace(/,/g, '')) : (prev > 0 ? ((price - prev) / prev) * 100 : null);
+                            return { price, changePct: (pctVal !== null && !Number.isNaN(pctVal)) ? Number(pctVal.toFixed(2)) : null };
+                        }
+                    } catch (_) {}
+                }
+            }
+            return null;
+        }
+
         async function fetchPublicMarketRates() {
-            const [xauRes, idrRes] = await Promise.allSettled([
+            const [xauRes, idrRes, usdLive, sgdLive, eurLive, goldLive] = await Promise.allSettled([
                 fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/xau.json', {}, 9000),
-                fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/idr.json', {}, 9000)
+                fetchWithTimeout('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/idr.json', {}, 9000),
+                fetchLiveFxPairWithChange('USDIDR=X', 'USD-IDR'),
+                fetchLiveFxPairWithChange('SGDIDR=X', 'SGD-IDR'),
+                fetchLiveFxPairWithChange('EURIDR=X', 'EUR-IDR'),
+                fetchLiveFxPairWithChange('GC=F', '')
             ]);
             let goldPerGramIdr = 0;
             if (xauRes.status === 'fulfilled' && xauRes.value.ok) {
@@ -10291,7 +10467,23 @@ function readJsonRows(ss, name) {
                 const idrData = await idrRes.value.json();
                 if (idrData && idrData.idr) idrRates = idrData.idr;
             }
-            return { goldPerGramIdr, idrRates };
+            const liveFx = {};
+            if (usdLive.status === 'fulfilled' && usdLive.value) liveFx.usd = usdLive.value;
+            if (sgdLive.status === 'fulfilled' && sgdLive.value) liveFx.sgd = sgdLive.value;
+            if (eurLive.status === 'fulfilled' && eurLive.value) liveFx.eur = eurLive.value;
+            if (liveFx.usd && liveFx.usd.price > 0) {
+                if (!idrRates) idrRates = {};
+                idrRates.usd = 1 / liveFx.usd.price;
+            }
+            if (liveFx.sgd && liveFx.sgd.price > 0 && idrRates) idrRates.sgd = 1 / liveFx.sgd.price;
+            if (liveFx.eur && liveFx.eur.price > 0 && idrRates) idrRates.eur = 1 / liveFx.eur.price;
+            const goldObj = (goldLive.status === 'fulfilled' && goldLive.value) ? goldLive.value : null;
+            const usdForGold = (liveFx.usd && liveFx.usd.price > 0) ? liveFx.usd.price : (idrRates && idrRates.usd > 0 ? (1 / idrRates.usd) : 0);
+            if (goldObj && goldObj.price > 0 && usdForGold > 0) {
+                goldPerGramIdr = Math.round((goldObj.price * usdForGold) / 31.1034768);
+            }
+            const goldChangePct = (goldObj && goldObj.changePct !== null && goldObj.changePct !== undefined) ? goldObj.changePct : null;
+            return { goldPerGramIdr, goldChangePct, idrRates, liveFx };
         }
 
         function parseAiPriceNumber(val) {
@@ -10801,7 +10993,7 @@ function readJsonRows(ss, name) {
             try {
                 const { foundPrice, priceSource, aiAttempted } = await lookupSingleAssetLivePrice({ name, symbol, assetType, platform });
                 if (foundPrice > 0) {
-                    document.getElementById('inv-current-price').value = foundPrice;
+                    kfSetNumInput('inv-current-price', foundPrice);
                     updateInvModalPreview();
                     showToast(`Harga ${priceSource}: ${formatRp(foundPrice)}`);
                 } else if (!aiAttempted && (assetType === 'Saham' || assetType === 'Reksa Dana' || assetType === 'Obligasi / SBN')) {
@@ -10827,7 +11019,7 @@ function readJsonRows(ss, name) {
                     name: a.name, symbol: a.symbol, assetType: a.assetType, platform: a.platform || ''
                 });
                 if (foundPrice > 0) {
-                    document.getElementById('inv-act-price').value = foundPrice;
+                    kfSetNumInput('inv-act-price', foundPrice);
                     updateInvActionPreview();
                     showToast(`Harga ${priceSource}: ${formatRp(foundPrice)}`);
                 } else if (!aiAttempted && (a.assetType === 'Saham' || a.assetType === 'Reksa Dana' || a.assetType === 'Obligasi / SBN')) {
@@ -12089,8 +12281,8 @@ ${contextStr}`;
         function submitOnboarding(e) {
             e.preventDefault();
             const wName = (document.getElementById('ob-wallet-name')?.value || '').trim() || 'Dompet Utama';
-            const wBal = Math.max(0, Math.round(Number(document.getElementById('ob-wallet-balance')?.value) || 0));
-            const mBud = Math.max(0, Math.round(Number(document.getElementById('ob-monthly-budget')?.value) || 0));
+            const wBal = Math.max(0, Math.round(kfParseNum(document.getElementById('ob-wallet-balance')?.value)));
+            const mBud = Math.max(0, Math.round(kfParseNum(document.getElementById('ob-monthly-budget')?.value)));
             const remOn = Boolean(document.getElementById('ob-reminder-cb')?.checked);
             appState.wallets = [{ id: 'w1', name: wName, balance: wBal, showOnDashboard: true }];
             appState.monthlyBudget = mBud;
