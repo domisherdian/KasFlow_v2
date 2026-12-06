@@ -1005,7 +1005,8 @@ body.theme-light #pin-lock-screen{--kfl-on:#fff}
 #pin-lock-screen .kfl-logo i{position:absolute;font-size:26px;color:var(--kfl-on);transition:opacity .15s,transform .15s}
 #pin-lock-screen .kfl-logo svg{position:absolute;width:30px;height:30px;fill:none;stroke:var(--kfl-on);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #pin-lock-screen .kfl-check{opacity:0}
-#pin-lock-screen .kfl-check path,#pin-lock-screen .kfl-check rect{stroke-dasharray:1;stroke-dashoffset:1}
+#pin-lock-screen .kfl-shackle{transform-box:view-box;transform-origin:17px 11px}
+#pin-lock-screen .kfl-body{fill:transparent}
 #pin-lock-screen .kfl-logo::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid var(--kf-primary,#34d399);opacity:0;pointer-events:none}
 #pin-lock-screen .kfl-title{font-size:24px;font-weight:800;letter-spacing:-.02em;color:var(--kf-text,#f8fafc);line-height:1.1}
 #pin-lock-screen .kfl-sub{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--kf-primary,#34d399);margin-top:5px}
@@ -1031,7 +1032,8 @@ body.theme-light #pin-lock-screen .kfl-key{box-shadow:0 1px 2px rgba(15,23,42,.0
 @keyframes kflRise{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
 @keyframes kflDot{0%{transform:scale(.5)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
 @keyframes kflRing{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.3)}}
-@keyframes kflDraw{to{stroke-dashoffset:0}}
+@keyframes kflShackle{0%{transform:translateY(0) rotate(0)}38%{transform:translateY(-2.8px) rotate(0)}100%{transform:translateY(-2.8px) rotate(-34deg)}}
+@keyframes kflBodyOk{from{fill:transparent}to{fill:rgba(255,255,255,.24)}}
 @keyframes kflScan{0%{box-shadow:0 0 0 0 rgba(var(--kf-primary-rgb,52,211,153),.55)}100%{box-shadow:0 0 0 16px rgba(var(--kf-primary-rgb,52,211,153),0)}}
 @keyframes kflOut{to{opacity:0;transform:scale(1.07)}}
 #pin-lock-screen.flex .kfl-logo{animation:kflPop .5s cubic-bezier(.3,1.4,.5,1) backwards}
@@ -1054,11 +1056,12 @@ body.theme-light #pin-lock-screen .kfl-key{box-shadow:0 1px 2px rgba(15,23,42,.0
 #pin-lock-screen .kfl-key.bio.scanning{animation:kflScan 1s ease-out infinite}
 #pin-lock-screen.kfl-ok .kfl-logo i{opacity:0;transform:scale(.6)}
 #pin-lock-screen.kfl-ok .kfl-check{opacity:1}
-#pin-lock-screen.kfl-ok .kfl-check path,#pin-lock-screen.kfl-ok .kfl-check rect{animation:kflDraw .32s .12s ease-out forwards}
+#pin-lock-screen.kfl-ok .kfl-shackle{animation:kflShackle .5s .08s cubic-bezier(.34,1.3,.5,1) forwards}
+#pin-lock-screen.kfl-ok .kfl-body{animation:kflBodyOk .3s .2s ease-out forwards}
 #pin-lock-screen.kfl-ok .kfl-logo,#pin-lock-screen.kfl-ok .kfl-logo.animate-fab-pulse{animation:kflPop .4s cubic-bezier(.3,1.4,.5,1)}
 #pin-lock-screen.kfl-ok .kfl-logo::after{animation:kflRing .65s .1s ease-out}
 #pin-lock-screen.kfl-ok .kfl-pad,#pin-lock-screen.kfl-ok #pin-lock-hint{opacity:0;transform:translateY(10px);transition:opacity .22s,transform .22s}
-#pin-lock-screen.kfl-ok{animation:kflOut .32s .46s ease-in forwards}
+#pin-lock-screen.kfl-ok{animation:kflOut .24s .46s ease-in forwards}
 }
 
 </style>
@@ -1066,7 +1069,7 @@ body.theme-light #pin-lock-screen .kfl-key{box-shadow:0 1px 2px rgba(15,23,42,.0
 <body class="theme-light font-sans antialiased h-full flex flex-col overflow-hidden">
     <div id="pin-lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="KasFlow terkunci">
         <div class="kfl-wrap">
-            <div id="pin-lock-badge" class="kfl-logo" aria-hidden="true"><i id="pin-lock-badge-icon" class="fa-solid fa-lock"></i><svg class="kfl-check" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2" pathLength="1"/><path d="M7 11V7a5 5 0 0 1 9.9-1" pathLength="1"/></svg></div>
+            <div id="pin-lock-badge" class="kfl-logo" aria-hidden="true"><i id="pin-lock-badge-icon" class="fa-solid fa-lock"></i><svg class="kfl-check" viewBox="0 0 24 24"><g class="kfl-shackle"><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g><rect class="kfl-body" x="3" y="11" width="18" height="11" rx="2" ry="2"/><path class="kfl-hole" d="M12 15.2v2.6"/></svg></div>
             <div class="kfl-title">KasFlow</div>
             <div class="kfl-sub">Terkunci</div>
             <p id="pin-lock-hint" class="text-xs text-slate-400 mt-0.5">Masukkan PIN keamanan Anda</p>
@@ -13013,10 +13016,10 @@ ${contextStr}`;
                 const bb = document.getElementById('btn-pin-biometric'); if (bb) bb.classList.remove('scanning');
             };
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
-            // Langsung buka (tanpa animasi panjang) agar masuk aplikasi terasa instan
-            window._kflBusy = true;
-            try { navigator.vibrate && navigator.vibrate(12); } catch (_) {}
-            finish();
+            // Animasi gembok terbuka (singkat), lalu layar kunci hilang
+            window._kflBusy = true; el.classList.add('kfl-ok');
+            try { navigator.vibrate && navigator.vibrate([10, 30, 16]); } catch (_) {}
+            setTimeout(finish, 720);
         }
         async function unlockWithBiometric(fromUserTap = false) {
             if (!appState.biometricEnabled) return;
