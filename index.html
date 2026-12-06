@@ -907,6 +907,11 @@
             --kf-danger-rgb: 240, 117, 139;
             --kf-text: #f1f5f9;
         }
+        #fab-quick-menu, #fab-quick-menu *, #desktop-fab-btn, .kf-bottom-dock, .kf-bottom-dock * {
+            -webkit-user-select: none !important;
+            user-select: none !important;
+            -webkit-touch-callout: none !important;
+        }
         body:not(.theme-light) .kf-bottom-dock {
             background-color: rgba(11, 18, 32, 0.94) !important;
         }
@@ -1003,6 +1008,20 @@
         body:not(.theme-light) #notif-badge,
         body:not(.theme-light) #bottom-notif-badge { background-color: #d6455d !important; }
         body:not(.theme-light) .bg-emerald-400 { background-color: #29c78f !important; }
+        /* Pastikan tidak ada garis tepi, divider, atau ring tersisa di semua halaman */
+        [id^="view-"] *:not(.w-12.h-12.rounded-full),
+        [id^="view-"] *::before,
+        [id^="view-"] *::after,
+        #app-sidebar *,
+        header *,
+        .kf-bottom-dock * {
+            border-width: 0 !important;
+            border-color: transparent !important;
+        }
+        [id^="view-"] [class*="ring-"] {
+            --tw-ring-shadow: 0 0 #0000 !important;
+            --tw-ring-offset-shadow: 0 0 #0000 !important;
+        }
         </style>
 <style id="kf-uniform">
 /* skala huruf seragam: 10.5 / 11.5 / 12.5 / 13.5(text-xs) / 15.75(text-sm) / 18(base) */
@@ -1399,7 +1418,7 @@ body{font-size:17.5px}
                     <div class="flex items-center gap-2 min-w-0 flex-1">
                         <i class="fa-solid fa-wand-magic-sparkles text-amber-300 text-xs shrink-0"></i>
                         <div class="kf-marquee-wrap flex items-center flex-1 min-w-0">
-                            <div id="dash-budget-pace-text" class="kf-marquee-track text-[10px] font-semibold text-sky-200 leading-none transition-opacity duration-200" style="animation-duration:11s"></div>
+                            <div id="dash-budget-pace-text" class="kf-marquee-track text-[10px] font-semibold text-sky-200 leading-none transition-opacity duration-200" style="animation-duration:15s"></div>
                         </div>
                     </div>
                     <span class="text-[10px] font-bold text-sky-300 shrink-0">Tips →</span>
@@ -1739,7 +1758,7 @@ body{font-size:17.5px}
                         </button>
                     </div>
                     <div id="inv-market-insight-body" class="space-y-1.5 text-[10px]">
-                        <p class="text-slate-400">Memuat kurs berjalan, pergerakan saham, &amp; berita pasar...</p>
+                        <p class="text-slate-400">Memuat kurs berjalan &amp; pergerakan saham...</p>
                     </div>
                 </div>
 
@@ -2062,7 +2081,7 @@ body{font-size:17.5px}
     </button>
 
     <!-- MENU TEKAN TAHAN TOMBOL + (3 PILIHAN: SCAN, AI, CATAT MANUAL) -->
-    <div id="fab-quick-menu" onclick="if(event.target===this) closeFabQuickMenu()" class="fixed inset-0 z-[55] bg-black/50 backdrop-blur-[2px] hidden items-end justify-center pb-24 lg:items-end lg:justify-end lg:pb-20 lg:pr-6 transition-opacity duration-150">
+    <div id="fab-quick-menu" onclick="if(event.target===this) closeFabQuickMenu()" oncontextmenu="event.preventDefault();return false;" class="select-none fixed inset-0 z-[55] bg-black/50 backdrop-blur-[2px] hidden items-end justify-center pb-24 lg:items-end lg:justify-end lg:pb-20 lg:pr-6 transition-opacity duration-150">
         <div class="animate-modal-card bg-darkcard rounded-2xl p-2 w-56 shadow-2xl space-y-1.5">
             <button type="button" onclick="triggerFabQuickOption('scan')" class="w-full px-3 py-2.5 rounded-xl bg-darkinput hover:bg-emerald-500/20 text-left flex items-center gap-2.5 transition">
                 <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-camera"></i></span>
@@ -4096,6 +4115,7 @@ body{font-size:17.5px}
             openFabModal();
         }
         function openFabQuickMenu() {
+            try { window.getSelection()?.removeAllRanges?.(); } catch (_) {}
             openMoveModalShell('fab-quick-menu');
         }
         function closeFabQuickMenu() {
@@ -7870,14 +7890,6 @@ function readJsonRows(ss, name) {
                     <span class="inline-flex items-center gap-2 tabular-nums">
                         ${stockTickerText}${cryptoTickerText}
                     </span>`;
-                const newsCards = newsList.length
-                    ? `<div class="space-y-1 pt-1.5 border-t border-darkborder">${newsList.slice(0, 2).map(n => `
-                        <div class="flex items-start gap-1.5 text-[10px]">
-                            <span class="text-amber-300 shrink-0">📰</span>
-                            ${n.link ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener" class="text-sky-300 hover:underline leading-snug truncate">${escapeHtml(n.title)}</a>` : `<span class="text-slate-300 leading-snug truncate">${escapeHtml(n.title)}</span>`}
-                        </div>`).join('')}</div>`
-                    : '';
-
                 invBody.innerHTML = `
                     <div class="bg-darkinput/75 border border-darkborder rounded-xl px-2.5 py-1.5 flex items-center gap-2 min-w-0">
                         <span class="text-[10px] font-bold text-emerald-400 shrink-0">💱 Kurs</span>
@@ -7891,7 +7903,6 @@ function readJsonRows(ss, name) {
                             <div class="kf-marquee-track" style="animation-duration:42s">${sahamSegment}${sahamSegment}</div>
                         </div>
                     </div>
-                    ${newsCards}
                 `;
             }
         }
@@ -8888,7 +8899,7 @@ function readJsonRows(ss, name) {
             txtEl.innerHTML = `<span>${safe}</span><span aria-hidden="true">${safe}</span>`;
             void txtEl.offsetWidth;
             txtEl.style.animationName = '';
-            txtEl.style.animationDuration = '11s';
+            txtEl.style.animationDuration = '15s';
         }
         function cycleFinanceTip() {
             const txt = document.getElementById('dash-budget-pace-text');
@@ -10582,19 +10593,20 @@ function readJsonRows(ss, name) {
                 const riskyVal = assets.filter(a => riskyTypes.has(a.assetType)).reduce((s, a) => s + ((Number(a.unit) || 0) * (Number(a.currentPrice) || 0)), 0);
                 const riskyPct = totalValue > 0 ? Math.round((riskyVal / totalValue) * 100) : 0;
                 const safePct = totalValue > 0 ? (100 - riskyPct) : 0;
-                emEl.className = `page-section-card !p-2.5 space-y-1.5 cursor-pointer hover:brightness-110 transition ${emSafe ? '!border-emerald-500/30' : '!border-amber-500/35'}`;
+                emEl.className = `page-section-card !p-3 space-y-2 cursor-pointer hover:brightness-110 transition ${emSafe ? '!border-emerald-500/30' : '!border-amber-500/35'}`;
+                const riskRatioTxt = totalValue > 0 ? `Berisiko ${riskyPct}% • Defensif ${safePct}%` : 'Belum ada aset';
                 emEl.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-1.5">
-                        <div class="flex items-center gap-1.5 min-w-0">
-                            <span class="text-[10px] font-extrabold ${emSafe ? 'text-emerald-300' : 'text-amber-300'}">${emSafe ? '✓ Dana Darurat Aman (≥3×)' : '⚠ Prioritaskan Dana Darurat (3×)'}</span>
-                            <span class="text-[10px] text-slate-400 truncate">Likuid ${formatRpShort(liquidCash)} / ${formatRpShort(idealEmergency)} (${emPct}%)</span>
-                        </div>
-                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-darkinput border border-darkborder text-slate-300 shrink-0">${totalValue > 0 ? `Rasio Aset: Berisiko ${riskyPct}% • Defensif ${safePct}%` : 'Belum ada aset'}</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[11px] font-extrabold truncate ${emSafe ? 'text-emerald-300' : 'text-amber-300'}">${emSafe ? '✓ Dana Darurat Aman (≥3×)' : '⚠ Dana Darurat (3×)'}</span>
+                        <span class="text-[10px] font-bold text-slate-300 tabular-nums shrink-0">${formatRpShort(liquidCash)} / ${formatRpShort(idealEmergency)} (${emPct}%)</span>
                     </div>
                     <div class="w-full h-1.5 rounded-full bg-darkinput overflow-hidden">
                         <div class="kf-horz-bar h-full rounded-full transition-all duration-500 ${emSafe ? 'bg-emerald-500' : 'bg-amber-400'}" style="width:${emPct}%"></div>
                     </div>
-                    <p class="text-[10px] text-slate-400 leading-snug">${emSafe ? 'Dana likuid (Dompet + Tabungan) sudah memenuhi batas aman 3× pengeluaran. Surplus kas lebih leluasa dialokasikan ke aset bertumbuh.' : `Kurang <strong class="text-amber-300">${formatRp(emGap)}</strong> lagi dari batas aman 3× pengeluaran (${formatRp(baseMonthlyExp)}/bln). <span class="text-emerald-300 font-semibold">Ketuk untuk atur Tabungan →</span>`}</p>
+                    <div class="flex items-center justify-between gap-2 text-[10px] leading-snug">
+                        <span class="text-slate-400 truncate">${emSafe ? `Likuid aman • ${riskRatioTxt}` : `Kurang <strong class="text-amber-300">${formatRp(emGap)}</strong> • ${riskRatioTxt}`}</span>
+                        <span class="text-emerald-300 font-bold shrink-0">Tabungan →</span>
+                    </div>
                 `;
             }
 
