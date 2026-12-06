@@ -999,13 +999,12 @@ body{font-size:17.5px}
 #pin-lock-screen{--kfl-on:#04130d;position:fixed;inset:0;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 24px max(24px,env(safe-area-inset-bottom));background:#060d14 !important;background-image:radial-gradient(100% 50% at 32% 0%,rgba(16,185,129,.20),transparent 60%),radial-gradient(80% 45% at 85% 100%,rgba(6,78,59,.18),transparent 65%) !important;color:#f8fafc !important;-webkit-user-select:none;user-select:none;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 #pin-lock-screen.flex{display:flex !important}
 #pin-lock-screen.hidden,#pin-lock-screen .hidden{display:none !important}
-#pin-lock-screen .kfl-wrap{width:100%;max-width:270px;text-align:center}
+#pin-lock-screen .kfl-wrap{width:100%;max-width:286px;text-align:center}
 #pin-lock-screen .kfl-logo{position:relative;width:56px;height:56px;margin:0 auto 14px;border-radius:16px;background:linear-gradient(135deg,#10b981,#059669);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 26px rgba(16,185,129,.35),0 0 0 26px rgba(16,185,129,.045)}
 #pin-lock-screen .kfl-logo i{position:absolute;font-size:24px;color:var(--kfl-on);transition:opacity .15s,transform .15s}
 #pin-lock-screen .kfl-logo svg{position:absolute;width:28px;height:28px;fill:none;stroke:var(--kfl-on);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #pin-lock-screen .kfl-check{opacity:0}
-#pin-lock-screen .kfl-shackle{transform-box:view-box;transform-origin:17px 11px}
-#pin-lock-screen .kfl-body{fill:transparent}
+#pin-lock-screen .kfl-tick{stroke-dasharray:28;stroke-dashoffset:28}
 #pin-lock-screen .kfl-logo::after{content:"";position:absolute;inset:-26px;border-radius:30px;box-shadow:inset 0 0 0 1px rgba(16,185,129,.16);opacity:1;pointer-events:none}
 #pin-lock-screen .kfl-title{font-size:22px;font-weight:800;letter-spacing:-.02em;color:#ffffff !important;line-height:1.15}
 #pin-lock-screen .kfl-sub{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#10b981 !important;margin-top:4px}
@@ -1015,25 +1014,24 @@ body{font-size:17.5px}
 #pin-lock-screen #pin-lock-hint.text-emerald-400{color:#10b981 !important}
 #pin-dots{display:flex;justify-content:center;gap:12px;margin:14px 0 26px}
 #pin-dots span{width:10px !important;height:10px !important;border-radius:50%;background:rgba(255,255,255,.16) !important;transition:background .12s,transform .15s,box-shadow .15s}
-#pin-dots span.bg-emerald-400{background:#10b981 !important;box-shadow:0 0 10px rgba(16,185,129,.55)}
-#pin-lock-screen .kfl-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px}
-#pin-lock-screen .kfl-key{position:relative;width:58px;height:58px;margin:0 auto;border-radius:9999px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);color:#cbd5e1 !important;font-size:19px;font-weight:500;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .12s,box-shadow .12s}
+#pin-dots span.bg-emerald-400{background:#34d399 !important;box-shadow:0 0 0 2.5px rgba(16,185,129,.28),0 0 6px rgba(52,211,153,.5)}
+#pin-lock-screen .kfl-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px}
+#pin-lock-screen .kfl-key{position:relative;width:66px;height:66px;margin:0 auto;border-radius:9999px;background:rgba(255,255,255,.045);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);color:#e2e8f0 !important;font-size:23px;font-weight:600;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:transform .08s,background .12s,box-shadow .12s}
 #pin-lock-screen .kfl-key:active{transform:scale(.92);background:#10b981;box-shadow:inset 0 0 0 1px #10b981;color:#04130d !important}
 #pin-lock-screen .kfl-key.bio{background:rgba(16,185,129,.09);box-shadow:inset 0 0 0 1px rgba(16,185,129,.35);color:#10b981 !important}
-#pin-lock-screen .kfl-key.bio i{font-size:21px !important}
-#pin-lock-screen .kfl-key.del{background:transparent;box-shadow:none;color:#e11d48 !important;font-size:18px}
+#pin-lock-screen .kfl-key.bio i{font-size:24px !important}
+#pin-lock-screen .kfl-key.del{background:rgba(244,63,94,.09);box-shadow:inset 0 0 0 1px rgba(244,63,94,.3);color:#fb7185 !important;font-size:20px}
 #pin-lock-screen.kfl-ok{pointer-events:none}
 #pin-lock-screen.kfl-err #pin-dots span.bg-emerald-400{background:#fb7185 !important;box-shadow:0 0 10px rgba(251,113,133,.55)}
 @media (prefers-reduced-motion:no-preference){
 @keyframes kflPop{0%{opacity:0;transform:scale(.65)}65%{transform:scale(1.06)}100%{opacity:1;transform:scale(1)}}
 @keyframes kflRise{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:none}}
 @keyframes kflDot{0%{transform:scale(.5)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
-@keyframes kflDotRun{0%{background:rgba(255,255,255,.16);transform:scale(.9)}55%{background:#10b981;transform:scale(1.35);box-shadow:0 0 10px rgba(16,185,129,.65)}100%{background:#10b981;transform:scale(1);box-shadow:0 0 8px rgba(16,185,129,.45)}}
+@keyframes kflDotRun{0%{background:rgba(255,255,255,.16);transform:scale(.95);box-shadow:none}55%{background:#6ee7b7;transform:scale(1.12);box-shadow:0 0 0 3px rgba(16,185,129,.3),0 0 7px rgba(52,211,153,.65)}100%{background:#10b981;transform:scale(1);box-shadow:0 0 0 2px rgba(16,185,129,.25),0 0 5px rgba(52,211,153,.45)}}
 @keyframes kflRing{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.55)}}
-@keyframes kflShackle{0%{transform:translateY(0) rotate(0)}38%{transform:translateY(-2.8px) rotate(0)}100%{transform:translateY(-2.8px) rotate(-34deg)}}
-@keyframes kflBodyOk{from{fill:transparent}to{fill:rgba(4,19,13,.22)}}
+@keyframes kflDraw{to{stroke-dashoffset:0}}
 @keyframes kflScan{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45),0 0 0 26px rgba(16,185,129,.045)}100%{box-shadow:0 0 0 18px rgba(16,185,129,0),0 0 0 26px rgba(16,185,129,.045)}}
-@keyframes kflOut{to{opacity:0;transform:scale(1.05)}}
+@keyframes kflOut{to{opacity:0}}
 #pin-lock-screen.flex .kfl-logo{animation:kflPop .45s cubic-bezier(.3,1.4,.5,1) backwards}
 #pin-lock-screen.flex .kfl-logo.animate-fab-pulse{animation:kflPop .45s cubic-bezier(.3,1.4,.5,1) backwards,kflScan 1.1s .45s ease-out infinite}
 #pin-lock-screen.flex .kfl-title,#pin-lock-screen.flex .kfl-sub,#pin-lock-screen.flex #pin-lock-hint,#pin-lock-screen.flex #pin-dots{animation:kflRise .4s cubic-bezier(.22,1,.36,1) backwards;animation-delay:.08s}
@@ -1061,8 +1059,7 @@ body{font-size:17.5px}
 #pin-lock-screen .kfl-key.bio.scanning{animation:kflScan 1s ease-out infinite}
 #pin-lock-screen.kfl-ok .kfl-logo i{opacity:0;transform:scale(.6)}
 #pin-lock-screen.kfl-ok .kfl-check{opacity:1}
-#pin-lock-screen.kfl-ok .kfl-shackle{animation:kflShackle .45s .26s cubic-bezier(.34,1.3,.5,1) forwards}
-#pin-lock-screen.kfl-ok .kfl-body{animation:kflBodyOk .28s .32s ease-out forwards}
+#pin-lock-screen.kfl-ok .kfl-tick{animation:kflDraw .32s .2s ease-out forwards}
 #pin-lock-screen.kfl-ok .kfl-logo,#pin-lock-screen.kfl-ok .kfl-logo.animate-fab-pulse{animation:kflPop .36s cubic-bezier(.3,1.4,.5,1)}
 #pin-lock-screen.kfl-ok .kfl-logo::after{animation:kflRing .7s .15s ease-out forwards}
 #pin-lock-screen.kfl-ok .kfl-pad{opacity:.35;transition:opacity .25s}
@@ -1073,7 +1070,7 @@ body{font-size:17.5px}
 <body class="theme-light font-sans antialiased h-full flex flex-col overflow-hidden">
     <div id="pin-lock-screen" class="hidden" role="dialog" aria-modal="true" aria-label="KasFlow terkunci">
         <div class="kfl-wrap">
-            <div id="pin-lock-badge" class="kfl-logo" aria-hidden="true"><i id="pin-lock-badge-icon" class="fa-solid fa-lock"></i><svg class="kfl-check" viewBox="0 0 24 24"><g class="kfl-shackle"><path d="M7 11V7a5 5 0 0 1 10 0v4"/></g><rect class="kfl-body" x="3" y="11" width="18" height="11" rx="2" ry="2"/><path class="kfl-hole" d="M12 15.2v2.6"/></svg></div>
+            <div id="pin-lock-badge" class="kfl-logo" aria-hidden="true"><i id="pin-lock-badge-icon" class="fa-solid fa-lock"></i><svg class="kfl-check" viewBox="0 0 24 24"><path class="kfl-tick" d="M5 13l4 4L19 7"/></svg></div>
             <div class="kfl-title">KasFlow</div>
             <div class="kfl-sub">Terkunci</div>
             <p id="pin-lock-hint" class="text-xs text-slate-400 mt-0.5">Masukkan PIN keamanan Anda</p>
