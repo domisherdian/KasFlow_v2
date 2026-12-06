@@ -10799,28 +10799,76 @@ function readJsonRows(ss, name) {
                     }
                 } catch (e) {}
             }
-            const proxies = [
-                ...(KF_PROXY ? [{ url: kfProxied('https://harga-emas.org/'), wrapped: false }] : []),
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent('https://harga-emas.org/')}`, wrapped: false },
-                { url: `https://api.allorigins.win/get?url=${encodeURIComponent('https://harga-emas.org/')}`, wrapped: true }
-            ];
+            // Sumber utama: situs resmi Logam Mulia (Antam) - harga batangan 1 gram
             try {
-                const fastGold = await Promise.any(proxies.map(async (item) => {
-                    const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 4500);
-                    if (!res.ok) throw new Error('bad');
-                    let htmlText = '';
-                    if (item.wrapped) { const j = await res.json(); htmlText = (j && j.contents) ? j.contents : ''; }
-                    else { htmlText = await res.text(); }
-                    const rowMatch = htmlText.match(/<tr[^>]*>\s*<td[^>]*>\s*1\s*<\/td>\s*<td[^>]*>([0-9.,\s]+)<\/td>\s*<td[^>]*>([0-9.,\s]+)<\/td>/i);
-                    if (rowMatch) {
-                        const raw = isPegadaian ? rowMatch[2] : rowMatch[1];
-                        const p = Number(String(raw).replace(/[^0-9]/g, ''));
-                        if (p >= 100000 && p <= 20000000) return p;
-                    }
-                    throw new Error('no match');
-                }));
-                if (fastGold > 0) return fastGold;
-            } catch (e) {}
+                const lmHtml = await fetchHtmlViaProxies('https://www.logammulia.com/id/harga-emas-hari-ini', 7000);
+                const lmPrice = parseLogamMuliaOneGram(lmHtml);
+                if (lmPrice > 0) return lmPrice;
+            } catch (_) {}
+            // Cadangan: tabel Antam/Pegadaian di harga-emas.org (jika formatnya masih tabel lama)
+            try {
+                const home = await fetchHtmlViaProxies('https://harga-emas.org/');
+                const rowMatch = home.match(/<tr[^>]*>\s*<td[^>]*>\s*1\s*<\/td>\s*<td[^>]*>([0-9.,\s]+)<\/td>\s*<td[^>]*>([0-9.,\s]+)<\/td>/i);
+                if (rowMatch) {
+                    const p = Number(String(isPegadaian ? rowMatch[2] : rowMatch[1]).replace(/[^0-9]/g, ''));
+                    if (p >= 100000 && p <= 20000000) return p;
+                }
+            } catch (_) {}
+            return 0;
+        }
+
+        // Baca baris "1 gr | harga" pada halaman Harga Emas Hari Ini Logam Mulia (rentang wajar Rp1jt - Rp8jt)
+        function parseLogamMuliaOneGram(html) {
+            const text = String(html || '')
+                .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+                .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+                .replace(/<[^>]+>/g, ' ')
+                .replace(/&nbsp;/g, ' ')
+                .replace(/\s+/g, ' ');
+            const re = /(?:^|[^0-9.,])1\s*(?:gr|gram)\b[^0-9]{0,15}(\d{1,3}(?:[.,]\d{3}){2})(?![\d.,])/gi;
+            let m;
+            while ((m = re.exec(text))) {
+                const n = Number(m[1].replace(/[.,]/g, ''));
+                if (n >= 1000000 && n <= 8000000) return n;
+            }
+            return 0;
+        }
+
+        // Ambil HTML lewat Worker Cloudflare dulu, lalu proxy publik
+        async function fetchHtmlViaProxies(url, timeoutMs = 5500) {
+            const list = [
+                ...(KF_PROXY ? [{ url: kfProxied(url), wrapped: false }] : []),
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`, wrapped: false },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, wrapped: true }
+            ];
+            return await Promise.any(list.map(async (item) => {
+                const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, timeoutMs);
+                if (!res.ok) throw new Error('bad');
+                let t = '';
+                if (item.wrapped) { const j = await res.json(); t = (j && j.contents) ? j.contents : ''; }
+                else { t = await res.text(); }
+                if (!t || t.length < 500) throw new Error('empty');
+                return t;
+            }));
+        }
+
+        // Cari harga per gram di dekat kata "Antam"/"Pegadaian" pada teks halaman (rentang wajar Rp1jt - Rp8jt)
+        function parseGoldBrandPriceFromHtml(html, isPegadaian) {
+            const text = String(html || '')
+                .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+                .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+                .replace(/<[^>]+>/g, ' ')
+                .replace(/&nbsp;/g, ' ')
+                .replace(/\s+/g, ' ');
+            const kw = isPegadaian ? /pegadaian/gi : /antam/gi;
+            let m;
+            while ((m = kw.exec(text))) {
+                const win = text.slice(m.index, m.index + 220);
+                const nums = Array.from(win.matchAll(/(\d{1,3}(?:\.\d{3}){2})(?![\d.])/g))
+                    .map(x => Number(x[1].replace(/\./g, '')))
+                    .filter(n => n >= 1000000 && n <= 8000000);
+                if (nums.length) return nums[0];
+            }
             return 0;
         }
 
