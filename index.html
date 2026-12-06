@@ -894,9 +894,9 @@
 
         /* === PALET MODE GELAP LEMBUT (SEIMBANG, TIDAK PUCAT & TIDAK MENYALA) === */
         body:not(.theme-light) {
-            --kf-bg: #060d14;
-            --kf-card: #0d1722;
-            --kf-input: #14202e;
+            --kf-bg: #0b161d;
+            --kf-card: #11212a;
+            --kf-input: #172b36;
             --kf-primary: #10b981;
             --kf-primary-dark: #0d8a61;
             --kf-primary-rgb: 16, 185, 129;
@@ -905,15 +905,14 @@
             --kf-danger: #e5637a;
             --kf-danger-rgb: 229, 99, 122;
             --kf-text: #f1f5f9;
-            background-color: #060d14 !important;
-            background-image: radial-gradient(100% 50% at 32% 0%, rgba(16, 185, 129, .20), transparent 60%), radial-gradient(80% 45% at 85% 100%, rgba(6, 78, 59, .18), transparent 65%) !important;
         }
         body:not(.theme-light) .pin-top {
-            background-color: rgba(6, 13, 20, 0.92) !important;
+            background-color: rgba(11, 22, 29, 0.94) !important;
         }
         body:not(.theme-light) .hero-allowance-card {
-            background: linear-gradient(155deg, #162942 0%, #162238 100%) !important;
-            box-shadow: 0 8px 22px -12px rgba(2, 6, 23, 0.7) !important;
+            background: #0d1e24 !important;
+            background-image: radial-gradient(100% 65% at 28% 0%, rgba(16, 185, 129, .24), transparent 64%), radial-gradient(80% 50% at 88% 100%, rgba(6, 78, 59, .22), transparent 65%) !important;
+            box-shadow: 0 8px 22px -12px rgba(2, 6, 23, 0.65) !important;
         }
         body:not(.theme-light) .animate-fab-pulse {
             animation: none !important;
@@ -1150,10 +1149,10 @@ body{font-size:17.5px}
                     <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Menu & Pengaturan</span>
                     <button onclick="toggleSidebar()" class="p-1.5 rounded-lg text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <div class="space-y-3">
+                <div class="space-y-4">
                     <div>
-                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Harian & Arus Kas</p>
-                        <nav class="space-y-0.5 text-xs">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1.5">Harian & Arus Kas</p>
+                        <nav class="space-y-1 text-xs">
                             <button onclick="switchTab('dashboard'); closeSidebarMobile();" id="side-dashboard" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-600/20 text-emerald-400 font-semibold transition">
                                 <i class="fa-solid fa-chart-pie w-3.5 text-center"></i><span>Dasbor Utama</span>
                             </button>
@@ -1173,8 +1172,8 @@ body{font-size:17.5px}
                         </nav>
                     </div>
                     <div>
-                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Tagihan & Kewajiban</p>
-                        <nav class="space-y-0.5 text-xs">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1.5">Tagihan & Kewajiban</p>
+                        <nav class="space-y-1 text-xs">
                             <button onclick="switchTab('cfmonthly'); closeSidebarMobile();" id="side-cfmonthly" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <i class="fa-solid fa-calendar-check w-3.5 text-center"></i><span>Tagihan Bulanan</span>
                             </button>
@@ -1187,8 +1186,8 @@ body{font-size:17.5px}
                         </nav>
                     </div>
                     <div>
-                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1">Aset & Sistem</p>
-                        <nav class="space-y-0.5 text-xs">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1.5">Aset & Sistem</p>
+                        <nav class="space-y-1 text-xs">
                             <button onclick="switchTab('savings'); closeSidebarMobile();" id="side-savings" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <i class="fa-solid fa-piggy-bank w-3.5 text-center"></i><span>Tabungan</span>
                             </button>
@@ -1202,7 +1201,7 @@ body{font-size:17.5px}
                     </div>
                 </div>
             </div>
-            <div class="mt-auto pt-2 space-y-1.5">
+            <div class="mt-auto pt-4 space-y-2">
                 <div class="bg-darkinput/75 rounded-xl p-2 flex items-center justify-between gap-2">
                     <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Tema</span>
                     <div id="theme-toggle-track" class="grid grid-cols-2 gap-1 text-[10px] font-semibold shrink-0">
@@ -1210,31 +1209,31 @@ body{font-size:17.5px}
                         <button type="button" id="theme-btn-light" onclick="setAppTheme('light')" class="px-2.5 py-1 transition flex items-center justify-center gap-1"><i class="fa-solid fa-sun text-[10px]"></i><span>Terang</span></button>
                     </div>
                 </div>
-                <div id="sidebar-sync-backup-card" class="bg-darkinput/75 border border-darkborder rounded-xl p-2 space-y-1">
+                <div id="sidebar-sync-backup-card" class="bg-darkinput/75 border border-darkborder rounded-xl p-1.5 space-y-0.5">
                     <div class="flex items-center justify-between gap-1.5">
-                        <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Cadangan &amp; Sinkronisasi</span>
-                        <span id="sb-backup-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                        <span class="text-[9px] font-bold text-slate-200 uppercase tracking-wider">Cadangan &amp; Sinkronisasi</span>
+                        <span id="sb-backup-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></span>
                     </div>
-                    <p id="header-sync-status" class="text-[10px] text-emerald-400/90 flex items-center gap-1.5 truncate leading-tight">
+                    <p id="header-sync-status" class="text-[9px] text-emerald-400/90 flex items-center gap-1 truncate leading-tight">
                         <span id="header-sync-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse shrink-0"></span>
                         <span id="header-sync-text" class="truncate">Tagihan Bulanan & Hutang Tersinkron</span>
                     </p>
-                    <div class="space-y-1 text-[10px]">
-                        <div class="flex items-center justify-between gap-2 bg-darkbg/70 rounded-lg px-2 py-1">
+                    <div class="space-y-0.5 text-[9px]">
+                        <div class="flex items-center justify-between gap-2 bg-darkbg/70 rounded-lg px-1.5 py-0.5">
                             <span class="text-slate-400 shrink-0">Akun Google</span>
                             <span id="sb-last-sheet-sync" class="font-semibold text-slate-200 truncate text-right">Belum terhubung</span>
                         </div>
-                        <div class="flex items-center justify-between gap-2 bg-darkbg/70 rounded-lg px-2 py-1">
+                        <div class="flex items-center justify-between gap-2 bg-darkbg/70 rounded-lg px-1.5 py-0.5">
                             <span class="text-slate-400 shrink-0">Cadangan Lokal</span>
                             <span id="sb-last-backup" class="font-semibold text-amber-300 truncate text-right">Belum pernah</span>
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-1.5 pt-0.5">
-                        <button type="button" onclick="manualSync(); closeSidebarMobile();" class="py-1 px-2 rounded-lg bg-brand-600/20 border border-emerald-500/30 text-emerald-300 hover:bg-brand-600 hover:text-white text-[10px] font-bold transition flex items-center justify-center gap-1">
-                            <i id="sync-icon" class="fa-solid fa-rotate text-[9px]"></i><span>Sync</span>
+                    <div class="grid grid-cols-2 gap-1 pt-0.5">
+                        <button type="button" onclick="manualSync(); closeSidebarMobile();" class="py-0.5 px-1.5 rounded-lg bg-brand-600/20 border border-emerald-500/30 text-emerald-300 hover:bg-brand-600 hover:text-white text-[9px] font-bold transition flex items-center justify-center gap-1">
+                            <i id="sync-icon" class="fa-solid fa-rotate text-[8px]"></i><span>Sync</span>
                         </button>
-                        <button type="button" onclick="exportLocalBackupJson()" class="py-1 px-2 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[10px] font-bold transition flex items-center justify-center gap-1">
-                            <i class="fa-solid fa-cloud-arrow-down text-[9px]"></i><span>Simpan</span>
+                        <button type="button" onclick="exportLocalBackupJson()" class="py-0.5 px-1.5 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-600 hover:text-white text-[9px] font-bold transition flex items-center justify-center gap-1">
+                            <i class="fa-solid fa-cloud-arrow-down text-[8px]"></i><span>Simpan</span>
                         </button>
                     </div>
                 </div>
@@ -1351,13 +1350,15 @@ body{font-size:17.5px}
                     </div>
                 </div>
 
-                <!-- DETEKSI BOROS & PREDIKSI AKHIR BULAN AI -->
-                <button type="button" id="dash-budget-pace-pill" onclick="switchTab('budgets')" class="hidden w-full px-3.5 py-2 rounded-2xl bg-rose-500/10 border border-rose-500/35 text-left flex items-center justify-between gap-2 hover:bg-rose-500/15 transition">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <i class="fa-solid fa-wand-magic-sparkles text-rose-400 text-xs shrink-0"></i>
-                        <span id="dash-budget-pace-text" class="text-[10px] font-semibold text-rose-200 truncate">Prediksi anggaran akhir bulan</span>
+                <!-- TIPS KEUANGAN BERJALAN & BERGANTI OTOMATIS -->
+                <button type="button" id="dash-budget-pace-pill" onclick="cycleFinanceTip()" class="w-full px-3.5 py-2 rounded-2xl bg-emerald-500/10 border border-emerald-500/35 text-left flex items-center justify-between gap-2 hover:bg-emerald-500/15 transition">
+                    <div class="flex items-center gap-2 min-w-0 flex-1">
+                        <i class="fa-solid fa-wand-magic-sparkles text-emerald-400 text-xs shrink-0"></i>
+                        <div class="kf-marquee-wrap flex items-center flex-1 min-w-0">
+                            <div id="dash-budget-pace-text" class="kf-marquee-track text-[10px] font-semibold text-emerald-200 leading-none transition-opacity duration-200" style="animation-duration:11s"></div>
+                        </div>
                     </div>
-                    <span class="text-[10px] font-bold text-rose-300 shrink-0">Cek →</span>
+                    <span class="text-[10px] font-bold text-emerald-300 shrink-0">Tips →</span>
                 </button>
 
                 <!-- CATAT CEPAT 1-TAP (RAPAT) -->
@@ -8838,20 +8839,49 @@ function readJsonRows(ss, name) {
             return warnings;
         }
 
+        const KF_FINANCE_TIPS = [
+            'Sisihkan tabungan di awal gajian, bukan menunggu sisa akhir bulan.',
+            'Jaga dana darurat minimal 3–6× pengeluaran bulanan sebelum agresif investasi.',
+            'Tunggu 24 jam sebelum checkout belanja non-primer untuk cegah impulsif.',
+            'Catat pengeluaran kecil harian; kopi & ongkir sering jadi kebocoran halus.',
+            'Prioritaskan melunasi hutang berbunga tinggi atau tenor singkat lebih dulu.',
+            'Pisahkan dompet belanja harian dari rekening tabungan & tagihan rutin.',
+            'Diversifikasi aset agar risiko portofolio tidak menumpuk di satu tempat.',
+            'Sisihkan minimal 50% dari bonus atau THR untuk tabungan & pelunasan hutang.'
+        ];
+        window._kfTipIdx = Math.floor(Math.random() * KF_FINANCE_TIPS.length);
+        function renderFinanceTipMarquee(txtEl, tipStr) {
+            const safe = escapeHtml('Tips: ' + tipStr);
+            txtEl.style.animationName = 'none';
+            txtEl.innerHTML = `<span>${safe}</span><span aria-hidden="true">${safe}</span>`;
+            void txtEl.offsetWidth;
+            txtEl.style.animationName = '';
+            txtEl.style.animationDuration = '11s';
+        }
+        function cycleFinanceTip() {
+            const txt = document.getElementById('dash-budget-pace-text');
+            window._kfTipIdx = ((window._kfTipIdx || 0) + 1) % KF_FINANCE_TIPS.length;
+            if (!txt) return;
+            txt.style.opacity = '0';
+            setTimeout(() => {
+                renderFinanceTipMarquee(txt, KF_FINANCE_TIPS[window._kfTipIdx]);
+                txt.style.opacity = '1';
+            }, 150);
+        }
         function renderDashBudgetPaceAlert() {
             const pill = document.getElementById('dash-budget-pace-pill');
             const txt = document.getElementById('dash-budget-pace-text');
             if (!pill || !txt) return;
-            const warnings = computeBudgetPaceWarnings();
-            if (!warnings.length) {
-                pill.classList.add('hidden');
-                return;
+            if (!txt.dataset.renderedTip) {
+                renderFinanceTipMarquee(txt, KF_FINANCE_TIPS[(window._kfTipIdx || 0) % KF_FINANCE_TIPS.length]);
+                txt.dataset.renderedTip = '1';
             }
-            const top = warnings[0];
-            txt.textContent = top.status === 'over'
-                ? `${top.label} lewat batas (${formatRpShort(top.spent)}/${formatRpShort(top.limit)})`
-                : `AI Prediksi: ${top.label} tembus ${formatRpShort(top.projected)} (batas ${formatRpShort(top.limit)})`;
             pill.classList.remove('hidden');
+            if (!window._kfTipTimer) {
+                window._kfTipTimer = setInterval(() => {
+                    if (!document.hidden) cycleFinanceTip();
+                }, 25000);
+            }
         }
 
         function suggestBudgetsWithAi() {
