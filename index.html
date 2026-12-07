@@ -5455,9 +5455,18 @@ Balas HANYA JSON object valid:
             const res = await callGeminiApi_([
                 { text: prompt },
                 { inlineData: { mimeType: m[1], data: m[2] } }
-            ], { jsonMode: true, timeoutMs: 25000 });
-            if (!res.ok || !res.parsedJson || typeof res.parsedJson !== 'object') return false;
-            const d = res.parsedJson;
+            ], { jsonMode: true, timeoutMs: 28000 });
+            let d = res.parsedJson;
+            if ((!d || typeof d !== 'object') && res.ok && res.text) {
+                const cleaned = String(res.text).replace(/```json\s*|```/gi, '').trim();
+                const jm = cleaned.match(/\{[\s\S]*\}/);
+                if (jm) { try { d = JSON.parse(jm[0]); } catch (_) {} }
+            }
+            if (!res.ok || !d || typeof d !== 'object') {
+                const stEl = document.getElementById('ocr-status-text');
+                if (stEl && res.error) stEl.textContent = `AI Vision gagal (${String(res.error).slice(0, 60)}), beralih ke OCR lokal...`;
+                return false;
+            }
             const parsedDate = (d.date && normalizeIsoDate(d.date)) ? normalizeIsoDate(d.date) : localIso(new Date());
             const walletId = d.walletName ? matchWalletIdByText(d.walletName) : (appState.wallets[0]?.id || 'w1');
             const rawItems = Array.isArray(d.items) ? d.items : [];
@@ -5547,7 +5556,7 @@ Balas HANYA JSON object valid:
             const summaryLineRe = /(sub\s*total|grand\s*total|total\s*belanja|total\s*bayar|total\s*tagihan|jumlah\s*bayar|harus\s*dibayar|net\s*total|\btotal\b|tunai|\bcash\b|kembali|kembalian|qris|debit|kredit|change|tax|pajak|service|ongkir)/i;
             const out = [];
             for (const line of lines) {
-                if (ignoreLineRe.test(line) || summaryLineRe.test(line)) continue;
+                if (ignoreLineRe.test(line) || summaryLineRe.test(line) || /\b(dpp|ppn|kritik|saran|npwp|kasir|bon|total\s*item|v\.\d{4}|\d{2}:\d{2}:\d{2})\b/i.test(line)) continue;
                 if (/\d{2}[./-]\d{2}[./-]\d{2,4}/.test(line)) continue;
                 const nums = extractNumbersFromLine(line, true);
                 if (!nums.length) continue;
