@@ -7998,6 +7998,34 @@ function readJsonRows(ss, name) {
                     } catch (e) {}
                 }
             }
+            const repM = text.match(/^(?:ganti|ubah|tukar)\s+(?:pos\s+|rencana\s+)?(.+?)\s+(?:dengan|ke|menjadi|jadi)\s+(.+)$/i);
+            if (repM) {
+                const oldQ = repM[1].trim();
+                let newPart = repM[2].trim();
+                const newAmt = parseNaturalAmount(newPart);
+                if (newAmt > 0) {
+                    newPart = newPart.replace(/rp\.?\s?\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)?/gi, '').replace(/\b\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)\b/gi, '').replace(/\s+/g, ' ').trim();
+                }
+                const np = typeof ensureNextPlanState === 'function' ? ensureNextPlanState() : (appState.nextPlan || { items: [] });
+                const found = (np.items || []).find(it => String(it.title || '').toLowerCase().includes(oldQ.toLowerCase()));
+                if (found && newPart) {
+                    const cleanNew = newPart.charAt(0).toUpperCase() + newPart.slice(1);
+                    return {
+                        kind: 'ai_plan',
+                        actions: [{ type: 'rename_next_plan_item', matchTitle: found.title, newTitle: cleanNew, ...(newAmt > 0 ? { newAmount: newAmt } : {}) }],
+                        label: `Ganti Pos Rencana "${found.title}" → "${cleanNew}"${newAmt > 0 ? ' (' + formatRp(newAmt) + ')' : ''}`
+                    };
+                }
+            }
+            const delPlanM = text.match(/^hapus\s+(?:pos\s+|rencana\s+)(.+)$/i);
+            if (delPlanM) {
+                const q = delPlanM[1].trim();
+                return { kind: 'ai_plan', actions: [{ type: 'delete_next_plan_item', matchTitle: q }], label: `Hapus Pos Rencana "${q}"` };
+            }
+            if (/\b(?:mode|tema)\s+(gelap|dark|terang|light)\b/i.test(lower)) {
+                const isDark = /\b(gelap|dark)\b/i.test(lower);
+                return { kind: 'ai_plan', actions: [{ type: 'set_theme', theme: isDark ? 'dark' : 'light' }], label: `Ubah Tema → ${isDark ? 'Gelap' : 'Terang'}` };
+            }
             return null;
         }
 
@@ -12191,6 +12219,7 @@ function readJsonRows(ss, name) {
             const jsonMode = Boolean(opts.jsonMode);
             const timeoutMs = opts.timeoutMs || 15000;
             const proxyUrl = getAiProxyEndpoint();
+            let proxyErr = '';
             if (proxyUrl) {
                 try {
                     const imgPart = Array.isArray(parts) ? parts.find(p => p && p.inlineData) : null;
@@ -12199,9 +12228,9 @@ function readJsonRows(ss, name) {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ prompt: promptText, systemPrompt: opts.systemPrompt || '', messages: opts.messages || [], jsonMode, hasImage, imageData })
-                    }, timeoutMs);
+                    }, Math.max(timeoutMs, 22000));
+                    const pData = await pRes.json().catch(() => ({}));
                     if (pRes.ok) {
-                        const pData = await pRes.json();
                         const pText = String(pData.text || pData.reply || pData.content || '').trim();
                         if (pText) {
                             let parsedJson = pData.parsedJson || null;
@@ -12209,10 +12238,15 @@ function readJsonRows(ss, name) {
                                 const jm = pText.match(/(\[[\s\S]*\]|\{[\s\S]*\})/);
                                 if (jm) { try { parsedJson = JSON.parse(jm[1]); } catch (_) {} }
                             }
-                            return { ok: true, text: pText, parsedJson, provider: 'KasFlow Cloud AI' };
+                            return { ok: true, text: pText, parsedJson, provider: pData.provider ? `Cloud (${pData.provider})` : 'KasFlow Cloud AI' };
                         }
+                        proxyErr = 'Worker kosong';
+                    } else {
+                        proxyErr = `Worker ${pRes.status}: ${String(pData.error || pRes.statusText || '').slice(0, 80)}`;
                     }
-                } catch (_) {}
+                } catch (e) {
+                    proxyErr = `Worker: ${String(e?.message || e).slice(0, 60)}`;
+                }
             }
             const groqKey = (appState.groqApiKey || '').trim();
             const orKey = (appState.openrouterApiKey || '').trim();
@@ -12226,7 +12260,7 @@ function readJsonRows(ss, name) {
                     : effectivePref === 'openrouter'
                         ? ['openrouter', 'groq', 'gemini']
                         : ['groq', 'gemini', 'openrouter'];
-                const errors = [];
+                const errors = proxyErr ? [proxyErr] : [];
                 for (const prov of order) {
                     if (prov === 'groq' && groqKey) {
                         const r = await callGroqWithFallback_(promptText, false, Math.min(timeoutMs, 10000), opts);
@@ -12840,6 +12874,16 @@ function readJsonRows(ss, name) {
                             }
                             needSave = true;
                         }
+                    } else if (t === 'rename_next_plan_item') {
+                        const np = ensureNextPlanState();
+                        const q = String(a.matchTitle || '').toLowerCase().trim();
+                        const it = np.items.find(x => String(x.title || '').toLowerCase().includes(q));
+                        if (it) {
+                            if (a.newTitle) it.title = String(a.newTitle).trim();
+                            if (Number(a.newAmount) > 0) it.amount = Math.round(Number(a.newAmount));
+                            needSave = true;
+                            appliedMsgs.push(`Pos Rencana → ${it.title}`);
+                        }
                     } else if (t === 'delete_next_plan_item') {
                         const np = ensureNextPlanState();
                         const q = String(a.matchTitle || a.title || '').toLowerCase().trim();
@@ -13010,6 +13054,7 @@ function readJsonRows(ss, name) {
                 }
                 if (t === 'add_next_plan_item') return { text: `Pos Rencana Bulan Depan: +${a.title} (${formatRp(a.amount)})`, warn: false };
                 if (t === 'delete_next_plan_item') return { text: `Hapus Pos Rencana: "${a.matchTitle || a.title || '-'}"`, warn: true };
+                if (t === 'rename_next_plan_item') return { text: `Ganti Pos Rencana: "${a.matchTitle}" → "${a.newTitle}"${Number(a.newAmount) > 0 ? " (" + formatRp(a.newAmount) + ")" : ""}`, warn: false };
                 if (t === 'add_tx') return { text: `Catat ${a.txType === 'income' ? 'Pemasukan' : 'Pengeluaran'}: ${a.title} ${formatRp(a.amount)}`, warn: false };
                 if (t === 'delete_tx') return { text: `Hapus Transaksi yang cocok "${a.matchTitle || '-'}"`, warn: true };
                 if (t === 'transfer_wallet') return { text: `Transfer ${formatRp(a.amount)} dari ${a.fromWallet} → ${a.toWallet}`, warn: false };
@@ -13298,6 +13343,7 @@ Daftar tipe aksi yang diizinkan:
 - {"type":"set_next_plan","paydayDate":25,"expectedIncome":7000000,"savingsTarget":1000000,"investTarget":500000,"includeWalletBalance":false}
 - {"type":"add_next_plan_item","title":"Nama Pos","amount":250000,"bucket":"khusus|wajib|hidup|tabung","dueDay":28}
 - {"type":"delete_next_plan_item","matchTitle":"nama pos"}
+- {"type":"rename_next_plan_item","matchTitle":"nama lama","newTitle":"nama baru","newAmount":0}
 PENTING untuk Rencana Bulan Depan: Tagihan Wajib, Anggaran Hidup (dari Anggaran Bulanan), Target Tabungan, Target Investasi, dan Pos Khusus yang sudah ada SUDAH otomatis terhitung di sistem. JANGAN pernah memakai add_next_plan_item untuk menambahkan ulang "Tagihan", "Kebutuhan Hidup", "Pos Khusus", atau "Buffer/Sisa Bebas"! Gunakan set_next_plan untuk ubah gaji/tabungan/investasi, set_monthly_budget untuk ubah anggaran hidup, dan add_next_plan_item HANYA untuk pos baru yang spesifik dan belum ada.
 - {"type":"add_tx","title":"Judul","amount":25000,"txType":"expense|income","category":"Kategori","walletName":"NamaDompet","date":"YYYY-MM-DD"}
 - {"type":"delete_tx","matchTitle":"kata kunci","date":"YYYY-MM-DD"}
