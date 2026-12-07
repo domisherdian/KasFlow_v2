@@ -3232,6 +3232,7 @@ body{font-size:17.5px}
             categories: [...DEFAULT_CATEGORIES],
             monthlyBudget: 0,
             categoryBudgets: {},
+            learnedCategories: {},
             quickPresets: [
                 { id: 'qp1', icon: '🍽️', title: 'Makan', amount: 25000, category: 'Belanja Harian' },
                 { id: 'qp2', icon: '☕', title: 'Kopi', amount: 20000, category: 'Belanja Harian' },
@@ -3304,6 +3305,7 @@ body{font-size:17.5px}
                     if (!Array.isArray(parsed.categories) || parsed.categories.length === 0) parsed.categories = [...DEFAULT_CATEGORIES];
                     parsed.monthlyBudget = Math.max(0, Math.round(Number(parsed.monthlyBudget) || 0));
                     if (!Array.isArray(parsed.dailyNotes)) parsed.dailyNotes = [];
+                    if (!parsed.learnedCategories || typeof parsed.learnedCategories !== 'object' || Array.isArray(parsed.learnedCategories)) parsed.learnedCategories = {};
                     if (!parsed.nextPlan || typeof parsed.nextPlan !== 'object') parsed.nextPlan = { targetMonth: '', paydayDate: 25, expectedIncome: 0, includeWalletBalance: false, savingsTarget: 0, investTarget: 0, excludedIds: [], items: [] };
                     if (typeof parsed.groqApiKey !== 'string') parsed.groqApiKey = '';
                     if (typeof parsed.openrouterApiKey !== 'string') parsed.openrouterApiKey = '';
@@ -4730,10 +4732,43 @@ body{font-size:17.5px}
             return '';
         }
 
+        function learnCategoryPreference(title, category, isIncome = false) {
+            const cats = Array.isArray(appState.categories) ? appState.categories : [];
+            if (!title || !category || !cats.includes(category)) return;
+            if (!appState.learnedCategories || typeof appState.learnedCategories !== 'object') appState.learnedCategories = {};
+            const lower = String(title).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+            if (lower.length < 3) return;
+            const prefix = isIncome ? 'inc:' : 'exp:';
+            appState.learnedCategories[prefix + lower] = category;
+            const stopWords = new Set(['beli', 'bayar', 'buat', 'untuk', 'dari', 'ke', 'masuk', 'pakai', 'via', 'uang', 'duit', 'hari', 'ini', 'kemarin', 'ribu', 'juta', 'rp']);
+            lower.split(' ').filter(t => t.length >= 3 && !/^\d+$/.test(t) && !stopWords.has(t)).slice(0, 3).forEach(tok => {
+                appState.learnedCategories[prefix + 'tok:' + tok] = category;
+            });
+            // Batasi maksimal 250 entri agar ringan
+            const keys = Object.keys(appState.learnedCategories);
+            if (keys.length > 250) {
+                keys.slice(0, keys.length - 250).forEach(k => delete appState.learnedCategories[k]);
+            }
+        }
+
         function matchCategoryByText(text, isIncome = false) {
             const cats = Array.isArray(appState.categories) ? appState.categories : [];
             const lower = String(text || '').toLowerCase().trim();
             if (!lower) return cats[0] || 'Lainnya';
+
+            // 0. Prioritaskan kebiasaan yang sudah dipelajari dari pilihan user
+            const learned = (appState.learnedCategories && typeof appState.learnedCategories === 'object') ? appState.learnedCategories : {};
+            const prefix = isIncome ? 'inc:' : 'exp:';
+            const cleanFull = lower.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+            if (cleanFull && learned[prefix + cleanFull] && cats.includes(learned[prefix + cleanFull])) {
+                return learned[prefix + cleanFull];
+            }
+            const learnedTokens = cleanFull.split(' ').filter(t => t.length >= 3 && !/^\d+$/.test(t));
+            for (const tok of learnedTokens) {
+                if (learned[prefix + 'tok:' + tok] && cats.includes(learned[prefix + 'tok:' + tok])) {
+                    return learned[prefix + 'tok:' + tok];
+                }
+            }
 
             // 1. Cocokkan langsung nama kategori atau token nama kategori (>= 3 huruf)
             const exactCat = cats.find(c => lower.includes(c.toLowerCase()));
@@ -5731,6 +5766,7 @@ Balas HANYA JSON object valid:
             const date = normalizeIsoDate(document.getElementById('tx-date').value) || document.getElementById('tx-date').value;
             const walletId = document.getElementById('tx-wallet').value;
             if (!title || amount <= 0) return;
+            if (type !== 'transfer') learnCategoryPreference(title, category, type === 'income');
 
             if (editId) {
                 const oldTx = appState.transactions.find(t => t.id === editId);
@@ -5801,8 +5837,18 @@ Balas HANYA JSON object valid:
                     rd.dueDate = tx.prevDueDate; rd.remainingMonths = Number(tx.prevMonths) || rd.remainingMonths;
                 }
             }
+            const txSnap = JSON.parse(JSON.stringify(tx));
+            const walletsSnap = JSON.parse(JSON.stringify(appState.wallets || []));
+            const debtsSnap = JSON.parse(JSON.stringify(appState.debts || []));
             appState.transactions.splice(idx, 1);
-            saveState(); showToast('Transaksi dihapus');
+            saveState();
+            showToast(`"${txSnap.title}" dihapus`, 'Urungkan', () => {
+                appState.transactions.splice(Math.min(idx, appState.transactions.length), 0, txSnap);
+                appState.wallets = walletsSnap;
+                appState.debts = debtsSnap;
+                saveState();
+                showToast('Transaksi dikembalikan ✓');
+            });
         }
 
         function toggleTxPaid(id) {
@@ -5952,8 +5998,16 @@ Balas HANYA JSON object valid:
             if (idx === -1) return;
             const d = appState.debts[idx];
             if (d.paid || d.linkedTxId) revertLinkedDebtPayment(d);
+            const debtSnap = JSON.parse(JSON.stringify(d));
+            const walletsSnap = JSON.parse(JSON.stringify(appState.wallets || []));
             appState.debts.splice(idx, 1);
-            saveState(); showToast('Catatan hutang dihapus & saldo diselaraskan');
+            saveState();
+            showToast(`"${debtSnap.title || debtSnap.name || 'Hutang'}" dihapus`, 'Urungkan', () => {
+                appState.debts.splice(Math.min(idx, appState.debts.length), 0, debtSnap);
+                appState.wallets = walletsSnap;
+                saveState();
+                showToast('Catatan hutang dikembalikan ✓');
+            });
         }
 
         function saveNotifLeadDays() {
@@ -8098,7 +8152,7 @@ function readJsonRows(ss, name) {
             const antamPctHtml = fmtPctBadge(cache.antamPct);
             const antamTxt = cache.antamIdr ? formatRp(cache.antamIdr) + '/gr' : '...';
 
-            const mktSig = JSON.stringify([cache.usdIdr, cache.usdPct, cache.sgdIdr, cache.sgdPct, cache.eurIdr, cache.eurPct, cache.goldIdr, cache.goldPct, cache.antamIdr, cache.antamPct, stocks, cryptos, newsList.slice(0, 2)]);
+            const mktSig = JSON.stringify([cache.usdIdr, cache.usdPct, cache.sgdIdr, cache.sgdPct, cache.eurIdr, cache.eurPct, cache.goldIdr, cache.goldPct, cache.antamIdr, cache.antamPct, stocks, cryptos, cache.stockError || '', cache.ratesError || '']);
             if (window._mktSig === mktSig
                 && (!box || box.querySelector('.kf-marquee-track'))
                 && (!invBody || invBody.querySelector('.kf-marquee-track'))) {
@@ -8161,6 +8215,7 @@ function readJsonRows(ss, name) {
                             <div class="kf-marquee-track" style="animation-duration:42s">${sahamSegment}${sahamSegment}</div>
                         </div>
                     </div>
+                    ${(!cache.loading && (cache.stockError || cache.ratesError)) ? `<div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg bg-amber-500/15 text-[10px] text-amber-300 font-semibold"><span class="truncate">⚠ ${escapeHtml([cache.stockError, cache.ratesError].filter(Boolean).join(' • '))}</span><button type="button" onclick="loadHeroMarketInsight(true)" class="underline shrink-0">Coba lagi</button></div>` : ''}
                 `;
             }
         }
@@ -8269,6 +8324,8 @@ function readJsonRows(ss, name) {
                 const validStocks = stockResults
                     .filter(r => r.status === 'fulfilled' && r.value)
                     .map(r => r.value);
+                cache.stockError = validStocks.length === 0 ? 'Harga saham live gagal dimuat' : '';
+                cache.ratesError = (!rates || (!(rates.goldPerGramIdr > 0) && !(rates.liveFx?.usd?.price > 0) && !(rates.idrRates?.usd > 0))) ? 'Kurs/emas gagal dimuat' : '';
 
                 const liveBySym = {};
                 validStocks.forEach(st => {
@@ -8971,10 +9028,18 @@ function readJsonRows(ss, name) {
                 'Hapus Catatan?',
                 `Catatan "${note.title}" akan dihapus secara permanen.`,
                 () => {
+                    const noteIdx = (appState.dailyNotes || []).findIndex(n => n.id === id);
+                    const noteSnap = JSON.parse(JSON.stringify(note));
                     appState.dailyNotes = (appState.dailyNotes || []).filter(n => n.id !== id);
                     saveState();
                     renderAll();
-                    showToast('Catatan dihapus');
+                    showToast(`Catatan "${noteSnap.title}" dihapus`, 'Urungkan', () => {
+                        if (!Array.isArray(appState.dailyNotes)) appState.dailyNotes = [];
+                        appState.dailyNotes.splice(Math.min(Math.max(0, noteIdx), appState.dailyNotes.length), 0, noteSnap);
+                        saveState();
+                        renderAll();
+                        showToast('Catatan dikembalikan ✓');
+                    });
                 }
             );
         }
@@ -14306,7 +14371,9 @@ ${contextStr}`;
 
                 setTimeout(() => {
                     if ('serviceWorker' in navigator) {
-                        navigator.serviceWorker.register('./sw.js').catch(() => {});
+                        navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+                            try { reg.update(); } catch (_) {}
+                        }).catch(() => {});
                     }
                 }, 120);
             };
@@ -14460,9 +14527,19 @@ ${contextStr}`;
 
         function deleteNextPlanItem(id) {
             const p = ensureNextPlanState();
-            p.items = p.items.filter(x => x.id !== id);
+            const idx = p.items.findIndex(x => x.id === id);
+            if (idx === -1) return;
+            const snap = JSON.parse(JSON.stringify(p.items[idx]));
+            p.items.splice(idx, 1);
             saveState(true);
             renderNextMonthPlanPage();
+            showToast(`Pos "${snap.title}" dihapus`, 'Urungkan', () => {
+                const np = ensureNextPlanState();
+                np.items.splice(Math.min(idx, np.items.length), 0, snap);
+                saveState(true);
+                renderNextMonthPlanPage();
+                showToast('Pos rencana dikembalikan ✓');
+            });
         }
 
         function autoFillNextMonthPlan() {
