@@ -8007,13 +8007,21 @@ function readJsonRows(ss, name) {
                     newPart = newPart.replace(/rp\.?\s?\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)?/gi, '').replace(/\b\d+(?:[.,]\d+)?\s*(?:jt|juta|rb|ribu|k)\b/gi, '').replace(/\s+/g, ' ').trim();
                 }
                 const np = typeof ensureNextPlanState === 'function' ? ensureNextPlanState() : (appState.nextPlan || { items: [] });
-                const found = (np.items || []).find(it => String(it.title || '').toLowerCase().includes(oldQ.toLowerCase()));
-                if (found && newPart) {
-                    const cleanNew = newPart.charAt(0).toUpperCase() + newPart.slice(1);
+                const cleanNew = newPart ? (newPart.charAt(0).toUpperCase() + newPart.slice(1)) : '';
+                const foundPlan = (np.items || []).find(it => String(it.title || '').toLowerCase().includes(oldQ.toLowerCase()));
+                if (foundPlan && cleanNew) {
                     return {
                         kind: 'ai_plan',
-                        actions: [{ type: 'rename_next_plan_item', matchTitle: found.title, newTitle: cleanNew, ...(newAmt > 0 ? { newAmount: newAmt } : {}) }],
-                        label: `Ganti Pos Rencana "${found.title}" → "${cleanNew}"${newAmt > 0 ? ' (' + formatRp(newAmt) + ')' : ''}`
+                        actions: [{ type: 'rename_next_plan_item', matchTitle: foundPlan.title, newTitle: cleanNew, ...(newAmt > 0 ? { newAmount: newAmt } : {}) }],
+                        label: `Ganti Pos Rencana "${foundPlan.title}" → "${cleanNew}"${newAmt > 0 ? ' (' + formatRp(newAmt) + ')' : ''}`
+                    };
+                }
+                const foundNote = (appState.dailyNotes || []).find(n => String(n.title || '').toLowerCase().includes(oldQ.toLowerCase()));
+                if (foundNote && cleanNew) {
+                    return {
+                        kind: 'ai_plan',
+                        actions: [{ type: 'rename_note', matchTitle: foundNote.title, newTitle: cleanNew, ...(newAmt > 0 ? { newAmount: newAmt } : {}) }],
+                        label: `Ganti Catatan "${foundNote.title}" → "${cleanNew}"${newAmt > 0 ? ' (' + formatRp(newAmt) + ')' : ''}`
                     };
                 }
             }
@@ -12874,7 +12882,17 @@ function readJsonRows(ss, name) {
                             }
                             needSave = true;
                         }
-                    } else if (t === 'rename_next_plan_item') {
+                    } else if (t === 'rename_note') {
+                        const q = String(a.matchTitle || '').toLowerCase().trim();
+                        const n = (appState.dailyNotes || []).find(x => String(x.title || '').toLowerCase().includes(q));
+                        if (n) {
+                            if (a.newTitle) n.title = String(a.newTitle).trim();
+                            if (Number(a.newAmount) > 0) n.estimatedAmount = Math.round(Number(a.newAmount));
+                            needSave = true;
+                            appliedMsgs.push(`Catatan → ${n.title}`);
+                        }
+                    } else if (t === 'rename_note') return { text: `Ganti Catatan: "${a.matchTitle}" → "${a.newTitle}"${Number(a.newAmount) > 0 ? " (" + formatRp(a.newAmount) + ")" : ""}`, warn: false };
+                if (t === 'rename_next_plan_item') {
                         const np = ensureNextPlanState();
                         const q = String(a.matchTitle || '').toLowerCase().trim();
                         const it = np.items.find(x => String(x.title || '').toLowerCase().includes(q));
