@@ -1189,7 +1189,7 @@ body{font-size:17.5px}
                         <h1 style="font-size:13px" class="sm:text-sm font-extrabold tracking-tight text-white shrink-0 leading-none">KasFlow</h1>
                         <span id="header-greeting-pill" style="font-size:9px" class="font-semibold text-emerald-400 truncate leading-none">Hari Ini</span>
                     </div>
-                    <p style="font-size:9px" class="text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
+                    <p style="font-size:8.5px" class="text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
                 </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
@@ -1384,7 +1384,7 @@ body{font-size:17.5px}
                     <div class="pt-2.5 border-t border-emerald-500/20 space-y-2">
                         <div class="flex items-center justify-between gap-1.5 text-[10px] flex-wrap">
                             <div class="flex items-center gap-1.5 min-w-0">
-                                <span id="hero-streak-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 font-bold shrink-0">🔥 0 hari beruntun</span>
+                                <span id="hero-streak-badge" class="inline-flex items-center gap-0.5 px-1.5 py-px rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[8.5px] font-bold shrink-0">🔥 0 hari beruntun</span>
                                 <button type="button" id="btn-no-spend-today" onclick="claimNoSpendDay()" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[9px] font-bold transition shrink-0">✓ Hari Tanpa Jajan</button>
                             </div>
                             <span id="hero-today-spend" class="text-slate-300 truncate tabular-nums">Keluar hari ini: Rp 0</span>
@@ -7872,8 +7872,8 @@ function readJsonRows(ss, name) {
                     ? `🔥 ${streak} hari catat beruntun`
                     : '🔥 Mulai streak hari ini';
                 streakEl.className = recordedToday
-                    ? 'kf-streak-pulse inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[10px] font-bold shrink-0'
-                    : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-darkbg/60 border border-darkborder text-slate-300 text-[10px] font-semibold shrink-0';
+                    ? 'kf-streak-pulse inline-flex items-center gap-0.5 px-1.5 py-px rounded-full bg-amber-500/20 border border-amber-400/45 text-amber-300 text-[8.5px] font-bold shrink-0'
+                    : 'inline-flex items-center gap-0.5 px-1.5 py-px rounded-full bg-darkbg/60 border border-darkborder text-slate-300 text-[8.5px] font-semibold shrink-0';
             }
             if (todaySpendEl) {
                 todaySpendEl.textContent = `Keluar hari ini: ${formatRp(todayExp)}`;
