@@ -1187,7 +1187,7 @@ body{font-size:17.5px}
                 <div class="min-w-0 flex-1">
                     <div class="flex items-baseline gap-1 min-w-0">
                         <h1 style="font-size:13px" class="sm:text-sm font-extrabold tracking-tight text-white shrink-0 leading-none">KasFlow</h1>
-                        <span id="header-greeting-pill" style="font-size:9px" class="font-semibold text-emerald-400 truncate leading-none">Hari Ini</span>
+                        <span id="header-greeting-pill" style="font-size:9px" class="relative -top-px font-semibold text-emerald-400 truncate leading-none">Hari Ini</span>
                     </div>
                     <p style="font-size:8.5px" class="text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
                 </div>
@@ -1214,7 +1214,7 @@ body{font-size:17.5px}
 
     <div id="sidebar-backdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/70 z-40 hidden opacity-0 transition-opacity duration-250 lg:hidden"></div>
 
-    <div id="app-scroll-shell" class="flex-1 overflow-y-auto overflow-x-clip no-scrollbar pb-28 lg:pb-8">
+    <div id="app-scroll-shell" class="flex-1 overflow-y-auto overflow-x-clip no-scrollbar pb-16 lg:pb-8">
     <div class="max-w-6xl w-full mx-auto flex gap-4 px-2.5 sm:px-4 pt-3 min-h-full">
         <!-- Sidebar Navigasi & Pengaturan (Kiri) -->
         <aside id="app-sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-72 lg:w-64 bg-darkcard border-r lg:border border-darkborder lg:rounded-2xl p-3 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] overflow-y-auto">
@@ -1275,7 +1275,7 @@ body{font-size:17.5px}
                     </div>
                 </div>
             </div>
-            <div class="mt-auto pt-6 space-y-3">
+            <div class="mt-auto pt-4 pb-0 space-y-3">
                 <div id="sidebar-sync-backup-card" class="bg-darkinput/75 rounded-2xl p-2.5 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider truncate">Cadangan &amp; Sync</span>
@@ -1302,10 +1302,6 @@ body{font-size:17.5px}
                             <i class="fa-solid fa-cloud-arrow-down text-[10px]"></i><span>Cadangkan</span>
                         </button>
                     </div>
-                </div>
-                <div class="pt-2 pb-6 lg:pb-1 px-1.5 border-t border-darkborder text-[10px] font-bold text-slate-300 flex items-center justify-between">
-                    <span>Penyimpanan Lokal Aktif</span>
-                    <button onclick="resetDemoData()" class="font-bold text-rose-400 hover:underline">Reset Awal</button>
                 </div>
             </div>
         </aside>
@@ -1910,7 +1906,7 @@ body{font-size:17.5px}
             </div>
 
             <!-- VIEW: RENCANA PENGELUARAN BULAN DEPAN -->
-            <div id="view-plan" class="hidden space-y-2.5 pb-4">
+            <div id="view-plan" class="hidden space-y-2.5">
                 <!-- Header Bulan Target, Dana Tersisa & Aksi Cepat -->
                 <div class="page-section-card !p-2.5">
                     <div class="grid grid-cols-2 gap-2 items-stretch">
@@ -2117,7 +2113,7 @@ body{font-size:17.5px}
                 </div>
             </div>
 
-            <div id="view-settings" class="hidden space-y-2.5 pb-4">
+            <div id="view-settings" class="hidden space-y-2.5">
                 <!-- 1. AKUN & CADANGAN GOOGLE DRIVE -->
                 <div id="google-cloud-sync-card" class="page-section-card !border-sky-500/25 !p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
@@ -2241,6 +2237,17 @@ body{font-size:17.5px}
                     </div>
                     <button type="button" onclick="deleteAccountAndAllData()" class="kf-act-btn w-full rounded-xl bg-rose-600/15 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-trash-can text-[10px]"></i><span>Hapus Semua Data &amp; Putus Akun</span>
+                    </button>
+                </div>
+
+                <!-- 4. PENYIMPANAN LOKAL & RESET AWAL -->
+                <div class="page-section-card !p-3 flex items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-white min-w-0">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+                        <span class="truncate">Penyimpanan Lokal Aktif</span>
+                    </span>
+                    <button type="button" onclick="resetDemoData()" class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-[11px] font-bold transition inline-flex items-center justify-center gap-1.5 shrink-0">
+                        <i class="fa-solid fa-rotate text-[10px]"></i><span>Reset Awal</span>
                     </button>
                 </div>
             </div>
@@ -10085,6 +10092,59 @@ function readJsonRows(ss, name) {
             document.addEventListener('touchcancel', () => {
                 resetPtr();
             }, { passive: true });
+
+            // Efek memantul balik (rubber-band) saat mentok scroll ke bawah
+            const bounceTarget = document.getElementById('views-container');
+            if (ptrScrollShell && bounceTarget) {
+                let bStartY = 0, bStartX = 0, bActive = false, bOffset = 0, bTimer = null;
+                const resetBounce = () => {
+                    if (!bActive && bOffset === 0) return;
+                    bActive = false;
+                    if (bOffset > 0) {
+                        bounceTarget.style.transition = 'transform 0.32s cubic-bezier(0.22, 1.28, 0.36, 1)';
+                        bounceTarget.style.transform = 'translate3d(0, 0, 0)';
+                        clearTimeout(bTimer);
+                        bTimer = setTimeout(() => {
+                            bounceTarget.style.transition = '';
+                            bounceTarget.style.transform = '';
+                        }, 300);
+                    }
+                    bOffset = 0;
+                };
+                ptrScrollShell.addEventListener('touchstart', (e) => {
+                    if (!e.touches || e.touches.length !== 1 || isOverlayOpen()) return;
+                    const maxScroll = ptrScrollShell.scrollHeight - ptrScrollShell.clientHeight;
+                    if (maxScroll <= 4 || ptrScrollShell.scrollTop < maxScroll - 4) {
+                        bActive = false;
+                        return;
+                    }
+                    bStartY = e.touches[0].clientY;
+                    bStartX = e.touches[0].clientX;
+                    bActive = true;
+                    bOffset = 0;
+                    clearTimeout(bTimer);
+                    bounceTarget.style.transition = 'none';
+                }, { passive: true });
+                ptrScrollShell.addEventListener('touchmove', (e) => {
+                    if (!bActive || !e.touches || e.touches.length !== 1) return;
+                    const dy = e.touches[0].clientY - bStartY;
+                    const dx = e.touches[0].clientX - bStartX;
+                    if (dy >= 0 || Math.abs(dx) > Math.abs(dy) * 0.85) {
+                        if (bOffset > 0) resetBounce();
+                        return;
+                    }
+                    const maxScroll = ptrScrollShell.scrollHeight - ptrScrollShell.clientHeight;
+                    if (ptrScrollShell.scrollTop < maxScroll - 4) {
+                        resetBounce();
+                        return;
+                    }
+                    const pull = Math.abs(dy);
+                    bOffset = Math.min(42, Math.round(pull * 0.32));
+                    bounceTarget.style.transform = `translate3d(0, -${bOffset}px, 0)`;
+                }, { passive: true });
+                ptrScrollShell.addEventListener('touchend', resetBounce, { passive: true });
+                ptrScrollShell.addEventListener('touchcancel', resetBounce, { passive: true });
+            }
         }
 
         // ===================== TABUNGAN =====================
@@ -11459,7 +11519,7 @@ function readJsonRows(ss, name) {
             }
             // Cadangan: tabel Antam/Pegadaian di harga-emas.org (jika formatnya masih tabel lama)
             try {
-                const home = await fetchHtmlViaProxies('https://harga-emas.org/');
+                const home = await fetchHtmlViaProxies('https://harga-emas.org/', 5500, { noWorker: true });
                 const rowMatch = home.match(/<tr[^>]*>\s*<td[^>]*>\s*1\s*<\/td>\s*<td[^>]*>([0-9.,\s]+)<\/td>\s*<td[^>]*>([0-9.,\s]+)<\/td>/i);
                 if (rowMatch) {
                     const p = Number(String(isPegadaian ? rowMatch[2] : rowMatch[1]).replace(/[^0-9]/g, ''));
@@ -11531,7 +11591,7 @@ function readJsonRows(ss, name) {
             const minLen = opts.minLen || 500;
             const list = [
                 ...(opts.direct ? [{ url, wrapped: false }] : []),
-                ...(KF_PROXY ? [{ url: kfProxied(url), wrapped: false }] : []),
+                ...(KF_PROXY && !opts.noWorker ? [{ url: kfProxied(url), wrapped: false }] : []),
                 { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`, wrapped: false },
                 { url: `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`, wrapped: true }
             ];
