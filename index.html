@@ -12236,7 +12236,7 @@ function readJsonRows(ss, name) {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ prompt: promptText, systemPrompt: opts.systemPrompt || '', messages: opts.messages || [], jsonMode, hasImage, imageData, maxTokens: opts.maxTokens || 0, useSearch: Boolean(opts.useSearch), thinkingBudget: typeof opts.thinkingBudget === 'number' ? opts.thinkingBudget : undefined })
-                    }, Math.max(timeoutMs, 15000));
+                    }, Math.max(timeoutMs, 22000));
                     const pData = await pRes.json().catch(() => ({}));
                     if (pRes.ok) {
                         const pText = String(pData.text || pData.reply || pData.content || '').trim();
@@ -12310,7 +12310,7 @@ function readJsonRows(ss, name) {
             const jsonMode = Boolean(opts.jsonMode);
             const timeoutMs = opts.timeoutMs || 20000;
 
-            const models = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash'];
+            const models = ['gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash'];
             if (Array.isArray(_cachedGeminiDynModels)) {
                 _cachedGeminiDynModels.forEach(m => { if (!models.includes(m)) models.unshift(m); });
             }
