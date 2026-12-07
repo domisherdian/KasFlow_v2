@@ -1187,7 +1187,7 @@ body{font-size:17.5px}
                 <div class="min-w-0 flex-1">
                     <div class="flex items-baseline gap-1 min-w-0">
                         <h1 style="font-size:13px" class="sm:text-sm font-extrabold tracking-tight text-white shrink-0 leading-none">KasFlow</h1>
-                        <span id="header-greeting-pill" style="font-size:9.5px" class="font-semibold text-emerald-400 truncate leading-none">Hari Ini</span>
+                        <span id="header-greeting-pill" style="font-size:9px" class="font-semibold text-emerald-400 truncate leading-none">Hari Ini</span>
                     </div>
                     <p style="font-size:8.5px" class="text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
                 </div>
@@ -1382,7 +1382,7 @@ body{font-size:17.5px}
 
                     <!-- Streak & Kalender Mini 7 Hari (Klik tetap di Dasbor, tidak pindah halaman) -->
                     <div class="pt-2.5 border-t border-emerald-500/20 space-y-2">
-                        <div class="flex items-center justify-between gap-1.5 text-[9.5px] flex-wrap">
+                        <div class="flex items-center justify-between gap-1.5 text-[10px] flex-wrap">
                             <div class="flex items-center gap-1.5 min-w-0">
                                 <span id="hero-streak-badge" class="inline-flex items-center gap-0.5 px-1.5 py-px rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[8.5px] font-bold shrink-0">🔥 0 hari beruntun</span>
                                 <button type="button" id="btn-no-spend-today" onclick="claimNoSpendDay()" class="hidden px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600 hover:text-white text-[9px] font-bold transition shrink-0">✓ Hari Tanpa Jajan</button>
@@ -8130,7 +8130,6 @@ function readJsonRows(ss, name) {
             const goldTxt = cache.goldIdr ? formatRp(cache.goldIdr) + '/gr' : '...';
             const stocks = Array.isArray(cache.stocks) ? cache.stocks : [];
             const cryptos = Array.isArray(cache.cryptos) ? cache.cryptos : [];
-            const newsList = Array.isArray(cache.newsList) ? cache.newsList : [];
             const cryptoTickerText = cryptos.length
                 ? ' <span class="text-slate-500">•</span> ' + cryptos.map(c => `<span class="font-semibold text-purple-300">${escapeHtml(c.symbol)}</span> <span class="tabular-nums text-white">${formatRp(c.price)}</span>`).join(' <span class="text-slate-500">•</span> ')
                 : '';
@@ -8149,12 +8148,6 @@ function readJsonRows(ss, name) {
                     return `<span class="font-semibold text-white">${escapeHtml(st.symbol)}</span> <span class="tabular-nums">${pStr}</span> <span class="${col} font-bold tabular-nums">${arrow}${Math.abs(pctNum).toFixed(2)}%</span>`;
                 }).join(' <span class="text-slate-500">•</span> ')
                 : `<span class="text-slate-400">${cache.loading ? 'Memuat pergerakan saham...' : 'IHSG & Saham IDX'}</span>`;
-
-            const newsTickerHtml = newsList.length
-                ? newsList.slice(0, 2).map(n => n.link
-                    ? `<a href="${escapeHtml(n.link)}" target="_blank" rel="noopener" class="text-sky-300 hover:underline font-medium">📰 ${escapeHtml(n.title)}</a>`
-                    : `<span>📰 ${escapeHtml(n.title)}</span>`).join(' <span class="text-slate-500">•</span> ')
-                : `<span class="text-slate-300">📰 ${cache.loading ? 'Memuat berita saham...' : 'Pantau pergerakan saham & kurs terkini'}</span>`;
 
             const fmtPctBadge = (pct) => {
                 if (pct === null || pct === undefined || Number.isNaN(Number(pct))) return '';
@@ -8275,20 +8268,12 @@ function readJsonRows(ss, name) {
             renderHeroMarketInsightBox();
             try {
                 const ratesPromise = fetchPublicMarketRates().catch(() => ({ goldPerGramIdr: 0, idrRates: null }));
-                const rssUrl = 'https://news.google.com/rss/search?q=IHSG+saham+Indonesia&hl=id&gl=ID&ceid=ID:id';
-                const newsViaWorker = KF_PROXY
-                    ? fetchWithTimeout(kfProxied(rssUrl), { cache: 'no-store' }, 6500).then(r => r.ok ? r.text() : null).then(t => t ? { contents: t } : null).catch(() => null)
-                    : Promise.resolve(null);
-                const newsPromise = newsViaWorker.then(res => res || fetchWithTimeout(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`, { cache: 'no-store' }, 6500)
-                    .then(r => r.ok ? r.json() : null)
-                    .catch(() => null));
-
                 const defaultSyms = userStocks.length > 0 ? [] : ['BBCA.JK', 'BBRI.JK', 'TLKM.JK'];
                 const targetSyms = ['^JKSE', ...new Set([...userStocks, ...defaultSyms])];
                 const stocksPromise = Promise.allSettled(targetSyms.map(sym => fetchStockSnapshotWithChange(sym)));
 
                 const antamPromise = fetchAntamGoldPriceIdr(false).catch(() => 0);
-                const [rates, newsResp, stockResults, antamNow] = await Promise.all([ratesPromise, newsPromise, stocksPromise, antamPromise]);
+                const [rates, stockResults, antamNow] = await Promise.all([ratesPromise, stocksPromise, antamPromise]);
                 if (antamNow > 0) {
                     // Persen = perubahan dari harga Antam sebelumnya yang berbeda (harga Antam berubah per update)
                     if (cache.antamIdr > 0 && Math.round(antamNow) !== Math.round(cache.antamIdr)) {
@@ -8389,17 +8374,6 @@ function readJsonRows(ss, name) {
                     if (typeof renderInvestments === 'function') renderInvestments();
                 }
 
-                if (newsResp && typeof newsResp.contents === 'string') {
-                    try {
-                        const doc = new DOMParser().parseFromString(newsResp.contents, 'text/xml');
-                        const items = Array.from(doc.querySelectorAll('item')).slice(0, 4);
-                        const parsedNews = items.map(it => ({
-                            title: it.querySelector('title')?.textContent?.trim() || '',
-                            link: it.querySelector('link')?.textContent?.trim() || ''
-                        })).filter(n => n.title);
-                        if (parsedNews.length > 0) cache.newsList = parsedNews;
-                    } catch (e) {}
-                }
                 cache.fetchedAt = Date.now();
                 try {
                     const toSave = { ...cache, loading: false };
@@ -11483,11 +11457,6 @@ function readJsonRows(ss, name) {
                     if (lmPrice > 0) return lmPrice;
                 } catch (_) {}
             }
-            // Cadangan 2: harga Antam dari judul berita terbaru (Google News RSS)
-            try {
-                const nv = await fetchAntamPriceFromNews();
-                if (nv > 0) return nv;
-            } catch (_) {}
             // Cadangan: tabel Antam/Pegadaian di harga-emas.org (jika formatnya masih tabel lama)
             try {
                 const home = await fetchHtmlViaProxies('https://harga-emas.org/');
@@ -11529,34 +11498,6 @@ function readJsonRows(ss, name) {
                     const hit = cands[0];
                     if (hit) return Math.round(Number(hit.sellPrice));
                 } catch (_) {}
-            }
-            return 0;
-        }
-
-        // Perkiraan harga Antam 1 gram dari judul berita terbaru yang mengutip Logam Mulia
-        async function fetchAntamPriceFromNews() {
-            const rssUrl = 'https://news.google.com/rss/search?q=' + encodeURIComponent('harga emas antam hari ini when:3d') + '&hl=id&gl=ID&ceid=ID:id';
-            const xml = await fetchHtmlViaProxies(rssUrl, 6500);
-            const items = [];
-            const re = /<item>([\s\S]*?)<\/item>/gi;
-            let m;
-            while ((m = re.exec(xml))) {
-                const block = m[1];
-                const t = (block.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || '';
-                const d = (block.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1] || '';
-                const title = t.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
-                items.push({ title, time: Date.parse(d) || 0 });
-            }
-            items.sort((a, b) => b.time - a.time);
-            for (const it of items) {
-                if (!/antam|logam mulia/i.test(it.title)) continue;
-                if (/buyback|pegadaian|galeri|ubs|perak|jual kembali|1\s*kg|kilogram/i.test(it.title)) continue;
-                let price = 0;
-                const full = it.title.match(/Rp\.?\s?(\d{1,3}(?:\.\d{3}){2})(?![\d.])/i);
-                const juta = it.title.match(/Rp\.?\s?(\d)[.,](\d{1,3})\s*juta/i);
-                if (full) price = Number(full[1].replace(/\./g, ''));
-                else if (juta) price = Math.round(parseFloat(juta[1] + '.' + juta[2]) * 1000000);
-                if (price >= 1500000 && price <= 8000000) return price;
             }
             return 0;
         }
@@ -12573,8 +12514,7 @@ function readJsonRows(ss, name) {
             const marketSnap = {
                 goldPerGram: mkt.goldIdr || 0,
                 usdIdr: mkt.usdIdr || 0,
-                stocks: Array.isArray(mkt.stocks) ? mkt.stocks.slice(0, 6).map(s => `${s.symbol} ${formatRp(s.price)}${s.changePct !== null && s.changePct !== undefined ? ' (' + (s.changePct >= 0 ? '+' : '') + s.changePct + '%)' : ''}`) : [],
-                news: Array.isArray(mkt.newsList) ? mkt.newsList.slice(0, 2).map(n => n.title) : []
+                stocks: Array.isArray(mkt.stocks) ? mkt.stocks.slice(0, 6).map(s => `${s.symbol} ${formatRp(s.price)}${s.changePct !== null && s.changePct !== undefined ? ' (' + (s.changePct >= 0 ? '+' : '') + s.changePct + '%)' : ''}`) : []
             };
 
             const activeRecurring = (appState.recurring || []).filter(r => r.active).map(r => ({
