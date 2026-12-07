@@ -77,6 +77,7 @@
         .fa-calendar-check{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 16l2 2 4-4'/%3E%3C/svg%3E")}
         .fa-wand-magic-sparkles{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z'/%3E%3C/svg%3E")}
         .fa-wallet{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 7V4a1 1 0 00-1-1H5a2 2 0 000 4h15a1 1 0 011 1v4h-3a2 2 0 000 4h3a1 1 0 001-1v-2a1 1 0 00-1-1M3 5v14a2 2 0 002 2h15a1 1 0 001-1v-4'/%3E%3C/svg%3E")}
+        .fa-gear{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.484.484 0 00-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.488.488 0 00-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z'/%3E%3C/svg%3E")}
         .fa-sliders{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'/%3E%3C/svg%3E")}
         .fa-right-left{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 3L4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4'/%3E%3C/svg%3E")}
         .fa-paper-plane{--fa-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 2L11 13M22 2l-7 20-4-9-9-4z'/%3E%3C/svg%3E")}
@@ -528,9 +529,9 @@
             box-shadow: 0 12px 28px -12px rgba(5, 150, 105, 0.16) !important;
         }
         .kf-bottom-dock {
-            background-color: color-mix(in srgb, var(--kf-card) 88%, transparent) !important;
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background-color: var(--kf-card) !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
             border-top: 1px solid var(--kf-border) !important;
         }
         .quick-chip-btn {
@@ -880,8 +881,20 @@
         body.theme-light #app-sidebar .text-slate-500 {
             color: #334155 !important;
         }
-        #theme-toggle-track { background-color: #0f172a !important; padding: 3px !important; border-radius: 0.65rem !important; }
-        body.theme-light #theme-toggle-track { background-color: #cbd5e1 !important; }
+        #theme-toggle-track { background-color: var(--kf-input) !important; border: 1px solid rgba(148,163,184,.22) !important; padding: 3px !important; border-radius: 0.65rem !important; height: 32px; box-sizing: border-box; }
+        body.theme-light #theme-toggle-track { background-color: #ffffff !important; border-color: #e2e8f0 !important; }
+
+        /* ===== Pengaturan: kontrol seragam & proporsional ===== */
+        #view-settings .kf-set-ctl { height: 32px; box-sizing: border-box; border-radius: 0.65rem; font-size: 11px; line-height: 1; }
+        #view-settings #theme-btn-dark, #view-settings #theme-btn-light { height: 100%; min-width: 64px; padding: 0 10px; font-size: 11px; }
+        #view-settings .kf-switch { position: relative; display: inline-block; width: 40px; height: 24px; flex-shrink: 0; }
+        #view-settings .kf-switch > div { width: 40px !important; height: 24px !important; }
+        #view-settings .kf-switch > div::after { top: 3px !important; left: 3px !important; width: 18px !important; height: 18px !important; box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+        #view-settings .kf-switch > input:checked + div::after { transform: translateX(16px) !important; }
+        body.theme-light #view-settings .kf-switch > div { background-color: #cbd5e1 !important; }
+        body.theme-light #view-settings .kf-switch > input:checked + div { background-color: var(--kf-primary-dark) !important; }
+        #view-settings .kf-act-btn { height: 40px; box-sizing: border-box; padding: 0 10px !important; font-size: 12px; border-radius: 0.75rem; }
+        #view-settings .kf-act-btn i { font-size: 12px; }
         #theme-btn-dark, #theme-btn-light { background: transparent; color: #94a3b8; font-weight: 600; border-radius: 0.5rem; }
         body.theme-light #theme-btn-dark, body.theme-light #theme-btn-light { color: #475569 !important; }
         body.theme-light #theme-btn-dark.is-active, #theme-btn-dark.is-active { background-color: #285d82 !important; color: #ffffff !important; font-weight: 700 !important; box-shadow: 0 2px 6px -1px rgba(2, 6, 23, 0.45) !important; }
@@ -1176,7 +1189,7 @@ body{font-size:17.5px}
                         <h1 style="font-size:13px" class="sm:text-sm font-extrabold tracking-tight text-white shrink-0 leading-none">KasFlow</h1>
                         <span id="header-greeting-pill" style="font-size:9px" class="font-semibold text-emerald-400 truncate leading-none">Hari Ini</span>
                     </div>
-                    <p style="font-size:8.5px" class="text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
+                    <p style="font-size:9px" class="text-slate-400 truncate leading-tight mt-0.5">Aplikasi Keuangan &amp; Investasi Anda</p>
                 </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
@@ -1186,9 +1199,8 @@ body{font-size:17.5px}
                 <button id="btn-privacy-toggle" onclick="togglePrivacyMode()" class="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/20 transition flex items-center justify-center" title="Mode Privasi (Sembunyikan Nominal)" aria-label="Mode Privasi">
                     <i id="privacy-toggle-icon" class="fa-solid fa-eye text-sm"></i>
                 </button>
-                <button onclick="openNotifDrawer()" class="relative w-8 h-8 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 transition flex items-center justify-center" title="Pengingat Tagihan">
-                    <i class="fa-solid fa-bell text-xs"></i>
-                    <span id="notif-badge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[9px] font-bold flex items-center justify-center">0</span>
+                <button onclick="switchTab('settings')" class="w-8 h-8 rounded-xl bg-darkinput text-slate-300 hover:text-white transition flex items-center justify-center" title="Pengaturan & Cadangan">
+                    <i class="fa-solid fa-gear text-base"></i>
                 </button>
             </div>
         </div>
@@ -1211,10 +1223,10 @@ body{font-size:17.5px}
                     <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Menu & Pengaturan</span>
                     <button onclick="toggleSidebar()" class="p-1.5 rounded-lg text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
                 </div>
-                <div class="space-y-4">
+                <div class="space-y-5">
                     <div>
-                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1.5">Harian & Arus Kas</p>
-                        <nav class="space-y-1 text-xs">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-2">Harian & Arus Kas</p>
+                        <nav class="space-y-1.5 text-xs">
                             <button onclick="switchTab('dashboard'); closeSidebarMobile();" id="side-dashboard" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl bg-brand-600/20 text-emerald-400 font-semibold transition">
                                 <i class="fa-solid fa-chart-pie w-3.5 text-center"></i><span>Dasbor Utama</span>
                             </button>
@@ -1237,8 +1249,8 @@ body{font-size:17.5px}
                         </nav>
                     </div>
                     <div>
-                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1.5">Tagihan & Kewajiban</p>
-                        <nav class="space-y-1 text-xs">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-2">Tagihan & Kewajiban</p>
+                        <nav class="space-y-1.5 text-xs">
                             <button onclick="switchTab('cfmonthly'); closeSidebarMobile();" id="side-cfmonthly" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <i class="fa-solid fa-calendar-check w-3.5 text-center"></i><span>Tagihan Bulanan</span>
                             </button>
@@ -1251,29 +1263,19 @@ body{font-size:17.5px}
                         </nav>
                     </div>
                     <div>
-                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-1.5">Aset & Sistem</p>
-                        <nav class="space-y-1 text-xs">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-2.5 mb-2">Aset</p>
+                        <nav class="space-y-1.5 text-xs">
                             <button onclick="switchTab('savings'); closeSidebarMobile();" id="side-savings" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <i class="fa-solid fa-bullseye w-3.5 text-center"></i><span>Tabungan</span>
                             </button>
                             <button onclick="switchTab('investments'); closeSidebarMobile();" id="side-investments" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <i class="fa-solid fa-arrow-trend-up w-3.5 text-center"></i><span>Investasi & Aset</span>
                             </button>
-                            <button onclick="switchTab('settings'); closeSidebarMobile();" id="side-settings" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
-                                <i class="fa-solid fa-sliders w-3.5 text-center"></i><span>Pengaturan &amp; Cadangan</span>
-                            </button>
                         </nav>
                     </div>
                 </div>
             </div>
-            <div class="mt-auto pt-4 space-y-2">
-                <div class="bg-darkinput/75 rounded-xl p-2 flex items-center justify-between gap-2">
-                    <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider">Tema</span>
-                    <div id="theme-toggle-track" class="grid grid-cols-2 gap-1 text-[10px] font-semibold shrink-0">
-                        <button type="button" id="theme-btn-dark" onclick="setAppTheme('dark')" class="px-2.5 py-1 transition flex items-center justify-center gap-1"><i class="fa-solid fa-moon text-[10px]"></i><span>Gelap</span></button>
-                        <button type="button" id="theme-btn-light" onclick="setAppTheme('light')" class="px-2.5 py-1 transition flex items-center justify-center gap-1"><i class="fa-solid fa-sun text-[10px]"></i><span>Terang</span></button>
-                    </div>
-                </div>
+            <div class="mt-auto pt-6 space-y-3">
                 <div id="sidebar-sync-backup-card" class="bg-darkinput/75 rounded-2xl p-2.5 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <span class="text-[10px] font-bold text-slate-200 uppercase tracking-wider truncate">Cadangan &amp; Sync</span>
@@ -1301,9 +1303,9 @@ body{font-size:17.5px}
                         </button>
                     </div>
                 </div>
-                <div class="pt-1.5 border-t border-darkborder text-[10px] text-slate-500 flex items-center justify-between">
+                <div class="pt-2 pb-6 lg:pb-1 px-1.5 border-t border-darkborder text-[10px] font-bold text-slate-300 flex items-center justify-between">
                     <span>Penyimpanan Lokal Aktif</span>
-                    <button onclick="resetDemoData()" class="text-rose-400 hover:underline">Reset Awal</button>
+                    <button onclick="resetDemoData()" class="font-bold text-rose-400 hover:underline">Reset Awal</button>
                 </div>
             </div>
         </aside>
@@ -2126,7 +2128,7 @@ body{font-size:17.5px}
                         <span id="google-auth-badge" class="text-[9px] font-bold px-2 py-0.5 rounded-full bg-darkinput text-slate-400 border border-darkborder shrink-0">Lokal</span>
                     </div>
                     <div id="google-logged-out-actions">
-                        <button type="button" onclick="loginWithGoogle()" id="btn-google-login" class="w-full py-2 px-3 rounded-xl bg-darkinput hover:bg-sky-500/15 border border-sky-500/35 text-white text-xs font-bold transition flex items-center justify-center gap-2">
+                        <button type="button" onclick="loginWithGoogle()" id="btn-google-login" class="kf-act-btn w-full rounded-xl bg-darkinput hover:bg-sky-500/15 border border-sky-500/35 text-white text-xs font-bold transition flex items-center justify-center gap-2">
                             <svg viewBox="0 0 24 24" class="w-4 h-4 shrink-0" aria-hidden="true"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/><path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/></svg>
                             <span>Masuk dengan Google</span>
                         </button>
@@ -2144,8 +2146,20 @@ body{font-size:17.5px}
                     </div>
                 </div>
 
-                <!-- 2. KEAMANAN & PENGINGAT (GABUNG RAPI 1 KARTU) -->
+                <!-- 2. TAMPILAN, KEAMANAN & PENGINGAT -->
                 <div class="page-section-card !p-0 divide-y divide-darkborder overflow-hidden">
+
+                    <!-- Tema Aplikasi -->
+                    <div class="p-3 flex items-center justify-between gap-2">
+                        <div class="min-w-0">
+                            <h3 class="text-xs font-bold text-white">Tema Aplikasi</h3>
+                            <p class="text-[10px] text-slate-400">Pilih tampilan mode gelap atau terang</p>
+                        </div>
+                        <div id="theme-toggle-track" class="grid grid-cols-2 gap-1 text-[10px] font-semibold shrink-0">
+                            <button type="button" id="theme-btn-dark" onclick="setAppTheme('dark')" class="px-2.5 py-1 transition flex items-center justify-center gap-1"><i class="fa-solid fa-moon text-[10px]"></i><span>Gelap</span></button>
+                            <button type="button" id="theme-btn-light" onclick="setAppTheme('light')" class="px-2.5 py-1 transition flex items-center justify-center gap-1"><i class="fa-solid fa-sun text-[10px]"></i><span>Terang</span></button>
+                        </div>
+                    </div>
 
                     <!-- Kunci Aplikasi PIN & Sidik Jari -->
                     <div class="p-3 space-y-2">
@@ -2154,9 +2168,9 @@ body{font-size:17.5px}
                                 <h3 class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-lock text-emerald-400 text-[10px]"></i><span id="setting-pin-heading">Kunci PIN &amp; Sidik Jari</span></h3>
                                 <p class="text-[10px] text-slate-400">Lindungi catatan dengan PIN 4–6 angka</p>
                             </div>
-                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <label class="kf-switch cursor-pointer">
                                 <input type="checkbox" id="setting-pin-enabled" onchange="togglePinLockSetting()" class="sr-only peer">
-                                <div class="w-8 h-4 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-600"></div>
+                                <div class="bg-slate-700 peer-focus:outline-none rounded-full peer after:content-[''] after:absolute after:bg-white after:rounded-full after:transition-all peer-checked:bg-emerald-600"></div>
                             </label>
                         </div>
                         <div id="setting-pin-box" class="hidden space-y-2 pt-1">
@@ -2181,10 +2195,10 @@ body{font-size:17.5px}
                             <p class="text-[10px] text-slate-400">Pengingat malam jika belum mencatat</p>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
-                            <input type="time" id="setting-reminder-time" value="20:00" onchange="saveDailyReminderTime()" class="w-[82px] px-2 py-1 text-[10px] rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
-                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                            <input type="time" id="setting-reminder-time" value="20:00" onchange="saveDailyReminderTime()" class="kf-set-ctl w-[88px] px-2 text-center font-semibold bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <label class="kf-switch cursor-pointer">
                                 <input type="checkbox" id="setting-daily-reminder" onchange="toggleDailyReminderSetting()" class="sr-only peer">
-                                <div class="w-8 h-4 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-600"></div>
+                                <div class="bg-slate-700 peer-focus:outline-none rounded-full peer after:content-[''] after:absolute after:bg-white after:rounded-full after:transition-all peer-checked:bg-emerald-600"></div>
                             </label>
                         </div>
                     </div>
@@ -2198,7 +2212,7 @@ body{font-size:17.5px}
                         <div class="flex items-center gap-1.5 shrink-0">
                             <span id="notif-lead-badge" class="hidden"></span>
                             <span class="text-[10px] font-bold text-amber-300">H-</span>
-                            <input type="number" id="setting-notif-days" min="1" max="365" value="7" onchange="saveNotifLeadDays()" class="w-14 px-2 py-1 text-center text-xs font-bold rounded-lg bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
+                            <input type="number" id="setting-notif-days" min="1" max="365" value="7" onchange="saveNotifLeadDays()" class="kf-set-ctl w-14 px-2 text-center font-bold bg-darkinput border border-darkborder text-white focus:border-emerald-500 outline-none">
                             <span class="text-[10px] text-slate-400">hari</span>
                         </div>
                     </div>
@@ -2211,21 +2225,21 @@ body{font-size:17.5px}
                         <p class="text-[10px] text-slate-400 mt-0.5">Kelola arsip transaksi dan cadangan data perangkat Anda.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="exportKasFlowExcelXlsx()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-sky-500/50 border border-darkborder text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="exportKasFlowExcelXlsx()" class="kf-act-btn rounded-xl bg-darkinput hover:border-sky-500/50 border border-darkborder text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-file-csv text-[10px]"></i><span>Ekspor Excel (.xlsx)</span>
                         </button>
-                        <button type="button" onclick="exportLocalBackupJson()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-emerald-500/50 border border-darkborder text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="exportLocalBackupJson()" class="kf-act-btn rounded-xl bg-darkinput hover:border-emerald-500/50 border border-darkborder text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-cloud-arrow-down text-[10px]"></i><span>Cadangkan JSON</span>
                         </button>
-                        <label class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-slate-500 border border-darkborder text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
+                        <label class="kf-act-btn rounded-xl bg-darkinput hover:border-slate-500 border border-darkborder text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
                             <i class="fa-solid fa-rotate text-[10px]"></i><span>Pulihkan JSON</span>
                             <input type="file" accept=".json,application/json" class="hidden" onchange="importLocalBackupJson(event)">
                         </label>
-                        <button type="button" onclick="resetDemoData()" class="py-2 px-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <button type="button" onclick="resetDemoData()" class="kf-act-btn rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-trash-can text-[10px]"></i><span>Reset Data</span>
                         </button>
                     </div>
-                    <button type="button" onclick="deleteAccountAndAllData()" class="w-full py-2 px-3 rounded-xl bg-rose-600/15 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                    <button type="button" onclick="deleteAccountAndAllData()" class="kf-act-btn w-full rounded-xl bg-rose-600/15 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-trash-can text-[10px]"></i><span>Hapus Semua Data &amp; Putus Akun</span>
                     </button>
                 </div>
@@ -7212,10 +7226,10 @@ function readJsonRows(ss, name) {
             const badge = document.getElementById('notif-badge');
             const bottomBadge = document.getElementById('bottom-notif-badge');
             if (totalNotifCount > 0) {
-                badge.textContent = totalNotifCount; badge.classList.remove('hidden');
+                if (badge) { badge.textContent = totalNotifCount; badge.classList.remove('hidden'); }
                 if (bottomBadge) { bottomBadge.textContent = totalNotifCount; bottomBadge.classList.remove('hidden'); }
             } else {
-                badge.classList.add('hidden');
+                if (badge) badge.classList.add('hidden');
                 if (bottomBadge) bottomBadge.classList.add('hidden');
             }
             syncHomeScreenBadge(totalNotifCount);
@@ -9890,7 +9904,6 @@ function readJsonRows(ss, name) {
                     return;
                 }
 
-                e.preventDefault();
                 currentDx = dx;
                 if (!swipeRaf) {
                     swipeRaf = requestAnimationFrame(() => {
@@ -9898,7 +9911,7 @@ function readJsonRows(ss, name) {
                         if (isSwiping && isHorizontalLock) applyDragFrame(currentDx);
                     });
                 }
-            }, { passive: false });
+            }, { passive: true });
 
             document.addEventListener('touchend', () => {
                 if (!isSwiping) return;
@@ -10025,10 +10038,11 @@ function readJsonRows(ss, name) {
                 }, 260);
             }
 
+            const ptrScrollShell = document.getElementById('app-scroll-shell');
             document.addEventListener('touchstart', (e) => {
                 if (isRefreshing || isOverlayOpen()) return;
                 if (!e.touches || e.touches.length !== 1) return;
-                const sc = document.getElementById('app-scroll-shell'); const scrollTop = sc ? sc.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
+                const scrollTop = ptrScrollShell ? ptrScrollShell.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
                 if (scrollTop > 2) return;
                 const t = e.target;
                 if (t && t.closest && t.closest('input, textarea, select')) return;
@@ -10041,7 +10055,7 @@ function readJsonRows(ss, name) {
 
             document.addEventListener('touchmove', (e) => {
                 if (!pulling || isRefreshing || !e.touches || e.touches.length !== 1) return;
-                const sc = document.getElementById('app-scroll-shell'); const scrollTop = sc ? sc.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
+                const scrollTop = ptrScrollShell ? ptrScrollShell.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
                 if (scrollTop > 2) {
                     resetPtr();
                     return;
