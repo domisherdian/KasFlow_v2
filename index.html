@@ -2057,7 +2057,10 @@ body{font-size:17.5px}
                             <option value="tabung">Tabungan / Invest</option>
                         </select>
                         <input type="number" min="1" max="31" id="plan-item-day" placeholder="Tgl" class="px-2.5 py-1.5 text-xs rounded-lg bg-darkinput text-white outline-none tabular-nums">
-                        <button type="submit" class="col-span-2 sm:col-span-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">+ Tambah</button>
+                        <div class="col-span-2 sm:col-span-1 flex items-center gap-1.5">
+                            <button type="submit" id="plan-item-submit-btn" class="flex-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">+ Tambah</button>
+                            <button type="button" id="plan-item-cancel-btn" onclick="cancelEditNextPlanItem()" class="hidden px-2.5 py-1.5 rounded-lg bg-darkinput text-slate-300 hover:text-white text-xs font-semibold transition">Batal</button>
+                        </div>
                     </form>
                     <div id="plan-custom-list" class="space-y-1.5"></div>
                 </div>
@@ -12818,16 +12821,33 @@ function readJsonRows(ss, name) {
                         const np = ensureNextPlanState();
                         const title = String(a.title || '').trim();
                         const amt = Math.max(0, Math.round(Number(a.amount) || 0));
-                        if (title && amt > 0) {
-                            np.items.push({
-                                id: 'plan_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-                                title, amount: amt,
-                                bucket: ['khusus', 'wajib', 'hidup', 'tabung'].includes(a.bucket) ? a.bucket : 'khusus',
-                                dueDay: Math.min(31, Math.max(1, Number(a.dueDay) || np.paydayDate || 25)),
-                                done: false
-                            });
+                        const isGenericDup = /^(tagihan(\s*(wajib|rutin|&\s*kredit))?|kebutuhan hidup|anggaran bulanan|pos khusus|sisa bebas|buffer(\s*bebas)?|dana bebas)$/i.test(title);
+                        if (title && amt > 0 && !isGenericDup) {
+                            const existing = np.items.find(x => String(x.title || '').trim().toLowerCase() === title.toLowerCase());
+                            const bkt = ['khusus', 'wajib', 'hidup', 'tabung'].includes(a.bucket) ? a.bucket : 'khusus';
+                            const due = Math.min(31, Math.max(1, Number(a.dueDay) || np.paydayDate || 25));
+                            if (existing) {
+                                existing.amount = amt;
+                                existing.bucket = bkt;
+                                existing.dueDay = due;
+                                appliedMsgs.push(`Pos Rencana ~${title}`);
+                            } else {
+                                np.items.push({
+                                    id: 'plan_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                                    title, amount: amt, bucket: bkt, dueDay: due, done: false
+                                });
+                                appliedMsgs.push(`Pos Rencana +${title}`);
+                            }
                             needSave = true;
-                            appliedMsgs.push(`Pos Rencana +${title}`);
+                        }
+                    } else if (t === 'delete_next_plan_item') {
+                        const np = ensureNextPlanState();
+                        const q = String(a.matchTitle || a.title || '').toLowerCase().trim();
+                        const beforeLen = np.items.length;
+                        np.items = np.items.filter(x => !q || !String(x.title || '').toLowerCase().includes(q));
+                        if (np.items.length < beforeLen) {
+                            needSave = true;
+                            appliedMsgs.push(`Hapus Pos "${a.matchTitle || a.title}"`);
                         }
                     } else if (t === 'add_tx') {
                         const title = String(a.title || 'Transaksi').trim();
@@ -12989,6 +13009,7 @@ function readJsonRows(ss, name) {
                     return { text: `Rencana Bulan Depan: ${pts.join(', ')}`, warn: false };
                 }
                 if (t === 'add_next_plan_item') return { text: `Pos Rencana Bulan Depan: +${a.title} (${formatRp(a.amount)})`, warn: false };
+                if (t === 'delete_next_plan_item') return { text: `Hapus Pos Rencana: "${a.matchTitle || a.title || '-'}"`, warn: true };
                 if (t === 'add_tx') return { text: `Catat ${a.txType === 'income' ? 'Pemasukan' : 'Pengeluaran'}: ${a.title} ${formatRp(a.amount)}`, warn: false };
                 if (t === 'delete_tx') return { text: `Hapus Transaksi yang cocok "${a.matchTitle || '-'}"`, warn: true };
                 if (t === 'transfer_wallet') return { text: `Transfer ${formatRp(a.amount)} dari ${a.fromWallet} → ${a.toWallet}`, warn: false };
@@ -13255,6 +13276,8 @@ Data Pasar Terkini (Insight): Emas ${formatRp(snap.marketSnap?.goldPerGram || 0)
 Kekayaan Bersih: ${formatRp(snap.netWorth)}
 Peringatan Prediksi Anggaran: ${(snap.paceWarnings || []).map(w => w.label + ' (' + w.status + ', proyeksi ' + formatRp(w.projected) + ' vs batas ' + formatRp(w.limit) + ')').join(', ') || 'Aman'}
 Simulasi Lunas Hutang: ${snap.debtPlan && snap.debtPlan.items.length ? snap.debtPlan.items.length + ' item total ' + formatRp(snap.debtPlan.totalDebt) + (snap.debtPlan.estMonths ? ', est ' + snap.debtPlan.estMonths + ' bulan' : '') : 'Bebas hutang'}
+Pengaturan Aplikasi Saat Ini: Tema=${appState.theme === 'dark' ? 'Gelap' : 'Terang'}, Privasi=${appState.privacyMode ? 'Aktif' : 'Nonaktif'}, Pengingat=${appState.dailyReminderEnabled ? appState.dailyReminderTime : 'Nonaktif'}
+Rencana Bulan Depan (${typeof computeNextMonthPlanData === 'function' ? (() => { const npd = computeNextMonthPlanData(); return `${npd.monthLabel}: Tgl Gajian ${npd.p.paydayDate}, Estimasi Gaji ${formatRp(npd.p.expectedIncome || 0)}, IncludeDompet=${npd.p.includeWalletBalance ? 'Ya' : 'Tidak'}, DanaTersedia=${formatRp(npd.totalAvailable)}, TagihanWajibOtomatis=${formatRp(npd.fixedTotal)} [${npd.fixedItems.filter(x=>x.included).map(x=>x.title+' '+formatRp(x.amount)).join(', ') || '-'}], AnggaranHidupOtomatis=${formatRp(npd.livingTotal)}, TargetTabungan=${formatRp(npd.p.savingsTarget||0)}, TargetInvestasi=${formatRp(npd.p.investTarget||0)}, PosKhususSaatIni=[${npd.p.items.map(x=>x.title+' '+formatRp(x.amount)).join(', ') || 'kosong'}], SisaBebas=${formatRp(npd.freeBalance)}`; })() : '-'})
 ${dynCtx.extraContext}`;
                     const systemPrompt = `Kamu adalah asisten pribadi KasFlow yang ramah, santai, cerdas, dan nyambung seperti teman ngobrol di WhatsApp yang paham keuangan.
 Aturan gaya bicara & format (WAJIB DIPATUHI):
@@ -13274,6 +13297,8 @@ Daftar tipe aksi yang diizinkan:
 - {"type":"add_category","name":"NamaKategori"}
 - {"type":"set_next_plan","paydayDate":25,"expectedIncome":7000000,"savingsTarget":1000000,"investTarget":500000,"includeWalletBalance":false}
 - {"type":"add_next_plan_item","title":"Nama Pos","amount":250000,"bucket":"khusus|wajib|hidup|tabung","dueDay":28}
+- {"type":"delete_next_plan_item","matchTitle":"nama pos"}
+PENTING untuk Rencana Bulan Depan: Tagihan Wajib, Anggaran Hidup (dari Anggaran Bulanan), Target Tabungan, Target Investasi, dan Pos Khusus yang sudah ada SUDAH otomatis terhitung di sistem. JANGAN pernah memakai add_next_plan_item untuk menambahkan ulang "Tagihan", "Kebutuhan Hidup", "Pos Khusus", atau "Buffer/Sisa Bebas"! Gunakan set_next_plan untuk ubah gaji/tabungan/investasi, set_monthly_budget untuk ubah anggaran hidup, dan add_next_plan_item HANYA untuk pos baru yang spesifik dan belum ada.
 - {"type":"add_tx","title":"Judul","amount":25000,"txType":"expense|income","category":"Kategori","walletName":"NamaDompet","date":"YYYY-MM-DD"}
 - {"type":"delete_tx","matchTitle":"kata kunci","date":"YYYY-MM-DD"}
 - {"type":"transfer_wallet","fromWallet":"BCA","toWallet":"GoPay","amount":500000}
@@ -14291,19 +14316,64 @@ ${contextStr}`;
             const amount = kfParseNum(amtEl?.value || '0');
             if (!title || !(amount > 0)) return;
             const dueDay = Math.min(31, Math.max(1, Number(dayEl?.value) || Number(p.paydayDate) || 25));
-            p.items.push({
-                id: 'plan_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
-                title,
-                amount: Math.round(amount),
-                bucket: bucketEl?.value || 'khusus',
-                dueDay,
-                done: false
-            });
+            const bucket = bucketEl?.value || 'khusus';
+            if (window._editingNextPlanItemId) {
+                const it = p.items.find(x => x.id === window._editingNextPlanItemId);
+                if (it) {
+                    it.title = title;
+                    it.amount = Math.round(amount);
+                    it.bucket = bucket;
+                    it.dueDay = dueDay;
+                }
+                cancelEditNextPlanItem();
+            } else {
+                p.items.push({
+                    id: 'plan_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                    title,
+                    amount: Math.round(amount),
+                    bucket,
+                    dueDay,
+                    done: false
+                });
+                if (titleEl) titleEl.value = '';
+                if (amtEl) amtEl.value = '';
+                if (dayEl) dayEl.value = '';
+            }
+            saveState(true);
+            renderNextMonthPlanPage();
+        }
+
+        function editNextPlanItem(id) {
+            const p = ensureNextPlanState();
+            const it = p.items.find(x => x.id === id);
+            if (!it) return;
+            window._editingNextPlanItemId = id;
+            const titleEl = document.getElementById('plan-item-title');
+            const amtEl = document.getElementById('plan-item-amount');
+            const bucketEl = document.getElementById('plan-item-bucket');
+            const dayEl = document.getElementById('plan-item-day');
+            const subBtn = document.getElementById('plan-item-submit-btn');
+            const canBtn = document.getElementById('plan-item-cancel-btn');
+            if (titleEl) { titleEl.value = it.title || ''; try { titleEl.focus({ preventScroll: true }); } catch (_) {} }
+            if (amtEl) kfSetNumInput(amtEl, it.amount || 0);
+            if (bucketEl) bucketEl.value = it.bucket || 'khusus';
+            if (dayEl) dayEl.value = it.dueDay || '';
+            if (subBtn) subBtn.textContent = 'Simpan';
+            if (canBtn) canBtn.classList.remove('hidden');
+        }
+
+        function cancelEditNextPlanItem() {
+            window._editingNextPlanItemId = null;
+            const titleEl = document.getElementById('plan-item-title');
+            const amtEl = document.getElementById('plan-item-amount');
+            const dayEl = document.getElementById('plan-item-day');
+            const subBtn = document.getElementById('plan-item-submit-btn');
+            const canBtn = document.getElementById('plan-item-cancel-btn');
             if (titleEl) titleEl.value = '';
             if (amtEl) amtEl.value = '';
             if (dayEl) dayEl.value = '';
-            saveState(true);
-            renderNextMonthPlanPage();
+            if (subBtn) subBtn.textContent = '+ Tambah';
+            if (canBtn) canBtn.classList.add('hidden');
         }
 
         function toggleNextPlanItemDone(id) {
@@ -14625,8 +14695,9 @@ ${contextStr}`;
                                 <p class="text-[9.5px] text-slate-400 truncate">${bLabels[it.bucket] || 'Rencana'} • Tgl ${it.dueDay || p.paydayDate}</p>
                             </div>
                         </label>
-                        <div class="flex items-center gap-2 shrink-0">
+                        <div class="flex items-center gap-1.5 shrink-0">
                             <span class="text-[11px] font-extrabold text-sky-300 tabular-nums">${formatRp(it.amount)}</span>
+                            <button type="button" onclick="editNextPlanItem('${escapeHtml(it.id)}')" class="text-slate-400 hover:text-sky-300 text-[10px] p-1" title="Edit"><i class="fa-solid fa-pen"></i></button>
                             <button type="button" onclick="deleteNextPlanItem('${escapeHtml(it.id)}')" class="text-slate-400 hover:text-rose-400 text-[10px] p-1" title="Hapus"><i class="fa-solid fa-trash"></i></button>
                         </div>
                     </div>
