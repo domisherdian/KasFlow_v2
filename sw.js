@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kasflow-pwa-v30';
+const CACHE_NAME = 'kasflow-pwa-v31';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -14,19 +14,31 @@ const CDN_HOSTS = [
   'fonts.googleapis.com',
   'fonts.gstatic.com'
 ];
-const NETWORK_WAIT_MS = 1200; // tunggu jaringan maksimal segini, lalu pakai cache agar tidak lama
+const NETWORK_WAIT_MS = 1200; // tunggu jaringan maksimal segini untuk aset non-HTML
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) =>
+        Promise.all(
+          CORE_ASSETS.map((u) =>
+            fetch(u, { cache: 'reload' })
+              .then((res) => (res && res.ok ? cache.put(u, res) : null))
+              .catch(() => null)
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) =>
+        Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      )
+      .then(() => self.clients.claim())
   );
 });
 
@@ -44,7 +56,21 @@ function staleWhileRevalidate(request) {
   });
 }
 
-// Jaringan dulu (selalu versi terbaru), tapi jangan menunggu lebih dari NETWORK_WAIT_MS
+// Untuk index.html / navigasi: selalu ambil terbaru dari jaringan (no-store) agar update GitHub langsung masuk
+function networkFirstHtml(request) {
+  return fetch(request, { cache: 'no-store' })
+    .then((res) => {
+      putInCache(request, res);
+      if (res && res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy)).catch(() => {});
+      }
+      return res;
+    })
+    .catch(() => caches.match(request).then((c) => c || caches.match('./index.html') || caches.match('./')));
+}
+
+// Jaringan dulu dengan batas tunggu untuk aset lokal lainnya
 function networkFirstWithTimeout(request) {
   return new Promise((resolve) => {
     let settled = false;
@@ -70,7 +96,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
 
   if (url.origin === self.location.origin) {
-    event.respondWith(networkFirstWithTimeout(req));
+    const isHtmlNav =
+      req.mode === 'navigate' ||
+      url.pathname.endsWith('/') ||
+      url.pathname.endsWith('/index.html');
+    event.respondWith(isHtmlNav ? networkFirstHtml(req) : networkFirstWithTimeout(req));
     return;
   }
   if (CDN_HOSTS.includes(url.hostname)) {
@@ -80,6 +110,10 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('message', (event) => {
   const data = event.data || {};
+  if (data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+    return;
+  }
   if (data.type === 'SET_APP_BADGE' && self.navigator && typeof self.navigator.setAppBadge === 'function') {
     self.navigator.setAppBadge(Number(data.count) || 0).catch(() => {});
   } else if (data.type === 'CLEAR_APP_BADGE' && self.navigator && typeof self.navigator.clearAppBadge === 'function') {
