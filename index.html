@@ -2211,20 +2211,23 @@ body{font-size:17.5px}
                         <p class="text-[10px] text-slate-400 mt-0.5">Kelola arsip transaksi dan cadangan data perangkat Anda.</p>
                     </div>
                     <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" onclick="exportTransactionsCsv()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-sky-500/50 border border-darkborder text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-file-csv text-[10px]"></i><span>Unduh Excel</span>
+                        <button type="button" onclick="exportKasFlowExcelXlsx()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-sky-500/50 border border-darkborder text-sky-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-file-csv text-[10px]"></i><span>Ekspor Excel (.xlsx)</span>
                         </button>
                         <button type="button" onclick="exportLocalBackupJson()" class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-emerald-500/50 border border-darkborder text-emerald-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-cloud-arrow-down text-[10px]"></i><span>Cadangkan</span>
+                            <i class="fa-solid fa-cloud-arrow-down text-[10px]"></i><span>Cadangkan JSON</span>
                         </button>
                         <label class="py-2 px-2.5 rounded-xl bg-darkinput hover:border-slate-500 border border-darkborder text-slate-200 text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer">
-                            <i class="fa-solid fa-rotate text-[10px]"></i><span>Pulihkan</span>
+                            <i class="fa-solid fa-rotate text-[10px]"></i><span>Pulihkan JSON</span>
                             <input type="file" accept=".json,application/json" class="hidden" onchange="importLocalBackupJson(event)">
                         </label>
                         <button type="button" onclick="resetDemoData()" class="py-2 px-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-bold transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-trash-can text-[10px]"></i><span>Reset Data</span>
                         </button>
                     </div>
+                    <button type="button" onclick="deleteAccountAndAllData()" class="w-full py-2 px-3 rounded-xl bg-rose-600/15 hover:bg-rose-600 text-rose-300 hover:text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-trash-can text-[10px]"></i><span>Hapus Semua Data &amp; Putus Akun</span>
+                    </button>
                 </div>
             </div>
             </div>
@@ -5808,6 +5811,9 @@ Balas HANYA JSON object valid:
             const idx = appState.transactions.findIndex(t => t.id === id);
             if (idx === -1) return;
             const tx = appState.transactions[idx];
+            const txSnap = JSON.parse(JSON.stringify(tx));
+            const walletsSnap = JSON.parse(JSON.stringify(appState.wallets || []));
+            const debtsSnap = JSON.parse(JSON.stringify(appState.debts || []));
             if (tx.paid) {
                 if (tx.type === 'transfer' || tx.isTransfer) {
                     const fromW = appState.wallets.find(w => w.id === tx.walletId);
@@ -5837,9 +5843,6 @@ Balas HANYA JSON object valid:
                     rd.dueDate = tx.prevDueDate; rd.remainingMonths = Number(tx.prevMonths) || rd.remainingMonths;
                 }
             }
-            const txSnap = JSON.parse(JSON.stringify(tx));
-            const walletsSnap = JSON.parse(JSON.stringify(appState.wallets || []));
-            const debtsSnap = JSON.parse(JSON.stringify(appState.debts || []));
             appState.transactions.splice(idx, 1);
             saveState();
             showToast(`"${txSnap.title}" dihapus`, 'Urungkan', () => {
@@ -5997,9 +6000,9 @@ Balas HANYA JSON object valid:
             const idx = appState.debts.findIndex(item => item.id === id);
             if (idx === -1) return;
             const d = appState.debts[idx];
-            if (d.paid || d.linkedTxId) revertLinkedDebtPayment(d);
             const debtSnap = JSON.parse(JSON.stringify(d));
             const walletsSnap = JSON.parse(JSON.stringify(appState.wallets || []));
+            if (d.paid || d.linkedTxId) revertLinkedDebtPayment(d);
             appState.debts.splice(idx, 1);
             saveState();
             showToast(`"${debtSnap.title || debtSnap.name || 'Hutang'}" dihapus`, 'Urungkan', () => {
@@ -14853,6 +14856,176 @@ ${contextStr}`;
                     </div>
                 `).join('') : '<p class="text-[10px] text-slate-400 py-2 text-center">Belum ada pos rencana khusus bulan depan. Tambahkan keperluan seperti servis, hadiah, atau acara di atas.</p>';
             }
+        }
+
+    
+        function ensureSheetJsLoaded() {
+            return new Promise((resolve, reject) => {
+                if (typeof XLSX !== 'undefined') { resolve(XLSX); return; }
+                const existing = document.getElementById('sheetjs-dynamic-script');
+                if (existing) {
+                    existing.addEventListener('load', () => resolve(window.XLSX));
+                    existing.addEventListener('error', reject);
+                    return;
+                }
+                const s = document.createElement('script');
+                s.id = 'sheetjs-dynamic-script';
+                s.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+                s.onload = () => resolve(window.XLSX);
+                s.onerror = () => reject(new Error('Gagal memuat library Excel'));
+                document.head.appendChild(s);
+            });
+        }
+
+        function buildExcelFallbackXml(sheets) {
+            const escXml = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+            const wsXml = sheets.map(sh => {
+                const rowsXml = sh.rows.map(r => '<Row>' + r.map(c => {
+                    const isNum = typeof c === 'number' && Number.isFinite(c);
+                    return `<Cell><Data ss:Type="${isNum ? 'Number' : 'String'}">${escXml(c)}</Data></Cell>`;
+                }).join('') + '</Row>').join('');
+                return `<Worksheet ss:Name="${escXml(sh.name.slice(0, 31))}"><Table>${rowsXml}</Table></Worksheet>`;
+            }).join('');
+            return `<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">${wsXml}</Workbook>`;
+        }
+
+        async function exportKasFlowExcelXlsx() {
+            const today = localIso(new Date());
+            const snap = typeof buildFinancialSnapshotSummary === 'function' ? buildFinancialSnapshotSummary() : null;
+            const walletMap = {};
+            (appState.wallets || []).forEach(w => { walletMap[w.id] = w.name; });
+
+            const sheets = [
+                {
+                    name: 'Ringkasan',
+                    rows: [
+                        ['Laporan KasFlow', today],
+                        ['Saldo Operasional', snap ? snap.opBalance : 0],
+                        ['Total Semua Dompet', snap ? snap.totalBalance : 0],
+                        ['Pemasukan Bulan Ini', snap ? snap.monthInc : 0],
+                        ['Pengeluaran Bulan Ini', snap ? snap.monthExp : 0],
+                        ['Anggaran Bulanan', Number(appState.monthlyBudget) || 0],
+                        ['Tagihan Belum Lunas', snap ? snap.monthlyBills : 0],
+                        ['Total Tabungan', snap ? snap.totalSavings : 0],
+                        ['Nilai Portofolio Aset', snap ? snap.invVal : 0]
+                    ]
+                },
+                {
+                    name: 'Transaksi',
+                    rows: [
+                        ['Tanggal', 'Judul', 'Tipe', 'Kategori', 'Dompet', 'Nominal', 'Status'],
+                        ...(appState.transactions || []).map(t => [
+                            normalizeIsoDate(t.date) || String(t.date || '').slice(0, 10),
+                            t.title || '',
+                            t.type === 'income' ? 'Pemasukan' : (t.type === 'transfer' ? 'Transfer' : 'Pengeluaran'),
+                            t.category || '',
+                            walletMap[t.walletId] || 'Dompet',
+                            Number(t.amount) || 0,
+                            t.paid ? 'Lunas' : 'Belum Lunas'
+                        ])
+                    ]
+                },
+                {
+                    name: 'Dompet',
+                    rows: [
+                        ['Nama Dompet', 'Saldo', 'Tampil di Dasbor'],
+                        ...(appState.wallets || []).map(w => [w.name || '', Number(w.balance) || 0, w.showOnDashboard !== false ? 'Ya' : 'Tidak'])
+                    ]
+                },
+                {
+                    name: 'Tagihan & Hutang',
+                    rows: [
+                        ['Judul', 'Jenis', 'Nominal', 'Jatuh Tempo', 'Status'],
+                        ...(appState.debts || []).map(d => [
+                            d.title || d.name || '',
+                            d.category === 'receivable' ? 'Piutang' : (d.category === 'short' ? 'Tempo' : (d.category === 'deferred' ? 'Tertunda' : 'Cicilan/Rutin')),
+                            Number(d.amount) || 0,
+                            d.dueDate || '',
+                            d.paid ? 'Lunas' : 'Aktif'
+                        ])
+                    ]
+                },
+                {
+                    name: 'Tabungan',
+                    rows: [
+                        ['Target Tabungan', 'Terkumpul', 'Target', 'Sisa Kekurangan'],
+                        ...(appState.savings || []).map(s => [
+                            s.name || '',
+                            Number(s.saved) || 0,
+                            Number(s.target) || 0,
+                            Math.max(0, (Number(s.target) || 0) - (Number(s.saved) || 0))
+                        ])
+                    ]
+                },
+                {
+                    name: 'Investasi',
+                    rows: [
+                        ['Aset', 'Jenis', 'Unit', 'Harga Beli', 'Harga Kini', 'Nilai Total'],
+                        ...(appState.investments || []).map(a => [
+                            a.symbol || a.name || '',
+                            a.assetType || '',
+                            Number(a.unit) || 0,
+                            Number(a.buyPrice) || 0,
+                            Number(a.currentPrice) || 0,
+                            Math.round((Number(a.unit) || 0) * (Number(a.currentPrice) || 0))
+                        ])
+                    ]
+                }
+            ];
+
+            try {
+                showToast('Menyiapkan file Excel (.xlsx)...');
+                const xlsxLib = await ensureSheetJsLoaded();
+                const wb = xlsxLib.utils.book_new();
+                sheets.forEach(sh => {
+                    const ws = xlsxLib.utils.aoa_to_sheet(sh.rows);
+                    xlsxLib.utils.book_append_sheet(wb, ws, sh.name.slice(0, 31));
+                });
+                xlsxLib.writeFile(wb, `KasFlow-Laporan-${today}.xlsx`);
+                showToast('✓ File Excel (.xlsx) berhasil diunduh!');
+            } catch (_) {
+                // Fallback offline SpreadsheetML .xls agar tetap bisa dibuka di Excel tanpa internet
+                const xml = buildExcelFallbackXml(sheets);
+                const blob = new Blob([xml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `KasFlow-Laporan-${today}.xls`;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('✓ File Excel offline (.xls) berhasil diunduh!');
+            }
+        }
+
+        function deleteAccountAndAllData() {
+            openConfirmModal(
+                'Hapus Semua Data & Putus Akun?',
+                'Seluruh transaksi, dompet, tagihan, tabungan, investasi, PIN, dan tautan akun Google di perangkat ini akan dihapus permanen. Pastikan Anda sudah mencadangkan data jika masih diperlukan.',
+                async () => {
+                    try {
+                        if (typeof google !== 'undefined' && google.accounts?.oauth2?.revoke && typeof googleAccessToken !== 'undefined' && googleAccessToken) {
+                            try { google.accounts.oauth2.revoke(googleAccessToken, () => {}); } catch (_) {}
+                        }
+                    } catch (_) {}
+                    try {
+                        Object.keys(localStorage).forEach(k => {
+                            if (/kasflow|kf_/i.test(k)) localStorage.removeItem(k);
+                        });
+                    } catch (_) {}
+                    try { sessionStorage.clear(); } catch (_) {}
+                    try {
+                        if ('caches' in window) {
+                            const keys = await caches.keys();
+                            await Promise.all(keys.map(k => caches.delete(k)));
+                        }
+                    } catch (_) {}
+                    appState = JSON.parse(JSON.stringify(defaultData));
+                    saveState(true);
+                    renderAll();
+                    showToast('Semua data & tautan akun berhasil dihapus ✓');
+                    setTimeout(() => { try { location.reload(); } catch (_) {} }, 700);
+                }
+            );
         }
 
     </script>
