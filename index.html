@@ -1219,7 +1219,7 @@ body{font-size:17.5px}
                                 <i class="fa-solid fa-chart-simple w-3.5 text-center"></i><span>Kategori & Anggaran</span>
                             </button>
                             <button onclick="switchTab('plan'); closeSidebarMobile();" id="side-plan" class="side-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
-                                <i class="fa-solid fa-calendar-plus w-3.5 text-center"></i><span>Rencana Bulan Depan</span>
+                                <i class="fa-solid fa-list-check w-3.5 text-center"></i><span>Rencana Bulan Depan</span>
                             </button>
                             <button onclick="switchTab('notes'); closeSidebarMobile();" id="side-notes" class="side-btn w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl text-slate-400 hover:bg-darkinput hover:text-white transition">
                                 <span class="flex items-center gap-2.5"><i class="fa-solid fa-note-sticky w-3.5 text-center"></i><span>Catatan Harian</span></span>
@@ -1920,29 +1920,29 @@ body{font-size:17.5px}
                             </div>
                         </div>
                         <div class="bg-darkinput/75 rounded-xl px-2.5 py-2 flex flex-col justify-between min-w-0 overflow-hidden">
-                            <span class="text-[10px] font-semibold text-emerald-400 uppercase tracking-wide truncate">Dana Tersisa</span>
-                            <p id="plan-sum-free" class="text-xs sm:text-sm font-extrabold text-emerald-400 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
-                            <span id="plan-sum-free-sub" class="text-[9.5px] text-slate-400 truncate">Rp 0/hr cadangan</span>
+                            <span class="text-[9px] font-semibold text-emerald-400 uppercase tracking-wide truncate">Dana Tersisa</span>
+                            <p id="plan-sum-free" class="text-[11px] sm:text-xs font-extrabold text-emerald-400 leading-tight my-0.5 truncate tabular-nums">Rp 0</p>
+                            <span id="plan-sum-free-sub" class="text-[9px] text-slate-400 truncate">Rp 0/hr cadangan</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- 3 Kartu Ringkasan (1 Baris) -->
                 <div class="grid grid-cols-3 gap-2 items-stretch">
-                    <div class="page-summary-card !border-sky-500/25 !min-h-[60px] !py-2 !px-2.5 min-w-0">
-                        <span class="text-[10px] font-semibold text-sky-400 uppercase tracking-wide truncate">Dana Tersedia</span>
-                        <p id="plan-sum-income" class="text-xs sm:text-sm font-extrabold text-white leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
-                        <span id="plan-sum-income-sub" class="text-[10px] text-slate-400 truncate mt-0.5">Gajian tgl 25</span>
+                    <div class="page-summary-card !border-sky-500/25 !min-h-[54px] !py-1.5 !px-2 min-w-0">
+                        <span class="text-[9px] font-semibold text-sky-400 uppercase tracking-wide truncate">Dana Tersedia</span>
+                        <p id="plan-sum-income" class="text-[11px] sm:text-xs font-extrabold text-white leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
+                        <span id="plan-sum-income-sub" class="text-[9px] text-slate-400 truncate mt-0.5">Gajian tgl 25</span>
                     </div>
-                    <div class="page-summary-card !border-amber-500/25 !min-h-[60px] !py-2 !px-2.5 min-w-0">
-                        <span class="text-[10px] font-semibold text-amber-400 uppercase tracking-wide truncate">Total Terencana</span>
-                        <p id="plan-sum-planned" class="text-xs sm:text-sm font-extrabold text-amber-300 leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
-                        <span id="plan-sum-planned-sub" class="text-[10px] text-slate-400 truncate mt-0.5">0 pos alokasi</span>
+                    <div class="page-summary-card !border-amber-500/25 !min-h-[54px] !py-1.5 !px-2 min-w-0">
+                        <span class="text-[9px] font-semibold text-amber-400 uppercase tracking-wide truncate">Total Terencana</span>
+                        <p id="plan-sum-planned" class="text-[11px] sm:text-xs font-extrabold text-amber-300 leading-tight mt-0.5 truncate tabular-nums">Rp 0</p>
+                        <span id="plan-sum-planned-sub" class="text-[9px] text-slate-400 truncate mt-0.5">0 pos alokasi</span>
                     </div>
-                    <div class="page-summary-card !border-teal-500/25 !min-h-[60px] !py-2 !px-2.5 min-w-0">
-                        <span class="text-[10px] font-semibold text-teal-400 uppercase tracking-wide truncate">Rasio Alokasi</span>
-                        <p id="plan-sum-ratio" class="text-xs sm:text-sm font-extrabold text-teal-400 leading-tight mt-0.5 truncate tabular-nums">0%</p>
-                        <span id="plan-sum-ratio-sub" class="text-[10px] text-slate-400 truncate mt-0.5">Siap direncanakan</span>
+                    <div class="page-summary-card !border-teal-500/25 !min-h-[54px] !py-1.5 !px-2 min-w-0">
+                        <span class="text-[9px] font-semibold text-teal-400 uppercase tracking-wide truncate">Rasio Alokasi</span>
+                        <p id="plan-sum-ratio" class="text-[11px] sm:text-xs font-extrabold text-teal-400 leading-tight mt-0.5 truncate tabular-nums">0%</p>
+                        <span id="plan-sum-ratio-sub" class="text-[9px] text-slate-400 truncate mt-0.5">Siap direncanakan</span>
                     </div>
                 </div>
 
@@ -1950,7 +1950,7 @@ body{font-size:17.5px}
                 <div class="page-section-card !p-3 space-y-2.5">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-1.5 min-w-0">
-                            <span class="w-5 h-5 rounded-md bg-sky-500/15 text-sky-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-sack-dollar"></i></span>
+                            <span class="w-5 h-5 rounded-md bg-sky-500/15 text-sky-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-wallet"></i></span>
                             <h3 class="text-xs font-extrabold text-white truncate">Sumber Dana &amp; Target Utama</h3>
                         </div>
                         <label class="inline-flex items-center gap-1.5 text-[10px] text-slate-300 cursor-pointer shrink-0 select-none">
@@ -2020,9 +2020,12 @@ body{font-size:17.5px}
                                 <span class="w-5 h-5 rounded-md bg-amber-500/15 text-amber-400 flex items-center justify-center text-[10px] shrink-0"><i class="fa-solid fa-basket-shopping"></i></span>
                                 <h3 class="text-xs font-extrabold text-white truncate">Anggaran Kebutuhan Hidup</h3>
                             </div>
-                            <span id="plan-living-total" class="text-xs font-extrabold text-amber-300 tabular-nums shrink-0">Rp 0</span>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span id="plan-living-total" class="text-xs font-extrabold text-amber-300 tabular-nums">Rp 0</span>
+                                <button type="button" onclick="openBudgetModal()" class="px-2 py-0.5 rounded-lg bg-darkinput text-[10px] font-bold text-emerald-400 hover:text-white transition">Atur</button>
+                            </div>
                         </div>
-                        <p class="text-[10px] text-slate-400">Diambil dari batas Kategori &amp; Anggaran Anda.</p>
+                        <p class="text-[10px] text-slate-400">Mengikuti target Anggaran Bulanan Anda.</p>
                         <div id="plan-living-list" class="space-y-1.5"></div>
                     </div>
                 </div>
@@ -9127,72 +9130,87 @@ function readJsonRows(ss, name) {
         }
 
         function suggestBudgetsWithAi() {
-            const txs = (appState.transactions || []).filter(t => t.paid && t.type !== 'transfer');
+            const txs = (appState.transactions || []).filter(t => t.paid && t.type === 'expense');
             const monthExpByCat = {};
-            const monthIncTotals = {};
+            const monthTotals = {};
             txs.forEach(t => {
                 const iso = normalizeIsoDate(t.date) || '';
                 const ym = iso.slice(0, 7);
                 if (!ym) return;
-                if (t.type === 'expense') {
-                    const c = String(t.category || 'Lainnya').trim();
-                    if (!monthExpByCat[c]) monthExpByCat[c] = {};
-                    monthExpByCat[c][ym] = (monthExpByCat[c][ym] || 0) + (Number(t.amount) || 0);
-                } else if (t.type === 'income') {
-                    monthIncTotals[ym] = (monthIncTotals[ym] || 0) + (Number(t.amount) || 0);
-                }
+                const c = String(t.category || 'Lainnya').trim();
+                if (!monthExpByCat[ym]) monthExpByCat[ym] = {};
+                monthExpByCat[ym][c] = (monthExpByCat[ym][c] || 0) + (Number(t.amount) || 0);
+                monthTotals[ym] = (monthTotals[ym] || 0) + (Number(t.amount) || 0);
             });
 
-            // Hitung juga komitmen tagihan bulanan & transaksi berulang aktif
-            const recurringByCat = {};
-            (appState.recurring || []).forEach(r => {
-                if (r.active && r.type === 'expense' && r.freq !== 'yearly') {
-                    const c = String(r.category || 'Tagihan').trim();
-                    recurringByCat[c] = (recurringByCat[c] || 0) + (Number(r.amount) || 0);
-                }
-            });
-            const activeBillsTotal = (appState.debts || [])
-                .filter(d => !d.paid && (d.category === 'running' || d.category === 'short'))
-                .reduce((s, d) => s + (Number(d.amount) || 0), 0);
+            // Tentukan bulan sebelumnya dari periode aktif Dasbor
+            const curKey = getDashboardPeriodKey();
+            const [cY, cM] = curKey.split('-').map(Number);
+            const prevD = new Date(cY, (cM || 1) - 2, 1);
+            const prevKey = `${prevD.getFullYear()}-${String(prevD.getMonth() + 1).padStart(2, '0')}`;
 
-            const round50k = (n) => n > 0 ? Math.max(50000, Math.ceil(n / 50000) * 50000) : 0;
-            const cats = Array.isArray(appState.categories) ? appState.categories : [];
-            const recByCat = {};
-            let sumCatRec = 0;
-
-            cats.forEach(cat => {
-                const perMonth = monthExpByCat[cat] ? Object.values(monthExpByCat[cat]) : [];
-                const avgHist = perMonth.length > 0 ? (perMonth.reduce((s, v) => s + v, 0) / perMonth.length) : 0;
-                const recCommit = recurringByCat[cat] || 0;
-                const billAdd = (/tagihan/i.test(cat) && activeBillsTotal > 0) ? activeBillsTotal : 0;
-                const baseVal = Math.max(avgHist * 1.05, recCommit + billAdd);
-                if (baseVal > 0) {
-                    const rec = round50k(baseVal);
-                    recByCat[cat] = rec;
-                    sumCatRec += rec;
-                }
-            });
-
-            const incMonths = Object.values(monthIncTotals);
-            const avgInc = incMonths.length ? (incMonths.reduce((s, v) => s + v, 0) / incMonths.length) : 0;
-            const recGlobal = avgInc > 0 ? round50k(avgInc * 0.8) : sumCatRec;
-            if (!recGlobal && sumCatRec === 0) {
-                showToast('Belum ada pola pengeluaran/tagihan untuk dihitung. Catat beberapa transaksi dulu.');
+            let refYm = prevKey;
+            if (!monthExpByCat[refYm] || Object.keys(monthExpByCat[refYm]).length === 0) {
+                const availMonths = Object.keys(monthExpByCat).sort().reverse();
+                refYm = availMonths.find(m => m < curKey) || availMonths[0] || '';
+            }
+            if (!refYm || !monthExpByCat[refYm]) {
+                showToast('Belum ada data pengeluaran bulan sebelumnya untuk dijadikan acuan kategori.');
                 return;
             }
+
+            const usedMap = monthExpByCat[refYm];
+            const usedCats = Object.keys(usedMap).filter(c => usedMap[c] > 0);
+            if (!usedCats.length) {
+                showToast('Belum ada kategori pengeluaran terpakai di bulan sebelumnya.');
+                return;
+            }
+
+            const modalMInp = document.getElementById('budget-modal-monthly-inp');
+            const modalMVal = modalMInp ? parseInputMoney(modalMInp.value) : 0;
+            const totalUsedHist = usedCats.reduce((s, c) => s + usedMap[c], 0);
+            const refMonthly = (Number(appState.monthlyBudget) > 0)
+                ? Number(appState.monthlyBudget)
+                : (modalMVal > 0 ? modalMVal : totalUsedHist);
+
+            const step = refMonthly >= 500000 ? 50000 : 10000;
+            const roundStep = (n) => n > 0 ? Math.max(10000, Math.round(n / step) * step) : 0;
+
+            const recByCat = {};
+            let sumRec = 0;
+            let topCat = usedCats[0];
+            usedCats.forEach(cat => {
+                if (usedMap[cat] > usedMap[topCat]) topCat = cat;
+                const share = usedMap[cat] / Math.max(1, totalUsedHist);
+                const val = roundStep(refMonthly * share);
+                recByCat[cat] = val;
+                sumRec += val;
+            });
+
+            // Selaraskan selisih pembulatan ke kategori terbesar agar total pas dengan Anggaran Bulanan
+            const diff = refMonthly - sumRec;
+            if (diff !== 0 && recByCat[topCat] + diff >= 10000) {
+                recByCat[topCat] += diff;
+            }
+
             openBudgetModal();
             const mInp = document.getElementById('budget-modal-monthly-inp');
-            if (mInp && recGlobal > 0) kfSetNumInput(mInp, recGlobal);
+            if (mInp && refMonthly > 0) kfSetNumInput(mInp, refMonthly);
+
             let filledCount = 0;
             document.querySelectorAll('.cat-budget-inp').forEach(el => {
                 const c = el.dataset.cat;
                 if (c && recByCat[c] > 0) {
                     el.value = recByCat[c];
                     filledCount++;
+                } else {
+                    el.value = '';
                 }
             });
             updateBudgetModalTotal();
-            showToast(`Rekomendasi AI mengisi ${filledCount} kategori & batas bulanan! Cek lalu Simpan`);
+            const [rY, rM] = refYm.split('-').map(Number);
+            const refLabel = new Date(rY, (rM || 1) - 1, 1).toLocaleDateString('id-ID', { month: 'short', year: 'numeric' });
+            showToast(`Saran AI mengisi ${filledCount} kategori terpakai (${refLabel}) sesuai Anggaran Bulanan ${formatRp(refMonthly)}.`, 'emerald');
         }
 
         function computeDebtPayoffPlan() {
@@ -14041,9 +14059,12 @@ ${contextStr}`;
             const fixedRecTotal = (appState.recurring || [])
                 .filter(r => r.active && r.type === 'expense' && !p.excludedIds.includes('rec:' + r.id))
                 .reduce((s, r) => s + (Number(r.amount) || 0), 0);
-            const livingTotal = Object.entries(appState.budgets || {})
-                .filter(([cat, val]) => Number(val) > 0 && !p.excludedIds.includes('bgt:' + cat))
-                .reduce((s, [, val]) => s + (Number(val) || 0), 0);
+            const monthlyBgt = Number(appState.monthlyBudget) || 0;
+            const livingTotal = monthlyBgt > 0
+                ? (p.excludedIds.includes('bgt:__monthly__') ? 0 : monthlyBgt)
+                : Object.entries(appState.budgets || {})
+                    .filter(([cat, val]) => Number(val) > 0 && !p.excludedIds.includes('bgt:' + cat))
+                    .reduce((s, [, val]) => s + (Number(val) || 0), 0);
             const remaining = Math.max(0, inc - fixedDebtTotal - fixedRecTotal - livingTotal);
             p.savingsTarget = Math.round(remaining * 0.5);
             p.investTarget = Math.round(remaining * 0.25);
@@ -14117,14 +14138,22 @@ ${contextStr}`;
             });
             fixedItems.sort((a, b) => a.dueDay - b.dueDay);
 
-            const livingItems = Object.entries(appState.budgets || {})
-                .filter(([, val]) => Number(val) > 0)
-                .map(([cat, val]) => ({
-                    keyId: 'bgt:' + cat,
-                    title: cat,
-                    amount: Number(val) || 0,
-                    included: !p.excludedIds.includes('bgt:' + cat)
-                }));
+            const monthlyBgt = Number(appState.monthlyBudget) || 0;
+            const livingItems = monthlyBgt > 0
+                ? [{
+                    keyId: 'bgt:__monthly__',
+                    title: 'Anggaran Bulanan',
+                    amount: monthlyBgt,
+                    included: !p.excludedIds.includes('bgt:__monthly__')
+                }]
+                : Object.entries(appState.budgets || {})
+                    .filter(([, val]) => Number(val) > 0)
+                    .map(([cat, val]) => ({
+                        keyId: 'bgt:' + cat,
+                        title: cat,
+                        amount: Number(val) || 0,
+                        included: !p.excludedIds.includes('bgt:' + cat)
+                    }));
             p.items.filter(it => it.bucket === 'hidup').forEach(it => {
                 livingItems.push({
                     keyId: 'custom:' + it.id,
@@ -14171,7 +14200,7 @@ ${contextStr}`;
             const freeEl = document.getElementById('plan-sum-free');
             if (freeEl) {
                 freeEl.textContent = (freeBalance < 0 ? '-' : '') + formatRp(Math.abs(freeBalance));
-                freeEl.className = `text-xs sm:text-sm font-extrabold leading-tight my-0.5 truncate tabular-nums ${freeBalance >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+                freeEl.className = `text-[11px] sm:text-xs font-extrabold leading-tight my-0.5 truncate tabular-nums ${freeBalance >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
             }
             const dailyFree = freeBalance > 0 ? Math.round(freeBalance / Math.max(1, daysInMonth)) : 0;
             setText('plan-sum-free-sub', freeBalance >= 0 ? `${formatRpShort(dailyFree)}/hr cadangan` : 'Melebihi dana tersedia!');
@@ -14300,7 +14329,7 @@ ${contextStr}`;
                             ${it.customId ? `<button type="button" onclick="deleteNextPlanItem('${escapeHtml(it.customId)}')" class="text-slate-400 hover:text-rose-400 text-[10px] p-1"><i class="fa-solid fa-trash"></i></button>` : ''}
                         </div>
                     </div>
-                `).join('') : '<p class="text-[10px] text-slate-400 py-2 text-center">Belum ada anggaran kategori. Atur di menu Kategori &amp; Anggaran.</p>';
+                `).join('') : '<p class="text-[10px] text-slate-400 py-2 text-center">Anggaran Bulanan belum diatur. Ketuk Atur di kanan atas.</p>';
             }
 
             // Custom Special Items List
