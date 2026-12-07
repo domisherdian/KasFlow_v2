@@ -7899,9 +7899,10 @@ function readJsonRows(ss, name) {
 
         async function fetchStockSnapshotWithChange(yfSym) {
             const cleanSym = yfSym === '^JKSE' ? 'IHSG' : yfSym.replace(/\.JK$/i, '').toUpperCase();
-            const bust = Date.now();
-            const yfUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1m&range=1d&_t=${bust}`;
-            const parseYahooFromProxy = async (item, timeoutMs = 4500) => {
+            const yfUrl1 = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=5d`;
+            const yfUrl2 = `https://query2.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(yfSym)}?interval=1d&range=5d`;
+
+            const parseYahooFromProxy = async (item, timeoutMs = 5000) => {
                 const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, timeoutMs);
                 if (!res.ok) throw new Error('bad status');
                 let data = await res.json();
@@ -7919,7 +7920,7 @@ function readJsonRows(ss, name) {
                 } else if (closes.length === 1) {
                     prevFromCloses = closes[0];
                 }
-                const prev = Number(meta.chartPreviousClose || meta.regularMarketPreviousClose || meta.previousClose || prevFromCloses || price);
+                const prev = Number(meta.regularMarketPreviousClose || meta.previousClose || prevFromCloses || meta.chartPreviousClose || price);
                 const pct = prev > 0 ? ((price - prev) / prev) * 100 : 0;
                 return {
                     symbol: cleanSym,
@@ -7929,72 +7930,70 @@ function readJsonRows(ss, name) {
                 };
             };
 
+            const parseGoogleFinanceFromProxy = async (item, timeoutMs = 5500) => {
+                const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, timeoutMs);
+                if (!res.ok) throw new Error('bad status');
+                let htmlText = item.wrapped ? (await res.json())?.contents : await res.text();
+                if (!htmlText || typeof htmlText !== 'string') throw new Error('empty html');
+                const lastM = htmlText.match(/data-last-price="([0-9.,]+)"/);
+                const prevM = htmlText.match(/data-previous-close="([0-9.,]+)"/);
+                const pctM = htmlText.match(/data-percent-change="(-?[0-9.,]+)"/);
+                const price = lastM ? Number(lastM[1].replace(/,/g, '')) : 0;
+                const prev = prevM ? Number(prevM[1].replace(/,/g, '')) : 0;
+                if (!(price > 0)) throw new Error('no gf price');
+                let pctVal = null;
+                if (pctM) {
+                    pctVal = Number(pctM[1].replace(/,/g, ''));
+                } else if (prev > 0) {
+                    pctVal = ((price - prev) / prev) * 100;
+                }
+                return {
+                    symbol: cleanSym,
+                    price: Math.round(price),
+                    changePct: (pctVal !== null && !Number.isNaN(pctVal)) ? Number(pctVal.toFixed(2)) : null,
+                    currency: 'IDR'
+                };
+            };
+
+            const isIdx = yfSym === '^JKSE' || /\.JK$/i.test(yfSym);
+            const gfSym = yfSym === '^JKSE' ? 'COMPOSITE:IDX' : `${encodeURIComponent(cleanSym)}:IDX`;
+            const gfUrl = `https://www.google.com/finance/quote/${gfSym}`;
+
+            // 1. Prioritaskan Cloudflare Worker (query1, query2, dan Google Finance) tanpa cache proxy publik
             if (KF_PROXY) {
                 try {
-                    const workerWin = await parseYahooFromProxy({ url: kfProxied(yfUrl), wrapped: false }, 4800);
+                    const workerAttempts = [
+                        parseYahooFromProxy({ url: kfProxied(yfUrl1), wrapped: false }, 5500),
+                        parseYahooFromProxy({ url: kfProxied(yfUrl2), wrapped: false }, 5500),
+                        ...(isIdx ? [parseGoogleFinanceFromProxy({ url: kfProxied(gfUrl), wrapped: false }, 5500)] : [])
+                    ];
+                    const workerWin = await Promise.any(workerAttempts);
                     if (workerWin) return workerWin;
                 } catch (e) {}
             }
 
+            // 2. Fallback proxy publik jika Worker gagal
             const publicProxies = [
-                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl)}`, wrapped: false },
-                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl)}`, wrapped: true },
-                { url: `https://corsproxy.io/?${encodeURIComponent(yfUrl)}`, wrapped: false }
+                { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(yfUrl1)}`, wrapped: false },
+                { url: `https://api.allorigins.win/get?url=${encodeURIComponent(yfUrl1)}`, wrapped: true },
+                { url: `https://corsproxy.io/?${encodeURIComponent(yfUrl1)}`, wrapped: false }
             ];
             try {
-                const fastWin = await Promise.any(publicProxies.map(item => parseYahooFromProxy(item, 4000)));
+                const fastWin = await Promise.any(publicProxies.map(item => parseYahooFromProxy(item, 4500)));
                 if (fastWin) return fastWin;
             } catch (e) {}
 
-            // Google Finance fallback for IHSG (^JKSE) and IDX (.JK) tickers so daily % matches Google Finance
-            if (yfSym === '^JKSE' || /\.JK$/i.test(yfSym)) {
-                const gfSym = yfSym === '^JKSE' ? 'COMPOSITE:IDX' : `${encodeURIComponent(cleanSym)}:IDX`;
-                const gfUrl = `https://www.google.com/finance/quote/${gfSym}?_t=${bust}`;
+            if (isIdx) {
                 const gfProxies = [
-                    ...(KF_PROXY ? [{ url: kfProxied(gfUrl), wrapped: false }] : []),
                     { url: `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(gfUrl)}`, wrapped: false },
                     { url: `https://api.allorigins.win/get?url=${encodeURIComponent(gfUrl)}`, wrapped: true }
                 ];
                 for (const item of gfProxies) {
                     try {
-                        const res = await fetchWithTimeout(item.url, { cache: 'no-store' }, 6000);
-                        if (!res.ok) continue;
-                        let htmlText = item.wrapped ? (await res.json())?.contents : await res.text();
-                        if (!htmlText || typeof htmlText !== 'string') continue;
-                        const lastM = htmlText.match(/data-last-price="([0-9.,]+)"/);
-                        const prevM = htmlText.match(/data-previous-close="([0-9.,]+)"/);
-                        const pctM = htmlText.match(/data-percent-change="(-?[0-9.,]+)"/);
-                        const price = lastM ? Number(lastM[1].replace(/,/g, '')) : 0;
-                        const prev = prevM ? Number(prevM[1].replace(/,/g, '')) : 0;
-                        if (price > 0) {
-                            let pctVal = null;
-                            if (pctM) {
-                                pctVal = Number(pctM[1].replace(/,/g, ''));
-                            } else if (prev > 0) {
-                                pctVal = ((price - prev) / prev) * 100;
-                            }
-                            return {
-                                symbol: cleanSym,
-                                price: Math.round(price),
-                                changePct: (pctVal !== null && !Number.isNaN(pctVal)) ? Number(pctVal.toFixed(2)) : null,
-                                currency: 'IDR'
-                            };
-                        }
+                        const gfWin = await parseGoogleFinanceFromProxy(item, 5500);
+                        if (gfWin) return gfWin;
                     } catch (e) {}
                 }
-            }
-            const sheetUrl = (appState.sheetUrl || '').trim();
-            if (sheetUrl && yfSym !== '^JKSE') {
-                try {
-                    const sep = sheetUrl.includes('?') ? '&' : '?';
-                    const res = await fetchWithTimeout(`${sheetUrl}${sep}action=stock&symbol=${encodeURIComponent(cleanSym)}`, { cache: 'no-store' }, 8000);
-                    if (res.ok) {
-                        const d = await res.json();
-                        const pr = Math.round(Number(d.googleFinancePrice || d.price || 0));
-                        const hasPct = d.changePct !== undefined && d.changePct !== null && !Number.isNaN(Number(d.changePct));
-                        if (pr > 0) return { symbol: cleanSym, price: pr, changePct: hasPct ? Number(Number(d.changePct).toFixed(2)) : null, currency: d.currency || 'IDR' };
-                    }
-                } catch (e) {}
             }
             return null;
         }
@@ -8165,7 +8164,7 @@ function readJsonRows(ss, name) {
                     .catch(() => null));
 
                 const defaultSyms = userStocks.length > 0 ? [] : ['BBCA.JK', 'BBRI.JK', 'TLKM.JK'];
-                const targetSyms = ['^JKSE', ...new Set([...userStocks, ...defaultSyms])].slice(0, 10);
+                const targetSyms = ['^JKSE', ...new Set([...userStocks, ...defaultSyms])];
                 const stocksPromise = Promise.allSettled(targetSyms.map(sym => fetchStockSnapshotWithChange(sym)));
 
                 const antamPromise = fetchAntamGoldPriceIdr(false).catch(() => 0);
@@ -12765,14 +12764,244 @@ function readJsonRows(ss, name) {
                 });
                 saveState();
                 showToast(`✓ ${act.items.length} transaksi mutasi berhasil diimpor!`);
+            } else if (act.kind === 'ai_plan' && Array.isArray(act.actions)) {
+                const appliedMsgs = [];
+                let needSave = false;
+                act.actions.forEach(a => {
+                    const t = String(a?.type || '').trim();
+                    if (t === 'set_theme') {
+                        const th = a.theme === 'light' ? 'light' : 'dark';
+                        if (typeof setAppTheme === 'function') setAppTheme(th);
+                        else { appState.theme = th; needSave = true; }
+                        appliedMsgs.push(`Tema → ${th === 'dark' ? 'Gelap' : 'Terang'}`);
+                    } else if (t === 'set_privacy') {
+                        appState.privacyMode = Boolean(a.enabled);
+                        needSave = true;
+                        appliedMsgs.push(`Mode Privasi → ${appState.privacyMode ? 'Aktif' : 'Nonaktif'}`);
+                    } else if (t === 'set_reminder') {
+                        appState.dailyReminderEnabled = Boolean(a.enabled);
+                        if (a.time && /^\d{2}:\d{2}$/.test(String(a.time))) appState.dailyReminderTime = String(a.time);
+                        needSave = true;
+                        appliedMsgs.push(`Pengingat Harian → ${appState.dailyReminderEnabled ? appState.dailyReminderTime : 'Nonaktif'}`);
+                    } else if (t === 'set_monthly_budget') {
+                        const amt = Math.max(0, Math.round(Number(a.amount) || 0));
+                        appState.monthlyBudget = amt;
+                        needSave = true;
+                        appliedMsgs.push(`Anggaran Bulanan → ${formatRp(amt)}`);
+                    } else if (t === 'set_category_budget') {
+                        const cat = String(a.category || '').trim();
+                        const amt = Math.max(0, Math.round(Number(a.amount) || 0));
+                        if (cat) {
+                            if (!appState.categoryBudgets) appState.categoryBudgets = {};
+                            if (amt > 0) appState.categoryBudgets[cat] = amt;
+                            else delete appState.categoryBudgets[cat];
+                            needSave = true;
+                            appliedMsgs.push(`Anggaran ${cat} → ${formatRp(amt)}`);
+                        }
+                    } else if (t === 'add_category') {
+                        const nm = String(a.name || '').trim();
+                        if (nm && !appState.categories.includes(nm)) {
+                            appState.categories.push(nm);
+                            needSave = true;
+                            appliedMsgs.push(`Kategori +${nm}`);
+                        }
+                    } else if (t === 'set_next_plan') {
+                        const np = ensureNextPlanState();
+                        if (a.paydayDate !== undefined) np.paydayDate = Math.min(31, Math.max(1, Number(a.paydayDate) || 25));
+                        if (a.expectedIncome !== undefined) np.expectedIncome = Math.max(0, Math.round(Number(a.expectedIncome) || 0));
+                        if (a.savingsTarget !== undefined) np.savingsTarget = Math.max(0, Math.round(Number(a.savingsTarget) || 0));
+                        if (a.investTarget !== undefined) np.investTarget = Math.max(0, Math.round(Number(a.investTarget) || 0));
+                        if (a.includeWalletBalance !== undefined) np.includeWalletBalance = Boolean(a.includeWalletBalance);
+                        needSave = true;
+                        appliedMsgs.push('Rencana Bulan Depan diperbarui');
+                    } else if (t === 'add_next_plan_item') {
+                        const np = ensureNextPlanState();
+                        const title = String(a.title || '').trim();
+                        const amt = Math.max(0, Math.round(Number(a.amount) || 0));
+                        if (title && amt > 0) {
+                            np.items.push({
+                                id: 'plan_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                                title, amount: amt,
+                                bucket: ['khusus', 'wajib', 'hidup', 'tabung'].includes(a.bucket) ? a.bucket : 'khusus',
+                                dueDay: Math.min(31, Math.max(1, Number(a.dueDay) || np.paydayDate || 25)),
+                                done: false
+                            });
+                            needSave = true;
+                            appliedMsgs.push(`Pos Rencana +${title}`);
+                        }
+                    } else if (t === 'add_tx') {
+                        const title = String(a.title || 'Transaksi').trim();
+                        const amt = Math.max(0, Math.round(Number(a.amount) || 0));
+                        if (amt > 0) {
+                            const txType = a.txType === 'income' ? 'income' : 'expense';
+                            const wId = ensureWalletExists(matchWalletIdByText(String(a.walletName || '')));
+                            const cat = matchCategoryByText(String(a.category || title), txType === 'income');
+                            const dt = normalizeIsoDate(a.date) || localIso(new Date());
+                            appState.transactions.unshift({ id: uidKF('tx_ai_'), title, amount: amt, type: txType, category: cat, date: dt, walletId: wId, paid: true });
+                            adjustWalletBalance(wId, txType === 'income' ? amt : -amt);
+                            needSave = true;
+                            appliedMsgs.push(`${txType === 'income' ? '+' : '-'}${formatRp(amt)} (${title})`);
+                        }
+                    } else if (t === 'delete_tx') {
+                        const q = String(a.matchTitle || '').toLowerCase().trim();
+                        const dIso = a.date ? normalizeIsoDate(a.date) : '';
+                        const idx = (appState.transactions || []).findIndex(tx => {
+                            const okTitle = !q || String(tx.title || '').toLowerCase().includes(q);
+                            const okDate = !dIso || (normalizeIsoDate(tx.date) || '') === dIso;
+                            return okTitle && okDate;
+                        });
+                        if (idx >= 0) {
+                            const rem = appState.transactions.splice(idx, 1)[0];
+                            if (rem && rem.paid && rem.type !== 'transfer') {
+                                adjustWalletBalance(rem.walletId, rem.type === 'income' ? -(Number(rem.amount) || 0) : (Number(rem.amount) || 0));
+                            }
+                            needSave = true;
+                            appliedMsgs.push(`Hapus "${rem.title}"`);
+                        }
+                    } else if (t === 'transfer_wallet') {
+                        const amt = Math.max(0, Math.round(Number(a.amount) || 0));
+                        const fromId = matchWalletIdByText(String(a.fromWallet || ''));
+                        const toId = matchWalletIdByText(String(a.toWallet || ''));
+                        if (amt > 0 && fromId && toId && fromId !== toId) {
+                            adjustWalletBalance(fromId, -amt);
+                            adjustWalletBalance(toId, amt);
+                            appState.transactions.unshift({ id: uidKF('tr_ai_'), title: `Transfer ${a.fromWallet || ''} → ${a.toWallet || ''}`.trim(), amount: amt, type: 'transfer', category: 'Transfer', date: localIso(new Date()), walletId: fromId, paid: true });
+                            needSave = true;
+                            appliedMsgs.push(`Transfer ${formatRp(amt)}`);
+                        }
+                    } else if (t === 'update_wallet_balance') {
+                        const wId = matchWalletIdByText(String(a.walletName || ''));
+                        const w = (appState.wallets || []).find(x => x.id === wId);
+                        if (w && a.balance !== undefined) {
+                            w.balance = Math.round(Number(a.balance) || 0);
+                            needSave = true;
+                            appliedMsgs.push(`Saldo ${w.name} → ${formatRp(w.balance)}`);
+                        }
+                    } else if (t === 'add_wallet') {
+                        const nm = String(a.name || '').trim();
+                        if (nm) {
+                            appState.wallets.push({ id: uidKF('w_'), name: nm, balance: Math.round(Number(a.balance) || 0), showOnDashboard: true });
+                            needSave = true;
+                            appliedMsgs.push(`Dompet +${nm}`);
+                        }
+                    } else if (t === 'add_debt') {
+                        const title = String(a.title || a.name || '').trim();
+                        const amt = Math.max(0, Math.round(Number(a.amount) || 0));
+                        if (title && amt > 0) {
+                            const cat = ['running', 'short', 'deferred', 'receivable'].includes(a.category) ? a.category : 'running';
+                            appState.debts.unshift({ id: uidKF('d_ai_'), title, name: title, amount: amt, category: cat, dueDate: normalizeIsoDate(a.dueDate) || '', paid: false });
+                            needSave = true;
+                            appliedMsgs.push(`Tagihan/Hutang +${title}`);
+                        }
+                    } else if (t === 'pay_debt') {
+                        const q = String(a.matchTitle || '').toLowerCase().trim();
+                        const d = (appState.debts || []).find(x => !x.paid && String(x.title || x.name || '').toLowerCase().includes(q));
+                        if (d) {
+                            d.paid = true;
+                            needSave = true;
+                            appliedMsgs.push(`Lunas "${d.title || d.name}"`);
+                        }
+                    } else if (t === 'add_saving') {
+                        const nm = String(a.name || '').trim();
+                        if (nm) {
+                            if (!Array.isArray(appState.savings)) appState.savings = [];
+                            appState.savings.unshift({ id: uidKF('sav_ai_'), name: nm, target: Math.max(0, Math.round(Number(a.target) || 0)), saved: Math.max(0, Math.round(Number(a.saved) || 0)) });
+                            needSave = true;
+                            appliedMsgs.push(`Tabungan +${nm}`);
+                        }
+                    } else if (t === 'add_note') {
+                        const title = String(a.title || '').trim();
+                        if (title) {
+                            if (!Array.isArray(appState.dailyNotes)) appState.dailyNotes = [];
+                            const est = Math.max(0, Math.round(Number(a.estimatedAmount) || 0));
+                            appState.dailyNotes.unshift({ id: uidKF('dn_ai_'), title, detail: '', date: normalizeIsoDate(a.date) || localIso(new Date()), tag: est > 0 ? 'plan' : 'casual', estimatedAmount: est, pinned: false, done: false, createdAt: new Date().toISOString() });
+                            needSave = true;
+                            appliedMsgs.push(`Catatan +${title}`);
+                        }
+                    } else if (t === 'add_recurring') {
+                        const title = String(a.title || '').trim();
+                        const amt = Math.max(0, Math.round(Number(a.amount) || 0));
+                        if (title && amt > 0) {
+                            if (!Array.isArray(appState.recurring)) appState.recurring = [];
+                            appState.recurring.unshift({ id: uidKF('rec_ai_'), title, amount: amt, type: a.recType === 'income' ? 'income' : 'expense', freq: a.freq || 'monthly', dayOfMonth: Math.min(31, Math.max(1, Number(a.dayOfMonth) || 1)), category: String(a.category || 'Tagihan'), active: true });
+                            needSave = true;
+                            appliedMsgs.push(`Rutin +${title}`);
+                        }
+                    } else if (t === 'switch_tab') {
+                        const tab = String(a.tab || '').trim();
+                        if (tab) { switchTab(tab); closeAiAdvisorModal(); appliedMsgs.push(`Buka ${tab}`); }
+                    }
+                });
+                if (needSave) saveState();
+                showToast(appliedMsgs.length ? `✓ Diterapkan: ${appliedMsgs.join(', ')}` : '✓ Perubahan diterapkan!', 'emerald');
             }
             act.done = true;
             if (btnEl) {
-                btnEl.disabled = true;
-                btnEl.textContent = '✓ Dijalankan';
-                btnEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+                const wrap = btnEl.closest('[data-ai-act-wrap]');
+                if (wrap) {
+                    wrap.innerHTML = '<span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">✓ Diterapkan</span>';
+                } else {
+                    btnEl.disabled = true;
+                    btnEl.textContent = '✓ Dijalankan';
+                    btnEl.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+                }
             }
             refreshAiHealthScoreBar();
+        }
+
+        function cancelAiPendingAction(actId, btnEl) {
+            const act = window._aiPendingActions?.[actId];
+            if (act) act.done = true;
+            const wrap = btnEl?.closest?.('[data-ai-act-wrap]');
+            if (wrap) wrap.innerHTML = '<span class="inline-block px-2.5 py-1 rounded-lg bg-darkinput text-slate-400 text-[10px] font-semibold">Dibatalkan</span>';
+        }
+
+        function extractKfActionPlan(rawText) {
+            const txt = String(rawText || '');
+            const m = txt.match(/\[KF_ACTION\]([\s\S]*?)\[\/KF_ACTION\]/i);
+            if (!m) return { cleanText: txt, actions: [], summary: '' };
+            const cleanText = txt.replace(m[0], '').trim();
+            try {
+                const parsed = JSON.parse(m[1].trim());
+                const actions = Array.isArray(parsed?.actions) ? parsed.actions : (parsed?.type ? [parsed] : []);
+                return { cleanText, actions: actions.filter(a => a && a.type), summary: String(parsed?.summary || '').trim() };
+            } catch (_) {
+                return { cleanText, actions: [], summary: '' };
+            }
+        }
+
+        function buildAiActionPreviewLines(actions) {
+            return (actions || []).map(a => {
+                const t = String(a.type || '');
+                if (t === 'set_theme') return { text: `Ubah Tema: ${appState.theme === 'dark' ? 'Gelap' : 'Terang'} → ${a.theme === 'light' ? 'Terang' : 'Gelap'}`, warn: false };
+                if (t === 'set_privacy') return { text: `Mode Privasi → ${a.enabled ? 'Aktif (Sembunyikan Saldo)' : 'Nonaktif'}`, warn: false };
+                if (t === 'set_reminder') return { text: `Pengingat Harian → ${a.enabled ? 'Aktif jam ' + (a.time || appState.dailyReminderTime || '20:00') : 'Nonaktif'}`, warn: false };
+                if (t === 'set_monthly_budget') return { text: `Anggaran Bulanan: ${formatRp(appState.monthlyBudget || 0)} → ${formatRp(Number(a.amount) || 0)}`, warn: false };
+                if (t === 'set_category_budget') return { text: `Anggaran "${a.category}" → ${formatRp(Number(a.amount) || 0)}`, warn: false };
+                if (t === 'add_category') return { text: `Tambah Kategori Baru: "${a.name}"`, warn: false };
+                if (t === 'set_next_plan') {
+                    const pts = [];
+                    if (a.paydayDate !== undefined) pts.push(`Tgl Gajian ${a.paydayDate}`);
+                    if (a.expectedIncome !== undefined) pts.push(`Gaji ${formatRp(a.expectedIncome)}`);
+                    if (a.savingsTarget !== undefined) pts.push(`Tabungan ${formatRp(a.savingsTarget)}`);
+                    if (a.investTarget !== undefined) pts.push(`Investasi ${formatRp(a.investTarget)}`);
+                    if (a.includeWalletBalance !== undefined) pts.push(`${a.includeWalletBalance ? 'Sertakan' : 'Tanpa'} Saldo Dompet`);
+                    return { text: `Rencana Bulan Depan: ${pts.join(', ')}`, warn: false };
+                }
+                if (t === 'add_next_plan_item') return { text: `Pos Rencana Bulan Depan: +${a.title} (${formatRp(a.amount)})`, warn: false };
+                if (t === 'add_tx') return { text: `Catat ${a.txType === 'income' ? 'Pemasukan' : 'Pengeluaran'}: ${a.title} ${formatRp(a.amount)}`, warn: false };
+                if (t === 'delete_tx') return { text: `Hapus Transaksi yang cocok "${a.matchTitle || '-'}"`, warn: true };
+                if (t === 'transfer_wallet') return { text: `Transfer ${formatRp(a.amount)} dari ${a.fromWallet} → ${a.toWallet}`, warn: false };
+                if (t === 'update_wallet_balance') return { text: `Ubah Saldo "${a.walletName}" → ${formatRp(a.balance)}`, warn: false };
+                if (t === 'add_wallet') return { text: `Tambah Dompet "${a.name}" (Saldo ${formatRp(a.balance || 0)})`, warn: false };
+                if (t === 'add_debt') return { text: `Tambah Tagihan/Hutang: ${a.title} (${formatRp(a.amount)})`, warn: false };
+                if (t === 'pay_debt') return { text: `Tandai Lunas Tagihan: "${a.matchTitle}"`, warn: false };
+                if (t === 'add_saving') return { text: `Tambah Target Tabungan: ${a.name} (${formatRp(a.target || 0)})`, warn: false };
+                if (t === 'add_note') return { text: `Tambah Catatan: "${a.title}"${a.estimatedAmount > 0 ? ' (' + formatRp(a.estimatedAmount) + ')' : ''}`, warn: false };
+                if (t === 'add_recurring') return { text: `Tambah Rutin: ${a.title} ${formatRp(a.amount)}/bln`, warn: false };
+                if (t === 'switch_tab') return { text: `Buka halaman "${a.tab}"`, warn: false };
+                return { text: `Aksi: ${t}`, warn: false };
+            });
         }
 
         function parseBulkMutationLinesLocally(rawText) {
@@ -13034,6 +13263,28 @@ Aturan gaya bicara & format (WAJIB DIPATUHI):
 3. Selalu tanggapi maksud & nada user terlebih dahulu. Jika user hanya basa-basi, bercanda, atau menolak saran tertentu, tanggapi dengan santai/empatik atau ajak kompromi — JANGAN mengulang ceramah atau memuntahkan ulang daftar saldo/tagihan yang sudah dibahas!
 4. Jika user bertanya topik umum di luar keuangan, jawab langsung tanpa memaksakan angka keuangan.
 5. Jika user bertanya data keuangan, anggaran, tagihan, tabungan, atau saran investasi/beli/jual, gunakan angka nyata KasFlow di bawah ini secara akurat & padat (tambahkan 1 kalimat singkat bahwa keputusan akhir tetap di tangan pengguna untuk saran investasi).
+6. Jika user meminta MENGUBAH pengaturan atau ISI aplikasi KasFlow (misal tema gelap/terang, privasi, pengingat, anggaran bulanan/kategori, rencana bulan depan, tambah/hapus transaksi, transfer/ubah saldo dompet, tambah/lunasi tagihan, tabungan, catatan, atau rutin), jawab singkat dan WAJIB sertakan 1 blok di akhir balasan dengan format persis:
+[KF_ACTION]{"summary":"...","actions":[...]}[/KF_ACTION]
+Daftar tipe aksi yang diizinkan:
+- {"type":"set_theme","theme":"dark|light"}
+- {"type":"set_privacy","enabled":true|false}
+- {"type":"set_reminder","enabled":true|false,"time":"20:00"}
+- {"type":"set_monthly_budget","amount":3000000}
+- {"type":"set_category_budget","category":"NamaKategori","amount":500000}
+- {"type":"add_category","name":"NamaKategori"}
+- {"type":"set_next_plan","paydayDate":25,"expectedIncome":7000000,"savingsTarget":1000000,"investTarget":500000,"includeWalletBalance":false}
+- {"type":"add_next_plan_item","title":"Nama Pos","amount":250000,"bucket":"khusus|wajib|hidup|tabung","dueDay":28}
+- {"type":"add_tx","title":"Judul","amount":25000,"txType":"expense|income","category":"Kategori","walletName":"NamaDompet","date":"YYYY-MM-DD"}
+- {"type":"delete_tx","matchTitle":"kata kunci","date":"YYYY-MM-DD"}
+- {"type":"transfer_wallet","fromWallet":"BCA","toWallet":"GoPay","amount":500000}
+- {"type":"update_wallet_balance","walletName":"BCA","balance":2000000}
+- {"type":"add_wallet","name":"OVO","balance":100000}
+- {"type":"add_debt","title":"Nama","amount":500000,"category":"running|short|deferred|receivable","dueDate":"YYYY-MM-DD"}
+- {"type":"pay_debt","matchTitle":"kata kunci"}
+- {"type":"add_saving","name":"Nama","target":5000000,"saved":0}
+- {"type":"add_note","title":"Judul","date":"YYYY-MM-DD","estimatedAmount":0}
+- {"type":"add_recurring","title":"Nama","amount":300000,"recType":"expense|income","freq":"monthly","dayOfMonth":15,"category":"Tagihan"}
+- {"type":"switch_tab","tab":"dashboard|transactions|cfmonthly|debts|savings|recurring|investments|wallets|budgets|plan|notes|settings"}
 Contoh gaya balasan santai yang diharapkan: "Wah, pengeluaran tgl 1 kemarin lumayan bikin dompet sesak napas ya. Sisanya tinggal Rp 1,17 jt buat 10 hari ke depan—mau kita rem bagian mana dulu nih?"
 
 Data Keuangan Pengguna Saat Ini (gunakan hanya bila relevan):
@@ -13059,9 +13310,25 @@ ${contextStr}`;
                         thinkingBudget: isHeavyAnalysis ? 512 : 0
                     });
                     if (res.ok && res.text) {
-                        answerText = res.text;
+                        const extracted = extractKfActionPlan(res.text);
+                        answerText = extracted.cleanText || res.text;
+                        let actionCardHtml = '';
+                        if (extracted.actions.length > 0) {
+                            const actId = 'act_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+                            window._aiPendingActions[actId] = { kind: 'ai_plan', actions: extracted.actions, done: false };
+                            const prevLines = buildAiActionPreviewLines(extracted.actions);
+                            const hasWarn = prevLines.some(l => l.warn);
+                            actionCardHtml = `<div class="mt-2 p-2 rounded-xl bg-darkbg/60 space-y-1.5">
+                                <p class="text-[10px] font-bold ${hasWarn ? 'text-rose-300' : 'text-emerald-300'}">${hasWarn ? '⚠ Konfirmasi Perubahan (Periksa dulu):' : 'Konfirmasi Perubahan KasFlow:'}</p>
+                                <div class="space-y-0.5 text-[10px] text-slate-200">${prevLines.map(l => `<p class="${l.warn ? 'text-rose-300 font-semibold' : ''}">• ${escapeHtml(l.text)}</p>`).join('')}</div>
+                                <div data-ai-act-wrap class="flex items-center gap-1.5 pt-1">
+                                    <button type="button" onclick="executeAiPendingAction('${actId}', this)" class="px-2.5 py-1 rounded-lg ${hasWarn ? 'bg-rose-600 hover:bg-rose-500' : 'bg-emerald-600 hover:bg-emerald-500'} text-white text-[10px] font-bold transition">✓ Konfirmasi &amp; Terapkan</button>
+                                    <button type="button" onclick="cancelAiPendingAction('${actId}', this)" class="px-2.5 py-1 rounded-lg bg-darkinput text-slate-300 hover:text-white text-[10px] font-semibold transition">Batal</button>
+                                </div>
+                            </div>`;
+                        }
                         const provBadge = `<div class="mt-2 pt-1.5 border-t border-white/10 text-[10px] text-slate-400 flex items-center justify-between"><span>✨ Dijawab oleh ${escapeHtml(res.provider || 'AI')}</span></div>`;
-                        answerHtml = formatAiMarkdownHtml(res.text) + provBadge;
+                        answerHtml = formatAiMarkdownHtml(answerText) + actionCardHtml + provBadge;
                     } else if (res.error) {
                         apiFallbackErr = res.error;
                     }
